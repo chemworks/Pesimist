@@ -1,0 +1,390 @@
+/* ==========================================================================
+   Pesimist — Universal PSM Data Schema (v1.2.0) & 5-Case Complete Demo Suite
+   ========================================================================== */
+(function (global) {
+  'use strict';
+  const PSMGo = (global.PSMGo = global.PSMGo || {});
+
+  function uid(prefix) {
+    return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+  }
+
+  function createEmptyProject() {
+    const now = new Date().toISOString();
+    return {
+      schemaVersion: '1.2.0',
+      app: 'Pesimist',
+      meta: {
+        id: uid('proj'),
+        name: 'Nuevo Estudio PSM',
+        facility: '',
+        unit: '',
+        client: '',
+        revision: 'Rev. A',
+        standard: 'IEC 61882 / CCPS RBPS / IEC 61511 / API 521',
+        createdAt: now,
+        updatedAt: now
+      },
+      psi: { pids: [], equipment: [], notes: '' },
+      team: [],
+      sessions: [],          // { id, date, hours, nodesCovered, attendees, notes }
+      previousIncidents: [], // { id, date, source, title, lesson, relevance }
+      parkingLot: [],        // { id, date, topic, disposition, owner, status }
+      revalidationMocs: [],  // { id, mocCode, title, date, impactOnPha, reviewed }
+      riskMatrix: PSMGo.RiskEngine.createDefaultRiskMatrix(),
+      libraries: {
+        safeguards: JSON.parse(JSON.stringify(PSMGo.Libraries.defaultSafeguards))
+      },
+      modules: {
+        hazop: { nodes: [], scenarios: [] },
+        whatif: { sections: [], scenarios: [] },
+        lopa: { studies: [] }
+      },
+      actions: [],
+      snapshots: []
+    };
+  }
+
+  /**
+   * Suite de 5 Ejemplos Completos de Ingeniería de Procesos (End-to-End):
+   * 1. Spec Break 900# -> 150# (Sobrepresión Catastrófica > 150% MAWP -> LOPA SIL 2)
+   * 2. Sobrepresión menor <= 10% MAWP (Criterio Chevron: riesgo bajo sin LOPA)
+   * 3. Gas Blow-By en Separador Trifásico V-101 (Menos Nivel -> LOPA con LT independiente)
+   * 4. Trampa de Causa Común (Mismo transmisor PT-101 en causa y alarma -> Alerta automática!)
+   * 5. Dead-Head Bomba P-101A/B + What-If Pérdida de Aire de Instrumentos
+   */
+  function createDemoProject() {
+    const proj = createEmptyProject();
+    proj.meta.name = 'Suite 5 Casos PSM — Planta Separación y Estabilización U-100';
+    proj.meta.facility = 'Batería Central — Yacimiento Norte';
+    proj.meta.unit = 'Unidad de Separación, Compresión y Estabilización (U-100)';
+    proj.meta.client = 'Operaciones Upstream';
+    proj.meta.revision = 'Rev. 0';
+
+    proj.psi.pids = [
+      { id: 'pid_1', code: 'PID-100-001', title: 'Reducción de Presión Gas 900# → 150# y Separador V-101', rev: 'Rev. 2' },
+      { id: 'pid_2', code: 'PID-100-002', title: 'Bombas de Condensado P-101A/B y Enfriamiento', rev: 'Rev. 1' },
+      { id: 'pid_3', code: 'PID-100-003', title: 'Sistema de Aire de Instrumentos y Servicios Auxiliares', rev: 'Rev. 0' }
+    ];
+    proj.psi.equipment = [
+      { id: 'eq_1', tag: 'V-101', name: 'Separador Trifásico de Entrada (Clase 150#)', type: 'Recipiente ASME VIII', pDesign: '19 barg', tDesign: '95 °C', fluid: 'Crudo + Gas HC + Agua' },
+      { id: 'eq_2', tag: 'PV-201', name: 'Válvula Reguladora Spec Break 900# → 150#', type: 'Válvula Control', pDesign: '150 / 19 barg', tDesign: '80 °C', fluid: 'Gas Natural Alta P' },
+      { id: 'eq_3', tag: 'P-101A/B', name: 'Bombas Centrífugas de Condensado', type: 'Bomba API 610', pDesign: '25 barg (Shut-off 20.5)', tDesign: '85 °C', fluid: 'Condensado HC' },
+      { id: 'eq_4', tag: 'E-101', name: 'Precalentador de Condensado (MAWP 19.5 barg)', type: 'Intercambiador TEMA', pDesign: '19.5 barg', tDesign: '120 °C', fluid: 'Condensado HC' },
+      { id: 'eq_5', tag: 'PSV-101', name: 'Válvula de Seguridad V-101', type: 'PSV API 526', pDesign: 'Set 18.5 barg', tDesign: '95 °C', fluid: 'Gas HC' }
+    ];
+    proj.team = [
+      { id: 'tm_1', name: 'Ing. Facilitador PSM', role: 'Facilitador', discipline: 'Seguridad de Procesos', company: 'Ingeniería' },
+      { id: 'tm_2', name: 'Ing. Procesos Sr.', role: 'Especialista', discipline: 'Procesos', company: 'Ingeniería' },
+      { id: 'tm_3', name: 'Ing. Instrumentación y Control', role: 'Especialista I&C', discipline: 'Instrumentación', company: 'Ingeniería' },
+      { id: 'tm_4', name: 'Jefe de Operaciones', role: 'Operaciones', discipline: 'Producción', company: 'Planta' }
+    ];
+    proj.sessions = [
+      { id: 'ses_1', date: '2026-12-27', hours: '4', nodesCovered: 'N-01, N-02', attendees: 'Facilitador PSM, Ing. Procesos Sr., Ing. I&C, Jefe Operaciones', notes: 'Sesión inicial de taller HAZOP + LOPA' }
+    ];
+    proj.previousIncidents = [
+      { id: 'inc_1', date: '2024-08-14', source: 'Planta (Near-Miss)', title: 'Apertura de PSV-101 por cierre espúreo de PV-101', lesson: 'Transmisor PT-101 compartía lazo con alarma PAH-101; operador no recibió aviso previo.', relevance: 'Cubierto en N-01 (Escenario 4 / LOPA-03).' },
+      { id: 'inc_2', date: '2022-03-10', source: 'Industria / CSB', title: 'Ruptura de tanque atmosférico por Gas Blow-By desde separador', lesson: 'Válvula de nivel trabada abierta sin LALL independiente del BPCS.', relevance: 'Cubierto en N-01 (Escenario 3 / LOPA-02).' }
+    ];
+    proj.parkingLot = [
+      { id: 'pk_1', date: '2026-12-27', topic: 'Verificar iluminación y acceso seguro a válvulas manuales en plataforma superior de V-101', disposition: 'A Mantenimiento', owner: 'Jefe de Operaciones', status: 'Pendiente' }
+    ];
+    proj.revalidationMocs = [
+      { id: 'moc_1', mocCode: 'MOC-2025-014', title: 'Cambio de trim en válvula reguladora PV-201 (mayor Cv)', date: '2025-06-12', impactOnPha: 'Aumenta caudal de falla abierta 900#→150#; re-verificar PSV-101.', reviewed: true }
+    ];
+
+    proj.modules.hazop.nodes = [
+      {
+        id: 'node_1',
+        code: 'N-01',
+        name: 'Reducción de Presión 900# → 150# y Separador Trifásico V-101',
+        designIntent: 'Recibir gas de alta presión (110 barg, 900#) reducido por PV-201 hacia separador V-101 (MAWP 19 barg, 150#) a 14 barg y 45 °C.',
+        normalParams: 'P_up = 110 barg (900#) | P_op = 14 barg (150#) | MAWP = 19 barg | T = 45 °C',
+        pids: 'PID-100-001',
+        status: 'en_taller'
+      },
+      {
+        id: 'node_2',
+        code: 'N-02',
+        name: 'Sistema de Bombeo de Condensado P-101A/B hacia Estabilizadora',
+        designIntent: 'Impulsar condensado desde V-101 a 18 barg hacia precalentador E-101 (MAWP E-101 = 19.5 barg; P_shutoff bomba = 20.5 barg, +5.1% sobre MAWP).',
+        normalParams: 'P_suc = 13.8 barg | P_desc = 18 barg | P_shutoff = 20.5 barg | T = 45 °C',
+        pids: 'PID-100-002',
+        status: 'en_taller'
+      }
+    ];
+
+    proj.modules.hazop.scenarios = [
+      // EJEMPLO 1: Spec Break 900# -> 150# (Sobrepresión catastrófica)
+      {
+        id: 'sc_1',
+        nodeId: 'node_1',
+        parameter: 'Presión',
+        guideword: 'MÁS',
+        deviation: 'MÁS PRESIÓN (Spec Break 900# → 150#)',
+        cause: 'Válvula reguladora PV-201 falla 100% abierta por falla de controlador PIC-201, comunicando gas a 110 barg (Serie 900#) hacia V-101 (Serie 150#, MAWP 19 barg).',
+        causeInstrumentTag: 'PT-201',
+        consequence: 'Sobrepresión severa (>570% MAWP) en V-101 y cañería 150#. Ruptura catastrófica de recipiente, fuga masiva de gas inflamable, VCE / Jet Fire con múltiples fatalidades (S5).',
+        inherentRisk: { P: 5, A: 4, E: 5, R: 5, F: 'D' },
+        safeguards: [
+          { id: 's1', text: 'Alarma PAH-102 en DCS (informativa; sin crédito IPL por tiempo de presurización <2 min)', instrumentTag: 'PT-102', sharedInstrument: false, isIpl: false, pfd: 1, iplType: 'admin' },
+          { id: 's2', text: 'PSV-101 dimensionada para falla abierta de PV-201 (API 521) a antorcha', instrumentTag: 'PSV-101', sharedInstrument: false, isIpl: true, pfd: 1e-2, iplType: 'relief' }
+        ],
+        residualRisk: { P: 5, A: 4, E: 5, R: 5, F: 'B' },
+        requireLopa: true,
+        recommendations: 'Evaluar en LOPA requerimiento de SIF PAHH-103 (HIPPS SIL 2 con transmisor dedicado PT-103 + corte XV-201) para alcanzar tolerabilidad S5 (1E-5/año).',
+        notes: 'Aplica criterio Spec Break 900# → 150# (>150% MAWP).'
+      },
+      // EJEMPLO 2: Sobrepresión menor <= 10% MAWP (Criterio Chevron)
+      {
+        id: 'sc_2',
+        nodeId: 'node_2',
+        parameter: 'Presión',
+        guideword: 'MÁS',
+        deviation: 'MÁS PRESIÓN (≤ 10% sobre MAWP — Criterio Chevron)',
+        cause: 'Cierre lento de válvula aguas abajo en descarga de P-101A llevando la línea a presión de cierre de bomba (20.5 barg vs MAWP 19.5 barg en tramo E-101: +5.1% sobre MAWP).',
+        causeInstrumentTag: 'FV-105',
+        consequence: 'Sobrepresión leve dentro del +10% de MAWP (criterio Chevron / acumulación ASME VIII). Pérdida de contención no creíble; solo posible estrés térmico menor en sello mecánico (S1–S2).',
+        inherentRisk: { P: 1, A: 1, E: 2, R: 1, F: 'C' },
+        safeguards: [
+          { id: 's3', text: 'Verificación de margen de código ASME VIII (P_shutoff 20.5 barg ≤ 110% MAWP 19.5 barg; sin doble crédito IPL)', instrumentTag: 'E-101', sharedInstrument: false, isIpl: false, pfd: 1, iplType: 'admin' }
+        ],
+        residualRisk: { P: 1, A: 1, E: 2, R: 1, F: 'C' },
+        requireLopa: false,
+        recommendations: 'Documentar verificación de curva de shut-off de P-101A/B vs MAWP de E-101 en dossier PSI. No requiere LOPA.',
+        notes: 'Ilustra criterio Chevron: sobrepresión ≤10% MAWP tiene severidad sustancialmente menor que un Spec Break.'
+      },
+      // EJEMPLO 3: Gas Blow-By por Menos Nivel en V-101
+      {
+        id: 'sc_3',
+        nodeId: 'node_1',
+        parameter: 'Nivel',
+        guideword: 'MENOS',
+        deviation: 'MENOS NIVEL (Gas Blow-By)',
+        cause: 'Válvula de control de nivel LV-101 falla 100% abierta por falla del lazo LIC-101 (transmisor LT-101A).',
+        causeInstrumentTag: 'LT-101A',
+        consequence: 'Pérdida de sello líquido en V-101 y paso de gas a 14 barg hacia tanque atmosférico aguas abajo (API 650). Sobrepresión y ruptura de techo de tanque, nube inflamable y fatalidad (S4).',
+        inherentRisk: { P: 4, A: 4, E: 4, R: 4, F: 'D' },
+        safeguards: [
+          { id: 's4', text: 'LAL-101B alarma de bajo nivel en DCS (transmisor independiente LT-101B)', instrumentTag: 'LT-101B', sharedInstrument: false, isIpl: true, pfd: 1e-1, iplType: 'alarm' },
+          { id: 's5', text: 'LALL-101C enclavamiento SIS cierre de XV-102 (transmisor dedicado LT-101C)', instrumentTag: 'LT-101C', sharedInstrument: false, isIpl: true, pfd: 1e-2, iplType: 'sis' }
+        ],
+        residualRisk: { P: 4, A: 4, E: 4, R: 4, F: 'A' },
+        requireLopa: true,
+        recommendations: 'Confirmar tiempo de cierre de XV-102 (<10 s) y verificar volumen de retención entre LALL-101C y boquilla de fondo.',
+        notes: 'Transmisores LT-101A / B / C físicamente independientes.'
+      },
+      // EJEMPLO 4: Trampa de Causa Común (Mismo Instrumento PT-101!)
+      {
+        id: 'sc_4',
+        nodeId: 'node_1',
+        parameter: 'Presión',
+        guideword: 'MÁS',
+        deviation: 'MÁS PRESIÓN (Salida de Gas Bloqueada — Causa Común PT-101)',
+        cause: 'Transmisor PT-101 deriva a lectura baja errónea, ordenando al controlador PIC-101 cerrar la válvula de salida de gas PV-101.',
+        causeInstrumentTag: 'PT-101',
+        consequence: 'Presurización de V-101 por bloqueo de salida de gas por encima de MAWP (19 barg), fuga mayor o ruptura de recipiente (S4).',
+        inherentRisk: { P: 4, A: 3, E: 4, R: 3, F: 'D' },
+        safeguards: [
+          { id: 's6', text: 'Alarma PAH-101 configurada en el MISMO transmisor PT-101 (¡NO INDEPENDIENTE!)', instrumentTag: 'PT-101', sharedInstrument: true, isIpl: false, pfd: 1, iplType: 'alarm' },
+          { id: 's7', text: 'PSV-101 calibrada a 18.5 barg descargando a antorcha', instrumentTag: 'PSV-101', sharedInstrument: false, isIpl: true, pfd: 1e-2, iplType: 'relief' }
+        ],
+        residualRisk: { P: 4, A: 3, E: 4, R: 3, F: 'B' },
+        requireLopa: true,
+        recommendations: 'Migrar alarma PAH-101 a transmisor independiente PT-102 para eliminar falla de causa común en PT-101.',
+        notes: 'Ejemplo didáctico: Pesimist detecta automáticamente que PT-101 es el mismo instrumento de la causa.'
+      },
+      // EJEMPLO 5: Dead-Head en Bomba P-101A/B
+      {
+        id: 'sc_5',
+        nodeId: 'node_2',
+        parameter: 'Flujo',
+        guideword: 'NO / NINGUNO',
+        deviation: 'NO / NINGUNO FLUJO (Dead-Head Bomba)',
+        cause: 'Válvula manual de descarga de P-101A queda cerrada por error operativo durante cambio de bomba.',
+        causeInstrumentTag: 'HV-110',
+        consequence: 'Operación a caudal cero, vaporización de condensado, falla de sello mecánico y fuga de hidrocarburo inflamable con incendio localizado en sala de bombas (S3).',
+        inherentRisk: { P: 3, A: 3, E: 3, R: 2, F: 'D' },
+        safeguards: [
+          { id: 's8', text: 'Línea de mínimo flujo continuo con orificio de restricción RO-101 hacia V-101', instrumentTag: 'RO-101', sharedInstrument: false, isIpl: true, pfd: 1e-1, iplType: 'passive' }
+        ],
+        residualRisk: { P: 3, A: 3, E: 3, R: 2, F: 'C' },
+        requireLopa: false,
+        recommendations: 'Instalar candado abierto (LO) en válvula de corte de línea de mínimo flujo y agregar verificación en SOP de cambio de bomba.',
+        notes: ''
+      }
+    ];
+
+    // What-If vinculado al Ejemplo 5 (Servicios Auxiliares)
+    proj.modules.whatif.sections = [
+      {
+        id: 'wi_sec_1',
+        code: 'WI-01',
+        name: 'Servicios Auxiliares y Factores Humanos (U-100)',
+        description: 'Revisión What-If / Checklist de pérdida de aire de instrumentos, energía eléctrica y errores de alineación.',
+        pids: 'PID-100-001, PID-100-003',
+        status: 'en_taller'
+      }
+    ];
+    proj.modules.whatif.scenarios = [
+      {
+        id: 'wi_1',
+        sectionId: 'wi_sec_1',
+        category: 'What-If',
+        question: '¿Qué pasaría si se pierde el aire de instrumentos (IA) en toda la unidad U-100?',
+        cause: 'Falla de compresor de aire de instrumentos sin arranque del respaldo.',
+        consequence: 'Válvulas de control pasan a posición de falla; si PV-201 (900#→150#) no es Fail-Close (FC) y PV-101 no es Fail-Open (FO), V-101 se sobrepresuriza rápidamente (S4).',
+        inherentRisk: { P: 4, A: 3, E: 4, R: 3, F: 'C' },
+        safeguards: [
+          { id: 'ws1', text: 'Pulmón de aire de instrumentos (autonomía 20 min) + alarma PAL-IA independiente', instrumentTag: 'PT-IA-01', sharedInstrument: false, isIpl: true, pfd: 1e-1, iplType: 'alarm' },
+          { id: 'ws2', text: 'PSV-101 calibrada a 18.5 barg descargando a antorcha', instrumentTag: 'PSV-101', sharedInstrument: false, isIpl: true, pfd: 1e-2, iplType: 'relief' }
+        ],
+        residualRisk: { P: 4, A: 3, E: 4, R: 3, F: 'B' },
+        requireLopa: false,
+        recommendations: 'Verificar en hojas de datos que PV-201 sea Fail-Close (FC) y PV-101 sea Fail-Open (FO) ante pérdida de aire antes de acreditar reducción adicional.',
+        notes: ''
+      }
+    ];
+
+    // Estudios LOPA vinculados a Ejemplos 1, 3 y 4 (+ Alternativa 1B para comparar!)
+    proj.modules.lopa.studies = [
+      {
+        id: 'lopa_1',
+        code: 'LOPA-01A',
+        sourceType: 'HAZOP',
+        sourceId: 'sc_1',
+        title: 'Spec Break 900#→150# (Caso Base: solo PSV-101)',
+        consequence: 'Ruptura catastrófica de V-101 (150#) por ingreso de gas 900# (>570% MAWP) — VCE / Jet Fire (S5).',
+        severityLevel: 5,
+        targetFreq: 1e-5,
+        initiatingEvent: 'Falla de lazo BPCS PIC-201 (PV-201 abre 100%)',
+        initiatingFreq: 1e-1,
+        ieInstrumentTag: 'PT-201',
+        ieConflict: 'bpcs',
+        modifiers: [
+          { id: 'mod_1', label: 'Probabilidad de ignición (fuga masiva gas HC)', prob: 0.3 },
+          { id: 'mod_2', label: 'Probabilidad de presencia de personal en área V-101', prob: 0.5 }
+        ],
+        ipls: [
+          { id: 'lipl_2', text: 'PSV-101 dimensionada para PV-201 abierta (API 521)', instrumentTag: 'PSV-101', pfd: 1e-2, iplType: 'relief', enabled: true }
+        ],
+        notes: 'Caso Base sin alarma humana (evento de segundos): f_C = 1.50E-4 /año > 1E-5 /año → RRF = 15 (Requiere SIL 1; se evalúa SIL 2 en LOPA-01B para margen).'
+      },
+      {
+        id: 'lopa_1b',
+        code: 'LOPA-01B',
+        sourceType: 'HAZOP',
+        sourceId: 'sc_1',
+        title: 'Spec Break 900#→150# (Alternativa Mitigada: PSV + SIF PAHH SIL 2)',
+        consequence: 'Ruptura catastrófica de V-101 (150#) por ingreso de gas 900# (>570% MAWP) — VCE / Jet Fire (S5).',
+        severityLevel: 5,
+        targetFreq: 1e-5,
+        initiatingEvent: 'Falla de lazo BPCS PIC-201 (PV-201 abre 100%)',
+        initiatingFreq: 1e-1,
+        ieInstrumentTag: 'PT-201',
+        ieConflict: 'bpcs',
+        modifiers: [
+          { id: 'mod_1b', label: 'Probabilidad de ignición (fuga masiva gas HC)', prob: 0.3 },
+          { id: 'mod_2b', label: 'Probabilidad de presencia de personal en área V-101', prob: 0.5 }
+        ],
+        ipls: [
+          { id: 'lipl_2b', text: 'PSV-101 dimensionada para PV-201 abierta (API 521)', instrumentTag: 'PSV-101', pfd: 1e-2, iplType: 'relief', enabled: true },
+          { id: 'lipl_3b', text: 'SIF PAHH-103 corte XV-201 (HIPPS SIL 2, transmisor dedicado PT-103)', instrumentTag: 'PT-103', pfd: 1e-2, iplType: 'sis', enabled: true }
+        ],
+        notes: 'Alternativa Mitigada: f_C = 1.50E-6 /año <= 1E-5 /año (Tolerable, 100× menor riesgo que Caso Base).'
+      },
+      {
+        id: 'lopa_2',
+        code: 'LOPA-02',
+        sourceType: 'HAZOP',
+        sourceId: 'sc_3',
+        title: 'Gas Blow-By V-101 por LV-101 Falla Abierta',
+        consequence: 'Sobrepresión mecánica y ruptura de techo de tanque atmosférico API 650 por ingreso de gas a 14 barg — Severidad 4.',
+        severityLevel: 4,
+        targetFreq: 1e-4,
+        initiatingEvent: 'Falla de lazo LIC-101 (LV-101 falla abierta)',
+        initiatingFreq: 1e-1,
+        ieInstrumentTag: 'LT-101A',
+        ieConflict: 'bpcs',
+        modifiers: [
+          { id: 'mod_3', label: 'Probabilidad de exposición/fatalidad por ruptura mecánica (sin requerir ignición)', prob: 0.5 }
+        ],
+        ipls: [
+          { id: 'lipl_4', text: 'LAL-101B alarma bajo nivel DCS (transmisor LT-101B; tiempo vaciado >15 min)', instrumentTag: 'LT-101B', pfd: 1e-1, iplType: 'alarm', enabled: true },
+          { id: 'lipl_5', text: 'LALL-101C cierre XV-102 (SIF SIL 2, transmisor LT-101C)', instrumentTag: 'LT-101C', pfd: 1e-2, iplType: 'sis', enabled: true }
+        ],
+        notes: 'Cumple criterio S4 (f_C = 5.0E-5 <= 1.0E-4 /año).'
+      },
+      {
+        id: 'lopa_3',
+        code: 'LOPA-03',
+        sourceType: 'HAZOP',
+        sourceId: 'sc_4',
+        title: 'Bloqueo Salida Gas V-101 (Auditoría Causa Común PT-101)',
+        consequence: 'Sobrepresión V-101 por cierre de PV-101 ante deriva baja de PT-101 (S4).',
+        severityLevel: 4,
+        targetFreq: 1e-4,
+        initiatingEvent: 'Deriva baja de transmisor PT-101 cerrando PV-101',
+        initiatingFreq: 1e-1,
+        ieInstrumentTag: 'PT-101',
+        ieConflict: 'bpcs',
+        modifiers: [],
+        ipls: [
+          { id: 'lipl_6', text: 'Alarma PAH-101 en el mismo PT-101 (TRAMPA CAUSA COMÚN)', instrumentTag: 'PT-101', sharedInstrument: true, pfd: 1e-1, iplType: 'alarm', enabled: true },
+          { id: 'lipl_7', text: 'PSV-101 calibrada a 18.5 barg a antorcha', instrumentTag: 'PSV-101', pfd: 1e-2, iplType: 'relief', enabled: true }
+        ],
+        notes: 'Pesimist excluye matemáticamente PAH-101 (PT-101) → f_C real = 1.0E-3 /año > 1.0E-4 /año (RRF = 10, Brecha real!).'
+      }
+    ];
+
+    proj.actions = [
+      { id: 'act_1', code: 'REC-001', origin: 'LOPA', originId: 'lopa_1', description: 'Instalar SIF PAHH-103 (SIL 1, transmisor dedicado PT-103 + válvula XV-201) para cubrir Spec Break 900#→150#.', owner: 'Ing. Instrumentación', discipline: 'I&C / SIS', priority: 'Alta', dueDate: '2027-02-15', status: 'Abierta', closureNotes: '' },
+      { id: 'act_2', code: 'REC-002', origin: 'HAZOP', originId: 'sc_4', description: 'Migrar alarma PAH-101 desde PT-101 a transmisor independiente PT-102 para eliminar falla de causa común.', owner: 'Ing. Instrumentación', discipline: 'Instrumentación', priority: 'Alta', dueDate: '2027-01-25', status: 'En Proceso', closureNotes: '' },
+      { id: 'act_3', code: 'REC-003', origin: 'HAZOP', originId: 'sc_5', description: 'Colocar candado abierto (LO) en válvula de corte de línea de mínimo flujo de P-101A/B.', owner: 'Jefe de Operaciones', discipline: 'Operaciones', priority: 'Media', dueDate: '2027-02-10', status: 'Abierta', closureNotes: '' },
+      { id: 'act_4', code: 'REC-004', origin: 'WHATIF', originId: 'wi_1', description: 'Verificar posición Fail-Close (PV-201) y Fail-Open (PV-101) ante pérdida de aire de instrumentos.', owner: 'Ing. Procesos Sr.', discipline: 'Procesos', priority: 'Alta', dueDate: '2027-01-30', status: 'Abierta', closureNotes: '' }
+    ];
+
+    // Pre-save Snapshot "Caso Base Rev. 0" so user can immediately test Snapshots & Compare
+    const snapCopy = JSON.parse(JSON.stringify(proj));
+    snapCopy.snapshots = [];
+    proj.snapshots = [
+      {
+        id: 'snap_base_0',
+        name: 'Caso Base — Rev. 0 (5 Ejemplos Iniciales)',
+        notes: 'Instantánea inicial antes de implementar recomendaciones REC-001 a REC-004.',
+        createdAt: new Date().toISOString(),
+        data: snapCopy
+      }
+    ];
+
+    return proj;
+  }
+
+  function validateProject(data) {
+    if (!data || typeof data !== 'object') return { ok: false, error: 'El archivo no contiene un objeto JSON válido.' };
+    if (!data.meta || !data.modules || !data.modules.hazop) {
+      return { ok: false, error: 'Estructura incompatible con Pesimist (faltan campos meta o modules.hazop).' };
+    }
+    data.app = 'Pesimist';
+    if (!data.riskMatrix) data.riskMatrix = PSMGo.RiskEngine.createDefaultRiskMatrix();
+    if (!data.psi) data.psi = { pids: [], equipment: [], notes: '' };
+    if (!Array.isArray(data.team)) data.team = [];
+    if (!Array.isArray(data.sessions)) data.sessions = [];
+    if (!Array.isArray(data.previousIncidents)) data.previousIncidents = [];
+    if (!Array.isArray(data.parkingLot)) data.parkingLot = [];
+    if (!Array.isArray(data.revalidationMocs)) data.revalidationMocs = [];
+    if (!data.libraries) data.libraries = { safeguards: JSON.parse(JSON.stringify(PSMGo.Libraries.defaultSafeguards)) };
+    if (!data.modules.whatif) data.modules.whatif = { sections: [], scenarios: [] };
+    if (!data.modules.lopa) data.modules.lopa = { studies: [] };
+    if (!Array.isArray(data.actions)) data.actions = [];
+    if (!Array.isArray(data.snapshots)) data.snapshots = [];
+    return { ok: true, data };
+  }
+
+  PSMGo.Schema = {
+    uid,
+    createEmptyProject,
+    createDemoProject,
+    validateProject
+  };
+})(window);

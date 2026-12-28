@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pesimist — Suite Universal de Seguridad de Procesos (PSM)</title>
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/layout.css" />
+  <link rel="stylesheet" href="styles/components.css" />
+  <link rel="stylesheet" href="styles/print.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" aria-label="Navegación Pesimist">
+      <div class="sidebar-brand">
+        <div class="brand-mark">PSM</div>
+        <div class="brand-title">
+          <strong>Pesimist</strong>
+          <span>Suite Universal PSM</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Núcleo del Proyecto</div>
+        <button type="button" class="nav-item" data-route="project">
+          <span class="nav-icon">◫</span>
+          <span class="nav-label">Proyecto y PSI</span>
+        </button>
+        <button type="button" class="nav-item" data-route="riskMatrix">
+          <span class="nav-icon">▦</span>
+          <span class="nav-label">Matriz de Riesgo 5×5</span>
+        </button>
+
+        <div class="nav-section-label">Módulos PHA</div>
+        <button type="button" class="nav-item active" data-route="hazop">
+          <span class="nav-icon">⚡</span>
+          <span class="nav-label">HAZOP</span>
+          <span class="nav-badge" id="badge-hazop-count">0</span>
+        </button>
+        <button type="button" class="nav-item" data-route="whatif">
+          <span class="nav-icon">?</span>
+          <span class="nav-label">What-If / Checklist</span>
+          <span class="nav-badge" id="badge-whatif-count">0</span>
+        </button>
+        <button type="button" class="nav-item" data-route="lopa">
+          <span class="nav-icon">◈</span>
+          <span class="nav-label">LOPA / SIL</span>
+          <span class="nav-badge" id="badge-lopa-count">0</span>
+        </button>
+        <button type="button" class="nav-item" data-route="actions">
+          <span class="nav-icon">✓</span>
+          <span class="nav-label">Acciones</span>
+          <span class="nav-badge" id="badge-actions-count">0</span>
+        </button>
+
+        <div class="nav-section-label">Reportes y Conocimiento</div>
+        <button type="button" class="nav-item" data-route="dashboard">
+          <span class="nav-icon">◔</span>
+          <span class="nav-label">Dashboard &amp; Reportes</span>
+        </button>
+        <button type="button" class="nav-item" data-route="compare">
+          <span class="nav-icon">⚖</span>
+          <span class="nav-label">Comparar &amp; Snapshots</span>
+          <span class="nav-badge" id="badge-snap-count">0</span>
+        </button>
+        <button type="button" class="nav-item" data-route="help">
+          <span class="nav-icon">📘</span>
+          <span class="nav-label">Guía CCPS / AIChE</span>
+        </button>
+
+        <div class="nav-section-label">Próxima Fase</div>
+        <button type="button" class="nav-item" disabled title="Disponible en Fase 4">
+          <span class="nav-icon">⧖</span>
+          <span class="nav-label">BowTie / MOC / PSSR</span>
+          <span class="nav-badge soon">F4</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span>Offline · 100% Local</span>
+        <span class="mono">v0.5.0</span>
+      </div>
+    </aside>
+
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button type="button" class="btn btn-sm btn-icon" id="btn-toggle-sidebar" title="Colapsar / Expandir menú lateral para más espacio">☰</button>
+        <div class="project-pill">
+          <span class="dot" aria-hidden="true"></span>
+          <span class="proj-name" id="top-proj-name">Cargando...</span>
+          <span class="proj-rev" id="top-proj-rev">Rev. 0</span>
+        </div>
+        <span class="save-indicator" id="top-save-status"></span>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-sm" id="btn-global-search" title="Búsqueda global en todo el proyecto (Ctrl+K)">🔍 Buscar (Ctrl+K)</button>
+        <button type="button" class="btn btn-sm" id="btn-quick-help" title="Ayuda contextual CCPS / AIChE (F1)">📘 Guía CCPS</button>
+        <button type="button" class="btn btn-sm" id="btn-undo" title="Deshacer (Ctrl+Z)" disabled>↶</button>
+        <button type="button" class="btn btn-sm" id="btn-redo" title="Rehacer (Ctrl+Y)" disabled>↷</button>
+        <button type="button" class="btn btn-sm" id="btn-import-json">Abrir JSON</button>
+        <input type="file" id="input-import-json" accept=".json,.pesimist.json,.psmgo.json" style="display:none;" />
+        <button type="button" class="btn btn-sm btn-primary" id="btn-export-json">Guardar JSON</button>
+        <button type="button" class="btn btn-sm" id="btn-theme">☾ Oscuro</button>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="main-content full-bleed" id="main-content"></main>
+  </div>
+
+  <!-- Modal & Toast Containers -->
+  <div id="modal-backdrop" class="modal-backdrop hidden"></div>
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Modular Scripts (Deterministic Order — Works on file:// and Portable Build) -->
+  <script src="core/libraries.js"></script>
+  <script src="core/riskEngine.js"></script>
+  <script src="core/schema.js"></script>
+  <script src="core/store.js"></script>
+  <script src="export/exportJson.js"></script>
+  <script src="export/exportReports.js"></script>
+  <script src="core/ui.js"></script>
+  <script src="modules/help/helpCenter.js"></script>
+  <script src="modules/dashboard/dashboardView.js"></script>
+  <script src="modules/project/projectView.js"></script>
+  <script src="modules/riskMatrix/riskMatrixView.js"></script>
+  <script src="modules/hazop/hazopView.js"></script>
+  <script src="modules/whatif/whatifView.js"></script>
+  <script src="modules/lopa/lopaView.js"></script>
+  <script src="modules/actions/actionsView.js"></script>
+  <script src="modules/compare/compareView.js"></script>
+  <script src="core/app.js"></script>
+</body>
+</html>

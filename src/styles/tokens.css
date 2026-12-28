@@ -1,0 +1,126 @@
+/* ==========================================================================
+   PSMGo — Design Tokens (8pt Grid, Industrial Precision, WCAG 2.2 AA)
+   ========================================================================== */
+:root {
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Spacing (8pt scale) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Radii */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-pill: 999px;
+
+  /* Light Theme (Default) — Crisp Technical Paper */
+  --bg-app: #f1f5f9;
+  --bg-surface: #ffffff;
+  --bg-surface-alt: #f8fafc;
+  --bg-surface-hover: #f1f5f9;
+  --bg-sidebar: #0f172a;
+  --bg-sidebar-hover: #1e293b;
+  --bg-sidebar-active: #0369a1;
+  --bg-input: #ffffff;
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --text-sidebar: #cbd5e1;
+  --text-sidebar-strong: #f8fafc;
+  --text-inverse: #ffffff;
+
+  --border-subtle: #e2e8f0;
+  --border-default: #cbd5e1;
+  --border-strong: #94a3b8;
+
+  /* Primary Brand — Industrial Steel Blue */
+  --accent-primary: #0284c7;
+  --accent-primary-hover: #0369a1;
+  --accent-primary-soft: rgba(2, 132, 199, 0.12);
+  --accent-secondary: #0f766e;
+
+  /* Semantic Status */
+  --status-info: #0284c7;
+  --status-success: #15803d;
+  --status-warning: #b45309;
+  --status-danger: #b91c1c;
+
+  /* Risk Matrix Defaults (WCAG AA Checked) */
+  --risk-low-bg: #dcfce7;
+  --risk-low-fg: #14532d;
+  --risk-low-solid: #16a34a;
+
+  --risk-med-bg: #fef9c3;
+  --risk-med-fg: #713f12;
+  --risk-med-solid: #eab308;
+
+  --risk-high-bg: #ffedd5;
+  --risk-high-fg: #7c2d12;
+  --risk-high-solid: #f97316;
+
+  --risk-ext-bg: #fee2e2;
+  --risk-ext-fg: #7f1d1d;
+  --risk-ext-solid: #dc2626;
+
+  /* Elevation */
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.08);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.12);
+  --shadow-lg: 0 18px 40px rgba(15, 23, 42, 0.22);
+
+  /* Focus ring */
+  --focus-ring: 0 0 0 2px var(--bg-surface), 0 0 0 4px var(--accent-primary);
+
+  /* Layout metrics */
+  --sidebar-w: 248px;
+  --topbar-h: 56px;
+}
+
+[data-theme="dark"] {
+  --bg-app: #0b1118;
+  --bg-surface: #131c26;
+  --bg-surface-alt: #182330;
+  --bg-surface-hover: #1e2c3d;
+  --bg-sidebar: #080d13;
+  --bg-sidebar-hover: #141f2c;
+  --bg-sidebar-active: #0284c7;
+  --bg-input: #0f1722;
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-sidebar: #94a3b8;
+  --text-sidebar-strong: #f8fafc;
+  --text-inverse: #ffffff;
+
+  --border-subtle: #1f2e3f;
+  --border-default: #2c3e52;
+  --border-strong: #475569;
+
+  --accent-primary: #38bdf8;
+  --accent-primary-hover: #0ea5e9;
+  --accent-primary-soft: rgba(56, 189, 248, 0.16);
+
+  --risk-low-bg: rgba(22, 163, 74, 0.22);
+  --risk-low-fg: #86efac;
+  --risk-med-bg: rgba(234, 179, 8, 0.22);
+  --risk-med-fg: #fde047;
+  --risk-high-bg: rgba(249, 115, 22, 0.24);
+  --risk-high-fg: #fdba74;
+  --risk-ext-bg: rgba(220, 38, 38, 0.26);
+  --risk-ext-fg: #fca5a5;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.45);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.7);
+}

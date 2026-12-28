@@ -1,0 +1,409 @@
+/* ==========================================================================
+   Pesimist — CCPS / AIChE / Chevron Overpressure / Safeguards Help Center
+   ========================================================================== */
+(function (global) {
+  'use strict';
+  const PSMGo = (global.PSMGo = global.PSMGo || {});
+  PSMGo.Modules = PSMGo.Modules || {};
+
+  const TOPICS = [
+    {
+      id: 'biblio',
+      title: '📚 Casos de Bibliografía (6)',
+      badge: 'Ejemplos',
+      html: '' // rendered dynamically with 1-click Import buttons
+    },
+    {
+      id: 'overpressure',
+      title: 'Criterio Sobrepresión (Chevron / Spec Break)',
+      badge: 'Crítico',
+      html: `
+        <div class="card">
+          <div class="card-header"><h3>Criterio de Severidad por Sobrepresión vs. Presión de Diseño (Referencia Chevron / API 521 / ASME VIII)</h3></div>
+          <div class="card-body" style="display:flex;flex-direction:column;gap:12px;">
+            <p style="margin:0;">No toda sobrepresión implica ruptura catastrófica. En estudios PHA (metodologías corporativas como <strong>Chevron</strong>, <strong>CCPS</strong> y <strong>API 521</strong>), la severidad del escenario depende de la relación entre la <strong>Presión Máxima Alcanzable ($P_{\max}$)</strong> y la <strong>Presión de Diseño / MAWP</strong> del sistema receptor:</p>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width:175px;">Relación $P_{\\max}$ vs MAWP</th>
+                  <th style="width:160px;">Ejemplo Típico</th>
+                  <th>Comportamiento Mecánico Esperado</th>
+                  <th style="width:165px;">Criterio de Severidad / LOPA</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mono"><strong>≤ 110% MAWP</strong><br><span class="muted">(+10% sobre P. diseño)</span></td>
+                  <td>Bomba con shut-off cercano a MAWP; acumulación normal ASME VIII (10%).</td>
+                  <td>El recipiente/cañería opera dentro del margen de acumulación admisible de código. <strong>La pérdida de contención (LOPC) no es creíble</strong> salvo corrosión severa previa.</td>
+                  <td><span class="risk-pill risk-low" style="cursor:default;min-width:auto;">Severidad Baja (S1–S2)</span><div class="muted" style="margin-top:4px;">Usualmente no requiere LOPA; verificar integridad.</div></td>
+                </tr>
+                <tr>
+                  <td class="mono"><strong>110% – 133% MAWP</strong><br><span class="muted">(hasta P. prueba hidro)</span></td>
+                  <td>Sobrepresión moderada por bloqueo o expansión térmica controlada.</td>
+                  <td>Por debajo de la presión de prueba hidrostática (1.3× MAWP en ASME VIII / 1.5× en ASME B31.3). Posible <strong>fuga menor por juntas/bridas</strong> o sellos, ruptura catastrófica improbable.</td>
+                  <td><span class="risk-pill risk-medium" style="cursor:default;min-width:auto;">Severidad Media (S2–S3)</span><div class="muted" style="margin-top:4px;">Evaluar fuga de junta y fluido tóxico/inflamable.</div></td>
+                </tr>
+                <tr>
+                  <td class="mono"><strong>133% – 150% MAWP</strong></td>
+                  <td>Falla de control en sistema de presión intermedia.</td>
+                  <td>Supera prueba hidrostática; fluencia incipiente en bridas/boquillas y <strong>fuga significativa creíble</strong>.</td>
+                  <td><span class="risk-pill risk-high" style="cursor:default;min-width:auto;">Severidad Alta (S3–S4)</span><div class="muted" style="margin-top:4px;">Evaluar PSV y posible LOPA.</div></td>
+                </tr>
+                <tr>
+                  <td class="mono"><strong>&gt; 150% MAWP / Spec Break</strong><br><span class="muted">(ej. Serie 900# → 150#)</span></td>
+                  <td>Gas de alta presión <strong>ASME 900# (~150 barg)</strong> ingresando a separador/cañería <strong>ASME 150# (~19 barg)</strong> o tanque API 650.</td>
+                  <td>Relación $P_{\\max} / \\text{MAWP} \\gg 1.5$ (hasta 6×–8×). Supera límite de fluencia y rotura del material: <strong>ruptura catastrófica creíble (LOPC Mayor, VCE, Jet Fire)</strong>.</td>
+                  <td><span class="risk-pill risk-extreme" style="cursor:default;min-width:auto;">Catastrófico (S4–S5)</span><div class="muted" style="margin-top:4px;"><strong>LOPA obligatorio</strong>. Requiere PSV dimensionada + HIPPS / SIF SIL 2–3.</div></td>
+                </tr>
+              </tbody>
+            </table>
+            <div style="background:var(--bg-surface-alt);padding:10px 14px;border-radius:var(--radius-md);border-left:4px solid var(--accent-primary);font-size:12.5px;">
+              <strong>Nota práctica de taller:</strong> Al evaluar un <em>Spec Break</em> (cambio de rating de bridas ASME B16.5, ej. 900# → 150# o 600# → 150#), siempre verificar: (1) si la PSV aguas abajo tiene capacidad para la válvula reguladora 100% abierta (API 521), y (2) si existe un enclavamiento independiente (HIPPS / PAHH) con transmisor y válvula dedicados.
+            </div>
+          </div>
+        </div>
+      `
+    },
+    {
+      id: 'safeguards',
+      title: 'Cómo Bajan el Riesgo las Salvaguardas',
+      badge: 'Punto a Punto',
+      html: `
+        <div class="card">
+          <div class="card-header"><h3>Guía Punto a Punto: Reducción de Riesgo por Tipo de Salvaguarda (CCPS / IEC 61511)</h3></div>
+          <div class="card-body" style="display:flex;flex-direction:column;gap:12px;">
+            <div style="background:var(--risk-high-bg);color:var(--risk-high-fg);padding:10px 14px;border-radius:var(--radius-md);border:1px solid var(--risk-high-solid);font-size:12.5px;">
+              <strong>⚠ REGLA DE ORO (Error más común en HAZOP):</strong> Las salvaguardas <strong>preventivas</strong> (BPCS, Alarmas, Shutdown/SIF, PSV) <strong>SOLO reducen la FRECUENCIA (columnas A–E)</strong>, <strong>NUNCA reducen la SEVERIDAD (filas 1–5)</strong>. Si la PSV o el Shutdown fallan, el accidente ocurre con la misma severidad inherente. Solo barreras <em>mitigadoras pasivas</em> (dique, muro cortafuego, diluvio) pueden mitigar la magnitud de la consecuencia si está demostrado.
+            </div>
+
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Tipo de Salvaguarda</th>
+                  <th>¿Qué reduce?</th>
+                  <th>Reducción típica (Matriz / LOPA)</th>
+                  <th>Condiciones obligatorias CCPS para acreditarla</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1. Lazo BPCS independiente</strong><br><span class="muted">(Control básico de proceso)</span></td>
+                  <td><strong>Frecuencia</strong></td>
+                  <td class="mono">−1 columna F<br><strong>PFD = 1E-1</strong> (RRF 10)</td>
+                  <td>Debe ser <strong>100% independiente</strong> de la causa iniciadora (otro transmisor y otra válvula). Máximo <strong>1 crédito BPCS</strong> por escenario.</td>
+                </tr>
+                <tr>
+                  <td><strong>2. Alarma en Sala de Control + Operador</strong><br><span class="muted">(PAH / LAH / TAH)</span></td>
+                  <td><strong>Frecuencia</strong></td>
+                  <td class="mono">−1 columna F<br><strong>PFD = 1E-1</strong> (RRF 10)</td>
+                  <td>(a) Transmisor independiente de la causa, (b) alarma priorizada/auditada, (c) procedimiento claro de respuesta y (d) tiempo disponible <strong>&gt; 10–15 min</strong> para actuar.</td>
+                </tr>
+                <tr>
+                  <td><strong>3. Shutdown / SIF (SIS)</strong><br><span class="muted">(PAHH / LALL → XV)</span></td>
+                  <td><strong>Frecuencia</strong></td>
+                  <td class="mono">SIL 1: −1 col (1E-1)<br>SIL 2: −2 col (1E-2)<br>SIL 3: −3 col (1E-3)</td>
+                  <td>Logic solver de seguridad dedicado (separado del BPCS), sensor y válvula de corte independientes, con <strong>pruebas funcionales periódicas</strong> documentadas (IEC 61511).</td>
+                </tr>
+                <tr>
+                  <td><strong>4. Válvula de Seguridad (PSV) / Disco de Ruptura</strong></td>
+                  <td><strong>Frecuencia</strong></td>
+                  <td class="mono">−2 columnas F<br><strong>PFD = 1E-2</strong> (RRF 100)</td>
+                  <td>Dimensionada para <strong>ese escenario específico</strong> (API 520/521), descarga a lugar seguro (antorcha), sin válvulas de bloqueo cerradas (CSO/LO) y con plan de calibración vigente.</td>
+                </tr>
+                <tr>
+                  <td><strong>5. Dique / Contención Secundaria</strong><br><span class="muted">(Mitigación pasiva)</span></td>
+                  <td><strong>Frec. de escalamiento / Severidad ambiental</strong></td>
+                  <td class="mono"><strong>PFD = 1E-2</strong> (RRF 100)</td>
+                  <td>Volumen ≥ 110% del tanque mayor, drenaje normalmente cerrado e integridad estructural verificada.</td>
+                </tr>
+                <tr>
+                  <td><strong>6. Procedimiento genérico, EPP, cartel, capacitación</strong></td>
+                  <td><strong>NO acredita IPL</strong></td>
+                  <td class="mono">0 columnas F<br><strong>PFD = 1.0</strong></td>
+                  <td>Se listan como salvaguardas administrativas de referencia, pero <strong>NO reducen frecuencia en LOPA</strong> ni sustituyen barreras de ingeniería.</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div style="background:var(--bg-surface-alt);padding:10px 14px;border-radius:var(--radius-md);border:1px solid var(--border-subtle);font-size:12.5px;">
+              <strong>Chequeo de Instrumento Compartido (Anti Causa Común):</strong> Antes de acreditar una Alarma o un Shutdown junto a un control BPCS, pregunta siempre: <em>"¿Están conectados al mismo transmisor (ej. PT-101), mismo PLC o misma válvula?"</em>. Si comparten hardware, <strong>una sola falla anula ambas barreras</strong> → en Pesimist ingresa el <strong>Tag del Instrumento</strong> en cada salvaguarda y el sistema te alertará automáticamente.
+            </div>
+          </div>
+        </div>
+      `
+    },
+    {
+      id: 'hazop',
+      title: 'HAZOP (IEC 61882 / CCPS)',
+      badge: 'PHA',
+      html: `
+        <div class="card">
+          <div class="card-header"><h3>Metodología HAZOP — Reglas de Oro (CCPS / IEC 61882)</h3></div>
+          <div class="card-body" style="display:flex;flex-direction:column;gap:12px;">
+            <p style="margin:0;">El estudio <strong>HAZOP (Hazard and Operability Study)</strong> examina sistemáticamente cada <strong>Nodo</strong> del proceso aplicando combinaciones de <strong>Palabras Guía × Parámetros</strong> para identificar desviaciones respecto a la <em>Intención de Diseño</em>.</p>
+            <div class="grid-2">
+              <div style="background:var(--bg-surface-alt);padding:12px;border-radius:var(--radius-md);border:1px solid var(--border-subtle);">
+                <strong>1. Causa Raíz Creíble</strong>
+                <p class="muted" style="margin:6px 0 0;">Falla única creíble dentro del nodo (ej. "PV-201 falla abierta por pérdida de señal"). Registrar el Tag del instrumento iniciador para detectar causa común.</p>
+              </div>
+              <div style="background:var(--bg-surface-alt);padding:12px;border-radius:var(--radius-md);border:1px solid var(--border-subtle);">
+                <strong>2. Consecuencia SIN Salvaguardas</strong>
+                <p class="muted" style="margin:6px 0 0;">Peor escenario creíble asumiendo que fallan todas las salvaguardas activas. Determina el <strong>Riesgo Inherente</strong>.</p>
+              </div>
+            </div>
+            <table class="data-table">
+              <thead><tr><th>Palabra Guía</th><th>Significado Técnico</th><th>Ejemplos Típicos en Proceso</th></tr></thead>
+              <tbody>
+                <tr><td class="mono"><strong>NO / NINGUNO</strong></td><td>Negación completa de la intención</td><td>Sin flujo (bomba apagada, válvula bloqueada, línea tapada)</td></tr>
+                <tr><td class="mono"><strong>MÁS</strong></td><td>Incremento cuantitativo</td><td>Más presión (spec break, salida bloqueada, fuego), Más temperatura, Más nivel</td></tr>
+                <tr><td class="mono"><strong>MENOS</strong></td><td>Disminución cuantitativa</td><td>Menos nivel (gas blow-by), Menos flujo (cavitación), Menos presión (vacío)</td></tr>
+                <tr><td class="mono"><strong>INVERSO</strong></td><td>Opuesto lógico a la intención</td><td>Flujo inverso por falla de válvula check o mayor presión aguas abajo</td></tr>
+                <tr><td class="mono"><strong>ASÍ COMO / OTRO QUE</strong></td><td>Contaminación o sustitución</td><td>Ingreso de agua/H₂S/aire al hidrocarburo, falla de tubo en intercambiador</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `
+    },
+    {
+      id: 'whatif',
+      title: 'What-If / Checklist (CCPS)',
+      badge: 'PHA',
+      html: `
+        <div class="card">
+          <div class="card-header"><h3>Metodología What-If / Checklist (CCPS Guidelines for Hazard Evaluation)</h3></div>
+          <div class="card-body" style="display:flex;flex-direction:column;gap:12px;">
+            <p style="margin:0;">Combina tormenta de ideas estructurada (<strong>"¿Qué pasaría si...?"</strong>) con <strong>Checklists</strong> normativos (CCPS, OSHA 1910.119, API 752/753).</p>
+            <ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;">
+              <li><strong>Ideal para:</strong> Servicios auxiliares, factores humanos, modificaciones menores (MOC), arranque/parada, almacenamiento y Facility Siting.</li>
+              <li><strong>Pregunta obligatoria de taller:</strong> <em>"¿Las salvaguardas mencionadas comparten transmisor, controlador o válvula con el equipo que falló?"</em></li>
+            </ul>
+          </div>
+        </div>
+      `
+    },
+    {
+      id: 'lopa',
+      title: 'LOPA / SIL (CCPS & IEC 61511)',
+      badge: 'Cuantitativo',
+      html: `
+        <div class="card">
+          <div class="card-header"><h3>Análisis de Capas de Protección (LOPA) y Asignación SIL (IEC 61511)</h3></div>
+          <div class="card-body" style="display:flex;flex-direction:column;gap:14px;">
+            <div style="background:var(--bg-surface-alt);padding:12px 16px;border-radius:var(--radius-md);border-left:4px solid var(--accent-primary);">
+              <div class="mono" style="font-size:14px;font-weight:700;">f_mitigada = f_iniciadora × ∏(Modificadores Condicionales) × ∏(PFD_IPL)</div>
+              <div class="mono" style="font-size:13px;margin-top:4px;color:var(--text-secondary);">RRF_requerido = f_mitigada / f_objetivo &nbsp;&nbsp;|&nbsp;&nbsp; PFD_SIF_requerida = 1 / RRF_requerido</div>
+            </div>
+            <div class="grid-2">
+              <div>
+                <strong>Tabla IEC 61511 — Niveles SIL (Baja Demanda)</strong>
+                <table class="data-table" style="margin-top:6px;">
+                  <thead><tr><th>Nivel</th><th>PFD Promedio</th><th>RRF</th><th>Votación</th></tr></thead>
+                  <tbody>
+                    <tr><td><span class="risk-pill risk-medium" style="min-width:60px;cursor:default;">SIL 1</span></td><td class="mono">10⁻² a &lt; 10⁻¹</td><td class="mono">10 – 100</td><td class="mono">1oo1</td></tr>
+                    <tr><td><span class="risk-pill risk-high" style="min-width:60px;cursor:default;">SIL 2</span></td><td class="mono">10⁻³ a &lt; 10⁻²</td><td class="mono">100 – 1,000</td><td class="mono">1oo2 / 2oo3</td></tr>
+                    <tr><td><span class="risk-pill risk-extreme" style="min-width:60px;cursor:default;">SIL 3</span></td><td class="mono">10⁻⁴ a &lt; 10⁻³</td><td class="mono">1,000 – 10,000</td><td class="mono">2oo3 + div.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div>
+                <strong>Frecuencias Iniciadoras CCPS</strong>
+                <table class="data-table" style="margin-top:6px;">
+                  <thead><tr><th>Evento Iniciador</th><th>f_i (/año)</th></tr></thead>
+                  <tbody>
+                    ${PSMGo.Libraries.ccpsInitiatingEvents.slice(0, 6).map((e) => `
+                      <tr><td style="font-size:12px;">${e.label}</td><td class="mono"><strong>${PSMGo.RiskEngine.fmtSci(e.freq)}</strong></td></tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      `
+    },
+    {
+      id: 'rbps',
+      title: 'CCPS RBPS (20 Elementos) & API',
+      badge: 'Estándares',
+      html: `
+        <div class="card">
+          <div class="card-header"><h3>Marco RBPS de CCPS (AIChE) y Normativa API</h3></div>
+          <div class="card-body" style="display:flex;flex-direction:column;gap:12px;">
+            <table class="data-table">
+              <thead><tr><th>Norma API / CCPS</th><th>Alcance Técnico Clave</th></tr></thead>
+              <tbody>
+                <tr><td class="mono"><strong>CCPS RBPS</strong></td><td>4 Pilares y 20 Elementos: Cultura, Normas, Competencia, Participación, Grupos de Interés, PSI, HIRA (HAZOP/What-If/LOPA), Procedimientos, PTW, Integridad Mecánica, Contratistas, Capacitación, MOC, PSSR, Conducta de Operaciones, Emergencias, Incidentes (RCA), Métricas, Auditorías y Revisión Gerencial.</td></tr>
+                <tr><td class="mono"><strong>API RP 754</strong></td><td>Indicadores Tier 1 (LOPC mayor ≥500 kg inflamable / ≥USD 100k), Tier 2 (LOPC menor ≥50 kg), Tier 3 (demandas SIS/PSV/SOL), Tier 4 (disciplina operativa).</td></tr>
+                <tr><td class="mono"><strong>API RP 752 / 753 / 756</strong></td><td>Facility Siting: edificios permanentes, trailers portátiles y carpas frente a VCE, radiación térmica y nube tóxica.</td></tr>
+                <tr><td class="mono"><strong>API RP 520 / 521 / 526</strong></td><td>Sistemas de alivio (PSV), escenarios de sobrepresión y despresurización de emergencia (50% P_dis o 100 psig en 15 min).</td></tr>
+                <tr><td class="mono"><strong>API RP 580 / 581 / 571</strong></td><td>Inspección Basada en Riesgo (RBI: PoF × CoF) y mecanismos de daño (HTHA, CUI, Cl-SCC, SSC/HIC, Creep).</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `
+    },
+    {
+      id: 'compare',
+      title: 'Snapshots y Comparación',
+      badge: 'Guía Uso',
+      html: `
+        <div class="card">
+          <div class="card-header"><h3>Guardar Instantáneas y Comparar Escenarios</h3></div>
+          <div class="card-body">
+            <ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;">
+              <li><strong>Guardar Instantánea (Snapshot):</strong> Congela el estado completo (ej. <em>"Caso Base Rev. 0"</em>) antes de añadir barreras o rediseños.</li>
+              <li><strong>Comparar 2 Escenarios:</strong> Contrasta HAZOP, What-If o LOPA lado a lado, viendo Δ de riesgo y factor de reducción en frecuencia mitigada.</li>
+            </ul>
+          </div>
+        </div>
+      `
+    }
+  ];
+
+  let activeTopicId = 'overpressure';
+
+  function importBibliographyCase(caseId) {
+    const c = (PSMGo.Libraries.bibliographyCases || []).find((x) => x.id === caseId);
+    if (!c) return;
+    let newNodeId = null;
+    PSMGo.Store.mutate((s) => {
+      let node = s.modules.hazop.nodes.find((n) => n.code === c.nodeCode);
+      if (!node) {
+        newNodeId = PSMGo.Schema.uid('node');
+        node = {
+          id: newNodeId,
+          code: c.nodeCode,
+          name: c.nodeName,
+          designIntent: c.designIntent,
+          normalParams: c.normalParams,
+          pids: c.source,
+          status: 'en_taller'
+        };
+        s.modules.hazop.nodes.push(node);
+      } else {
+        newNodeId = node.id;
+      }
+      s.modules.hazop.scenarios.push({
+        id: PSMGo.Schema.uid('sc'),
+        nodeId: node.id,
+        parameter: c.parameter,
+        guideword: c.guideword,
+        deviation: c.deviation,
+        cause: c.cause,
+        causeInstrumentTag: c.causeInstrumentTag || '',
+        causeInstrumentDetail: c.causeInstrumentDetail || '',
+        consequence: c.consequence,
+        inherentRisk: { ...c.inherentRisk },
+        safeguards: (c.safeguards || []).map((g) => ({
+          id: PSMGo.Schema.uid('sg'),
+          text: g.text,
+          instrumentTag: g.instrumentTag || '',
+          sharedInstrument: false,
+          isIpl: Boolean(g.isIpl),
+          pfd: g.pfd,
+          iplType: g.iplType || 'other'
+        })),
+        residualRisk: { ...c.residualRisk },
+        requireLopa: Boolean(c.requireLopa),
+        recommendations: c.recommendations,
+        notes: `Caso importado de bibliografía: ${c.source}`
+      });
+    });
+    if (PSMGo.Modules.Hazop && PSMGo.Modules.Hazop.focusNode && newNodeId) {
+      PSMGo.Modules.Hazop.focusNode(newNodeId);
+    }
+    PSMGo.UI.closeModal();
+    PSMGo.UI.toast(`Caso "${c.code} — ${c.nodeName}" importado a HAZOP.`);
+    PSMGo.App.navigate('hazop');
+  }
+
+  function renderBiblioHtml() {
+    const cases = PSMGo.Libraries.bibliographyCases || [];
+    const { esc } = PSMGo.UI;
+    return `
+      <div class="card">
+        <div class="card-header">
+          <h3>Casos Canónicos de Bibliografía HAZOP / PHA (CCPS, Crawley &amp; Tyler, Trevor Kletz, CSB, API 521/2000)</h3>
+          <span class="badge mono">${cases.length} casos listos</span>
+        </div>
+        <div class="card-body" style="display:flex;flex-direction:column;gap:12px;">
+          <p class="muted" style="margin:0;">Cada ejemplo sigue rigurosamente la separación Causa → Consecuencia sin salvaguardas → Salvaguardas/IPL independientes → Recomendaciones. Haz clic en <strong>📥 Importar a HAZOP</strong> para cargarlo directamente en tu proyecto y analizarlo o enviarlo a LOPA.</p>
+          ${cases.map((c) => `
+            <div class="card" style="margin:0;">
+              <div class="card-header" style="padding:10px 14px;">
+                <div class="row" style="flex-wrap:wrap;">
+                  <span class="badge mono" style="color:var(--accent-primary);">${esc(c.code)}</span>
+                  <strong>${esc(c.nodeName)}</strong>
+                  <span class="badge">${esc(c.source)}</span>
+                </div>
+                <button type="button" class="btn btn-sm btn-primary" data-import-bib="${c.id}">📥 Importar a HAZOP</button>
+              </div>
+              <div class="card-body" style="padding:10px 14px;font-size:12.5px;display:flex;flex-direction:column;gap:6px;">
+                <div><strong>Desviación:</strong> ${esc(c.deviation)} · <span class="muted">Intención: ${esc(c.designIntent)}</span></div>
+                <div><strong>Causa (${esc(c.causeInstrumentTag)}):</strong> ${esc(c.cause)}</div>
+                <div><strong>Consecuencia (sin salvaguardas):</strong> ${esc(c.consequence)}</div>
+                <div><strong>Salvaguardas / IPL:</strong> ${(c.safeguards || []).map((g) => `<span class="badge" style="margin-right:4px;">${g.isIpl ? 'IPL · ' : ''}${esc(g.instrumentTag)}: ${esc(g.text)}</span>`).join('')}</div>
+                <div><strong>Recomendación clave:</strong> ${esc(c.recommendations)}</div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderTabsAndContent(targetEl, topicId) {
+    activeTopicId = topicId || activeTopicId;
+    const topic = TOPICS.find((t) => t.id === activeTopicId) || TOPICS[0];
+
+    targetEl.innerHTML = `
+      <div class="row" style="flex-wrap:wrap;margin-bottom:16px;gap:6px;">
+        ${TOPICS.map((t) => `
+          <button type="button" class="btn btn-sm ${t.id === topic.id ? 'btn-primary' : ''}" data-help-tab="${t.id}">
+            ${t.title} <span class="badge" style="margin-left:4px;font-size:10px;">${t.badge}</span>
+          </button>
+        `).join('')}
+      </div>
+      <div>${topic.id === 'biblio' ? renderBiblioHtml() : topic.html}</div>
+    `;
+
+    targetEl.querySelectorAll('[data-help-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => renderTabsAndContent(targetEl, btn.dataset.helpTab));
+    });
+    targetEl.querySelectorAll('[data-import-bib]').forEach((btn) => {
+      btn.addEventListener('click', () => importBibliographyCase(btn.dataset.importBib));
+    });
+  }
+
+  function render(container) {
+    container.innerHTML = `
+      <div class="page-header">
+        <div>
+          <h1>Centro de Ayuda y Bibliografía CCPS / AIChE</h1>
+          <p>Referencia técnica integrada: criterio de sobrepresión Chevron/API 521, reducción por salvaguardas, independencia de instrumentos, LOPA/SIL y RBPS.</p>
+        </div>
+      </div>
+      <div id="help-center-root"></div>
+    `;
+    renderTabsAndContent(container.querySelector('#help-center-root'), activeTopicId);
+  }
+
+  function openContextualHelp(topicId = 'overpressure') {
+    activeTopicId = topicId;
+    PSMGo.UI.openModal({
+      title: 'Guía Técnica CCPS / AIChE — Pesimist',
+      large: true,
+      bodyHtml: `<div id="help-modal-root"></div>`,
+      footerHtml: `<button type="button" class="btn btn-primary" id="help-modal-ok">Entendido</button>`,
+      onMount(backdrop, close) {
+        renderTabsAndContent(backdrop.querySelector('#help-modal-root'), topicId);
+        backdrop.querySelector('#help-modal-ok').addEventListener('click', close);
+      }
+    });
+  }
+
+  PSMGo.Modules.Help = { render, openContextualHelp };
+})(window);

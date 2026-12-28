@@ -1,0 +1,41 @@
+/* ==========================================================================
+   Pesimist — Print / PDF Executive Report Stylesheet
+   ========================================================================== */
+@media print {
+  @page {
+    size: landscape;
+    margin: 12mm;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-size: 11px !important;
+  }
+  .sidebar, .topbar, .no-print, .toast-container, .modal-backdrop {
+    display: none !important;
+  }
+  .app-shell {
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+  .main-content {
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+  .card {
+    box-shadow: none !important;
+    border: 1px solid #cbd5e1 !important;
+    break-inside: avoid;
+    margin-bottom: 12px !important;
+  }
+  .data-table th {
+    position: static !important;
+    background: #f1f5f9 !important;
+    color: #0f172a !important;
+  }
+  .risk-low, .risk-medium, .risk-high, .risk-extreme {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}

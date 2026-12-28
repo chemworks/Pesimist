@@ -1,0 +1,264 @@
+/* ==========================================================================
+   Pesimist — Main Application Controller & Module Router (v0.2.0)
+   ========================================================================== */
+(function (global) {
+  'use strict';
+  const PSMGo = (global.PSMGo = global.PSMGo || {});
+
+  let currentRoute = 'hazop';
+
+  const ROUTES = {
+    dashboard:  { render: (el) => PSMGo.Modules.Dashboard.render(el), fullBleed: false, helpTopic: 'rbps' },
+    project:    { render: (el) => PSMGo.Modules.Project.render(el), fullBleed: false, helpTopic: 'rbps' },
+    riskMatrix: { render: (el) => PSMGo.Modules.RiskMatrix.render(el), fullBleed: false, helpTopic: 'rbps' },
+    hazop:      { render: (el) => PSMGo.Modules.Hazop.render(el), fullBleed: true, helpTopic: 'hazop' },
+    whatif:     { render: (el) => PSMGo.Modules.WhatIf.render(el), fullBleed: true, helpTopic: 'whatif' },
+    lopa:       { render: (el) => PSMGo.Modules.Lopa.render(el), fullBleed: true, helpTopic: 'lopa' },
+    actions:    { render: (el) => PSMGo.Modules.Actions.render(el), fullBleed: false, helpTopic: 'rbps' },
+    compare:    { render: (el) => PSMGo.Modules.Compare.render(el), fullBleed: false, helpTopic: 'compare' },
+    help:       { render: (el) => PSMGo.Modules.Help.render(el), fullBleed: false, helpTopic: 'hazop' }
+  };
+
+  function updateHeader() {
+    const state = PSMGo.Store.getState();
+    const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+
+    set('top-proj-name', state.meta.name || 'Sin título');
+    set('top-proj-rev', state.meta.revision || 'Rev. 0');
+    const saveEl = document.getElementById('top-save-status');
+    const saveStatus = PSMGo.Store.getSaveStatus ? PSMGo.Store.getSaveStatus() : { ok: true };
+    if (saveEl) {
+      if (!saveStatus.ok) {
+        saveEl.textContent = `⚠ ${saveStatus.error}`;
+        saveEl.style.color = 'var(--status-danger)';
+        saveEl.style.fontWeight = '700';
+      } else {
+        const dt = state.meta.updatedAt ? new Date(state.meta.updatedAt) : new Date();
+        saveEl.textContent = `Guardado ${dt.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}`;
+        saveEl.style.color = '';
+        saveEl.style.fontWeight = '';
+      }
+    }
+
+    set('badge-hazop-count', String((state.modules.hazop.scenarios || []).length));
+    set('badge-whatif-count', String((state.modules.whatif.scenarios || []).length));
+    set('badge-lopa-count', String((state.modules.lopa.studies || []).length));
+    set('badge-actions-count', String((state.actions || []).filter((a) => a.status !== 'Cerrada' && a.status !== 'Rechazada').length));
+    set('badge-snap-count', String((state.snapshots || []).length));
+
+    const undoBtn = document.getElementById('btn-undo');
+    const redoBtn = document.getElementById('btn-redo');
+    if (undoBtn) undoBtn.disabled = !PSMGo.Store.canUndo();
+    if (redoBtn) redoBtn.disabled = !PSMGo.Store.canRedo();
+  }
+
+  function renderCurrentRoute() {
+    const main = document.getElementById('main-content');
+    const prevWrap = main.querySelector('.worksheet-table-wrap');
+    const savedScrollTop = prevWrap ? prevWrap.scrollTop : 0;
+    const savedScrollLeft = prevWrap ? prevWrap.scrollLeft : 0;
+
+    const route = ROUTES[currentRoute] || ROUTES.hazop;
+    main.classList.toggle('full-bleed', Boolean(route.fullBleed));
+
+    document.querySelectorAll('.nav-item[data-route]').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.route === currentRoute);
+    });
+
+    route.render(main);
+    const nextWrap = main.querySelector('.worksheet-table-wrap');
+    if (nextWrap && (savedScrollTop || savedScrollLeft)) {
+      nextWrap.scrollTop = savedScrollTop;
+      nextWrap.scrollLeft = savedScrollLeft;
+    }
+    updateHeader();
+  }
+
+  function navigate(routeName) {
+    if (!ROUTES[routeName]) return;
+    currentRoute = routeName;
+    renderCurrentRoute();
+  }
+
+  function openGlobalSearch() {
+    const state = PSMGo.Store.getState();
+    const { esc } = PSMGo.UI;
+    const nodeMap = Object.fromEntries((state.modules.hazop.nodes || []).map((n) => [n.id, n]));
+
+    const index = [];
+    (state.modules.hazop.nodes || []).forEach((n) => {
+      index.push({ type: 'Nodo HAZOP', badge: n.code, title: n.name, sub: `${n.designIntent} ${n.pids}`, route: 'hazop', nodeId: n.id });
+    });
+    (state.modules.hazop.scenarios || []).forEach((sc) => {
+      const nd = nodeMap[sc.nodeId];
+      index.push({
+        type: 'HAZOP',
+        badge: nd ? nd.code : 'HAZOP',
+        title: sc.deviation,
+        sub: `${sc.cause} | ${sc.consequence} | ${sc.causeInstrumentTag || ''} ${(sc.safeguards || []).map((g) => `${g.text} ${g.instrumentTag || ''}`).join(' ')}`,
+        route: 'hazop',
+        nodeId: sc.nodeId
+      });
+    });
+    (state.modules.whatif.scenarios || []).forEach((sc) => {
+      index.push({ type: 'What-If', badge: sc.category || 'W-I', title: sc.question, sub: `${sc.cause} | ${sc.consequence}`, route: 'whatif' });
+    });
+    (state.modules.lopa.studies || []).forEach((st) => {
+      index.push({ type: 'LOPA / SIL', badge: st.code, title: st.title, sub: `${st.initiatingEvent} | ${st.ieInstrumentTag || ''} ${(st.ipls || []).map((i) => `${i.text} ${i.instrumentTag || ''}`).join(' ')}`, route: 'lopa' });
+    });
+    (state.actions || []).forEach((a) => {
+      index.push({ type: 'Acción', badge: a.code, title: a.description, sub: `${a.owner} · ${a.status}`, route: 'actions' });
+    });
+    (state.psi.equipment || []).forEach((eq) => {
+      index.push({ type: 'Equipo PSI', badge: eq.tag, title: eq.name, sub: `${eq.type} · ${eq.pDesign} · ${eq.fluid}`, route: 'project' });
+    });
+
+    PSMGo.UI.openModal({
+      title: '🔍 Búsqueda Global en Pesimist (Ctrl+K)',
+      large: true,
+      bodyHtml: `
+        <input id="gs-input" class="input" placeholder="Buscar por Tag (PT-101, V-101, PSV-101), desvío, causa, consecuencia, acción o nodo..." />
+        <div id="gs-results" style="display:flex;flex-direction:column;gap:6px;max-height:380px;overflow-y:auto;"></div>
+      `,
+      footerHtml: `<button type="button" class="btn" id="gs-close">Cerrar (ESC)</button>`,
+      onMount(backdrop, close) {
+        const inp = backdrop.querySelector('#gs-input');
+        const resEl = backdrop.querySelector('#gs-results');
+        const draw = () => {
+          const q = inp.value.trim().toLowerCase();
+          const hits = index.filter((item) => !q || `${item.type} ${item.badge} ${item.title} ${item.sub}`.toLowerCase().includes(q)).slice(0, 30);
+          resEl.innerHTML = hits.length ? hits.map((h, i) => `
+            <button type="button" class="btn" data-gs-idx="${i}" style="justify-content:space-between;text-align:left;padding:8px 12px;height:auto;white-space:normal;">
+              <div style="min-width:0;">
+                <div class="row" style="margin-bottom:2px;">
+                  <span class="badge mono" style="color:var(--accent-primary);">${esc(h.badge)}</span>
+                  <span class="badge">${esc(h.type)}</span>
+                  <strong>${esc((h.title || '').slice(0, 90))}</strong>
+                </div>
+                <div class="muted" style="font-size:11.5px;">${esc((h.sub || '').slice(0, 140))}</div>
+              </div>
+              <span class="mono muted">→</span>
+            </button>
+          `).join('') : `<div class="muted" style="text-align:center;padding:24px;">Sin resultados para "${esc(q)}".</div>`;
+
+          resEl.querySelectorAll('[data-gs-idx]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const hit = hits[Number(btn.dataset.gsIdx)];
+              if (hit.nodeId && PSMGo.Modules.Hazop.focusNode) PSMGo.Modules.Hazop.focusNode(hit.nodeId);
+              close();
+              navigate(hit.route);
+            });
+          });
+        };
+        inp.addEventListener('input', draw);
+        backdrop.querySelector('#gs-close').addEventListener('click', close);
+        draw();
+        inp.focus();
+      }
+    });
+  }
+
+  function init() {
+    PSMGo.Store.init();
+
+    document.querySelectorAll('.nav-item[data-route]').forEach((btn) => {
+      btn.addEventListener('click', () => navigate(btn.dataset.route));
+    });
+
+    // Sidebar collapse toggle & Global Search
+    const sbBtn = document.getElementById('btn-toggle-sidebar');
+    if (sbBtn) {
+      sbBtn.addEventListener('click', () => {
+        document.querySelector('.app-shell').classList.toggle('sidebar-collapsed');
+      });
+    }
+    const gsBtn = document.getElementById('btn-global-search');
+    if (gsBtn) gsBtn.addEventListener('click', openGlobalSearch);
+
+    // Contextual Help button in topbar
+    const helpBtn = document.getElementById('btn-quick-help');
+    if (helpBtn) {
+      helpBtn.addEventListener('click', () => {
+        const route = ROUTES[currentRoute] || ROUTES.hazop;
+        PSMGo.Modules.Help.openContextualHelp(route.helpTopic || 'hazop');
+      });
+    }
+
+    // Theme toggle
+    const themeBtn = document.getElementById('btn-theme');
+    const syncThemeIcon = () => {
+      themeBtn.textContent = PSMGo.Store.getTheme() === 'dark' ? '☀ Claro' : '☾ Oscuro';
+    };
+    syncThemeIcon();
+    themeBtn.addEventListener('click', () => {
+      PSMGo.Store.toggleTheme();
+      syncThemeIcon();
+    });
+
+    // Undo / Redo
+    document.getElementById('btn-undo').addEventListener('click', () => {
+      if (PSMGo.Store.undo()) PSMGo.UI.toast('Cambio deshecho.');
+    });
+    document.getElementById('btn-redo').addEventListener('click', () => {
+      if (PSMGo.Store.redo()) PSMGo.UI.toast('Cambio rehecho.');
+    });
+
+    // Export / Import .pesimist.json
+    document.getElementById('btn-export-json').addEventListener('click', () => {
+      const fname = PSMGo.ExportJson.exportProject(PSMGo.Store.getState());
+      PSMGo.UI.toast(`Proyecto exportado: ${fname}`);
+    });
+    const importInput = document.getElementById('input-import-json');
+    document.getElementById('btn-import-json').addEventListener('click', () => importInput.click());
+    importInput.addEventListener('change', async () => {
+      if (!importInput.files || !importInput.files[0]) return;
+      try {
+        const raw = await PSMGo.ExportJson.readJsonFile(importInput.files[0]);
+        const res = PSMGo.Schema.validateProject(raw);
+        if (!res.ok) throw new Error(res.error);
+        PSMGo.Store.replaceProject(res.data, 'import');
+        PSMGo.UI.toast(`Proyecto cargado: ${res.data.meta.name}`);
+      } catch (err) {
+        PSMGo.UI.toast(`Error al importar: ${err.message}`, 4000);
+      }
+      importInput.value = '';
+    });
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { PSMGo.UI.closeModal(); return; }
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        openGlobalSearch();
+        return;
+      }
+      if (e.key === 'F1') {
+        e.preventDefault();
+        const route = ROUTES[currentRoute] || ROUTES.hazop;
+        PSMGo.Modules.Help.openContextualHelp(route.helpTopic || 'hazop');
+        return;
+      }
+      const inInput = ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement && document.activeElement.tagName);
+      if (!inInput && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+        e.preventDefault();
+        if (e.shiftKey) PSMGo.Store.redo(); else PSMGo.Store.undo();
+      } else if (!inInput && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') {
+        e.preventDefault();
+        PSMGo.Store.redo();
+      }
+    });
+
+    PSMGo.Store.subscribe((_state, reason) => {
+      if (reason === 'silent_cell' || reason === 'save_status') {
+        updateHeader();
+      } else {
+        renderCurrentRoute();
+      }
+    });
+
+    renderCurrentRoute();
+  }
+
+  PSMGo.App = { init, navigate };
+  document.addEventListener('DOMContentLoaded', init);
+})(window);
