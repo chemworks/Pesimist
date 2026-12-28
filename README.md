@@ -4,14 +4,16 @@
 
 # Pesimist — Process Safety Suite / Suite Universal de Seguridad de Procesos (PSM)
 
-**Author / Autor:** chemworks (`chemworks@users.noreply.github.com`)  
-**Version / Versión:** `v0.5.1` (`R0.9.1`) — **Bilingual ES / EN**  
+**Author / Autor:** `chemworks` — Contact / Contacto: [GitHub Issues](https://github.com/chemworks/Pesimist/issues)  
+**Version / Versión:** `v1.2.4` (`R1.2.4`) — **Bilingual ES / EN**  
+**Live App (GitHub Pages):** `https://chemworks.github.io/Pesimist/` *(100% client-side, zero plant data leaves your browser)*  
 **Tagline:** *"If it can fail, we'll find it first."* / *"Si puede fallar, lo encontraremos antes."*  
-**Standards / Estándares:** CCPS RBPS / LOPA (AIChE), IEC 61882 (HAZOP), IEC 61511 (SIL), OSHA 29 CFR 1910.119(e), API RP 520/521/752/753/754/2000/2350.
+**Standards / Estándares:** CCPS RBPS / LOPA (AIChE), IEC 61882 (HAZOP), IEC 61511 (SIL), OSHA 29 CFR 1910.119(e), API RP 520/521/598/752/753/754/2000/2350.
 
-## Uso Rápido (100% Offline / Portable)
-1. Abrir [dist/Pesimist_Portable.html](dist/Pesimist_Portable.html) con doble clic en cualquier navegador moderno (sin servidor, sin internet, sin dependencias externas).
-2. Para desarrollo modular, editar los archivos en `src/` y recompilar el portable ejecutando:
+## Uso Rápido (Online o 100% Offline / Portable)
+1. **Online (sin instalar nada):** abrir `https://chemworks.github.io/Pesimist/` (todos los estudios se guardan localmente en tu navegador / `.pesimist.json`).
+2. **Offline / Portable:** abrir [dist/Pesimist_Portable.html](dist/Pesimist_Portable.html) con doble clic en cualquier navegador moderno (sin servidor, sin internet, sin dependencias externas).
+3. **Desarrollo modular:** editar los archivos en `src/` y recompilar el portable ejecutando:
    ```bash
    python3 build/build_portable.py
    ```
