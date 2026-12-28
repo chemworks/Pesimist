@@ -2,15 +2,15 @@
   "schemaVersion": "1.2.0",
   "app": "Pesimist",
   "meta": {
-    "id": "proj_my7424n4_bioso",
+    "id": "proj_my7tod78_kzvtr",
     "name": "Suite 5 Casos PSM — Planta Separación y Estabilización U-100",
     "facility": "Batería Central — Yacimiento Norte",
     "unit": "Unidad de Separación, Compresión y Estabilización (U-100)",
     "client": "Operaciones Upstream",
     "revision": "Rev. 0",
     "standard": "IEC 61882 / CCPS RBPS / IEC 61511 / API 521",
-    "createdAt": "2026-12-28T10:04:50.559Z",
-    "updatedAt": "2026-12-28T10:04:50.559Z"
+    "createdAt": "2026-12-28T22:01:58.484Z",
+    "updatedAt": "2026-12-28T22:01:58.484Z"
   },
   "psi": {
     "pids": [
@@ -1066,6 +1066,132 @@
           "status": "En Investigación"
         }
       ]
+    },
+    "causeEffect": {
+      "causes": [
+        {
+          "id": "ce_c1",
+          "tag": "PAHH-103",
+          "desc": "Muy Alta Presión Separador V-101 (18.0 barg)",
+          "type": "SIS (SIL 2)"
+        },
+        {
+          "id": "ce_c2",
+          "tag": "LALL-101C",
+          "desc": "Muy Bajo Nivel Líquido V-101 (15%)",
+          "type": "SIS (SIL 2)"
+        },
+        {
+          "id": "ce_c3",
+          "tag": "ESD-100",
+          "desc": "Pulsador Parada de Emergencia Sala Control",
+          "type": "ESD"
+        },
+        {
+          "id": "ce_c4",
+          "tag": "FG-101",
+          "desc": "Detección Gas Inflamable ≥ 40% LEL (2oo3)",
+          "type": "F&G"
+        }
+      ],
+      "effects": [
+        {
+          "id": "ce_e1",
+          "tag": "XV-201",
+          "desc": "Cerrar Entrada Gas 900#"
+        },
+        {
+          "id": "ce_e2",
+          "tag": "XV-102",
+          "desc": "Cerrar Salida Líquido V-101"
+        },
+        {
+          "id": "ce_e3",
+          "tag": "P-101A/B",
+          "desc": "Parar Bombas Condensado"
+        },
+        {
+          "id": "ce_e4",
+          "tag": "BDV-101",
+          "desc": "Abrir Blowdown a Antorcha"
+        },
+        {
+          "id": "ce_e5",
+          "tag": "ALM-DCS",
+          "desc": "Alarma Crítica Sala Control"
+        }
+      ],
+      "grid": {
+        "ce_c1:ce_e1": "X",
+        "ce_c1:ce_e5": "X",
+        "ce_c2:ce_e2": "X",
+        "ce_c2:ce_e3": "X",
+        "ce_c2:ce_e5": "X",
+        "ce_c3:ce_e1": "X",
+        "ce_c3:ce_e2": "X",
+        "ce_c3:ce_e3": "X",
+        "ce_c3:ce_e4": "D",
+        "ce_c3:ce_e5": "X",
+        "ce_c4:ce_e1": "X",
+        "ce_c4:ce_e3": "X",
+        "ce_c4:ce_e4": "D",
+        "ce_c4:ce_e5": "X"
+      }
+    },
+    "sif": {
+      "loops": [
+        {
+          "id": "sif_1",
+          "tag": "SIF-103 (PAHH-103 → XV-201)",
+          "lopaRef": "LOPA-01B",
+          "targetSil": 2,
+          "testIntervalYears": 1,
+          "beta": 0.05,
+          "sensor": {
+            "desc": "Transmisores de Presión PT-103A/B (SIL 2 cert.)",
+            "arch": "1oo2",
+            "lambdaDu": 5e-7
+          },
+          "logic": {
+            "desc": "PLC de Seguridad SIS (SIL 3 cert.)",
+            "arch": "1oo1",
+            "lambdaDu": 1e-7
+          },
+          "finalEl": {
+            "desc": "Válvula de Corte Rápido XV-201 + Solenoide",
+            "arch": "1oo1",
+            "lambdaDu": 0.0000012
+          }
+        }
+      ]
+    },
+    "fmea": {
+      "rows": [
+        {
+          "id": "fm_1",
+          "equipment": "P-101A/B",
+          "component": "Sello Mecánico Plan 53B",
+          "failureMode": "Desgaste / pérdida de fluido barrera",
+          "effect": "Fuga de condensado inflamable en sala de bombas e incendio localizado",
+          "sev": 8,
+          "occ": 4,
+          "det": 4,
+          "controls": "Manómetro y presostato PSL en pote de sello + inspección por turno",
+          "action": "Agregar alarma PSL de pote de sello en DCS."
+        },
+        {
+          "id": "fm_2",
+          "equipment": "P-101A/B",
+          "component": "Rodamientos de Empuje",
+          "failureMode": "Falla por lubricación deficiente / cavitación",
+          "effect": "Vibración severa, agarrotamiento de eje y daño de sello",
+          "sev": 6,
+          "occ": 3,
+          "det": 5,
+          "controls": "Ruta mensual de análisis de vibraciones",
+          "action": "Evaluar transmisor continuo de vibración VSHH en bombas críticas."
+        }
+      ]
     }
   },
   "actions": [
@@ -1127,20 +1253,20 @@
       "id": "snap_base_0",
       "name": "Caso Base — Rev. 0 (5 Ejemplos Iniciales)",
       "notes": "Instantánea inicial antes de implementar recomendaciones REC-001 a REC-004.",
-      "createdAt": "2026-12-28T10:04:50.560Z",
+      "createdAt": "2026-12-28T22:01:58.485Z",
       "data": {
         "schemaVersion": "1.2.0",
         "app": "Pesimist",
         "meta": {
-          "id": "proj_my7424n4_bioso",
+          "id": "proj_my7tod78_kzvtr",
           "name": "Suite 5 Casos PSM — Planta Separación y Estabilización U-100",
           "facility": "Batería Central — Yacimiento Norte",
           "unit": "Unidad de Separación, Compresión y Estabilización (U-100)",
           "client": "Operaciones Upstream",
           "revision": "Rev. 0",
           "standard": "IEC 61882 / CCPS RBPS / IEC 61511 / API 521",
-          "createdAt": "2026-12-28T10:04:50.559Z",
-          "updatedAt": "2026-12-28T10:04:50.559Z"
+          "createdAt": "2026-12-28T22:01:58.484Z",
+          "updatedAt": "2026-12-28T22:01:58.484Z"
         },
         "psi": {
           "pids": [
@@ -2194,6 +2320,132 @@
                 "costUsd": 8500,
                 "releaseKg": 65,
                 "status": "En Investigación"
+              }
+            ]
+          },
+          "causeEffect": {
+            "causes": [
+              {
+                "id": "ce_c1",
+                "tag": "PAHH-103",
+                "desc": "Muy Alta Presión Separador V-101 (18.0 barg)",
+                "type": "SIS (SIL 2)"
+              },
+              {
+                "id": "ce_c2",
+                "tag": "LALL-101C",
+                "desc": "Muy Bajo Nivel Líquido V-101 (15%)",
+                "type": "SIS (SIL 2)"
+              },
+              {
+                "id": "ce_c3",
+                "tag": "ESD-100",
+                "desc": "Pulsador Parada de Emergencia Sala Control",
+                "type": "ESD"
+              },
+              {
+                "id": "ce_c4",
+                "tag": "FG-101",
+                "desc": "Detección Gas Inflamable ≥ 40% LEL (2oo3)",
+                "type": "F&G"
+              }
+            ],
+            "effects": [
+              {
+                "id": "ce_e1",
+                "tag": "XV-201",
+                "desc": "Cerrar Entrada Gas 900#"
+              },
+              {
+                "id": "ce_e2",
+                "tag": "XV-102",
+                "desc": "Cerrar Salida Líquido V-101"
+              },
+              {
+                "id": "ce_e3",
+                "tag": "P-101A/B",
+                "desc": "Parar Bombas Condensado"
+              },
+              {
+                "id": "ce_e4",
+                "tag": "BDV-101",
+                "desc": "Abrir Blowdown a Antorcha"
+              },
+              {
+                "id": "ce_e5",
+                "tag": "ALM-DCS",
+                "desc": "Alarma Crítica Sala Control"
+              }
+            ],
+            "grid": {
+              "ce_c1:ce_e1": "X",
+              "ce_c1:ce_e5": "X",
+              "ce_c2:ce_e2": "X",
+              "ce_c2:ce_e3": "X",
+              "ce_c2:ce_e5": "X",
+              "ce_c3:ce_e1": "X",
+              "ce_c3:ce_e2": "X",
+              "ce_c3:ce_e3": "X",
+              "ce_c3:ce_e4": "D",
+              "ce_c3:ce_e5": "X",
+              "ce_c4:ce_e1": "X",
+              "ce_c4:ce_e3": "X",
+              "ce_c4:ce_e4": "D",
+              "ce_c4:ce_e5": "X"
+            }
+          },
+          "sif": {
+            "loops": [
+              {
+                "id": "sif_1",
+                "tag": "SIF-103 (PAHH-103 → XV-201)",
+                "lopaRef": "LOPA-01B",
+                "targetSil": 2,
+                "testIntervalYears": 1,
+                "beta": 0.05,
+                "sensor": {
+                  "desc": "Transmisores de Presión PT-103A/B (SIL 2 cert.)",
+                  "arch": "1oo2",
+                  "lambdaDu": 5e-7
+                },
+                "logic": {
+                  "desc": "PLC de Seguridad SIS (SIL 3 cert.)",
+                  "arch": "1oo1",
+                  "lambdaDu": 1e-7
+                },
+                "finalEl": {
+                  "desc": "Válvula de Corte Rápido XV-201 + Solenoide",
+                  "arch": "1oo1",
+                  "lambdaDu": 0.0000012
+                }
+              }
+            ]
+          },
+          "fmea": {
+            "rows": [
+              {
+                "id": "fm_1",
+                "equipment": "P-101A/B",
+                "component": "Sello Mecánico Plan 53B",
+                "failureMode": "Desgaste / pérdida de fluido barrera",
+                "effect": "Fuga de condensado inflamable en sala de bombas e incendio localizado",
+                "sev": 8,
+                "occ": 4,
+                "det": 4,
+                "controls": "Manómetro y presostato PSL en pote de sello + inspección por turno",
+                "action": "Agregar alarma PSL de pote de sello en DCS."
+              },
+              {
+                "id": "fm_2",
+                "equipment": "P-101A/B",
+                "component": "Rodamientos de Empuje",
+                "failureMode": "Falla por lubricación deficiente / cavitación",
+                "effect": "Vibración severa, agarrotamiento de eje y daño de sello",
+                "sev": 6,
+                "occ": 3,
+                "det": 5,
+                "controls": "Ruta mensual de análisis de vibraciones",
+                "action": "Evaluar transmisor continuo de vibración VSHH en bombas críticas."
               }
             ]
           }

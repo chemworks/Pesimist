@@ -1,4 +1,4 @@
-<!-- Pesimist Portable Build — generado 2026-12-28T07:06:23 -->
+<!-- Pesimist Portable Build — generado 2026-12-28T19:01:58 -->
 <!DOCTYPE html>
 <html lang="es" data-theme="light">
 <head>
@@ -1348,6 +1348,22 @@ html, body {
           <span class="nav-icon">⧖</span>
           <span class="nav-label" data-i18n="nav_bowtie">BowTie SVG</span>
         </button>
+        <button type="button" class="nav-item" data-route="pidMarkup">
+          <span class="nav-icon">🖍</span>
+          <span class="nav-label" data-i18n="nav_pid">Marcador P&amp;ID</span>
+        </button>
+        <button type="button" class="nav-item" data-route="causeEffect">
+          <span class="nav-icon">⊞</span>
+          <span class="nav-label" data-i18n="nav_ce">Matriz Causa–Efecto</span>
+        </button>
+        <button type="button" class="nav-item" data-route="sifCalc">
+          <span class="nav-icon">🧮</span>
+          <span class="nav-label" data-i18n="nav_sif">Verificador SIF / SRS</span>
+        </button>
+        <button type="button" class="nav-item" data-route="fmea">
+          <span class="nav-icon">⚙</span>
+          <span class="nav-label" data-i18n="nav_fmea">FMEA / FMECA</span>
+        </button>
         <button type="button" class="nav-item" data-route="moc">
           <span class="nav-icon">🔁</span>
           <span class="nav-label" data-i18n="nav_moc">MOC &amp; PSSR</span>
@@ -1360,7 +1376,7 @@ html, body {
 
       <div class="sidebar-footer">
         <span data-i18n="footer_offline">Offline · 100% Local</span>
-        <span class="mono">v1.0.2</span>
+        <span class="mono">v1.1.0</span>
       </div>
     </aside>
 
@@ -1425,6 +1441,10 @@ html, body {
     nav_compare: 'Compare & Snapshots',
     nav_help: 'CCPS / AIChE Guide',
     nav_bowtie: 'BowTie SVG',
+    nav_pid: 'P&ID Markup',
+    nav_ce: 'Cause & Effect Matrix',
+    nav_sif: 'SIF / SIL Verifier',
+    nav_fmea: 'FMEA / FMECA',
     nav_moc: 'MOC & PSSR',
     nav_kpi754: 'API RP 754 (Tier 1–4)',
     footer_offline: 'Offline · 100% Local',
@@ -1452,6 +1472,10 @@ html, body {
     nav_compare: 'Comparar & Snapshots',
     nav_help: 'Guía CCPS / AIChE',
     nav_bowtie: 'BowTie SVG',
+    nav_pid: 'Marcador P&ID',
+    nav_ce: 'Matriz Causa–Efecto',
+    nav_sif: 'Verificador SIF / SRS',
+    nav_fmea: 'FMEA / FMECA',
     nav_moc: 'MOC & PSSR',
     nav_kpi754: 'API RP 754 (Tier 1–4)',
     footer_offline: 'Offline · 100% Local',
@@ -1723,6 +1747,14 @@ html, body {
     '+ Nuevo MOC': '+ New MOC',
     '+ Ítem PSSR': '+ PSSR Item',
     'Indicadores de Seguridad de Procesos — API RP 754 (Tier 1–4)': 'Process Safety Indicators — API RP 754 (Tier 1–4)',
+    'Marcador Visual de P&ID (Node Coloring & Markup)': 'Visual P&ID Node Coloring & Markup Studio',
+    'Matriz Causa–Efecto (C&E) — Enclavamientos y ESD': 'Cause & Effect (C&E) Matrix — Interlocks & ESD',
+    'Verificador Hardware SIF / SIL (IEC 61511) y Generador SRS': 'SIF / SIL Hardware Verification (IEC 61511) & SRS Generator',
+    'Análisis FMEA / FMECA (Equipos Rotativos y Packages)': 'FMEA / FMECA Analysis (Rotating Equipment & Packages)',
+    '+ Causa / Iniciador': '+ Cause / Initiator',
+    '+ Efecto / Elemento Final': '+ Effect / Final Element',
+    '+ Nuevo Lazo SIF': '+ New SIF Loop',
+    '+ Agregar Modo de Falla': '+ Add Failure Mode',
     '+ Registrar Evento Tier 1–3': '+ Log Tier 1–3 Event',
     'Pirámide de Seguridad de Procesos (API RP 754)': 'Process Safety Pyramid (API RP 754)',
     'Parámetros y Tasas PSE (por 200,000 Horas-Hombre)': 'Parameters & PSE Rates (per 200,000 Man-Hours)',
@@ -2722,7 +2754,10 @@ html, body {
         lopa: { studies: [] },
         bowtie: { diagrams: [] },
         moc: { items: [], pssr: [] },
-        api754: { manHours: 200000, events: [] }
+        api754: { manHours: 200000, events: [] },
+        causeEffect: { causes: [], effects: [], grid: {} },
+        sif: { loops: [] },
+        fmea: { rows: [] }
       },
       actions: [],
       snapshots: []
@@ -2844,6 +2879,54 @@ html, body {
         { id: 'ev_1', date: '2026-05-18', tier: 'Tier 3', title: 'Apertura real de PSV-101 por cierre espúreo de PV-101 (0 kg fuga a atmósfera, alivio a antorcha)', costUsd: 0, releaseKg: 0, status: 'Investigado' },
         { id: 'ev_2', date: '2026-09-04', tier: 'Tier 3', title: 'Demanda real sobre enclavamiento LALL-101C cerrando XV-102 correctamente', costUsd: 0, releaseKg: 0, status: 'Cerrado' },
         { id: 'ev_3', date: '2026-11-12', tier: 'Tier 2', title: 'Fuga menor en sello mecánico de bomba P-101A (~65 kg condensado contenido en batea)', costUsd: 8500, releaseKg: 65, status: 'En Investigación' }
+      ]
+    };
+
+    // Demo Cause & Effect Matrix (Fase 5)
+    proj.modules.causeEffect = {
+      causes: [
+        { id: 'ce_c1', tag: 'PAHH-103', desc: 'Muy Alta Presión Separador V-101 (18.0 barg)', type: 'SIS (SIL 2)' },
+        { id: 'ce_c2', tag: 'LALL-101C', desc: 'Muy Bajo Nivel Líquido V-101 (15%)', type: 'SIS (SIL 2)' },
+        { id: 'ce_c3', tag: 'ESD-100', desc: 'Pulsador Parada de Emergencia Sala Control', type: 'ESD' },
+        { id: 'ce_c4', tag: 'FG-101', desc: 'Detección Gas Inflamable ≥ 40% LEL (2oo3)', type: 'F&G' }
+      ],
+      effects: [
+        { id: 'ce_e1', tag: 'XV-201', desc: 'Cerrar Entrada Gas 900#' },
+        { id: 'ce_e2', tag: 'XV-102', desc: 'Cerrar Salida Líquido V-101' },
+        { id: 'ce_e3', tag: 'P-101A/B', desc: 'Parar Bombas Condensado' },
+        { id: 'ce_e4', tag: 'BDV-101', desc: 'Abrir Blowdown a Antorcha' },
+        { id: 'ce_e5', tag: 'ALM-DCS', desc: 'Alarma Crítica Sala Control' }
+      ],
+      grid: {
+        'ce_c1:ce_e1': 'X', 'ce_c1:ce_e5': 'X',
+        'ce_c2:ce_e2': 'X', 'ce_c2:ce_e3': 'X', 'ce_c2:ce_e5': 'X',
+        'ce_c3:ce_e1': 'X', 'ce_c3:ce_e2': 'X', 'ce_c3:ce_e3': 'X', 'ce_c3:ce_e4': 'D', 'ce_c3:ce_e5': 'X',
+        'ce_c4:ce_e1': 'X', 'ce_c4:ce_e3': 'X', 'ce_c4:ce_e4': 'D', 'ce_c4:ce_e5': 'X'
+      }
+    };
+
+    // Demo SIF / SIL Hardware Verification (IEC 61511 — Fase 5)
+    proj.modules.sif = {
+      loops: [
+        {
+          id: 'sif_1',
+          tag: 'SIF-103 (PAHH-103 → XV-201)',
+          lopaRef: 'LOPA-01B',
+          targetSil: 2,
+          testIntervalYears: 1,
+          beta: 0.05,
+          sensor: { desc: 'Transmisores de Presión PT-103A/B (SIL 2 cert.)', arch: '1oo2', lambdaDu: 5e-7 },
+          logic:  { desc: 'PLC de Seguridad SIS (SIL 3 cert.)', arch: '1oo1', lambdaDu: 1e-7 },
+          finalEl:{ desc: 'Válvula de Corte Rápido XV-201 + Solenoide', arch: '1oo1', lambdaDu: 1.2e-6 }
+        }
+      ]
+    };
+
+    // Demo FMEA / FMECA (Rotating Equipment — Fase 5)
+    proj.modules.fmea = {
+      rows: [
+        { id: 'fm_1', equipment: 'P-101A/B', component: 'Sello Mecánico Plan 53B', failureMode: 'Desgaste / pérdida de fluido barrera', effect: 'Fuga de condensado inflamable en sala de bombas e incendio localizado', sev: 8, occ: 4, det: 4, controls: 'Manómetro y presostato PSL en pote de sello + inspección por turno', action: 'Agregar alarma PSL de pote de sello en DCS.' },
+        { id: 'fm_2', equipment: 'P-101A/B', component: 'Rodamientos de Empuje', failureMode: 'Falla por lubricación deficiente / cavitación', effect: 'Vibración severa, agarrotamiento de eje y daño de sello', sev: 6, occ: 3, det: 5, controls: 'Ruta mensual de análisis de vibraciones', action: 'Evaluar transmisor continuo de vibración VSHH en bombas críticas.' }
       ]
     };
 
@@ -3166,6 +3249,9 @@ html, body {
     if (!data.modules.bowtie) data.modules.bowtie = { diagrams: [] };
     if (!data.modules.moc) data.modules.moc = { items: [], pssr: [] };
     if (!data.modules.api754) data.modules.api754 = { manHours: 200000, events: [] };
+    if (!data.modules.causeEffect) data.modules.causeEffect = { causes: [], effects: [], grid: {} };
+    if (!data.modules.sif) data.modules.sif = { loops: [] };
+    if (!data.modules.fmea) data.modules.fmea = { rows: [] };
     if (!Array.isArray(data.actions)) data.actions = [];
     if (!Array.isArray(data.snapshots)) data.snapshots = [];
     return { ok: true, data };
@@ -9313,6 +9399,819 @@ html, body {
 })(window);
 
 </script>
+  <script data-source="modules/pidMarkup/pidMarkupView.js">
+/* ==========================================================================
+   Pesimist — Visual P&ID Node Coloring & Markup Studio (HTML5 Canvas)
+   Allows loading any real P&ID image (PNG/JPG/SVG) or node diagram, painting
+   translucent node highlights, placing scenario pins, saving & exporting PNG.
+   ========================================================================== */
+(function (global) {
+  'use strict';
+  const Pesimist = (global.Pesimist = global.Pesimist || {});
+  Pesimist.Modules = Pesimist.Modules || {};
+
+  let selectedNodeId = '';
+  let activeTool = 'highlight'; // 'highlight' | 'pin'
+  let activeColor = '#eab308';
+  let brushSize = 18;
+
+  const PALETTE = [
+    { color: '#eab308', label: 'Amarillo (Nodo 1)' },
+    { color: '#38bdf8', label: 'Cian (Nodo 2)' },
+    { color: '#22c55e', label: 'Verde (Servicios)' },
+    { color: '#ef4444', label: 'Rojo (Spec Break / Alivio)' },
+    { color: '#f97316', label: 'Naranja (SIS / ESD)' },
+    { color: '#a855f7', label: 'Violeta (Auxiliar)' }
+  ];
+
+  function svgToDataUrl(svgStr) {
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgStr);
+  }
+
+  function render(container) {
+    const state = Pesimist.Store.getState();
+    const nodes = state.modules.hazop.nodes || [];
+    const { esc } = Pesimist.UI;
+
+    if (!selectedNodeId || !nodes.some((n) => n.id === selectedNodeId)) {
+      selectedNodeId = nodes.length ? nodes[0].id : '';
+    }
+    const activeNode = nodes.find((n) => n.id === selectedNodeId) || null;
+
+    container.innerHTML = `
+      <div class="page-header">
+        <div>
+          <h1>Marcador Visual de P&amp;ID (Node Coloring &amp; Markup)</h1>
+          <p>Carga un plano P&amp;ID real (PNG/JPG/SVG) o usa el diagrama del nodo para pintar límites de nodos, marcar Spec Breaks y colocar pines de escenarios.</p>
+        </div>
+        <div class="row" style="flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" id="pm-load-img" ${activeNode ? '' : 'disabled'}>📂 Cargar P&amp;ID (PNG/JPG/SVG)</button>
+          <input type="file" id="pm-file-inp" accept="image/png,image/jpeg,image/webp,image/svg+xml" style="display:none;" />
+          <button type="button" class="btn" id="pm-export-png" ${activeNode ? '' : 'disabled'}>⬇ Descargar P&amp;ID Marcado (.png)</button>
+        </div>
+      </div>
+
+      ${activeNode ? `
+        <div class="card">
+          <div class="card-header" style="flex-wrap:wrap;gap:10px;">
+            <div class="row" style="flex-wrap:wrap;">
+              <label for="pm-node-sel" style="font-weight:600;font-size:13px;">Nodo:</label>
+              <select id="pm-node-sel" class="select" style="width:auto;max-width:340px;">
+                ${nodes.map((n) => `<option value="${n.id}" ${n.id === selectedNodeId ? 'selected' : ''}>${esc(n.code)} — ${esc(n.name)}</option>`).join('')}
+              </select>
+              <button type="button" class="btn btn-sm ${activeTool === 'highlight' ? 'btn-primary' : ''}" id="pm-tool-hl">🖍 Resaltador Nodo</button>
+              <button type="button" class="btn btn-sm ${activeTool === 'pin' ? 'btn-primary' : ''}" id="pm-tool-pin">📍 Colocar Pin</button>
+            </div>
+            <div class="row" style="flex-wrap:wrap;">
+              ${PALETTE.map((p) => `
+                <button type="button" data-pm-col="${p.color}" title="${esc(p.label)}"
+                  style="width:24px;height:24px;border-radius:50%;border:2px solid ${activeColor === p.color ? 'var(--text-primary)' : 'transparent'};background:${p.color};cursor:pointer;"></button>
+              `).join('')}
+              <label class="row muted" style="font-size:11.5px;margin-left:6px;">Grosor:
+                <input type="range" id="pm-size" min="6" max="42" value="${brushSize}" style="width:76px;" />
+              </label>
+              <button type="button" class="btn btn-sm" id="pm-undo">↶ Deshacer</button>
+              <button type="button" class="btn btn-sm btn-danger" id="pm-clear">Limpiar marcas</button>
+            </div>
+          </div>
+          <div class="card-body" style="background:#0b1118;text-align:center;overflow:auto;">
+            <canvas id="pm-canvas" width="960" height="500" style="max-width:100%;border-radius:8px;border:1px solid #334155;cursor:${activeTool === 'pin' ? 'crosshair' : 'cell'};background:#0f172a;"></canvas>
+            <div class="muted" style="margin-top:8px;color:#94a3b8;">
+              ${activeTool === 'highlight'
+                ? 'Arrastra sobre el plano para pintar/resaltar el límite del Nodo con color translúcido.'
+                : 'Haz clic en cualquier equipo o válvula del plano para fijar un Pin etiquetado (ej. "Spec Break 900#→150#").'}
+            </div>
+          </div>
+        </div>
+      ` : `<div class="empty-state"><h3>Sin nodos creados</h3><p>Crea un nodo en HAZOP primero para marcar su P&amp;ID.</p></div>`}
+    `;
+
+    if (!activeNode) return;
+
+    const canvas = container.querySelector('#pm-canvas');
+    const ctx = canvas.getContext('2d');
+    let bgImg = null;
+    let drawing = false;
+    let currentStroke = null;
+
+    const getMarkup = () => {
+      const fresh = Pesimist.Store.getState().modules.hazop.nodes.find((n) => n.id === activeNode.id);
+      return {
+        image: (fresh && fresh.pidImageData) || (fresh && fresh.diagramSvg ? svgToDataUrl(fresh.diagramSvg) : ''),
+        strokes: (fresh && Array.isArray(fresh.pidStrokes)) ? fresh.pidStrokes : [],
+        pins: (fresh && Array.isArray(fresh.pidPins)) ? fresh.pidPins : []
+      };
+    };
+
+    const redraw = () => {
+      const { strokes, pins } = getMarkup();
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      if (bgImg && bgImg.complete && bgImg.naturalWidth > 0) {
+        const scale = Math.min(canvas.width / bgImg.naturalWidth, canvas.height / bgImg.naturalHeight);
+        const w = bgImg.naturalWidth * scale;
+        const h = bgImg.naturalHeight * scale;
+        ctx.drawImage(bgImg, (canvas.width - w) / 2, (canvas.height - h) / 2, w, h);
+      } else {
+        ctx.fillStyle = '#64748b';
+        ctx.font = '15px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Carga un plano P&ID (PNG/JPG/SVG) con el botón superior para empezar a marcar el nodo', canvas.width / 2, canvas.height / 2);
+      }
+
+      // Draw translucent highlighter strokes
+      const allStrokes = currentStroke ? [...strokes, currentStroke] : strokes;
+      allStrokes.forEach((st) => {
+        if (!st.points || st.points.length < 2) return;
+        ctx.save();
+        ctx.strokeStyle = st.color || '#eab308';
+        ctx.globalAlpha = 0.36;
+        ctx.lineWidth = st.size || 18;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(st.points[0].x, st.points[0].y);
+        for (let i = 1; i < st.points.length; i++) ctx.lineTo(st.points[i].x, st.points[i].y);
+        ctx.stroke();
+        ctx.restore();
+      });
+
+      // Draw labeled pins
+      pins.forEach((p, idx) => {
+        ctx.save();
+        ctx.fillStyle = p.color || '#ef4444';
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 11, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 11px monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(String(idx + 1), p.x, p.y);
+        if (p.label) {
+          ctx.font = 'bold 11px sans-serif';
+          const tw = ctx.measureText(p.label).width + 12;
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
+          ctx.fillRect(p.x + 14, p.y - 11, tw, 22);
+          ctx.strokeStyle = p.color || '#ef4444';
+          ctx.lineWidth = 1.2;
+          ctx.strokeRect(p.x + 14, p.y - 11, tw, 22);
+          ctx.fillStyle = '#f8fafc';
+          ctx.textAlign = 'left';
+          ctx.fillText(p.label, p.x + 20, p.y);
+        }
+        ctx.restore();
+      });
+    };
+
+    const loadBg = () => {
+      const { image } = getMarkup();
+      if (image) {
+        bgImg = new Image();
+        bgImg.onload = redraw;
+        bgImg.src = image;
+      } else {
+        bgImg = null;
+        redraw();
+      }
+    };
+    loadBg();
+
+    const getCanvasPos = (ev) => {
+      const rect = canvas.getBoundingClientRect();
+      return {
+        x: Math.round(((ev.clientX - rect.left) / rect.width) * canvas.width),
+        y: Math.round(((ev.clientY - rect.top) / rect.height) * canvas.height)
+      };
+    };
+
+    canvas.addEventListener('mousedown', (ev) => {
+      const pos = getCanvasPos(ev);
+      if (activeTool === 'pin') {
+        const label = prompt('Etiqueta del Pin (ej. "Spec Break 900#→150#" o "PSV-101"):', '');
+        if (label === null) return;
+        Pesimist.Store.mutate((s) => {
+          const nd = s.modules.hazop.nodes.find((n) => n.id === activeNode.id);
+          if (nd) {
+            if (!Array.isArray(nd.pidPins)) nd.pidPins = [];
+            nd.pidPins.push({ id: Pesimist.Schema.uid('pin'), x: pos.x, y: pos.y, color: activeColor, label: label.trim() });
+          }
+        }, { reason: 'silent_cell' });
+        redraw();
+        return;
+      }
+      drawing = true;
+      currentStroke = { color: activeColor, size: brushSize, points: [pos] };
+    });
+
+    canvas.addEventListener('mousemove', (ev) => {
+      if (!drawing || !currentStroke) return;
+      currentStroke.points.push(getCanvasPos(ev));
+      redraw();
+    });
+
+    const finishStroke = () => {
+      if (!drawing || !currentStroke) return;
+      drawing = false;
+      const finished = currentStroke;
+      currentStroke = null;
+      if (finished.points.length >= 2) {
+        Pesimist.Store.mutate((s) => {
+          const nd = s.modules.hazop.nodes.find((n) => n.id === activeNode.id);
+          if (nd) {
+            if (!Array.isArray(nd.pidStrokes)) nd.pidStrokes = [];
+            nd.pidStrokes.push(finished);
+          }
+        }, { reason: 'silent_cell' });
+      }
+      redraw();
+    };
+    canvas.addEventListener('mouseup', finishStroke);
+    canvas.addEventListener('mouseleave', finishStroke);
+
+    // Controls
+    container.querySelector('#pm-node-sel').addEventListener('change', (e) => { selectedNodeId = e.target.value; render(container); });
+    container.querySelector('#pm-tool-hl').addEventListener('click', () => { activeTool = 'highlight'; render(container); });
+    container.querySelector('#pm-tool-pin').addEventListener('click', () => { activeTool = 'pin'; render(container); });
+    container.querySelectorAll('[data-pm-col]').forEach((b) => {
+      b.addEventListener('click', () => { activeColor = b.dataset.pmCol; render(container); });
+    });
+    container.querySelector('#pm-size').addEventListener('input', (e) => { brushSize = Number(e.target.value); });
+
+    container.querySelector('#pm-undo').addEventListener('click', () => {
+      Pesimist.Store.mutate((s) => {
+        const nd = s.modules.hazop.nodes.find((n) => n.id === activeNode.id);
+        if (!nd) return;
+        if (activeTool === 'pin' && nd.pidPins && nd.pidPins.length) nd.pidPins.pop();
+        else if (nd.pidStrokes && nd.pidStrokes.length) nd.pidStrokes.pop();
+      }, { reason: 'silent_cell' });
+      redraw();
+    });
+
+    container.querySelector('#pm-clear').addEventListener('click', () => {
+      if (confirm('¿Limpiar todos los resaltados y pines de este P&ID?')) {
+        Pesimist.Store.mutate((s) => {
+          const nd = s.modules.hazop.nodes.find((n) => n.id === activeNode.id);
+          if (nd) { nd.pidStrokes = []; nd.pidPins = []; }
+        }, { reason: 'silent_cell' });
+        redraw();
+      }
+    });
+
+    const fInp = container.querySelector('#pm-file-inp');
+    container.querySelector('#pm-load-img').addEventListener('click', () => fInp.click());
+    fInp.addEventListener('change', () => {
+      if (!fInp.files || !fInp.files[0]) return;
+      const r = new FileReader();
+      r.onload = () => {
+        Pesimist.Store.mutate((s) => {
+          const nd = s.modules.hazop.nodes.find((n) => n.id === activeNode.id);
+          if (nd) nd.pidImageData = String(r.result || '');
+        }, { reason: 'silent_cell' });
+        loadBg();
+        Pesimist.UI.toast('Plano P&ID cargado en el nodo.');
+      };
+      r.readAsDataURL(fInp.files[0]);
+      fInp.value = '';
+    });
+
+    container.querySelector('#pm-export-png').addEventListener('click', () => {
+      const url = canvas.toDataURL('image/png');
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `PID_Marcado_${activeNode.code}.png`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      Pesimist.UI.toast(`P&ID marcado descargado: PID_Marcado_${activeNode.code}.png`);
+    });
+  }
+
+  Pesimist.Modules.PidMarkup = { render };
+})(window);
+
+</script>
+  <script data-source="modules/causeEffect/causeEffectView.js">
+/* ==========================================================================
+   Pesimist — Interactive Cause & Effect (C&E) Matrix Module
+   ========================================================================== */
+(function (global) {
+  'use strict';
+  const Pesimist = (global.Pesimist = global.Pesimist || {});
+  Pesimist.Modules = Pesimist.Modules || {};
+
+  const CYCLE = ['', 'X', 'D', 'L'];
+  const CELL_META = {
+    '':  { bg: 'transparent', fg: 'var(--text-muted)', title: 'Sin acción (clic para asignar X)' },
+    'X': { bg: 'var(--risk-ext-bg)', fg: 'var(--risk-ext-fg)', title: 'X — Disparo inmediato (clic para D)' },
+    'D': { bg: 'var(--risk-med-bg)', fg: 'var(--risk-med-fg)', title: 'D — Acción con retardo / Delay (clic para L)' },
+    'L': { bg: 'var(--accent-primary-soft)', fg: 'var(--accent-primary)', title: 'L — Enclavado / Latch hasta reset manual (clic para limpiar)' }
+  };
+
+  function render(container) {
+    const state = Pesimist.Store.getState();
+    const ce = state.modules.causeEffect || { causes: [], effects: [], grid: {} };
+    const causes = ce.causes || [];
+    const effects = ce.effects || [];
+    const grid = ce.grid || {};
+    const { esc } = Pesimist.UI;
+
+    container.innerHTML = `
+      <div class="page-header">
+        <div>
+          <h1>Matriz Causa–Efecto (C&amp;E) — Enclavamientos y ESD</h1>
+          <p>Haz clic en cada intersección para rotar: <strong>X</strong> (Disparo inmediato) → <strong>D</strong> (Con retardo) → <strong>L</strong> (Enclavado / Latch).</p>
+        </div>
+        <div class="row" style="flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" id="ce-add-c">+ Causa / Iniciador</button>
+          <button type="button" class="btn" id="ce-add-e">+ Efecto / Elemento Final</button>
+          <button type="button" class="btn" id="ce-export-csv">⬇ Exportar C&amp;E (.csv)</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>Matriz C&amp;E (${causes.length} Causas × ${effects.length} Efectos)</h3>
+          <div class="row" style="font-size:11.5px;">
+            <span class="badge" style="background:var(--risk-ext-bg);color:var(--risk-ext-fg);border-color:transparent;">X = Disparo Inmediato</span>
+            <span class="badge" style="background:var(--risk-med-bg);color:var(--risk-med-fg);border-color:transparent;">D = Con Retardo</span>
+            <span class="badge" style="background:var(--accent-primary-soft);color:var(--accent-primary);border-color:transparent;">L = Latch / Reset Manual</span>
+          </div>
+        </div>
+        <div class="card-body" style="padding:0;overflow-x:auto;">
+          ${causes.length && effects.length ? `
+            <table class="data-table" style="border:none;border-radius:0;">
+              <thead>
+                <tr>
+                  <th style="width:110px;">Tag Causa</th>
+                  <th style="min-width:210px;">Descripción / Setpoint</th>
+                  <th style="width:95px;">Tipo</th>
+                  ${effects.map((ef) => `
+                    <th style="min-width:95px;text-align:center;">
+                      <input class="cell-input mono" style="text-align:center;font-weight:700;font-size:11.5px;padding:2px;" data-ce-ef="${ef.id}" data-ce-f="tag" value="${esc(ef.tag)}" />
+                      <input class="cell-input" style="text-align:center;font-size:10px;padding:1px;color:var(--text-muted);" data-ce-ef="${ef.id}" data-ce-f="desc" value="${esc(ef.desc)}" />
+                      <button type="button" class="chip-remove" data-del-ef="${ef.id}" title="Eliminar columna">×</button>
+                    </th>
+                  `).join('')}
+                  <th style="width:36px;"></th>
+                </tr>
+              </thead>
+              <tbody>
+                ${causes.map((ca) => `
+                  <tr>
+                    <td><input class="cell-input mono" style="font-weight:700;" data-ce-ca="${ca.id}" data-ce-f="tag" value="${esc(ca.tag)}" /></td>
+                    <td><input class="cell-input" data-ce-ca="${ca.id}" data-ce-f="desc" value="${esc(ca.desc)}" /></td>
+                    <td><input class="cell-input mono" style="font-size:11px;" data-ce-ca="${ca.id}" data-ce-f="type" value="${esc(ca.type)}" /></td>
+                    ${effects.map((ef) => {
+                      const key = `${ca.id}:${ef.id}`;
+                      const val = grid[key] || '';
+                      const st = CELL_META[val] || CELL_META[''];
+                      return `
+                        <td style="text-align:center;vertical-align:middle;cursor:pointer;background:${st.bg};color:${st.fg};font-family:var(--font-mono);font-weight:800;font-size:14px;user-select:none;"
+                            data-ce-cell="${key}" title="${esc(st.title)}">
+                          ${val || '·'}
+                        </td>
+                      `;
+                    }).join('')}
+                    <td><button type="button" class="btn btn-ghost btn-icon" data-del-ca="${ca.id}">✕</button></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          ` : `<div style="padding:26px;text-align:center;" class="muted">Agrega al menos una Causa y un Efecto para construir la Matriz C&amp;E.</div>`}
+        </div>
+      </div>
+    `;
+
+    container.querySelector('#ce-add-c').addEventListener('click', () => {
+      Pesimist.Store.mutate((s) => {
+        if (!s.modules.causeEffect) s.modules.causeEffect = { causes: [], effects: [], grid: {} };
+        s.modules.causeEffect.causes.push({ id: Pesimist.Schema.uid('ce_c'), tag: `I-${s.modules.causeEffect.causes.length + 1}`, desc: 'Nueva causa / enclavamiento', type: 'SIS' });
+      });
+    });
+
+    container.querySelector('#ce-add-e').addEventListener('click', () => {
+      Pesimist.Store.mutate((s) => {
+        if (!s.modules.causeEffect) s.modules.causeEffect = { causes: [], effects: [], grid: {} };
+        s.modules.causeEffect.effects.push({ id: Pesimist.Schema.uid('ce_e'), tag: `XV-${s.modules.causeEffect.effects.length + 1}`, desc: 'Acción final' });
+      });
+    });
+
+    container.querySelectorAll('[data-ce-cell]').forEach((td) => {
+      td.addEventListener('click', () => {
+        const key = td.dataset.ceCell;
+        Pesimist.Store.mutate((s) => {
+          if (!s.modules.causeEffect.grid) s.modules.causeEffect.grid = {};
+          const cur = s.modules.causeEffect.grid[key] || '';
+          const next = CYCLE[(CYCLE.indexOf(cur) + 1) % CYCLE.length];
+          if (next) s.modules.causeEffect.grid[key] = next;
+          else delete s.modules.causeEffect.grid[key];
+        });
+      });
+    });
+
+    container.querySelectorAll('[data-ce-ca]').forEach((inp) => {
+      inp.addEventListener('change', () => {
+        Pesimist.Store.mutate((s) => {
+          const c = s.modules.causeEffect.causes.find((x) => x.id === inp.dataset.ceCa);
+          if (c) c[inp.dataset.ceF] = inp.value;
+        }, { reason: 'silent_cell' });
+      });
+    });
+    container.querySelectorAll('[data-ce-ef]').forEach((inp) => {
+      inp.addEventListener('change', () => {
+        Pesimist.Store.mutate((s) => {
+          const e = s.modules.causeEffect.effects.find((x) => x.id === inp.dataset.ceEf);
+          if (e) e[inp.dataset.ceF] = inp.value;
+        }, { reason: 'silent_cell' });
+      });
+    });
+    container.querySelectorAll('[data-del-ca]').forEach((b) => {
+      b.addEventListener('click', () => {
+        Pesimist.Store.mutate((s) => { s.modules.causeEffect.causes = s.modules.causeEffect.causes.filter((x) => x.id !== b.dataset.delCa); });
+      });
+    });
+    container.querySelectorAll('[data-del-ef]').forEach((b) => {
+      b.addEventListener('click', () => {
+        Pesimist.Store.mutate((s) => { s.modules.causeEffect.effects = s.modules.causeEffect.effects.filter((x) => x.id !== b.dataset.delEf); });
+      });
+    });
+
+    container.querySelector('#ce-export-csv').addEventListener('click', () => {
+      const q = (v) => `"${String(v || '').replace(/"/g, '""')}"`;
+      const header = ['Tag Causa', 'Descripción', 'Tipo', ...effects.map((e) => `${e.tag} (${e.desc})`)].map(q).join(',');
+      const lines = causes.map((c) => [c.tag, c.desc, c.type, ...effects.map((e) => grid[`${c.id}:${e.id}`] || '')].map(q).join(','));
+      const blob = new Blob(['\uFEFF' + [header, ...lines].join('\n')], { type: 'text/csv;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Matriz_Causa_Efecto_Pesimist.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      Pesimist.UI.toast('Matriz C&E exportada (.csv).');
+    });
+  }
+
+  Pesimist.Modules.CauseEffect = { render };
+})(window);
+
+</script>
+  <script data-source="modules/sifCalc/sifCalcView.js">
+/* ==========================================================================
+   Pesimist — SIF / SIL Hardware Verification (IEC 61511) & SRS Generator
+   Simplified IEC 61508 / IEC 61511 PFDavg equations for 1oo1, 1oo2, 2oo3
+   ========================================================================== */
+(function (global) {
+  'use strict';
+  const Pesimist = (global.Pesimist = global.Pesimist || {});
+  Pesimist.Modules = Pesimist.Modules || {};
+
+  function calcSubPfd(sub, tiHours, beta) {
+    const ldu = Math.max(0, Number(sub.lambdaDu) || 0);
+    const b = Math.min(1, Math.max(0, Number(beta) || 0.05));
+    const lt = ldu * tiHours;
+    if (sub.arch === '1oo2') {
+      return ((1 - b) * lt) ** 2 / 3 + (b * lt) / 2;
+    }
+    if (sub.arch === '2oo3') {
+      return ((1 - b) * lt) ** 2 + (b * lt) / 2;
+    }
+    // 1oo1 default
+    return lt / 2;
+  }
+
+  function evaluateSif(loop) {
+    const tiHours = Math.max(1, (Number(loop.testIntervalYears) || 1) * 8760);
+    const beta = Number(loop.beta) || 0.05;
+    const pfdS = calcSubPfd(loop.sensor, tiHours, beta);
+    const pfdL = calcSubPfd(loop.logic, tiHours, beta);
+    const pfdF = calcSubPfd(loop.finalEl, tiHours, beta);
+    const pfdTotal = pfdS + pfdL + pfdF;
+    const rrf = pfdTotal > 0 ? 1 / pfdTotal : Infinity;
+
+    let achievedSil = 0;
+    if (pfdTotal < 1e-4) achievedSil = 4;
+    else if (pfdTotal < 1e-3) achievedSil = 3;
+    else if (pfdTotal < 1e-2) achievedSil = 2;
+    else if (pfdTotal < 1e-1) achievedSil = 1;
+
+    const targetSil = Number(loop.targetSil) || 1;
+    const ok = achievedSil >= targetSil;
+    return { tiHours, pfdS, pfdL, pfdF, pfdTotal, rrf, achievedSil, targetSil, ok };
+  }
+
+  function downloadSrsMarkdown(loop, ev, project) {
+    const { fmtSci } = Pesimist.RiskEngine;
+    const md = [
+      `# Safety Requirements Specification (SRS) — ${loop.tag}`,
+      '',
+      `- **Proyecto:** ${project.meta.name}`,
+      `- **Referencia LOPA:** ${loop.lopaRef || '—'}`,
+      `- **SIL Objetivo (IEC 61511):** SIL ${ev.targetSil}`,
+      `- **SIL Alcanzado:** SIL ${ev.achievedSil} (**${ev.ok ? 'CUMPLE' : 'NO CUMPLE'}**)`,
+      `- **PFDavg Total:** \`${fmtSci(ev.pfdTotal)}\` (RRF = \`${fmtSci(ev.rrf)}\`)`,
+      `- **Intervalo de Prueba Funcional ($T_I$):** ${loop.testIntervalYears} año(s) (${ev.tiHours} h) · Factor Causa Común $\\beta = ${loop.beta}$`,
+      '',
+      '## Arquitectura Verificada por Subsistema',
+      '| Subsistema | Descripción | Votación | $\\lambda_{DU}$ (/h) | $\\text{PFD}_{avg}$ |',
+      '| :--- | :--- | :---: | :---: | :---: |',
+      `| **Sensor** | ${loop.sensor.desc} | \`${loop.sensor.arch}\` | \`${fmtSci(loop.sensor.lambdaDu)}\` | \`${fmtSci(ev.pfdS)}\` |`,
+      `| **Logic Solver (SIS)** | ${loop.logic.desc} | \`${loop.logic.arch}\` | \`${fmtSci(loop.logic.lambdaDu)}\` | \`${fmtSci(ev.pfdL)}\` |`,
+      `| **Elemento Final** | ${loop.finalEl.desc} | \`${loop.finalEl.arch}\` | \`${fmtSci(loop.finalEl.lambdaDu)}\` | \`${fmtSci(ev.pfdF)}\` |`
+    ].join('\n');
+
+    const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `SRS_${(loop.tag || 'SIF').replace(/[^a-zA-Z0-9_-]+/g, '_')}.md`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    Pesimist.UI.toast(`Hoja SRS descargada para ${loop.tag}.`);
+  }
+
+  function render(container) {
+    const state = Pesimist.Store.getState();
+    const loops = (state.modules.sif && state.modules.sif.loops) || [];
+    const { esc } = Pesimist.UI;
+    const { fmtSci } = Pesimist.RiskEngine;
+
+    container.innerHTML = `
+      <div class="page-header">
+        <div>
+          <h1>Verificador Hardware SIF / SIL (IEC 61511) y Generador SRS</h1>
+          <p>Calcula $\\text{PFD}_{avg}$ real de Sensor + Logic Solver + Elemento Final (<code>1oo1</code>, <code>1oo2</code>, <code>2oo3</code>) y emite la especificación SRS.</p>
+        </div>
+        <div class="row">
+          <button type="button" class="btn btn-primary" id="sif-add">+ Nuevo Lazo SIF</button>
+        </div>
+      </div>
+
+      ${loops.length ? loops.map((lp) => {
+        const ev = evaluateSif(lp);
+        const subRow = (key, label, sub, pfd) => `
+          <tr>
+            <td><strong>${label}</strong></td>
+            <td><input class="cell-input" data-sif="${lp.id}" data-sub="${key}" data-f="desc" value="${esc(sub.desc)}" /></td>
+            <td>
+              <select class="cell-select mono" data-sif="${lp.id}" data-sub="${key}" data-f="arch">
+                <option value="1oo1" ${sub.arch === '1oo1' ? 'selected' : ''}>1oo1</option>
+                <option value="1oo2" ${sub.arch === '1oo2' ? 'selected' : ''}>1oo2</option>
+                <option value="2oo3" ${sub.arch === '2oo3' ? 'selected' : ''}>2oo3</option>
+              </select>
+            </td>
+            <td><input class="cell-input mono" data-sif="${lp.id}" data-sub="${key}" data-f="lambdaDu" value="${esc(sub.lambdaDu)}" /></td>
+            <td class="mono" style="text-align:center;font-weight:700;">${fmtSci(pfd)}</td>
+          </tr>
+        `;
+        return `
+          <div class="card">
+            <div class="card-header" style="flex-wrap:wrap;gap:10px;">
+              <div class="row" style="flex:1;">
+                <input class="input mono" style="font-weight:700;max-width:300px;" data-sif-top="${lp.id}" data-f="tag" value="${esc(lp.tag)}" />
+                <span class="badge">LOPA: ${esc(lp.lopaRef || '—')}</span>
+              </div>
+              <div class="row">
+                <span class="risk-pill ${ev.ok ? 'risk-low' : 'risk-extreme'}" style="cursor:default;">
+                  ${ev.ok ? `✓ CUMPLE SIL ${ev.targetSil} (Alcanza SIL ${ev.achievedSil})` : `⛔ NO CUMPLE SIL ${ev.targetSil} (Alcanza SIL ${ev.achievedSil})`}
+                </span>
+                <button type="button" class="btn btn-sm btn-primary" data-sif-srs="${lp.id}">📄 Descargar SRS (.md)</button>
+                <button type="button" class="btn btn-sm btn-danger" data-sif-del="${lp.id}">✕</button>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="grid-4" style="margin-bottom:14px;">
+                <div class="field">
+                  <label>SIL Objetivo</label>
+                  <select class="select mono" data-sif-top="${lp.id}" data-f="targetSil">
+                    <option value="1" ${Number(lp.targetSil) === 1 ? 'selected' : ''}>SIL 1 (PFD &lt; 1E-1)</option>
+                    <option value="2" ${Number(lp.targetSil) === 2 ? 'selected' : ''}>SIL 2 (PFD &lt; 1E-2)</option>
+                    <option value="3" ${Number(lp.targetSil) === 3 ? 'selected' : ''}>SIL 3 (PFD &lt; 1E-3)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Intervalo Prueba T_I (años)</label>
+                  <input class="input mono" data-sif-top="${lp.id}" data-f="testIntervalYears" value="${esc(lp.testIntervalYears)}" />
+                </div>
+                <div class="field">
+                  <label>Factor Causa Común (β)</label>
+                  <input class="input mono" data-sif-top="${lp.id}" data-f="beta" value="${esc(lp.beta)}" />
+                </div>
+                <div class="kpi-card" style="padding:8px 12px;">
+                  <span class="kpi-label">PFDavg Total / RRF</span>
+                  <span class="mono" style="font-size:16px;font-weight:700;">${fmtSci(ev.pfdTotal)} · RRF ${fmtSci(ev.rrf)}</span>
+                </div>
+              </div>
+              <table class="data-table">
+                <thead><tr><th style="width:130px;">Subsistema</th><th>Descripción Hardware</th><th style="width:90px;">Votación</th><th style="width:120px;">λ_DU (/hora)</th><th style="width:110px;text-align:center;">PFD_avg</th></tr></thead>
+                <tbody>
+                  ${subRow('sensor', 'Sensor', lp.sensor, ev.pfdS)}
+                  ${subRow('logic', 'Logic Solver', lp.logic, ev.pfdL)}
+                  ${subRow('finalEl', 'Elemento Final', lp.finalEl, ev.pfdF)}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }).join('') : `<div class="empty-state"><h3>Sin lazos SIF</h3><p>Crea un lazo SIF para verificar su arquitectura hardware según IEC 61511.</p></div>`}
+    `;
+
+    container.querySelector('#sif-add').addEventListener('click', () => {
+      Pesimist.Store.mutate((s) => {
+        if (!s.modules.sif) s.modules.sif = { loops: [] };
+        s.modules.sif.loops.push({
+          id: Pesimist.Schema.uid('sif'),
+          tag: `SIF-${String(s.modules.sif.loops.length + 1).padStart(2, '0')}`,
+          lopaRef: '',
+          targetSil: 2,
+          testIntervalYears: 1,
+          beta: 0.05,
+          sensor:  { desc: 'Transmisor certificado SIL 2', arch: '1oo2', lambdaDu: 5e-7 },
+          logic:   { desc: 'PLC de Seguridad SIS', arch: '1oo1', lambdaDu: 1e-7 },
+          finalEl: { desc: 'Válvula de corte XV + solenoide', arch: '1oo1', lambdaDu: 1.2e-6 }
+        });
+      });
+    });
+
+    container.querySelectorAll('[data-sif-top]').forEach((el) => {
+      el.addEventListener('change', () => {
+        Pesimist.Store.mutate((s) => {
+          const lp = s.modules.sif.loops.find((x) => x.id === el.dataset.sifTop);
+          if (!lp) return;
+          const f = el.dataset.f;
+          lp[f] = ['targetSil', 'testIntervalYears', 'beta'].includes(f) ? Number(el.value.replace(',', '.')) : el.value;
+        });
+      });
+    });
+
+    container.querySelectorAll('[data-sif]').forEach((el) => {
+      el.addEventListener('change', () => {
+        Pesimist.Store.mutate((s) => {
+          const lp = s.modules.sif.loops.find((x) => x.id === el.dataset.sif);
+          if (!lp) return;
+          const sub = lp[el.dataset.sub];
+          if (!sub) return;
+          sub[el.dataset.f] = el.dataset.f === 'lambdaDu' ? Number(el.value.replace(',', '.')) : el.value;
+        });
+      });
+    });
+
+    container.querySelectorAll('[data-sif-srs]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const lp = loops.find((x) => x.id === btn.dataset.sifSrs);
+        if (lp) downloadSrsMarkdown(lp, evaluateSif(lp), state);
+      });
+    });
+
+    container.querySelectorAll('[data-sif-del]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (confirm('¿Eliminar este lazo SIF?')) {
+          Pesimist.Store.mutate((s) => { s.modules.sif.loops = s.modules.sif.loops.filter((x) => x.id !== btn.dataset.sifDel); });
+        }
+      });
+    });
+  }
+
+  Pesimist.Modules.SifCalc = { render, evaluateSif };
+})(window);
+
+</script>
+  <script data-source="modules/fmea/fmeaView.js">
+/* ==========================================================================
+   Pesimist — FMEA / FMECA Module (Rotating Equipment & Packages — RPN = S×O×D)
+   ========================================================================== */
+(function (global) {
+  'use strict';
+  const Pesimist = (global.Pesimist = global.Pesimist || {});
+  Pesimist.Modules = Pesimist.Modules || {};
+
+  function rpnBadge(rpn) {
+    if (rpn >= 150) return { cls: 'risk-extreme', label: 'CRÍTICO' };
+    if (rpn >= 80)  return { cls: 'risk-high',    label: 'ALTO' };
+    if (rpn >= 40)  return { cls: 'risk-medium',  label: 'MEDIO' };
+    return { cls: 'risk-low', label: 'BAJO' };
+  }
+
+  function render(container) {
+    const state = Pesimist.Store.getState();
+    const rows = (state.modules.fmea && state.modules.fmea.rows) || [];
+    const { esc } = Pesimist.UI;
+
+    container.innerHTML = `
+      <div class="page-header">
+        <div>
+          <h1>Análisis FMEA / FMECA (Equipos Rotativos y Packages)</h1>
+          <p>Evaluación de Modos de Falla y Efectos (<strong>RPN = Severidad × Ocurrencia × Detección</strong>, escala 1–10) para compresores, bombas, turbinas y skids.</p>
+        </div>
+        <div class="row">
+          <button type="button" class="btn btn-primary" id="fm-add">+ Agregar Modo de Falla</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>Planilla FMEA (${rows.length} modos de falla)</h3>
+          <div class="row" style="font-size:11px;">
+            <span class="risk-pill risk-low" style="cursor:default;min-width:auto;">RPN &lt; 40</span>
+            <span class="risk-pill risk-medium" style="cursor:default;min-width:auto;">40–79</span>
+            <span class="risk-pill risk-high" style="cursor:default;min-width:auto;">80–149</span>
+            <span class="risk-pill risk-extreme" style="cursor:default;min-width:auto;">≥ 150 Crítico</span>
+          </div>
+        </div>
+        <div class="card-body" style="padding:0;overflow-x:auto;">
+          ${rows.length ? `
+            <table class="data-table" style="border:none;border-radius:0;">
+              <thead>
+                <tr>
+                  <th style="width:105px;">Equipo</th>
+                  <th style="width:140px;">Componente</th>
+                  <th style="min-width:170px;">Modo de Falla</th>
+                  <th style="min-width:190px;">Efecto en el Sistema</th>
+                  <th style="width:58px;text-align:center;">S (1-10)</th>
+                  <th style="width:58px;text-align:center;">O (1-10)</th>
+                  <th style="width:58px;text-align:center;">D (1-10)</th>
+                  <th style="width:92px;text-align:center;">RPN</th>
+                  <th style="min-width:170px;">Controles Actuales</th>
+                  <th style="min-width:170px;">Acción Recomendada</th>
+                  <th style="width:38px;"></th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rows.map((r) => {
+                  const rpn = (Number(r.sev) || 1) * (Number(r.occ) || 1) * (Number(r.det) || 1);
+                  const b = rpnBadge(rpn);
+                  return `
+                    <tr>
+                      <td><input class="cell-input mono" style="font-weight:700;" data-fm="${r.id}" data-f="equipment" value="${esc(r.equipment)}" /></td>
+                      <td><input class="cell-input" data-fm="${r.id}" data-f="component" value="${esc(r.component)}" /></td>
+                      <td><textarea class="cell-textarea" style="min-height:42px;" data-fm="${r.id}" data-f="failureMode">${esc(r.failureMode)}</textarea></td>
+                      <td><textarea class="cell-textarea" style="min-height:42px;" data-fm="${r.id}" data-f="effect">${esc(r.effect)}</textarea></td>
+                      <td><input type="number" min="1" max="10" class="cell-input mono" style="text-align:center;" data-fm="${r.id}" data-f="sev" value="${esc(r.sev)}" /></td>
+                      <td><input type="number" min="1" max="10" class="cell-input mono" style="text-align:center;" data-fm="${r.id}" data-f="occ" value="${esc(r.occ)}" /></td>
+                      <td><input type="number" min="1" max="10" class="cell-input mono" style="text-align:center;" data-fm="${r.id}" data-f="det" value="${esc(r.det)}" /></td>
+                      <td style="text-align:center;"><span class="risk-pill ${b.cls}" style="cursor:default;min-width:74px;">${rpn} · ${b.label}</span></td>
+                      <td><textarea class="cell-textarea" style="min-height:42px;" data-fm="${r.id}" data-f="controls">${esc(r.controls)}</textarea></td>
+                      <td><textarea class="cell-textarea" style="min-height:42px;" data-fm="${r.id}" data-f="action">${esc(r.action)}</textarea></td>
+                      <td><button type="button" class="btn btn-ghost btn-icon" data-del-fm="${r.id}">✕</button></td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          ` : `<div style="padding:26px;text-align:center;" class="muted">Sin modos de falla FMEA cargados.</div>`}
+        </div>
+      </div>
+    `;
+
+    container.querySelector('#fm-add').addEventListener('click', () => {
+      Pesimist.Store.mutate((s) => {
+        if (!s.modules.fmea) s.modules.fmea = { rows: [] };
+        s.modules.fmea.rows.push({
+          id: Pesimist.Schema.uid('fm'),
+          equipment: 'P-101A/B',
+          component: '',
+          failureMode: '',
+          effect: '',
+          sev: 5,
+          occ: 3,
+          det: 4,
+          controls: '',
+          action: ''
+        });
+      });
+    });
+
+    container.querySelectorAll('[data-fm]').forEach((el) => {
+      el.addEventListener('change', () => {
+        const isNum = ['sev', 'occ', 'det'].includes(el.dataset.f);
+        Pesimist.Store.mutate((s) => {
+          const r = s.modules.fmea.rows.find((x) => x.id === el.dataset.fm);
+          if (!r) return;
+          r[el.dataset.f] = isNum ? Math.min(10, Math.max(1, Number(el.value) || 1)) : el.value;
+        }, { reason: isNum ? 'update' : 'silent_cell' });
+      });
+    });
+
+    container.querySelectorAll('[data-del-fm]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        Pesimist.Store.mutate((s) => { s.modules.fmea.rows = s.modules.fmea.rows.filter((x) => x.id !== btn.dataset.delFm); });
+      });
+    });
+  }
+
+  Pesimist.Modules.Fmea = { render };
+})(window);
+
+</script>
   <script data-source="modules/moc/mocView.js">
 /* ==========================================================================
    Pesimist — MOC (Management of Change) & PSSR (Pre-Startup Safety Review)
@@ -9742,6 +10641,10 @@ html, body {
     actions:    { render: (el) => Pesimist.Modules.Actions.render(el), fullBleed: false, helpTopic: 'rbps' },
     compare:    { render: (el) => Pesimist.Modules.Compare.render(el), fullBleed: false, helpTopic: 'compare' },
     bowtie:     { render: (el) => Pesimist.Modules.BowTie.render(el), fullBleed: false, helpTopic: 'bowtie' },
+    pidMarkup:  { render: (el) => Pesimist.Modules.PidMarkup.render(el), fullBleed: false, helpTopic: 'hazop' },
+    causeEffect:{ render: (el) => Pesimist.Modules.CauseEffect.render(el), fullBleed: false, helpTopic: 'lopa' },
+    sifCalc:    { render: (el) => Pesimist.Modules.SifCalc.render(el), fullBleed: false, helpTopic: 'lopa' },
+    fmea:       { render: (el) => Pesimist.Modules.Fmea.render(el), fullBleed: false, helpTopic: 'rbps' },
     moc:        { render: (el) => Pesimist.Modules.Moc.render(el), fullBleed: false, helpTopic: 'rbps' },
     kpi754:     { render: (el) => Pesimist.Modules.Kpi754.render(el), fullBleed: false, helpTopic: 'rbps' },
     help:       { render: (el) => Pesimist.Modules.Help.render(el), fullBleed: false, helpTopic: 'hazop' }

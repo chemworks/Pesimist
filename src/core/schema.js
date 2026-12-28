@@ -41,7 +41,10 @@
         lopa: { studies: [] },
         bowtie: { diagrams: [] },
         moc: { items: [], pssr: [] },
-        api754: { manHours: 200000, events: [] }
+        api754: { manHours: 200000, events: [] },
+        causeEffect: { causes: [], effects: [], grid: {} },
+        sif: { loops: [] },
+        fmea: { rows: [] }
       },
       actions: [],
       snapshots: []
@@ -163,6 +166,54 @@
         { id: 'ev_1', date: '2026-05-18', tier: 'Tier 3', title: 'Apertura real de PSV-101 por cierre espúreo de PV-101 (0 kg fuga a atmósfera, alivio a antorcha)', costUsd: 0, releaseKg: 0, status: 'Investigado' },
         { id: 'ev_2', date: '2026-09-04', tier: 'Tier 3', title: 'Demanda real sobre enclavamiento LALL-101C cerrando XV-102 correctamente', costUsd: 0, releaseKg: 0, status: 'Cerrado' },
         { id: 'ev_3', date: '2026-11-12', tier: 'Tier 2', title: 'Fuga menor en sello mecánico de bomba P-101A (~65 kg condensado contenido en batea)', costUsd: 8500, releaseKg: 65, status: 'En Investigación' }
+      ]
+    };
+
+    // Demo Cause & Effect Matrix (Fase 5)
+    proj.modules.causeEffect = {
+      causes: [
+        { id: 'ce_c1', tag: 'PAHH-103', desc: 'Muy Alta Presión Separador V-101 (18.0 barg)', type: 'SIS (SIL 2)' },
+        { id: 'ce_c2', tag: 'LALL-101C', desc: 'Muy Bajo Nivel Líquido V-101 (15%)', type: 'SIS (SIL 2)' },
+        { id: 'ce_c3', tag: 'ESD-100', desc: 'Pulsador Parada de Emergencia Sala Control', type: 'ESD' },
+        { id: 'ce_c4', tag: 'FG-101', desc: 'Detección Gas Inflamable ≥ 40% LEL (2oo3)', type: 'F&G' }
+      ],
+      effects: [
+        { id: 'ce_e1', tag: 'XV-201', desc: 'Cerrar Entrada Gas 900#' },
+        { id: 'ce_e2', tag: 'XV-102', desc: 'Cerrar Salida Líquido V-101' },
+        { id: 'ce_e3', tag: 'P-101A/B', desc: 'Parar Bombas Condensado' },
+        { id: 'ce_e4', tag: 'BDV-101', desc: 'Abrir Blowdown a Antorcha' },
+        { id: 'ce_e5', tag: 'ALM-DCS', desc: 'Alarma Crítica Sala Control' }
+      ],
+      grid: {
+        'ce_c1:ce_e1': 'X', 'ce_c1:ce_e5': 'X',
+        'ce_c2:ce_e2': 'X', 'ce_c2:ce_e3': 'X', 'ce_c2:ce_e5': 'X',
+        'ce_c3:ce_e1': 'X', 'ce_c3:ce_e2': 'X', 'ce_c3:ce_e3': 'X', 'ce_c3:ce_e4': 'D', 'ce_c3:ce_e5': 'X',
+        'ce_c4:ce_e1': 'X', 'ce_c4:ce_e3': 'X', 'ce_c4:ce_e4': 'D', 'ce_c4:ce_e5': 'X'
+      }
+    };
+
+    // Demo SIF / SIL Hardware Verification (IEC 61511 — Fase 5)
+    proj.modules.sif = {
+      loops: [
+        {
+          id: 'sif_1',
+          tag: 'SIF-103 (PAHH-103 → XV-201)',
+          lopaRef: 'LOPA-01B',
+          targetSil: 2,
+          testIntervalYears: 1,
+          beta: 0.05,
+          sensor: { desc: 'Transmisores de Presión PT-103A/B (SIL 2 cert.)', arch: '1oo2', lambdaDu: 5e-7 },
+          logic:  { desc: 'PLC de Seguridad SIS (SIL 3 cert.)', arch: '1oo1', lambdaDu: 1e-7 },
+          finalEl:{ desc: 'Válvula de Corte Rápido XV-201 + Solenoide', arch: '1oo1', lambdaDu: 1.2e-6 }
+        }
+      ]
+    };
+
+    // Demo FMEA / FMECA (Rotating Equipment — Fase 5)
+    proj.modules.fmea = {
+      rows: [
+        { id: 'fm_1', equipment: 'P-101A/B', component: 'Sello Mecánico Plan 53B', failureMode: 'Desgaste / pérdida de fluido barrera', effect: 'Fuga de condensado inflamable en sala de bombas e incendio localizado', sev: 8, occ: 4, det: 4, controls: 'Manómetro y presostato PSL en pote de sello + inspección por turno', action: 'Agregar alarma PSL de pote de sello en DCS.' },
+        { id: 'fm_2', equipment: 'P-101A/B', component: 'Rodamientos de Empuje', failureMode: 'Falla por lubricación deficiente / cavitación', effect: 'Vibración severa, agarrotamiento de eje y daño de sello', sev: 6, occ: 3, det: 5, controls: 'Ruta mensual de análisis de vibraciones', action: 'Evaluar transmisor continuo de vibración VSHH en bombas críticas.' }
       ]
     };
 
@@ -485,6 +536,9 @@
     if (!data.modules.bowtie) data.modules.bowtie = { diagrams: [] };
     if (!data.modules.moc) data.modules.moc = { items: [], pssr: [] };
     if (!data.modules.api754) data.modules.api754 = { manHours: 200000, events: [] };
+    if (!data.modules.causeEffect) data.modules.causeEffect = { causes: [], effects: [], grid: {} };
+    if (!data.modules.sif) data.modules.sif = { loops: [] };
+    if (!data.modules.fmea) data.modules.fmea = { rows: [] };
     if (!Array.isArray(data.actions)) data.actions = [];
     if (!Array.isArray(data.snapshots)) data.snapshots = [];
     return { ok: true, data };
