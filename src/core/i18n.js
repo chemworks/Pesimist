@@ -12,6 +12,7 @@
     sec_pha: 'PHA Modules',
     sec_reports: 'Reports & Knowledge',
     sec_next: 'Next Phase',
+    nav_home: 'Home & Node Quality',
     nav_project: 'Project & PSI',
     nav_matrix: '5×5 Risk Matrix',
     nav_hazop: 'HAZOP',
@@ -36,6 +37,7 @@
     sec_pha: 'Módulos PHA',
     sec_reports: 'Reportes y Conocimiento',
     sec_next: 'Próxima Fase',
+    nav_home: 'Inicio y Calidad Nodos',
     nav_project: 'Proyecto y PSI',
     nav_matrix: 'Matriz de Riesgo 5×5',
     nav_hazop: 'HAZOP',
@@ -57,6 +59,14 @@
   /* Exact UI phrase map for instant EN translation across all views */
   const PHRASE_EN = {
     // Page headers
+    'Inicio — Buenas Prácticas y Auditoría de Nodos HAZOP': 'Home — HAZOP Node Best Practices & Quality Audit',
+    'Verifica nodo por nodo si tu partición en P&IDs, intención de diseño y cobertura cumplen IEC 61882 / CCPS / Crawley & Tyler.': 'Audit each node against IEC 61882 / CCPS / Crawley & Tyler criteria for P&ID boundaries, design intent, and deviation coverage.',
+    '⚡ Ir al Taller HAZOP': '⚡ Go to HAZOP Workshop',
+    '📚 Casos de Bibliografía': '📚 Bibliography Cases',
+    'Gestionar Nodos en HAZOP →': 'Manage Nodes in HAZOP →',
+    'Abrir Nodo →': 'Open Node →',
+    'Los 5 Principios de un Nodo Bien Definido (IEC 61882 / Crawley & Tyler)': '5 Principles of a Well-Defined Node (IEC 61882 / Crawley & Tyler)',
+    'Guía Rápida: Cómo Dividir Equipos Típicos en Nodos': 'Quick Guide: How to Split Typical Equipment into Nodes',
     'Proyecto, PSI y Equipo de Estudio': 'Project, PSI & Study Team',
     'Información de Seguridad de Procesos (PSI) compartida por todos los módulos de Pesimist.': 'Process Safety Information (PSI) shared across all Pesimist modules.',
     'Matriz de Riesgo 5×5 Configurable': 'Configurable 5×5 Risk Matrix',

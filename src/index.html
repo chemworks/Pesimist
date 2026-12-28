@@ -39,6 +39,10 @@
 
       <nav class="sidebar-nav">
         <div class="nav-section-label" data-i18n="sec_core">Núcleo del Proyecto</div>
+        <button type="button" class="nav-item active" data-route="home">
+          <span class="nav-icon">⌂</span>
+          <span class="nav-label" data-i18n="nav_home">Inicio y Calidad Nodos</span>
+        </button>
         <button type="button" class="nav-item" data-route="project">
           <span class="nav-icon">◫</span>
           <span class="nav-label" data-i18n="nav_project">Proyecto y PSI</span>
@@ -49,7 +53,7 @@
         </button>
 
         <div class="nav-section-label" data-i18n="sec_pha">Módulos PHA</div>
-        <button type="button" class="nav-item active" data-route="hazop">
+        <button type="button" class="nav-item" data-route="hazop">
           <span class="nav-icon">⚡</span>
           <span class="nav-label" data-i18n="nav_hazop">HAZOP</span>
           <span class="nav-badge" id="badge-hazop-count">0</span>
@@ -95,7 +99,7 @@
 
       <div class="sidebar-footer">
         <span data-i18n="footer_offline">Offline · 100% Local</span>
-        <span class="mono">v0.5.2</span>
+        <span class="mono">v0.5.3</span>
       </div>
     </aside>
 
@@ -142,6 +146,7 @@
   <script src="export/exportReports.js"></script>
   <script src="core/ui.js"></script>
   <script src="modules/help/helpCenter.js"></script>
+  <script src="modules/home/homeView.js"></script>
   <script src="modules/dashboard/dashboardView.js"></script>
   <script src="modules/project/projectView.js"></script>
   <script src="modules/riskMatrix/riskMatrixView.js"></script>

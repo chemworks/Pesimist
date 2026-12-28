@@ -5,9 +5,10 @@
   'use strict';
   const Pesimist = (global.Pesimist = global.Pesimist || {});
 
-  let currentRoute = 'hazop';
+  let currentRoute = 'home';
 
   const ROUTES = {
+    home:       { render: (el) => Pesimist.Modules.Home.render(el), fullBleed: false, helpTopic: 'hazop' },
     dashboard:  { render: (el) => Pesimist.Modules.Dashboard.render(el), fullBleed: false, helpTopic: 'rbps' },
     project:    { render: (el) => Pesimist.Modules.Project.render(el), fullBleed: false, helpTopic: 'rbps' },
     riskMatrix: { render: (el) => Pesimist.Modules.RiskMatrix.render(el), fullBleed: false, helpTopic: 'rbps' },
