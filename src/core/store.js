@@ -8,6 +8,8 @@
   const STORAGE_KEY = 'pesimist_project_v1';
   const LEGACY_KEYS = ['pesimistgo_project_v1', 'psmgo_project_v1'];
   const THEME_KEY = 'pesimist_theme_v1';
+  const CUSTOM_CSS_KEY = 'pesimist_custom_css_v1';
+  const VALID_THEMES = ['light', 'dark', 'slate', 'contrast', 'warm'];
   const IDB_NAME = 'PesimistDB';
   const IDB_STORE = 'projects';
   const MAX_HISTORY = 40;
@@ -112,6 +114,8 @@
       state = loadInitialState();
       const savedTheme = global.localStorage.getItem(THEME_KEY) || 'light';
       this.setTheme(savedTheme, false);
+      const savedCss = global.localStorage.getItem(CUSTOM_CSS_KEY) || '';
+      if (savedCss) this.setCustomCss(savedCss, false);
 
       // Hydrate from IndexedDB BEFORE persisting so a newer IDB project (>5MB) is never overwritten!
       loadFromIdb().then((idbProj) => {
@@ -215,7 +219,7 @@
     getTheme() { return document.documentElement.getAttribute('data-theme') || 'light'; },
 
     setTheme(theme, save = true) {
-      const t = theme === 'dark' ? 'dark' : 'light';
+      const t = VALID_THEMES.includes(theme) ? theme : 'light';
       document.documentElement.setAttribute('data-theme', t);
       if (save) {
         try { global.localStorage.setItem(THEME_KEY, t); } catch (_) {}
@@ -223,9 +227,27 @@
     },
 
     toggleTheme() {
-      const next = this.getTheme() === 'dark' ? 'light' : 'dark';
+      const idx = VALID_THEMES.indexOf(this.getTheme());
+      const next = VALID_THEMES[(idx + 1) % VALID_THEMES.length];
       this.setTheme(next, true);
       return next;
+    },
+
+    getCustomCss() {
+      try { return global.localStorage.getItem(CUSTOM_CSS_KEY) || ''; } catch (_) { return ''; }
+    },
+
+    setCustomCss(cssText, save = true) {
+      let tag = document.getElementById('pesimist-custom-css');
+      if (!tag) {
+        tag = document.createElement('style');
+        tag.id = 'pesimist-custom-css';
+        document.head.appendChild(tag);
+      }
+      tag.textContent = cssText || '';
+      if (save) {
+        try { global.localStorage.setItem(CUSTOM_CSS_KEY, cssText || ''); } catch (_) {}
+      }
     }
   };
 

@@ -1,4 +1,4 @@
-<!-- Pesimist Portable Build — generado 2026-12-27T22:21:35 -->
+<!-- Pesimist Portable Build — generado 2026-12-27T22:22:44 -->
 <!DOCTYPE html>
 <html lang="es" data-theme="light">
 <head>
@@ -132,6 +132,77 @@
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.45);
   --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.55);
   --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.7);
+}
+
+/* Theme 3: Industrial Steel (High-Precision Engineering Slate) */
+[data-theme="slate"] {
+  --bg-app: #161f2c;
+  --bg-surface: #1e293b;
+  --bg-surface-alt: #253347;
+  --bg-surface-hover: #2c3d55;
+  --bg-sidebar: #0d1520;
+  --bg-sidebar-hover: #1b283a;
+  --bg-sidebar-active: #0ea5e9;
+  --bg-input: #141d2b;
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --border-subtle: #2b3b52;
+  --border-default: #3a4f6b;
+  --border-strong: #526a8a;
+  --accent-primary: #38bdf8;
+  --accent-primary-hover: #0ea5e9;
+  --accent-primary-soft: rgba(56, 189, 248, 0.18);
+  --risk-low-bg: rgba(22, 163, 74, 0.25);
+  --risk-low-fg: #86efac;
+  --risk-med-bg: rgba(234, 179, 8, 0.24);
+  --risk-med-fg: #fde047;
+  --risk-high-bg: rgba(249, 115, 22, 0.26);
+  --risk-high-fg: #fdba74;
+  --risk-ext-bg: rgba(220, 38, 38, 0.28);
+  --risk-ext-fg: #fca5a5;
+}
+
+/* Theme 4: High Contrast (Projector / Meeting Room WCAG AAA) */
+[data-theme="contrast"] {
+  --bg-app: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-surface-alt: #f3f4f6;
+  --bg-surface-hover: #e5e7eb;
+  --bg-sidebar: #000000;
+  --bg-sidebar-hover: #1f2937;
+  --bg-sidebar-active: #0369a1;
+  --bg-input: #ffffff;
+  --text-primary: #000000;
+  --text-secondary: #111827;
+  --text-muted: #374151;
+  --border-subtle: #9ca3af;
+  --border-default: #4b5563;
+  --border-strong: #000000;
+  --accent-primary: #0369a1;
+  --accent-primary-hover: #075985;
+  --accent-primary-soft: rgba(3, 105, 161, 0.15);
+}
+
+/* Theme 5: Warm Technical Paper (Low Eye Strain for 8h Workshops) */
+[data-theme="warm"] {
+  --bg-app: #f5f0e6;
+  --bg-surface: #fdfbf7;
+  --bg-surface-alt: #efe9dc;
+  --bg-surface-hover: #e7dfd0;
+  --bg-sidebar: #231f1b;
+  --bg-sidebar-hover: #352f29;
+  --bg-sidebar-active: #b45309;
+  --bg-input: #ffffff;
+  --text-primary: #1c1917;
+  --text-secondary: #44403c;
+  --text-muted: #78716c;
+  --border-subtle: #e0d6c6;
+  --border-default: #cbbca6;
+  --border-strong: #a8957b;
+  --accent-primary: #b45309;
+  --accent-primary-hover: #92400e;
+  --accent-primary-soft: rgba(180, 83, 9, 0.12);
 }
 
 </style>
@@ -1278,7 +1349,7 @@ html, body {
 
       <div class="sidebar-footer">
         <span data-i18n="footer_offline">Offline · 100% Local</span>
-        <span class="mono">v0.5.1</span>
+        <span class="mono">v0.5.2</span>
       </div>
     </aside>
 
@@ -1303,7 +1374,7 @@ html, body {
         <input type="file" id="input-import-json" accept=".json,.pesimist.json" style="display:none;" />
         <button type="button" class="btn btn-sm btn-primary" id="btn-export-json" data-i18n="btn_save">Guardar JSON</button>
         <button type="button" class="btn btn-sm" id="btn-lang" title="Cambiar idioma / Switch language (ES / EN)">🌐 EN</button>
-        <button type="button" class="btn btn-sm" id="btn-theme">☾ Oscuro</button>
+        <button type="button" class="btn btn-sm" id="btn-theme" title="Temas visuales y CSS personalizado en vivo">🎨 Temas / CSS</button>
       </div>
     </header>
 
@@ -2575,6 +2646,8 @@ html, body {
   const STORAGE_KEY = 'pesimist_project_v1';
   const LEGACY_KEYS = ['pesimistgo_project_v1', 'psmgo_project_v1'];
   const THEME_KEY = 'pesimist_theme_v1';
+  const CUSTOM_CSS_KEY = 'pesimist_custom_css_v1';
+  const VALID_THEMES = ['light', 'dark', 'slate', 'contrast', 'warm'];
   const IDB_NAME = 'PesimistDB';
   const IDB_STORE = 'projects';
   const MAX_HISTORY = 40;
@@ -2679,6 +2752,8 @@ html, body {
       state = loadInitialState();
       const savedTheme = global.localStorage.getItem(THEME_KEY) || 'light';
       this.setTheme(savedTheme, false);
+      const savedCss = global.localStorage.getItem(CUSTOM_CSS_KEY) || '';
+      if (savedCss) this.setCustomCss(savedCss, false);
 
       // Hydrate from IndexedDB BEFORE persisting so a newer IDB project (>5MB) is never overwritten!
       loadFromIdb().then((idbProj) => {
@@ -2782,7 +2857,7 @@ html, body {
     getTheme() { return document.documentElement.getAttribute('data-theme') || 'light'; },
 
     setTheme(theme, save = true) {
-      const t = theme === 'dark' ? 'dark' : 'light';
+      const t = VALID_THEMES.includes(theme) ? theme : 'light';
       document.documentElement.setAttribute('data-theme', t);
       if (save) {
         try { global.localStorage.setItem(THEME_KEY, t); } catch (_) {}
@@ -2790,9 +2865,27 @@ html, body {
     },
 
     toggleTheme() {
-      const next = this.getTheme() === 'dark' ? 'light' : 'dark';
+      const idx = VALID_THEMES.indexOf(this.getTheme());
+      const next = VALID_THEMES[(idx + 1) % VALID_THEMES.length];
       this.setTheme(next, true);
       return next;
+    },
+
+    getCustomCss() {
+      try { return global.localStorage.getItem(CUSTOM_CSS_KEY) || ''; } catch (_) { return ''; }
+    },
+
+    setCustomCss(cssText, save = true) {
+      let tag = document.getElementById('pesimist-custom-css');
+      if (!tag) {
+        tag = document.createElement('style');
+        tag.id = 'pesimist-custom-css';
+        document.head.appendChild(tag);
+      }
+      tag.textContent = cssText || '';
+      if (save) {
+        try { global.localStorage.setItem(CUSTOM_CSS_KEY, cssText || ''); } catch (_) {}
+      }
     }
   };
 
@@ -7940,26 +8033,86 @@ html, body {
     if (langBtn && Pesimist.I18n) {
       langBtn.addEventListener('click', () => {
         const next = Pesimist.I18n.toggleLang();
-        syncThemeIcon();
         renderCurrentRoute();
         Pesimist.UI.toast(next === 'en' ? 'Language switched to English.' : 'Idioma cambiado a Español.');
       });
     }
 
-    // Theme toggle
+    // Theme & Live Custom CSS Modal
     const themeBtn = document.getElementById('btn-theme');
-    const syncThemeIcon = () => {
-      const isDark = Pesimist.Store.getTheme() === 'dark';
-      if (Pesimist.I18n) {
-        themeBtn.textContent = isDark ? Pesimist.I18n.t('theme_light') : Pesimist.I18n.t('theme_dark');
-      } else {
-        themeBtn.textContent = isDark ? '☀ Claro' : '☾ Oscuro';
-      }
-    };
-    syncThemeIcon();
     themeBtn.addEventListener('click', () => {
-      Pesimist.Store.toggleTheme();
-      syncThemeIcon();
+      const curTheme = Pesimist.Store.getTheme();
+      const curCss = Pesimist.Store.getCustomCss();
+      const { esc } = Pesimist.UI;
+      const themes = [
+        { id: 'light',    name: '☀ Técnico Claro',          desc: 'Papel limpio, ideal uso diario' },
+        { id: 'dark',     name: '☾ Sala de Control Oscuro', desc: 'Grafito profundo, baja fatiga' },
+        { id: 'slate',    name: '⚙ Industrial Acero',       desc: 'Azul pizarra técnico' },
+        { id: 'contrast', name: '◐ Alto Contraste (AAA)',   desc: 'Proyector / salas muy luminosas' },
+        { id: 'warm',     name: '📜 Papel Cálido / Sepia',  desc: 'Talleres largos de 8 horas' }
+      ];
+
+      Pesimist.UI.openModal({
+        title: '🎨 Temas Visuales y CSS Personalizado en Vivo',
+        large: true,
+        bodyHtml: `
+          <div>
+            <div style="font-weight:600;margin-bottom:8px;">1. Selecciona un Tema Base (aplicación instantánea):</div>
+            <div class="grid-3">
+              ${themes.map((th) => `
+                <button type="button" class="btn ${th.id === curTheme ? 'btn-primary' : ''}" data-set-theme="${th.id}" style="flex-direction:column;align-items:flex-start;height:auto;padding:10px 12px;text-align:left;">
+                  <strong>${th.name}</strong>
+                  <span style="font-size:11px;opacity:0.8;font-weight:400;">${th.desc}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="row-between">
+              <label for="custom-css-area">2. CSS Personalizado en Vivo (puedes sobreescribir cualquier variable <code>--accent-primary</code>, fuente o tamaño):</label>
+              <div class="row">
+                <button type="button" class="btn btn-sm" id="css-load-btn">📂 Cargar .css</button>
+                <input type="file" id="css-load-file" accept=".css,text/css" style="display:none;" />
+                <button type="button" class="btn btn-sm" id="css-clear-btn">Limpiar CSS</button>
+              </div>
+            </div>
+            <textarea id="custom-css-area" class="textarea mono" style="min-height:150px;font-size:12px;" placeholder="/* Ejemplo: cambia el color principal y tamaño de letra al instante */\n:root {\n  --accent-primary: #0f766e;\n}\nbody {\n  font-size: 15px;\n}">${esc(curCss)}</textarea>
+          </div>
+        `,
+        footerHtml: `<button type="button" class="btn btn-primary" id="th-close">Listo</button>`,
+        onMount(backdrop, close) {
+          const area = backdrop.querySelector('#custom-css-area');
+          backdrop.querySelectorAll('[data-set-theme]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              Pesimist.Store.setTheme(btn.dataset.setTheme, true);
+              backdrop.querySelectorAll('[data-set-theme]').forEach((b) => b.classList.toggle('btn-primary', b === btn));
+            });
+          });
+          area.addEventListener('input', () => {
+            Pesimist.Store.setCustomCss(area.value, true);
+          });
+          backdrop.querySelector('#css-clear-btn').addEventListener('click', () => {
+            area.value = '';
+            Pesimist.Store.setCustomCss('', true);
+            Pesimist.UI.toast('CSS personalizado limpiado.');
+          });
+          const fInp = backdrop.querySelector('#css-load-file');
+          backdrop.querySelector('#css-load-btn').addEventListener('click', () => fInp.click());
+          fInp.addEventListener('change', () => {
+            if (!fInp.files || !fInp.files[0]) return;
+            const r = new FileReader();
+            r.onload = () => {
+              area.value = String(r.result || '');
+              Pesimist.Store.setCustomCss(area.value, true);
+              Pesimist.UI.toast('Hoja de estilos .css aplicada en vivo.');
+            };
+            r.readAsText(fInp.files[0]);
+            fInp.value = '';
+          });
+          backdrop.querySelector('#th-close').addEventListener('click', close);
+        }
+      });
     });
 
     // Undo / Redo

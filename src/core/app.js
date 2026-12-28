@@ -191,26 +191,86 @@
     if (langBtn && Pesimist.I18n) {
       langBtn.addEventListener('click', () => {
         const next = Pesimist.I18n.toggleLang();
-        syncThemeIcon();
         renderCurrentRoute();
         Pesimist.UI.toast(next === 'en' ? 'Language switched to English.' : 'Idioma cambiado a Español.');
       });
     }
 
-    // Theme toggle
+    // Theme & Live Custom CSS Modal
     const themeBtn = document.getElementById('btn-theme');
-    const syncThemeIcon = () => {
-      const isDark = Pesimist.Store.getTheme() === 'dark';
-      if (Pesimist.I18n) {
-        themeBtn.textContent = isDark ? Pesimist.I18n.t('theme_light') : Pesimist.I18n.t('theme_dark');
-      } else {
-        themeBtn.textContent = isDark ? '☀ Claro' : '☾ Oscuro';
-      }
-    };
-    syncThemeIcon();
     themeBtn.addEventListener('click', () => {
-      Pesimist.Store.toggleTheme();
-      syncThemeIcon();
+      const curTheme = Pesimist.Store.getTheme();
+      const curCss = Pesimist.Store.getCustomCss();
+      const { esc } = Pesimist.UI;
+      const themes = [
+        { id: 'light',    name: '☀ Técnico Claro',          desc: 'Papel limpio, ideal uso diario' },
+        { id: 'dark',     name: '☾ Sala de Control Oscuro', desc: 'Grafito profundo, baja fatiga' },
+        { id: 'slate',    name: '⚙ Industrial Acero',       desc: 'Azul pizarra técnico' },
+        { id: 'contrast', name: '◐ Alto Contraste (AAA)',   desc: 'Proyector / salas muy luminosas' },
+        { id: 'warm',     name: '📜 Papel Cálido / Sepia',  desc: 'Talleres largos de 8 horas' }
+      ];
+
+      Pesimist.UI.openModal({
+        title: '🎨 Temas Visuales y CSS Personalizado en Vivo',
+        large: true,
+        bodyHtml: `
+          <div>
+            <div style="font-weight:600;margin-bottom:8px;">1. Selecciona un Tema Base (aplicación instantánea):</div>
+            <div class="grid-3">
+              ${themes.map((th) => `
+                <button type="button" class="btn ${th.id === curTheme ? 'btn-primary' : ''}" data-set-theme="${th.id}" style="flex-direction:column;align-items:flex-start;height:auto;padding:10px 12px;text-align:left;">
+                  <strong>${th.name}</strong>
+                  <span style="font-size:11px;opacity:0.8;font-weight:400;">${th.desc}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="row-between">
+              <label for="custom-css-area">2. CSS Personalizado en Vivo (puedes sobreescribir cualquier variable <code>--accent-primary</code>, fuente o tamaño):</label>
+              <div class="row">
+                <button type="button" class="btn btn-sm" id="css-load-btn">📂 Cargar .css</button>
+                <input type="file" id="css-load-file" accept=".css,text/css" style="display:none;" />
+                <button type="button" class="btn btn-sm" id="css-clear-btn">Limpiar CSS</button>
+              </div>
+            </div>
+            <textarea id="custom-css-area" class="textarea mono" style="min-height:150px;font-size:12px;" placeholder="/* Ejemplo: cambia el color principal y tamaño de letra al instante */\n:root {\n  --accent-primary: #0f766e;\n}\nbody {\n  font-size: 15px;\n}">${esc(curCss)}</textarea>
+          </div>
+        `,
+        footerHtml: `<button type="button" class="btn btn-primary" id="th-close">Listo</button>`,
+        onMount(backdrop, close) {
+          const area = backdrop.querySelector('#custom-css-area');
+          backdrop.querySelectorAll('[data-set-theme]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              Pesimist.Store.setTheme(btn.dataset.setTheme, true);
+              backdrop.querySelectorAll('[data-set-theme]').forEach((b) => b.classList.toggle('btn-primary', b === btn));
+            });
+          });
+          area.addEventListener('input', () => {
+            Pesimist.Store.setCustomCss(area.value, true);
+          });
+          backdrop.querySelector('#css-clear-btn').addEventListener('click', () => {
+            area.value = '';
+            Pesimist.Store.setCustomCss('', true);
+            Pesimist.UI.toast('CSS personalizado limpiado.');
+          });
+          const fInp = backdrop.querySelector('#css-load-file');
+          backdrop.querySelector('#css-load-btn').addEventListener('click', () => fInp.click());
+          fInp.addEventListener('change', () => {
+            if (!fInp.files || !fInp.files[0]) return;
+            const r = new FileReader();
+            r.onload = () => {
+              area.value = String(r.result || '');
+              Pesimist.Store.setCustomCss(area.value, true);
+              Pesimist.UI.toast('Hoja de estilos .css aplicada en vivo.');
+            };
+            r.readAsText(fInp.files[0]);
+            fInp.value = '';
+          });
+          backdrop.querySelector('#th-close').addEventListener('click', close);
+        }
+      });
     });
 
     // Undo / Redo
