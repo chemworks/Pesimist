@@ -2,15 +2,15 @@
   "schemaVersion": "1.2.0",
   "app": "Pesimist",
   "meta": {
-    "id": "proj_my6lo0ql_8dltq",
+    "id": "proj_my6lrirm_jija4",
     "name": "Suite 5 Casos PSM — Planta Separación y Estabilización U-100",
     "facility": "Batería Central — Yacimiento Norte",
     "unit": "Unidad de Separación, Compresión y Estabilización (U-100)",
     "client": "Operaciones Upstream",
     "revision": "Rev. 0",
     "standard": "IEC 61882 / CCPS RBPS / IEC 61511 / API 521",
-    "createdAt": "2026-12-28T01:29:59.229Z",
-    "updatedAt": "2026-12-28T01:29:59.229Z"
+    "createdAt": "2026-12-28T01:32:42.562Z",
+    "updatedAt": "2026-12-28T01:32:42.562Z"
   },
   "psi": {
     "pids": [
@@ -865,6 +865,107 @@
           "notes": "Pesimist excluye matemáticamente PAH-101 (PT-101) → f_C real = 1.0E-3 /año > 1.0E-4 /año (RRF = 10, Brecha real!)."
         }
       ]
+    },
+    "bowtie": {
+      "diagrams": []
+    },
+    "moc": {
+      "items": [
+        {
+          "id": "m_1",
+          "code": "MOC-2026-001",
+          "title": "Instalación de SIF PAHH-103 (HIPPS SIL 2) en entrada V-101",
+          "type": "Equipo / SIS",
+          "requester": "Ing. Instrumentación",
+          "date": "2026-12-20",
+          "phaImpact": "Cierra brecha LOPA-01A (Spec Break 900#→150#).",
+          "status": "En Revisión"
+        },
+        {
+          "id": "m_2",
+          "code": "MOC-2026-002",
+          "title": "Migración de alarma PAH-101 a transmisor independiente PT-102",
+          "type": "Instrumentación",
+          "requester": "Ing. Procesos Sr.",
+          "date": "2026-12-22",
+          "phaImpact": "Elimina causa común PT-101 en LOPA-03.",
+          "status": "Aprobado"
+        }
+      ],
+      "pssr": [
+        {
+          "id": "ps_1",
+          "category": "Construcción / PSI",
+          "item": "Instalación física verificada conforme a P&IDs As-Built y especificaciones de materiales (Spec Break 900#→150#).",
+          "owner": "Ing. Procesos Sr.",
+          "status": "Cumple",
+          "mandatory": true
+        },
+        {
+          "id": "ps_2",
+          "category": "Seguridad / PHA",
+          "item": "Recomendaciones críticas pre-arranque del HAZOP / LOPA cerradas y verificadas en campo.",
+          "owner": "Facilitador PSM",
+          "status": "Pendiente",
+          "mandatory": true
+        },
+        {
+          "id": "ps_3",
+          "category": "Integridad / Alivio",
+          "item": "PSV-101 calibrada en banco, precintada y válvulas de bloqueo bloqueadas abiertas (CSO/LO).",
+          "owner": "Mantenimiento",
+          "status": "Cumple",
+          "mandatory": true
+        },
+        {
+          "id": "ps_4",
+          "category": "SIS / I&C",
+          "item": "Prueba funcional (SAT) de lazos SIF (LALL-101C → XV-102 y PAHH-103 → XV-201) aprobada.",
+          "owner": "Ing. Instrumentación",
+          "status": "Pendiente",
+          "mandatory": true
+        },
+        {
+          "id": "ps_5",
+          "category": "Operaciones",
+          "item": "Procedimientos operativos (SOP) actualizados y operadores capacitados antes de introducir HC.",
+          "owner": "Jefe de Operaciones",
+          "status": "Cumple",
+          "mandatory": true
+        }
+      ]
+    },
+    "api754": {
+      "manHours": 400000,
+      "events": [
+        {
+          "id": "ev_1",
+          "date": "2026-05-18",
+          "tier": "Tier 3",
+          "title": "Apertura real de PSV-101 por cierre espúreo de PV-101 (0 kg fuga a atmósfera, alivio a antorcha)",
+          "costUsd": 0,
+          "releaseKg": 0,
+          "status": "Investigado"
+        },
+        {
+          "id": "ev_2",
+          "date": "2026-09-04",
+          "tier": "Tier 3",
+          "title": "Demanda real sobre enclavamiento LALL-101C cerrando XV-102 correctamente",
+          "costUsd": 0,
+          "releaseKg": 0,
+          "status": "Cerrado"
+        },
+        {
+          "id": "ev_3",
+          "date": "2026-11-12",
+          "tier": "Tier 2",
+          "title": "Fuga menor en sello mecánico de bomba P-101A (~65 kg condensado contenido en batea)",
+          "costUsd": 8500,
+          "releaseKg": 65,
+          "status": "En Investigación"
+        }
+      ]
     }
   },
   "actions": [
@@ -926,20 +1027,20 @@
       "id": "snap_base_0",
       "name": "Caso Base — Rev. 0 (5 Ejemplos Iniciales)",
       "notes": "Instantánea inicial antes de implementar recomendaciones REC-001 a REC-004.",
-      "createdAt": "2026-12-28T01:29:59.229Z",
+      "createdAt": "2026-12-28T01:32:42.563Z",
       "data": {
         "schemaVersion": "1.2.0",
         "app": "Pesimist",
         "meta": {
-          "id": "proj_my6lo0ql_8dltq",
+          "id": "proj_my6lrirm_jija4",
           "name": "Suite 5 Casos PSM — Planta Separación y Estabilización U-100",
           "facility": "Batería Central — Yacimiento Norte",
           "unit": "Unidad de Separación, Compresión y Estabilización (U-100)",
           "client": "Operaciones Upstream",
           "revision": "Rev. 0",
           "standard": "IEC 61882 / CCPS RBPS / IEC 61511 / API 521",
-          "createdAt": "2026-12-28T01:29:59.229Z",
-          "updatedAt": "2026-12-28T01:29:59.229Z"
+          "createdAt": "2026-12-28T01:32:42.562Z",
+          "updatedAt": "2026-12-28T01:32:42.562Z"
         },
         "psi": {
           "pids": [
@@ -1792,6 +1893,107 @@
                   }
                 ],
                 "notes": "Pesimist excluye matemáticamente PAH-101 (PT-101) → f_C real = 1.0E-3 /año > 1.0E-4 /año (RRF = 10, Brecha real!)."
+              }
+            ]
+          },
+          "bowtie": {
+            "diagrams": []
+          },
+          "moc": {
+            "items": [
+              {
+                "id": "m_1",
+                "code": "MOC-2026-001",
+                "title": "Instalación de SIF PAHH-103 (HIPPS SIL 2) en entrada V-101",
+                "type": "Equipo / SIS",
+                "requester": "Ing. Instrumentación",
+                "date": "2026-12-20",
+                "phaImpact": "Cierra brecha LOPA-01A (Spec Break 900#→150#).",
+                "status": "En Revisión"
+              },
+              {
+                "id": "m_2",
+                "code": "MOC-2026-002",
+                "title": "Migración de alarma PAH-101 a transmisor independiente PT-102",
+                "type": "Instrumentación",
+                "requester": "Ing. Procesos Sr.",
+                "date": "2026-12-22",
+                "phaImpact": "Elimina causa común PT-101 en LOPA-03.",
+                "status": "Aprobado"
+              }
+            ],
+            "pssr": [
+              {
+                "id": "ps_1",
+                "category": "Construcción / PSI",
+                "item": "Instalación física verificada conforme a P&IDs As-Built y especificaciones de materiales (Spec Break 900#→150#).",
+                "owner": "Ing. Procesos Sr.",
+                "status": "Cumple",
+                "mandatory": true
+              },
+              {
+                "id": "ps_2",
+                "category": "Seguridad / PHA",
+                "item": "Recomendaciones críticas pre-arranque del HAZOP / LOPA cerradas y verificadas en campo.",
+                "owner": "Facilitador PSM",
+                "status": "Pendiente",
+                "mandatory": true
+              },
+              {
+                "id": "ps_3",
+                "category": "Integridad / Alivio",
+                "item": "PSV-101 calibrada en banco, precintada y válvulas de bloqueo bloqueadas abiertas (CSO/LO).",
+                "owner": "Mantenimiento",
+                "status": "Cumple",
+                "mandatory": true
+              },
+              {
+                "id": "ps_4",
+                "category": "SIS / I&C",
+                "item": "Prueba funcional (SAT) de lazos SIF (LALL-101C → XV-102 y PAHH-103 → XV-201) aprobada.",
+                "owner": "Ing. Instrumentación",
+                "status": "Pendiente",
+                "mandatory": true
+              },
+              {
+                "id": "ps_5",
+                "category": "Operaciones",
+                "item": "Procedimientos operativos (SOP) actualizados y operadores capacitados antes de introducir HC.",
+                "owner": "Jefe de Operaciones",
+                "status": "Cumple",
+                "mandatory": true
+              }
+            ]
+          },
+          "api754": {
+            "manHours": 400000,
+            "events": [
+              {
+                "id": "ev_1",
+                "date": "2026-05-18",
+                "tier": "Tier 3",
+                "title": "Apertura real de PSV-101 por cierre espúreo de PV-101 (0 kg fuga a atmósfera, alivio a antorcha)",
+                "costUsd": 0,
+                "releaseKg": 0,
+                "status": "Investigado"
+              },
+              {
+                "id": "ev_2",
+                "date": "2026-09-04",
+                "tier": "Tier 3",
+                "title": "Demanda real sobre enclavamiento LALL-101C cerrando XV-102 correctamente",
+                "costUsd": 0,
+                "releaseKg": 0,
+                "status": "Cerrado"
+              },
+              {
+                "id": "ev_3",
+                "date": "2026-11-12",
+                "tier": "Tier 2",
+                "title": "Fuga menor en sello mecánico de bomba P-101A (~65 kg condensado contenido en batea)",
+                "costUsd": 8500,
+                "releaseKg": 65,
+                "status": "En Investigación"
               }
             ]
           }

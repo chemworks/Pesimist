@@ -17,6 +17,9 @@
     lopa:       { render: (el) => Pesimist.Modules.Lopa.render(el), fullBleed: true, helpTopic: 'lopa' },
     actions:    { render: (el) => Pesimist.Modules.Actions.render(el), fullBleed: false, helpTopic: 'rbps' },
     compare:    { render: (el) => Pesimist.Modules.Compare.render(el), fullBleed: false, helpTopic: 'compare' },
+    bowtie:     { render: (el) => Pesimist.Modules.BowTie.render(el), fullBleed: false, helpTopic: 'rbps' },
+    moc:        { render: (el) => Pesimist.Modules.Moc.render(el), fullBleed: false, helpTopic: 'rbps' },
+    kpi754:     { render: (el) => Pesimist.Modules.Kpi754.render(el), fullBleed: false, helpTopic: 'rbps' },
     help:       { render: (el) => Pesimist.Modules.Help.render(el), fullBleed: false, helpTopic: 'hazop' }
   };
 

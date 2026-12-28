@@ -38,7 +38,10 @@
       modules: {
         hazop: { nodes: [], scenarios: [] },
         whatif: { sections: [], scenarios: [] },
-        lopa: { studies: [] }
+        lopa: { studies: [] },
+        bowtie: { diagrams: [] },
+        moc: { items: [], pssr: [] },
+        api754: { manHours: 200000, events: [] }
       },
       actions: [],
       snapshots: []
@@ -92,6 +95,29 @@
     proj.revalidationMocs = [
       { id: 'moc_1', mocCode: 'MOC-2025-014', title: 'Cambio de trim en válvula reguladora PV-201 (mayor Cv)', date: '2025-06-12', impactOnPha: 'Aumenta caudal de falla abierta 900#→150#; re-verificar PSV-101.', reviewed: true }
     ];
+
+    // Demo MOC & PSSR (Fase 4)
+    proj.modules.moc.items = [
+      { id: 'm_1', code: 'MOC-2026-001', title: 'Instalación de SIF PAHH-103 (HIPPS SIL 2) en entrada V-101', type: 'Equipo / SIS', requester: 'Ing. Instrumentación', date: '2026-12-20', phaImpact: 'Cierra brecha LOPA-01A (Spec Break 900#→150#).', status: 'En Revisión' },
+      { id: 'm_2', code: 'MOC-2026-002', title: 'Migración de alarma PAH-101 a transmisor independiente PT-102', type: 'Instrumentación', requester: 'Ing. Procesos Sr.', date: '2026-12-22', phaImpact: 'Elimina causa común PT-101 en LOPA-03.', status: 'Aprobado' }
+    ];
+    proj.modules.moc.pssr = [
+      { id: 'ps_1', category: 'Construcción / PSI', item: 'Instalación física verificada conforme a P&IDs As-Built y especificaciones de materiales (Spec Break 900#→150#).', owner: 'Ing. Procesos Sr.', status: 'Cumple', mandatory: true },
+      { id: 'ps_2', category: 'Seguridad / PHA', item: 'Recomendaciones críticas pre-arranque del HAZOP / LOPA cerradas y verificadas en campo.', owner: 'Facilitador PSM', status: 'Pendiente', mandatory: true },
+      { id: 'ps_3', category: 'Integridad / Alivio', item: 'PSV-101 calibrada en banco, precintada y válvulas de bloqueo bloqueadas abiertas (CSO/LO).', owner: 'Mantenimiento', status: 'Cumple', mandatory: true },
+      { id: 'ps_4', category: 'SIS / I&C', item: 'Prueba funcional (SAT) de lazos SIF (LALL-101C → XV-102 y PAHH-103 → XV-201) aprobada.', owner: 'Ing. Instrumentación', status: 'Pendiente', mandatory: true },
+      { id: 'ps_5', category: 'Operaciones', item: 'Procedimientos operativos (SOP) actualizados y operadores capacitados antes de introducir HC.', owner: 'Jefe de Operaciones', status: 'Cumple', mandatory: true }
+    ];
+
+    // Demo API RP 754 Tier 1–4
+    proj.modules.api754 = {
+      manHours: 400000,
+      events: [
+        { id: 'ev_1', date: '2026-05-18', tier: 'Tier 3', title: 'Apertura real de PSV-101 por cierre espúreo de PV-101 (0 kg fuga a atmósfera, alivio a antorcha)', costUsd: 0, releaseKg: 0, status: 'Investigado' },
+        { id: 'ev_2', date: '2026-09-04', tier: 'Tier 3', title: 'Demanda real sobre enclavamiento LALL-101C cerrando XV-102 correctamente', costUsd: 0, releaseKg: 0, status: 'Cerrado' },
+        { id: 'ev_3', date: '2026-11-12', tier: 'Tier 2', title: 'Fuga menor en sello mecánico de bomba P-101A (~65 kg condensado contenido en batea)', costUsd: 8500, releaseKg: 65, status: 'En Investigación' }
+      ]
+    };
 
     proj.modules.hazop.nodes = [
       {
@@ -409,6 +435,9 @@
     if (!data.libraries) data.libraries = { safeguards: JSON.parse(JSON.stringify(Pesimist.Libraries.defaultSafeguards)) };
     if (!data.modules.whatif) data.modules.whatif = { sections: [], scenarios: [] };
     if (!data.modules.lopa) data.modules.lopa = { studies: [] };
+    if (!data.modules.bowtie) data.modules.bowtie = { diagrams: [] };
+    if (!data.modules.moc) data.modules.moc = { items: [], pssr: [] };
+    if (!data.modules.api754) data.modules.api754 = { manHours: 200000, events: [] };
     if (!Array.isArray(data.actions)) data.actions = [];
     if (!Array.isArray(data.snapshots)) data.snapshots = [];
     return { ok: true, data };

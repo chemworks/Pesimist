@@ -89,17 +89,24 @@
           <span class="nav-label" data-i18n="nav_help">Guía CCPS / AIChE</span>
         </button>
 
-        <div class="nav-section-label" data-i18n="sec_next">Próxima Fase</div>
-        <button type="button" class="nav-item" disabled title="Disponible en Fase 4">
+        <div class="nav-section-label" data-i18n="sec_next">Suite PSM Universal</div>
+        <button type="button" class="nav-item" data-route="bowtie">
           <span class="nav-icon">⧖</span>
-          <span class="nav-label">BowTie / MOC / PSSR</span>
-          <span class="nav-badge soon">F4</span>
+          <span class="nav-label" data-i18n="nav_bowtie">BowTie SVG</span>
+        </button>
+        <button type="button" class="nav-item" data-route="moc">
+          <span class="nav-icon">🔁</span>
+          <span class="nav-label" data-i18n="nav_moc">MOC &amp; PSSR</span>
+        </button>
+        <button type="button" class="nav-item" data-route="kpi754">
+          <span class="nav-icon">▲</span>
+          <span class="nav-label" data-i18n="nav_kpi754">API RP 754 (Tier 1–4)</span>
         </button>
       </nav>
 
       <div class="sidebar-footer">
         <span data-i18n="footer_offline">Offline · 100% Local</span>
-        <span class="mono">v0.5.5</span>
+        <span class="mono">v1.0.0</span>
       </div>
     </aside>
 
@@ -155,6 +162,9 @@
   <script src="modules/lopa/lopaView.js"></script>
   <script src="modules/actions/actionsView.js"></script>
   <script src="modules/compare/compareView.js"></script>
+  <script src="modules/bowtie/bowtieView.js"></script>
+  <script src="modules/moc/mocView.js"></script>
+  <script src="modules/kpi754/kpi754View.js"></script>
   <script src="core/app.js"></script>
 </body>
 </html>
