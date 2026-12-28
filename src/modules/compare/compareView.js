@@ -3,8 +3,8 @@
    ========================================================================== */
 (function (global) {
   'use strict';
-  const PSMGo = (global.PSMGo = global.PSMGo || {});
-  PSMGo.Modules = PSMGo.Modules || {};
+  const Pesimist = (global.Pesimist = global.Pesimist || {});
+  Pesimist.Modules = Pesimist.Modules || {};
 
   let activeTab = 'scenarios'; // 'scenarios' | 'snapshots' | 'revalidation'
   let selA = '';
@@ -68,14 +68,14 @@
   }
 
   function summarizeProject(proj) {
-    const matrix = proj.riskMatrix || PSMGo.RiskEngine.createDefaultRiskMatrix();
+    const matrix = proj.riskMatrix || Pesimist.RiskEngine.createDefaultRiskMatrix();
     const allPha = [...(proj.modules.hazop.scenarios || []), ...(proj.modules.whatif.scenarios || [])];
     const counts = { low: 0, medium: 0, high: 0, extreme: 0, none: 0 };
     allPha.forEach((sc) => {
-      const ev = PSMGo.RiskEngine.evaluateRisk(sc.residualRisk, matrix);
+      const ev = Pesimist.RiskEngine.evaluateRisk(sc.residualRisk, matrix);
       counts[ev.level] = (counts[ev.level] || 0) + 1;
     });
-    const lopaSil = (proj.modules.lopa.studies || []).filter((st) => PSMGo.RiskEngine.evaluateLopa(st).rrf > 1).length;
+    const lopaSil = (proj.modules.lopa.studies || []).filter((st) => Pesimist.RiskEngine.evaluateLopa(st).rrf > 1).length;
     const openActions = (proj.actions || []).filter((a) => a.status !== 'Cerrada' && a.status !== 'Rechazada').length;
     return {
       hazopCount: (proj.modules.hazop.scenarios || []).length,
@@ -88,8 +88,8 @@
   }
 
   function renderScenarioCard(item, matrix) {
-    const { esc } = PSMGo.UI;
-    const { evaluateRisk, evaluateLopa, fmtSci } = PSMGo.RiskEngine;
+    const { esc } = Pesimist.UI;
+    const { evaluateRisk, evaluateLopa, fmtSci } = Pesimist.RiskEngine;
     if (!item) return `<div class="empty-state"><p>Selecciona un escenario para comparar.</p></div>`;
 
     if (item.kind === 'LOPA') {
@@ -165,10 +165,10 @@
   }
 
   function render(container) {
-    const state = PSMGo.Store.getState();
+    const state = Pesimist.Store.getState();
     const matrix = state.riskMatrix;
-    const { esc } = PSMGo.UI;
-    const { evaluateRisk, evaluateLopa, fmtSci } = PSMGo.RiskEngine;
+    const { esc } = Pesimist.UI;
+    const { evaluateRisk, evaluateLopa, fmtSci } = Pesimist.RiskEngine;
     const items = collectAllComparableItems(state);
     const snaps = state.snapshots || [];
 
@@ -350,7 +350,7 @@
             <h3>Instantáneas Guardadas en el Proyecto (${snaps.length})</h3>
             <div class="row">
               <button type="button" class="btn btn-sm" id="cmp-load-ext-btn">📂 Comparar contra archivo JSON externo</button>
-              <input type="file" id="cmp-load-ext-file" accept=".json,.pesimist.json,.psmgo.json" style="display:none;" />
+              <input type="file" id="cmp-load-ext-file" accept=".json,.pesimist.json,.pesimist.json" style="display:none;" />
             </div>
           </div>
           <div class="card-body" style="padding:0;">
@@ -379,13 +379,13 @@
       `}
     `;
 
-    container.querySelector('#cmp-help').addEventListener('click', () => PSMGo.Modules.Help.openContextualHelp('compare'));
+    container.querySelector('#cmp-help').addEventListener('click', () => Pesimist.Modules.Help.openContextualHelp('compare'));
     container.querySelector('#tab-scenarios').addEventListener('click', () => { activeTab = 'scenarios'; render(container); });
     container.querySelector('#tab-snapshots').addEventListener('click', () => { activeTab = 'snapshots'; render(container); });
     container.querySelector('#tab-reval').addEventListener('click', () => { activeTab = 'revalidation'; render(container); });
 
     container.querySelector('#cmp-save-snap').addEventListener('click', () => {
-      PSMGo.UI.openModal({
+      Pesimist.UI.openModal({
         title: 'Guardar Instantánea (Snapshot) del Proyecto',
         bodyHtml: `
           <div class="field">
@@ -406,12 +406,12 @@
           backdrop.querySelector('#sn-save').addEventListener('click', () => {
             const name = backdrop.querySelector('#sn-name').value.trim() || `Instantánea ${snaps.length + 1}`;
             const notes = backdrop.querySelector('#sn-notes').value.trim();
-            const saved = PSMGo.Store.saveSnapshot(name, notes);
+            const saved = Pesimist.Store.saveSnapshot(name, notes);
             compareSnapId = saved.id;
             externalProject = null;
             activeTab = 'snapshots';
             close();
-            PSMGo.UI.toast(`Instantánea "${name}" guardada.`);
+            Pesimist.UI.toast(`Instantánea "${name}" guardada.`);
           });
         }
       });
@@ -421,10 +421,10 @@
       const addMoc = container.querySelector('#reval-add-moc');
       if (addMoc) {
         addMoc.addEventListener('click', () => {
-          PSMGo.Store.mutate((s) => {
+          Pesimist.Store.mutate((s) => {
             if (!Array.isArray(s.revalidationMocs)) s.revalidationMocs = [];
             s.revalidationMocs.push({
-              id: PSMGo.Schema.uid('moc'),
+              id: Pesimist.Schema.uid('moc'),
               mocCode: `MOC-${new Date().getFullYear()}-${String(s.revalidationMocs.length + 1).padStart(3, '0')}`,
               title: '',
               date: new Date().toISOString().slice(0, 10),
@@ -436,7 +436,7 @@
       }
       container.querySelectorAll('[data-moc-chk]').forEach((chk) => {
         chk.addEventListener('change', () => {
-          PSMGo.Store.mutate((s) => {
+          Pesimist.Store.mutate((s) => {
             const m = (s.revalidationMocs || []).find((x) => x.id === chk.dataset.mocChk);
             if (m) m.reviewed = chk.checked;
           });
@@ -444,7 +444,7 @@
       });
       container.querySelectorAll('[data-moc-id]').forEach((el) => {
         el.addEventListener('change', () => {
-          PSMGo.Store.mutate((s) => {
+          Pesimist.Store.mutate((s) => {
             const m = (s.revalidationMocs || []).find((x) => x.id === el.dataset.mocId);
             if (m) m[el.dataset.mocF] = el.value;
           }, { reason: 'silent_cell' });
@@ -452,7 +452,7 @@
       });
       container.querySelectorAll('[data-del-moc]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          PSMGo.Store.mutate((s) => { s.revalidationMocs = (s.revalidationMocs || []).filter((x) => x.id !== btn.dataset.delMoc); });
+          Pesimist.Store.mutate((s) => { s.revalidationMocs = (s.revalidationMocs || []).filter((x) => x.id !== btn.dataset.delMoc); });
         });
       });
     } else if (activeTab === 'scenarios') {
@@ -468,14 +468,14 @@
         extFile.addEventListener('change', async () => {
           if (!extFile.files || !extFile.files[0]) return;
           try {
-            const raw = await PSMGo.ExportJson.readJsonFile(extFile.files[0]);
-            const res = PSMGo.Schema.validateProject(raw);
+            const raw = await Pesimist.ExportJson.readJsonFile(extFile.files[0]);
+            const res = Pesimist.Schema.validateProject(raw);
             if (!res.ok) throw new Error(res.error);
             externalProject = res.data;
             render(container);
-            PSMGo.UI.toast('Archivo externo cargado para comparación.');
+            Pesimist.UI.toast('Archivo externo cargado para comparación.');
           } catch (err) {
-            PSMGo.UI.toast(`Error: ${err.message}`);
+            Pesimist.UI.toast(`Error: ${err.message}`);
           }
           extFile.value = '';
         });
@@ -493,20 +493,20 @@
       container.querySelectorAll('[data-rest-snap]').forEach((btn) => {
         btn.addEventListener('click', () => {
           if (confirm('¿Restaurar el proyecto al estado de esta instantánea? (Puedes deshacerlo con Ctrl+Z)')) {
-            PSMGo.Store.restoreSnapshot(btn.dataset.restSnap);
-            PSMGo.UI.toast('Instantánea restaurada.');
+            Pesimist.Store.restoreSnapshot(btn.dataset.restSnap);
+            Pesimist.UI.toast('Instantánea restaurada.');
           }
         });
       });
       container.querySelectorAll('[data-del-snap]').forEach((btn) => {
         btn.addEventListener('click', () => {
           if (confirm('¿Eliminar esta instantánea?')) {
-            PSMGo.Store.mutate((s) => { s.snapshots = (s.snapshots || []).filter((x) => x.id !== btn.dataset.delSnap); });
+            Pesimist.Store.mutate((s) => { s.snapshots = (s.snapshots || []).filter((x) => x.id !== btn.dataset.delSnap); });
           }
         });
       });
     }
   }
 
-  PSMGo.Modules.Compare = { render };
+  Pesimist.Modules.Compare = { render };
 })(window);

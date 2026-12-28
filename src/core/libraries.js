@@ -3,9 +3,9 @@
    ========================================================================== */
 (function (global) {
   'use strict';
-  const PSMGo = (global.PSMGo = global.PSMGo || {});
+  const Pesimist = (global.Pesimist = global.Pesimist || {});
 
-  PSMGo.Libraries = {
+  Pesimist.Libraries = {
     hazopParameters: [
       'Flujo',
       'Presión',

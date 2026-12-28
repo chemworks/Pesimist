@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pesimist — Suite Universal de Seguridad de Procesos (PSM)</title>
+  <title>Pesimist — Process Safety Suite (HAZOP · What-If · LOPA/SIL)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cpath d='M64 10 L108 26 V64 C108 93 88 111 64 120 C40 111 20 93 20 64 V26 Z' fill='%230f172a' stroke='%230284c7' stroke-width='5'/%3E%3Ccircle cx='64' cy='64' r='30' fill='%230b1118' stroke='%23475569' stroke-width='3'/%3E%3Cpath d='M42 74 A24 24 0 0 1 56 41' fill='none' stroke='%2316a34a' stroke-width='6'/%3E%3Cpath d='M78 44 A24 24 0 0 1 86 74' fill='none' stroke='%23dc2626' stroke-width='7'/%3E%3Cline x1='64' y1='68' x2='85' y2='59' stroke='%23ef4444' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="styles/tokens.css" />
   <link rel="stylesheet" href="styles/layout.css" />
   <link rel="stylesheet" href="styles/components.css" />
@@ -13,63 +14,78 @@
   <div class="app-shell">
     <!-- Sidebar -->
     <aside class="sidebar" aria-label="Navegación Pesimist">
-      <div class="sidebar-brand">
-        <div class="brand-mark">PSM</div>
+      <div class="sidebar-brand" title="Pesimist — Si puede fallar, lo encontraremos antes.">
+        <div class="brand-mark" style="background:transparent;padding:0;width:36px;height:36px;">
+          <svg viewBox="0 0 128 128" width="36" height="36" aria-hidden="true">
+            <path d="M64 10 L108 26 V64 C108 93 88 111 64 120 C40 111 20 93 20 64 V26 Z" fill="#0f172a" stroke="#38bdf8" stroke-width="5" stroke-linejoin="round"/>
+            <rect x="59" y="18" width="10" height="8" rx="1.5" fill="#94a3b8"/>
+            <path d="M55 18 H73 L70 13 H58 Z" fill="#cbd5e1"/>
+            <circle cx="78" cy="14" r="3" fill="#f8fafc" opacity="0.85"/>
+            <circle cx="85" cy="9" r="3.5" fill="#cbd5e1" opacity="0.65"/>
+            <circle cx="64" cy="64" r="31" fill="#0b1118" stroke="#475569" stroke-width="3"/>
+            <path d="M40 74 A26 26 0 0 1 56 39" fill="none" stroke="#16a34a" stroke-width="6" stroke-linecap="round"/>
+            <path d="M59 38.5 A26 26 0 0 1 78 42" fill="none" stroke="#eab308" stroke-width="6" stroke-linecap="round"/>
+            <path d="M81 45 A26 26 0 0 1 88 74" fill="none" stroke="#dc2626" stroke-width="7" stroke-linecap="round"/>
+            <line x1="64" y1="68" x2="86" y2="59" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="64" cy="68" r="5" fill="#f8fafc" stroke="#0284c7" stroke-width="2"/>
+            <path d="M50 82 Q64 78 78 83" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
         <div class="brand-title">
           <strong>Pesimist</strong>
-          <span>Suite Universal PSM</span>
+          <span data-i18n="brand_sub">Suite Universal PSM</span>
         </div>
       </div>
 
       <nav class="sidebar-nav">
-        <div class="nav-section-label">Núcleo del Proyecto</div>
+        <div class="nav-section-label" data-i18n="sec_core">Núcleo del Proyecto</div>
         <button type="button" class="nav-item" data-route="project">
           <span class="nav-icon">◫</span>
-          <span class="nav-label">Proyecto y PSI</span>
+          <span class="nav-label" data-i18n="nav_project">Proyecto y PSI</span>
         </button>
         <button type="button" class="nav-item" data-route="riskMatrix">
           <span class="nav-icon">▦</span>
-          <span class="nav-label">Matriz de Riesgo 5×5</span>
+          <span class="nav-label" data-i18n="nav_matrix">Matriz de Riesgo 5×5</span>
         </button>
 
-        <div class="nav-section-label">Módulos PHA</div>
+        <div class="nav-section-label" data-i18n="sec_pha">Módulos PHA</div>
         <button type="button" class="nav-item active" data-route="hazop">
           <span class="nav-icon">⚡</span>
-          <span class="nav-label">HAZOP</span>
+          <span class="nav-label" data-i18n="nav_hazop">HAZOP</span>
           <span class="nav-badge" id="badge-hazop-count">0</span>
         </button>
         <button type="button" class="nav-item" data-route="whatif">
           <span class="nav-icon">?</span>
-          <span class="nav-label">What-If / Checklist</span>
+          <span class="nav-label" data-i18n="nav_whatif">What-If / Checklist</span>
           <span class="nav-badge" id="badge-whatif-count">0</span>
         </button>
         <button type="button" class="nav-item" data-route="lopa">
           <span class="nav-icon">◈</span>
-          <span class="nav-label">LOPA / SIL</span>
+          <span class="nav-label" data-i18n="nav_lopa">LOPA / SIL</span>
           <span class="nav-badge" id="badge-lopa-count">0</span>
         </button>
         <button type="button" class="nav-item" data-route="actions">
           <span class="nav-icon">✓</span>
-          <span class="nav-label">Acciones</span>
+          <span class="nav-label" data-i18n="nav_actions">Acciones</span>
           <span class="nav-badge" id="badge-actions-count">0</span>
         </button>
 
-        <div class="nav-section-label">Reportes y Conocimiento</div>
+        <div class="nav-section-label" data-i18n="sec_reports">Reportes y Conocimiento</div>
         <button type="button" class="nav-item" data-route="dashboard">
           <span class="nav-icon">◔</span>
-          <span class="nav-label">Dashboard &amp; Reportes</span>
+          <span class="nav-label" data-i18n="nav_dashboard">Dashboard &amp; Reportes</span>
         </button>
         <button type="button" class="nav-item" data-route="compare">
           <span class="nav-icon">⚖</span>
-          <span class="nav-label">Comparar &amp; Snapshots</span>
+          <span class="nav-label" data-i18n="nav_compare">Comparar &amp; Snapshots</span>
           <span class="nav-badge" id="badge-snap-count">0</span>
         </button>
         <button type="button" class="nav-item" data-route="help">
           <span class="nav-icon">📘</span>
-          <span class="nav-label">Guía CCPS / AIChE</span>
+          <span class="nav-label" data-i18n="nav_help">Guía CCPS / AIChE</span>
         </button>
 
-        <div class="nav-section-label">Próxima Fase</div>
+        <div class="nav-section-label" data-i18n="sec_next">Próxima Fase</div>
         <button type="button" class="nav-item" disabled title="Disponible en Fase 4">
           <span class="nav-icon">⧖</span>
           <span class="nav-label">BowTie / MOC / PSSR</span>
@@ -78,15 +94,15 @@
       </nav>
 
       <div class="sidebar-footer">
-        <span>Offline · 100% Local</span>
-        <span class="mono">v0.5.0</span>
+        <span data-i18n="footer_offline">Offline · 100% Local</span>
+        <span class="mono">v0.5.1</span>
       </div>
     </aside>
 
     <!-- Topbar -->
     <header class="topbar">
       <div class="topbar-left">
-        <button type="button" class="btn btn-sm btn-icon" id="btn-toggle-sidebar" title="Colapsar / Expandir menú lateral para más espacio">☰</button>
+        <button type="button" class="btn btn-sm btn-icon" id="btn-toggle-sidebar" title="Colapsar / Expandir menú lateral">☰</button>
         <div class="project-pill">
           <span class="dot" aria-hidden="true"></span>
           <span class="proj-name" id="top-proj-name">Cargando...</span>
@@ -96,13 +112,14 @@
       </div>
 
       <div class="topbar-actions">
-        <button type="button" class="btn btn-sm" id="btn-global-search" title="Búsqueda global en todo el proyecto (Ctrl+K)">🔍 Buscar (Ctrl+K)</button>
-        <button type="button" class="btn btn-sm" id="btn-quick-help" title="Ayuda contextual CCPS / AIChE (F1)">📘 Guía CCPS</button>
-        <button type="button" class="btn btn-sm" id="btn-undo" title="Deshacer (Ctrl+Z)" disabled>↶</button>
-        <button type="button" class="btn btn-sm" id="btn-redo" title="Rehacer (Ctrl+Y)" disabled>↷</button>
-        <button type="button" class="btn btn-sm" id="btn-import-json">Abrir JSON</button>
-        <input type="file" id="input-import-json" accept=".json,.pesimist.json,.psmgo.json" style="display:none;" />
-        <button type="button" class="btn btn-sm btn-primary" id="btn-export-json">Guardar JSON</button>
+        <button type="button" class="btn btn-sm" id="btn-global-search" data-i18n="btn_search" title="Búsqueda global (Ctrl+K)">🔍 Buscar (Ctrl+K)</button>
+        <button type="button" class="btn btn-sm" id="btn-quick-help" data-i18n="btn_guide" title="Guía CCPS / AIChE (F1)">📘 Guía CCPS</button>
+        <button type="button" class="btn btn-sm" id="btn-undo" title="Undo (Ctrl+Z)" disabled>↶</button>
+        <button type="button" class="btn btn-sm" id="btn-redo" title="Redo (Ctrl+Y)" disabled>↷</button>
+        <button type="button" class="btn btn-sm" id="btn-import-json" data-i18n="btn_open">Abrir JSON</button>
+        <input type="file" id="input-import-json" accept=".json,.pesimist.json" style="display:none;" />
+        <button type="button" class="btn btn-sm btn-primary" id="btn-export-json" data-i18n="btn_save">Guardar JSON</button>
+        <button type="button" class="btn btn-sm" id="btn-lang" title="Cambiar idioma / Switch language (ES / EN)">🌐 EN</button>
         <button type="button" class="btn btn-sm" id="btn-theme">☾ Oscuro</button>
       </div>
     </header>
@@ -116,6 +133,7 @@
   <div id="toast-container" class="toast-container"></div>
 
   <!-- Modular Scripts (Deterministic Order — Works on file:// and Portable Build) -->
+  <script src="core/i18n.js"></script>
   <script src="core/libraries.js"></script>
   <script src="core/riskEngine.js"></script>
   <script src="core/schema.js"></script>

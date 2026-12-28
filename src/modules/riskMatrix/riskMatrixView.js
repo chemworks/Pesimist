@@ -1,20 +1,20 @@
 /* ==========================================================================
-   PSMGo — Configurable 5x5 Risk Matrix Editor View
+   Pesimist — Configurable 5x5 Risk Matrix Editor View
    ========================================================================== */
 (function (global) {
   'use strict';
-  const PSMGo = (global.PSMGo = global.PSMGo || {});
-  PSMGo.Modules = PSMGo.Modules || {};
+  const Pesimist = (global.Pesimist = global.Pesimist || {});
+  Pesimist.Modules = Pesimist.Modules || {};
 
   function render(container) {
-    const state = PSMGo.Store.getState();
+    const state = Pesimist.Store.getState();
     const matrix = state.riskMatrix;
-    const { esc } = PSMGo.UI;
+    const { esc } = Pesimist.UI;
 
     // Count scenarios per cell (residual) to show live heat overlay
     const heat = {};
     state.modules.hazop.scenarios.forEach((sc) => {
-      const ev = PSMGo.RiskEngine.evaluateRisk(sc.residualRisk, matrix);
+      const ev = Pesimist.RiskEngine.evaluateRisk(sc.residualRisk, matrix);
       if (ev.assigned) {
         const k = `${ev.maxSeverity}-${ev.freqIndex}`;
         heat[k] = (heat[k] || 0) + 1;
@@ -152,7 +152,7 @@
 
     // Bind matrix name
     container.querySelector('#mx-name').addEventListener('change', (e) => {
-      PSMGo.Store.mutate((s) => { s.riskMatrix.name = e.target.value.trim(); });
+      Pesimist.Store.mutate((s) => { s.riskMatrix.name = e.target.value.trim(); });
     });
 
     // Click cell to cycle risk level
@@ -160,8 +160,8 @@
       cell.addEventListener('click', () => {
         const sIdx = Number(cell.dataset.sidx);
         const fIdx = Number(cell.dataset.fidx);
-        PSMGo.Store.mutate((s) => {
-          s.riskMatrix.grid[sIdx][fIdx] = PSMGo.RiskEngine.cycleCellLevel(s.riskMatrix.grid[sIdx][fIdx]);
+        Pesimist.Store.mutate((s) => {
+          s.riskMatrix.grid[sIdx][fIdx] = Pesimist.RiskEngine.cycleCellLevel(s.riskMatrix.grid[sIdx][fIdx]);
         });
       });
     });
@@ -171,7 +171,7 @@
       inp.addEventListener('change', () => {
         const idx = Number(inp.dataset.sevIdx);
         const field = inp.dataset.sevField;
-        PSMGo.Store.mutate((s) => {
+        Pesimist.Store.mutate((s) => {
           if (field === 'targetFreq') {
             const num = Number(inp.value);
             if (!isNaN(num) && num > 0) s.riskMatrix.severities[idx].targetFreq = num;
@@ -187,7 +187,7 @@
       inp.addEventListener('change', () => {
         const idx = Number(inp.dataset.frqIdx);
         const field = inp.dataset.frqField;
-        PSMGo.Store.mutate((s) => {
+        Pesimist.Store.mutate((s) => {
           s.riskMatrix.frequencies[idx][field] = inp.value;
         }, { recordHistory: false });
       });
@@ -195,32 +195,32 @@
 
     // Export / Import / Reset
     container.querySelector('#mx-export').addEventListener('click', () => {
-      const fname = PSMGo.ExportJson.exportRiskMatrix(PSMGo.Store.getState().riskMatrix);
-      PSMGo.UI.toast(`Plantilla exportada: ${fname}`);
+      const fname = Pesimist.ExportJson.exportRiskMatrix(Pesimist.Store.getState().riskMatrix);
+      Pesimist.UI.toast(`Plantilla exportada: ${fname}`);
     });
     const fileInp = container.querySelector('#mx-import-file');
     container.querySelector('#mx-import-btn').addEventListener('click', () => fileInp.click());
     fileInp.addEventListener('change', async () => {
       if (!fileInp.files || !fileInp.files[0]) return;
       try {
-        const json = await PSMGo.ExportJson.readJsonFile(fileInp.files[0]);
+        const json = await Pesimist.ExportJson.readJsonFile(fileInp.files[0]);
         if (!Array.isArray(json.severities) || !Array.isArray(json.frequencies) || !Array.isArray(json.grid)) {
           throw new Error('La plantilla no tiene estructura 5×5 válida.');
         }
-        PSMGo.Store.mutate((s) => { s.riskMatrix = json; });
-        PSMGo.UI.toast('Plantilla de matriz importada.');
+        Pesimist.Store.mutate((s) => { s.riskMatrix = json; });
+        Pesimist.UI.toast('Plantilla de matriz importada.');
       } catch (err) {
-        PSMGo.UI.toast(`Error: ${err.message}`);
+        Pesimist.UI.toast(`Error: ${err.message}`);
       }
       fileInp.value = '';
     });
     container.querySelector('#mx-reset').addEventListener('click', () => {
-      if (confirm('¿Restaurar la Matriz de Riesgo 5×5 al estándar Oil & Gas de PSMGo?')) {
-        PSMGo.Store.mutate((s) => { s.riskMatrix = PSMGo.RiskEngine.createDefaultRiskMatrix(); });
-        PSMGo.UI.toast('Matriz restaurada al estándar.');
+      if (confirm('¿Restaurar la Matriz de Riesgo 5×5 al estándar Oil & Gas de Pesimist?')) {
+        Pesimist.Store.mutate((s) => { s.riskMatrix = Pesimist.RiskEngine.createDefaultRiskMatrix(); });
+        Pesimist.UI.toast('Matriz restaurada al estándar.');
       }
     });
   }
 
-  PSMGo.Modules.RiskMatrix = { render };
+  Pesimist.Modules.RiskMatrix = { render };
 })(window);

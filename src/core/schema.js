@@ -3,7 +3,7 @@
    ========================================================================== */
 (function (global) {
   'use strict';
-  const PSMGo = (global.PSMGo = global.PSMGo || {});
+  const Pesimist = (global.Pesimist = global.Pesimist || {});
 
   function uid(prefix) {
     return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
@@ -31,9 +31,9 @@
       previousIncidents: [], // { id, date, source, title, lesson, relevance }
       parkingLot: [],        // { id, date, topic, disposition, owner, status }
       revalidationMocs: [],  // { id, mocCode, title, date, impactOnPha, reviewed }
-      riskMatrix: PSMGo.RiskEngine.createDefaultRiskMatrix(),
+      riskMatrix: Pesimist.RiskEngine.createDefaultRiskMatrix(),
       libraries: {
-        safeguards: JSON.parse(JSON.stringify(PSMGo.Libraries.defaultSafeguards))
+        safeguards: JSON.parse(JSON.stringify(Pesimist.Libraries.defaultSafeguards))
       },
       modules: {
         hazop: { nodes: [], scenarios: [] },
@@ -366,14 +366,14 @@
       return { ok: false, error: 'Estructura incompatible con Pesimist (faltan campos meta o modules.hazop).' };
     }
     data.app = 'Pesimist';
-    if (!data.riskMatrix) data.riskMatrix = PSMGo.RiskEngine.createDefaultRiskMatrix();
+    if (!data.riskMatrix) data.riskMatrix = Pesimist.RiskEngine.createDefaultRiskMatrix();
     if (!data.psi) data.psi = { pids: [], equipment: [], notes: '' };
     if (!Array.isArray(data.team)) data.team = [];
     if (!Array.isArray(data.sessions)) data.sessions = [];
     if (!Array.isArray(data.previousIncidents)) data.previousIncidents = [];
     if (!Array.isArray(data.parkingLot)) data.parkingLot = [];
     if (!Array.isArray(data.revalidationMocs)) data.revalidationMocs = [];
-    if (!data.libraries) data.libraries = { safeguards: JSON.parse(JSON.stringify(PSMGo.Libraries.defaultSafeguards)) };
+    if (!data.libraries) data.libraries = { safeguards: JSON.parse(JSON.stringify(Pesimist.Libraries.defaultSafeguards)) };
     if (!data.modules.whatif) data.modules.whatif = { sections: [], scenarios: [] };
     if (!data.modules.lopa) data.modules.lopa = { studies: [] };
     if (!Array.isArray(data.actions)) data.actions = [];
@@ -381,7 +381,7 @@
     return { ok: true, data };
   }
 
-  PSMGo.Schema = {
+  Pesimist.Schema = {
     uid,
     createEmptyProject,
     createDemoProject,

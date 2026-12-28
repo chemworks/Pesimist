@@ -3,8 +3,8 @@
    ========================================================================== */
 (function (global) {
   'use strict';
-  const PSMGo = (global.PSMGo = global.PSMGo || {});
-  PSMGo.Modules = PSMGo.Modules || {};
+  const Pesimist = (global.Pesimist = global.Pesimist || {});
+  Pesimist.Modules = Pesimist.Modules || {};
 
   let selectedSectionId = null;
   let searchQuery = '';
@@ -18,7 +18,7 @@
 
   function openSectionModal(existing) {
     const isEdit = Boolean(existing);
-    const state = PSMGo.Store.getState();
+    const state = Pesimist.Store.getState();
     const nextNum = state.modules.whatif.sections.length + 1;
     const sec = existing || {
       code: `WI-${String(nextNum).padStart(2, '0')}`,
@@ -27,9 +27,9 @@
       pids: '',
       status: 'pendiente'
     };
-    const { esc } = PSMGo.UI;
+    const { esc } = Pesimist.UI;
 
-    PSMGo.UI.openModal({
+    Pesimist.UI.openModal({
       title: isEdit ? `Editar Sección ${sec.code}` : 'Nueva Sección What-If / Checklist',
       bodyHtml: `
         <div class="grid-2">
@@ -70,20 +70,20 @@
         if (delBtn) {
           delBtn.addEventListener('click', () => {
             if (confirm(`¿Eliminar la sección ${sec.code} y todas sus preguntas What-If?`)) {
-              PSMGo.Store.mutate((s) => {
+              Pesimist.Store.mutate((s) => {
                 s.modules.whatif.sections = s.modules.whatif.sections.filter((x) => x.id !== sec.id);
                 s.modules.whatif.scenarios = s.modules.whatif.scenarios.filter((x) => x.sectionId !== sec.id);
               });
               selectedSectionId = null;
               close();
-              PSMGo.UI.toast(`Sección ${sec.code} eliminada.`);
+              Pesimist.UI.toast(`Sección ${sec.code} eliminada.`);
             }
           });
         }
         backdrop.querySelector('#wi-save').addEventListener('click', () => {
           const name = backdrop.querySelector('#wi-name').value.trim();
           const code = backdrop.querySelector('#wi-code').value.trim() || `WI-${nextNum}`;
-          if (!name) { PSMGo.UI.toast('Ingresa un nombre para la sección.'); return; }
+          if (!name) { Pesimist.UI.toast('Ingresa un nombre para la sección.'); return; }
           const payload = {
             code,
             name,
@@ -91,28 +91,28 @@
             pids: backdrop.querySelector('#wi-pids').value.trim(),
             status: backdrop.querySelector('#wi-status').value
           };
-          PSMGo.Store.mutate((s) => {
+          Pesimist.Store.mutate((s) => {
             if (isEdit) {
               const target = s.modules.whatif.sections.find((x) => x.id === sec.id);
               if (target) Object.assign(target, payload);
             } else {
-              const newId = PSMGo.Schema.uid('wi_sec');
+              const newId = Pesimist.Schema.uid('wi_sec');
               s.modules.whatif.sections.push({ id: newId, ...payload });
               selectedSectionId = newId;
             }
           });
           close();
-          PSMGo.UI.toast(isEdit ? `Sección ${code} actualizada.` : `Sección ${code} creada.`);
+          Pesimist.UI.toast(isEdit ? `Sección ${code} actualizada.` : `Sección ${code} creada.`);
         });
       }
     });
   }
 
   function openTemplateModal(sectionId) {
-    const templates = PSMGo.Libraries.whatIfTemplates;
-    const { esc } = PSMGo.UI;
+    const templates = Pesimist.Libraries.whatIfTemplates;
+    const { esc } = Pesimist.UI;
 
-    PSMGo.UI.openModal({
+    Pesimist.UI.openModal({
       title: 'Cargar Plantilla Checklist / What-If (CCPS / API / OSHA)',
       large: true,
       bodyHtml: `
@@ -140,10 +140,10 @@
           btn.addEventListener('click', () => {
             const tpl = templates.find((t) => t.id === btn.dataset.loadTpl);
             if (!tpl) return;
-            PSMGo.Store.mutate((s) => {
+            Pesimist.Store.mutate((s) => {
               tpl.items.forEach((it) => {
                 s.modules.whatif.scenarios.push({
-                  id: PSMGo.Schema.uid('wi'),
+                  id: Pesimist.Schema.uid('wi'),
                   sectionId,
                   category: it.cat,
                   question: it.q,
@@ -159,7 +159,7 @@
               });
             });
             close();
-            PSMGo.UI.toast(`Se insertaron ${tpl.items.length} preguntas de "${tpl.name}".`);
+            Pesimist.UI.toast(`Se insertaron ${tpl.items.length} preguntas de "${tpl.name}".`);
           });
         });
       }
@@ -167,9 +167,9 @@
   }
 
   function openAddSafeguardModal(scenarioId) {
-    PSMGo.UI.openSafeguardModal({
+    Pesimist.UI.openSafeguardModal({
       onAdd(sg) {
-        PSMGo.Store.mutate((s) => {
+        Pesimist.Store.mutate((s) => {
           const sc = s.modules.whatif.scenarios.find((x) => x.id === scenarioId);
           if (sc) {
             if (!Array.isArray(sc.safeguards)) sc.safeguards = [];
@@ -181,11 +181,11 @@
   }
 
   function openLinkOtherNodeModal(scenarioId) {
-    PSMGo.UI.openLinkConsequenceModal({
+    Pesimist.UI.openLinkConsequenceModal({
       excludeId: scenarioId,
       onImport(cand) {
         let added = 0;
-        PSMGo.Store.mutate((s) => {
+        Pesimist.Store.mutate((s) => {
           const sc = s.modules.whatif.scenarios.find((x) => x.id === scenarioId);
           if (!sc) return;
           if (!Array.isArray(sc.safeguards)) sc.safeguards = [];
@@ -194,7 +194,7 @@
             if (!existingTexts.has(g.text.trim().toLowerCase())) {
               sc.safeguards.push({
                 ...JSON.parse(JSON.stringify(g)),
-                id: PSMGo.Schema.uid('wsg'),
+                id: Pesimist.Schema.uid('wsg'),
                 sharedInstrument: false,
                 importedFrom: `${cand.nodeCode} (${cand.origin})`
               });
@@ -203,16 +203,16 @@
           });
           sc.linkedConsequenceRef = `${cand.nodeCode} · ${cand.title}`;
         });
-        PSMGo.UI.toast(`Relacionado con ${cand.nodeCode}: ${added} salvaguarda(s) importada(s).`);
+        Pesimist.UI.toast(`Relacionado con ${cand.nodeCode}: ${added} salvaguarda(s) importada(s).`);
       }
     });
   }
 
   function render(container) {
-    const state = PSMGo.Store.getState();
+    const state = Pesimist.Store.getState();
     const { sections, scenarios } = state.modules.whatif;
     const matrix = state.riskMatrix;
-    const { esc } = PSMGo.UI;
+    const { esc } = Pesimist.UI;
 
     if (!selectedSectionId || !sections.some((s) => s.id === selectedSectionId)) {
       selectedSectionId = sections.length ? sections[0].id : null;
@@ -224,7 +224,7 @@
       if (catFilter === 'What-If' && sc.category !== 'What-If') return false;
       if (catFilter === 'Checklist' && sc.category !== 'Checklist') return false;
       if (catFilter === 'high_ext') {
-        const ev = PSMGo.RiskEngine.evaluateRisk(sc.residualRisk, matrix);
+        const ev = Pesimist.RiskEngine.evaluateRisk(sc.residualRisk, matrix);
         if (ev.level !== 'high' && ev.level !== 'extreme') return false;
       }
       if (searchQuery.trim()) {
@@ -246,7 +246,7 @@
             ${sections.length ? sections.map((sec) => {
               const list = scenarios.filter((x) => x.sectionId === sec.id);
               const crit = list.filter((x) => {
-                const ev = PSMGo.RiskEngine.evaluateRisk(x.residualRisk, matrix);
+                const ev = Pesimist.RiskEngine.evaluateRisk(x.residualRisk, matrix);
                 return ev.level === 'high' || ev.level === 'extreme';
               }).length;
               return `
@@ -323,10 +323,10 @@
                   </thead>
                   <tbody>
                     ${filtered.map((sc, idx) => {
-                      const inh = PSMGo.RiskEngine.evaluateRisk(sc.inherentRisk, matrix);
-                      const res = PSMGo.RiskEngine.evaluateRisk(sc.residualRisk, matrix);
+                      const inh = Pesimist.RiskEngine.evaluateRisk(sc.inherentRisk, matrix);
+                      const res = Pesimist.RiskEngine.evaluateRisk(sc.residualRisk, matrix);
                       const sgs = Array.isArray(sc.safeguards) ? sc.safeguards : [];
-                      const guardrails = PSMGo.RiskEngine.auditScenarioGuardrails(sc, matrix);
+                      const guardrails = Pesimist.RiskEngine.auditScenarioGuardrails(sc, matrix);
                       const linkedLopa = state.modules.lopa.studies.find((l) => l.sourceType === 'WHATIF' && l.sourceId === sc.id);
                       return `
                         <tr>
@@ -414,14 +414,14 @@
 
     if (!activeSec) return;
 
-    container.querySelector('#wi-help-btn').addEventListener('click', () => PSMGo.Modules.Help.openContextualHelp('whatif'));
+    container.querySelector('#wi-help-btn').addEventListener('click', () => Pesimist.Modules.Help.openContextualHelp('whatif'));
     container.querySelector('#wi-tpl-btn').addEventListener('click', () => openTemplateModal(activeSec.id));
     container.querySelector('#wi-edit-sec').addEventListener('click', () => openSectionModal(activeSec));
 
     const addItem = (category) => {
-      PSMGo.Store.mutate((s) => {
+      Pesimist.Store.mutate((s) => {
         s.modules.whatif.scenarios.push({
-          id: PSMGo.Schema.uid('wi'),
+          id: Pesimist.Schema.uid('wi'),
           sectionId: activeSec.id,
           category,
           question: category === 'What-If' ? '¿Qué pasaría si ' : '',
@@ -453,7 +453,7 @@
       el.addEventListener('change', () => {
         const field = el.dataset.wiField;
         const affectsGuardrails = (field === 'causeInstrumentTag' || field === 'recommendations');
-        PSMGo.Store.mutate((s) => {
+        Pesimist.Store.mutate((s) => {
           const sc = s.modules.whatif.scenarios.find((x) => x.id === el.dataset.wiId);
           if (sc) sc[field] = field === 'causeInstrumentTag' ? el.value.trim().toUpperCase() : el.value;
         }, { reason: affectsGuardrails ? 'update' : 'silent_cell' });
@@ -462,22 +462,22 @@
 
     container.querySelectorAll('[data-dup-wi]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        PSMGo.Store.mutate((s) => {
+        Pesimist.Store.mutate((s) => {
           const idx = s.modules.whatif.scenarios.findIndex((x) => x.id === btn.dataset.dupWi);
           if (idx >= 0) {
             const clone = JSON.parse(JSON.stringify(s.modules.whatif.scenarios[idx]));
-            clone.id = PSMGo.Schema.uid('wi');
+            clone.id = Pesimist.Schema.uid('wi');
             s.modules.whatif.scenarios.splice(idx + 1, 0, clone);
           }
         });
-        PSMGo.UI.toast('Escenario What-If duplicado.');
+        Pesimist.UI.toast('Escenario What-If duplicado.');
       });
     });
 
     container.querySelectorAll('[data-del-wi]').forEach((btn) => {
       btn.addEventListener('click', () => {
         if (confirm('¿Eliminar este ítem What-If?')) {
-          PSMGo.Store.mutate((s) => {
+          Pesimist.Store.mutate((s) => {
             s.modules.whatif.scenarios = s.modules.whatif.scenarios.filter((x) => x.id !== btn.dataset.delWi);
           });
         }
@@ -490,12 +490,12 @@
         const kind = btn.dataset.riskKind;
         const sc = state.modules.whatif.scenarios.find((x) => x.id === scId);
         if (!sc) return;
-        PSMGo.UI.openRiskPickerModal({
+        Pesimist.UI.openRiskPickerModal({
           title: kind === 'inherentRisk' ? 'Riesgo Inherente (What-If)' : 'Riesgo Residual (What-If)',
           currentRisk: sc[kind],
           matrix,
           onSave(nextRisk) {
-            PSMGo.Store.mutate((s) => {
+            Pesimist.Store.mutate((s) => {
               const target = s.modules.whatif.scenarios.find((x) => x.id === scId);
               if (target) target[kind] = nextRisk;
             });
@@ -512,7 +512,7 @@
     });
     container.querySelectorAll('[data-del-wsg]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        PSMGo.Store.mutate((s) => {
+        Pesimist.Store.mutate((s) => {
           const sc = s.modules.whatif.scenarios.find((x) => x.id === btn.dataset.wsgSc);
           if (sc && Array.isArray(sc.safeguards)) sc.safeguards = sc.safeguards.filter((g) => g.id !== btn.dataset.delWsg);
         });
@@ -521,12 +521,12 @@
 
     container.querySelectorAll('[data-wi-to-lopa]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        if (PSMGo.Modules.Lopa && PSMGo.Modules.Lopa.promoteScenario) {
-          PSMGo.Modules.Lopa.promoteScenario('WHATIF', btn.dataset.wiToLopa);
+        if (Pesimist.Modules.Lopa && Pesimist.Modules.Lopa.promoteScenario) {
+          Pesimist.Modules.Lopa.promoteScenario('WHATIF', btn.dataset.wiToLopa);
         }
       });
     });
   }
 
-  PSMGo.Modules.WhatIf = { render };
+  Pesimist.Modules.WhatIf = { render };
 })(window);

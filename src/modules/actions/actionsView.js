@@ -3,8 +3,8 @@
    ========================================================================== */
 (function (global) {
   'use strict';
-  const PSMGo = (global.PSMGo = global.PSMGo || {});
-  PSMGo.Modules = PSMGo.Modules || {};
+  const Pesimist = (global.Pesimist = global.Pesimist || {});
+  Pesimist.Modules = Pesimist.Modules || {};
 
   let activeSubTab = 'actions'; // 'actions' | 'parking'
   let statusFilter = 'all';
@@ -12,7 +12,7 @@
 
   function syncRecommendationsFromPha() {
     let added = 0;
-    PSMGo.Store.mutate((s) => {
+    Pesimist.Store.mutate((s) => {
       const existingKeys = new Set(s.actions.map((a) => `${a.origin}:${a.originId}`));
       const pushIfNew = (origin, sc, text) => {
         const clean = (text || '').trim();
@@ -22,7 +22,7 @@
         existingKeys.add(key);
         const num = s.actions.length + 1;
         s.actions.push({
-          id: PSMGo.Schema.uid('act'),
+          id: Pesimist.Schema.uid('act'),
           code: `REC-${String(num).padStart(3, '0')}`,
           origin,
           originId: sc.id,
@@ -39,14 +39,14 @@
       s.modules.hazop.scenarios.forEach((sc) => pushIfNew('HAZOP', sc, sc.recommendations));
       s.modules.whatif.scenarios.forEach((sc) => pushIfNew('WHATIF', sc, sc.recommendations));
     });
-    PSMGo.UI.toast(added > 0 ? `Se sincronizaron ${added} recomendaciones desde HAZOP / What-If.` : 'Todas las recomendaciones ya están sincronizadas.');
+    Pesimist.UI.toast(added > 0 ? `Se sincronizaron ${added} recomendaciones desde HAZOP / What-If.` : 'Todas las recomendaciones ya están sincronizadas.');
   }
 
   function render(container) {
-    const state = PSMGo.Store.getState();
+    const state = Pesimist.Store.getState();
     const actions = state.actions || [];
     const parking = state.parkingLot || [];
-    const { esc } = PSMGo.UI;
+    const { esc } = Pesimist.UI;
 
     const openCnt = actions.filter((a) => a.status === 'Abierta').length;
     const progCnt = actions.filter((a) => a.status === 'En Proceso').length;
@@ -229,10 +229,10 @@
 
     container.querySelector('#pk-add').addEventListener('click', () => {
       activeSubTab = 'parking';
-      PSMGo.Store.mutate((s) => {
+      Pesimist.Store.mutate((s) => {
         if (!Array.isArray(s.parkingLot)) s.parkingLot = [];
         s.parkingLot.push({
-          id: PSMGo.Schema.uid('pk'),
+          id: Pesimist.Schema.uid('pk'),
           date: new Date().toISOString().slice(0, 10),
           topic: '',
           disposition: 'A Mantenimiento',
@@ -245,10 +245,10 @@
     container.querySelector('#act-sync').addEventListener('click', syncRecommendationsFromPha);
     container.querySelector('#act-add').addEventListener('click', () => {
       activeSubTab = 'actions';
-      PSMGo.Store.mutate((s) => {
+      Pesimist.Store.mutate((s) => {
         const num = s.actions.length + 1;
         s.actions.push({
-          id: PSMGo.Schema.uid('act'),
+          id: Pesimist.Schema.uid('act'),
           code: `REC-${String(num).padStart(3, '0')}`,
           origin: 'MANUAL',
           originId: '',
@@ -266,7 +266,7 @@
     if (activeSubTab === 'parking') {
       container.querySelectorAll('[data-pk-id]').forEach((el) => {
         el.addEventListener('change', () => {
-          PSMGo.Store.mutate((s) => {
+          Pesimist.Store.mutate((s) => {
             const item = (s.parkingLot || []).find((x) => x.id === el.dataset.pkId);
             if (item) item[el.dataset.pkF] = el.value;
           }, { reason: el.dataset.pkF === 'status' ? 'update' : 'silent_cell' });
@@ -276,10 +276,10 @@
         btn.addEventListener('click', () => {
           const item = (state.parkingLot || []).find((x) => x.id === btn.dataset.pkPromote);
           if (!item) return;
-          PSMGo.Store.mutate((s) => {
+          Pesimist.Store.mutate((s) => {
             const num = s.actions.length + 1;
             s.actions.push({
-              id: PSMGo.Schema.uid('act'),
+              id: Pesimist.Schema.uid('act'),
               code: `REC-${String(num).padStart(3, '0')}`,
               origin: 'PARKING',
               originId: item.id,
@@ -294,12 +294,12 @@
             const pk = s.parkingLot.find((x) => x.id === item.id);
             if (pk) pk.status = 'Resuelto';
           });
-          PSMGo.UI.toast('Tema promovido a Acción formal y marcado como Resuelto en Parking Lot.');
+          Pesimist.UI.toast('Tema promovido a Acción formal y marcado como Resuelto en Parking Lot.');
         });
       });
       container.querySelectorAll('[data-del-pk]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          PSMGo.Store.mutate((s) => { s.parkingLot = (s.parkingLot || []).filter((x) => x.id !== btn.dataset.delPk); });
+          Pesimist.Store.mutate((s) => { s.parkingLot = (s.parkingLot || []).filter((x) => x.id !== btn.dataset.delPk); });
         });
       });
       return;
@@ -311,7 +311,7 @@
     container.querySelectorAll('[data-act-id]').forEach((el) => {
       el.addEventListener('change', () => {
         const isStatus = el.dataset.actF === 'status';
-        PSMGo.Store.mutate((s) => {
+        Pesimist.Store.mutate((s) => {
           const item = s.actions.find((x) => x.id === el.dataset.actId);
           if (item) item[el.dataset.actF] = el.value;
         }, { reason: isStatus ? 'update' : 'silent_cell' });
@@ -321,11 +321,11 @@
     container.querySelectorAll('[data-del-act]').forEach((btn) => {
       btn.addEventListener('click', () => {
         if (confirm('¿Eliminar esta acción?')) {
-          PSMGo.Store.mutate((s) => { s.actions = s.actions.filter((x) => x.id !== btn.dataset.delAct); });
+          Pesimist.Store.mutate((s) => { s.actions = s.actions.filter((x) => x.id !== btn.dataset.delAct); });
         }
       });
     });
   }
 
-  PSMGo.Modules.Actions = { render };
+  Pesimist.Modules.Actions = { render };
 })(window);

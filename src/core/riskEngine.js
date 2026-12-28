@@ -3,7 +3,7 @@
    ========================================================================== */
 (function (global) {
   'use strict';
-  const PSMGo = (global.PSMGo = global.PSMGo || {});
+  const Pesimist = (global.Pesimist = global.Pesimist || {});
 
   function createDefaultRiskMatrix() {
     return {
@@ -325,7 +325,7 @@
     return alerts;
   }
 
-  PSMGo.RiskEngine = {
+  Pesimist.RiskEngine = {
     createDefaultRiskMatrix,
     evaluateRisk,
     cycleCellLevel,

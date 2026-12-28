@@ -1,19 +1,19 @@
 /* ==========================================================================
-   PSMGo — Project, PSI (P&IDs / Equipment) & Team View
+   Pesimist — Project, PSI (P&IDs / Equipment) & Team View
    ========================================================================== */
 (function (global) {
   'use strict';
-  const PSMGo = (global.PSMGo = global.PSMGo || {});
-  PSMGo.Modules = PSMGo.Modules || {};
+  const Pesimist = (global.Pesimist = global.Pesimist || {});
+  Pesimist.Modules = Pesimist.Modules || {};
 
   function render(container) {
-    const state = PSMGo.Store.getState();
-    const { esc } = PSMGo.UI;
+    const state = Pesimist.Store.getState();
+    const { esc } = Pesimist.UI;
     const nodes = state.modules.hazop.nodes;
     const scenarios = state.modules.hazop.scenarios;
 
     const highResCount = scenarios.filter((sc) => {
-      const ev = PSMGo.RiskEngine.evaluateRisk(sc.residualRisk, state.riskMatrix);
+      const ev = Pesimist.RiskEngine.evaluateRisk(sc.residualRisk, state.riskMatrix);
       return ev.level === 'high' || ev.level === 'extreme';
     }).length;
     const lopaCount = scenarios.filter((sc) => sc.requireLopa).length;
@@ -22,7 +22,7 @@
       <div class="page-header">
         <div>
           <h1>Proyecto, PSI y Equipo de Estudio</h1>
-          <p>Información de Seguridad de Procesos (PSI) compartida por todos los módulos de PSMGo.</p>
+          <p>Información de Seguridad de Procesos (PSI) compartida por todos los módulos de Pesimist.</p>
         </div>
         <div class="row">
           <button type="button" class="btn" id="proj-btn-demo">Cargar Proyecto Demo</button>
@@ -255,33 +255,33 @@
     ['name', 'facility', 'unit', 'client', 'revision', 'standard'].forEach((field) => {
       const el = container.querySelector(`#meta-${field}`);
       el.addEventListener('change', () => {
-        PSMGo.Store.mutate((s) => { s.meta[field] = el.value.trim(); }, { reason: 'meta' });
+        Pesimist.Store.mutate((s) => { s.meta[field] = el.value.trim(); }, { reason: 'meta' });
       });
     });
 
     // Demo / New Project buttons
     container.querySelector('#proj-btn-demo').addEventListener('click', () => {
-      if (confirm('¿Reemplazar el proyecto actual con el Proyecto Demo de PSMGo? (Exporta tu JSON antes si deseas conservar cambios)')) {
-        PSMGo.Store.replaceProject(PSMGo.Schema.createDemoProject(), 'demo');
-        PSMGo.UI.toast('Proyecto Demo cargado.');
+      if (confirm('¿Reemplazar el proyecto actual con el Proyecto Demo de Pesimist? (Exporta tu JSON antes si deseas conservar cambios)')) {
+        Pesimist.Store.replaceProject(Pesimist.Schema.createDemoProject(), 'demo');
+        Pesimist.UI.toast('Proyecto Demo cargado.');
       }
     });
     container.querySelector('#proj-btn-new').addEventListener('click', () => {
       if (confirm('¿Crear un proyecto en blanco? Se perderán los datos no exportados en JSON.')) {
-        PSMGo.Store.replaceProject(PSMGo.Schema.createEmptyProject(), 'new');
-        PSMGo.UI.toast('Nuevo proyecto en blanco creado.');
+        Pesimist.Store.replaceProject(Pesimist.Schema.createEmptyProject(), 'new');
+        Pesimist.UI.toast('Nuevo proyecto en blanco creado.');
       }
     });
 
     // P&IDs
     container.querySelector('#btn-add-pid').addEventListener('click', () => {
-      PSMGo.Store.mutate((s) => {
-        s.psi.pids.push({ id: PSMGo.Schema.uid('pid'), code: `PID-${s.psi.pids.length + 1}`, title: '', rev: 'Rev. 0' });
+      Pesimist.Store.mutate((s) => {
+        s.psi.pids.push({ id: Pesimist.Schema.uid('pid'), code: `PID-${s.psi.pids.length + 1}`, title: '', rev: 'Rev. 0' });
       });
     });
     container.querySelectorAll('[data-pid-id]').forEach((inp) => {
       inp.addEventListener('change', () => {
-        PSMGo.Store.mutate((s) => {
+        Pesimist.Store.mutate((s) => {
           const item = s.psi.pids.find((x) => x.id === inp.dataset.pidId);
           if (item) item[inp.dataset.pidField] = inp.value;
         }, { recordHistory: false });
@@ -289,7 +289,7 @@
     });
     container.querySelectorAll('[data-del-pid]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        PSMGo.Store.mutate((s) => {
+        Pesimist.Store.mutate((s) => {
           s.psi.pids = s.psi.pids.filter((x) => x.id !== btn.dataset.delPid);
         });
       });
@@ -297,13 +297,13 @@
 
     // Team
     container.querySelector('#btn-add-member').addEventListener('click', () => {
-      PSMGo.Store.mutate((s) => {
-        s.team.push({ id: PSMGo.Schema.uid('tm'), name: '', role: 'Participante', discipline: '', company: '' });
+      Pesimist.Store.mutate((s) => {
+        s.team.push({ id: Pesimist.Schema.uid('tm'), name: '', role: 'Participante', discipline: '', company: '' });
       });
     });
     container.querySelectorAll('[data-tm-id]').forEach((inp) => {
       inp.addEventListener('change', () => {
-        PSMGo.Store.mutate((s) => {
+        Pesimist.Store.mutate((s) => {
           const item = s.team.find((x) => x.id === inp.dataset.tmId);
           if (item) item[inp.dataset.tmField] = inp.value;
         }, { recordHistory: false });
@@ -311,7 +311,7 @@
     });
     container.querySelectorAll('[data-del-tm]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        PSMGo.Store.mutate((s) => {
+        Pesimist.Store.mutate((s) => {
           s.team = s.team.filter((x) => x.id !== btn.dataset.delTm);
         });
       });
@@ -319,13 +319,13 @@
 
     // Equipment
     container.querySelector('#btn-add-eq').addEventListener('click', () => {
-      PSMGo.Store.mutate((s) => {
-        s.psi.equipment.push({ id: PSMGo.Schema.uid('eq'), tag: '', name: '', type: '', pDesign: '', tDesign: '', fluid: '' });
+      Pesimist.Store.mutate((s) => {
+        s.psi.equipment.push({ id: Pesimist.Schema.uid('eq'), tag: '', name: '', type: '', pDesign: '', tDesign: '', fluid: '' });
       });
     });
     container.querySelectorAll('[data-eq-id]').forEach((inp) => {
       inp.addEventListener('change', () => {
-        PSMGo.Store.mutate((s) => {
+        Pesimist.Store.mutate((s) => {
           const item = s.psi.equipment.find((x) => x.id === inp.dataset.eqId);
           if (item) item[inp.dataset.eqField] = inp.value;
         }, { recordHistory: false });
@@ -333,7 +333,7 @@
     });
     container.querySelectorAll('[data-del-eq]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        PSMGo.Store.mutate((s) => {
+        Pesimist.Store.mutate((s) => {
           s.psi.equipment = s.psi.equipment.filter((x) => x.id !== btn.dataset.delEq);
         });
       });
@@ -341,10 +341,10 @@
 
     // Sessions (Attendance Log)
     container.querySelector('#btn-add-ses').addEventListener('click', () => {
-      PSMGo.Store.mutate((s) => {
+      Pesimist.Store.mutate((s) => {
         if (!Array.isArray(s.sessions)) s.sessions = [];
         s.sessions.push({
-          id: PSMGo.Schema.uid('ses'),
+          id: Pesimist.Schema.uid('ses'),
           date: new Date().toISOString().slice(0, 10),
           hours: '4',
           nodesCovered: '',
@@ -355,7 +355,7 @@
     });
     container.querySelectorAll('[data-ses-id]').forEach((inp) => {
       inp.addEventListener('change', () => {
-        PSMGo.Store.mutate((s) => {
+        Pesimist.Store.mutate((s) => {
           const item = (s.sessions || []).find((x) => x.id === inp.dataset.sesId);
           if (item) item[inp.dataset.sesF] = inp.value;
         }, { recordHistory: false, reason: 'silent_cell' });
@@ -363,16 +363,16 @@
     });
     container.querySelectorAll('[data-del-ses]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        PSMGo.Store.mutate((s) => { s.sessions = (s.sessions || []).filter((x) => x.id !== btn.dataset.delSes); });
+        Pesimist.Store.mutate((s) => { s.sessions = (s.sessions || []).filter((x) => x.id !== btn.dataset.delSes); });
       });
     });
 
     // Previous Incidents
     container.querySelector('#btn-add-inc').addEventListener('click', () => {
-      PSMGo.Store.mutate((s) => {
+      Pesimist.Store.mutate((s) => {
         if (!Array.isArray(s.previousIncidents)) s.previousIncidents = [];
         s.previousIncidents.push({
-          id: PSMGo.Schema.uid('inc'),
+          id: Pesimist.Schema.uid('inc'),
           date: new Date().toISOString().slice(0, 10),
           source: 'Planta / Industria',
           title: '',
@@ -383,7 +383,7 @@
     });
     container.querySelectorAll('[data-inc-id]').forEach((inp) => {
       inp.addEventListener('change', () => {
-        PSMGo.Store.mutate((s) => {
+        Pesimist.Store.mutate((s) => {
           const item = (s.previousIncidents || []).find((x) => x.id === inp.dataset.incId);
           if (item) item[inp.dataset.incF] = inp.value;
         }, { recordHistory: false, reason: 'silent_cell' });
@@ -391,10 +391,10 @@
     });
     container.querySelectorAll('[data-del-inc]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        PSMGo.Store.mutate((s) => { s.previousIncidents = (s.previousIncidents || []).filter((x) => x.id !== btn.dataset.delInc); });
+        Pesimist.Store.mutate((s) => { s.previousIncidents = (s.previousIncidents || []).filter((x) => x.id !== btn.dataset.delInc); });
       });
     });
   }
 
-  PSMGo.Modules.Project = { render };
+  Pesimist.Modules.Project = { render };
 })(window);

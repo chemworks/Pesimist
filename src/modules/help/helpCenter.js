@@ -3,8 +3,8 @@
    ========================================================================== */
 (function (global) {
   'use strict';
-  const PSMGo = (global.PSMGo = global.PSMGo || {});
-  PSMGo.Modules = PSMGo.Modules || {};
+  const Pesimist = (global.Pesimist = global.Pesimist || {});
+  Pesimist.Modules = Pesimist.Modules || {};
 
   const TOPICS = [
     {
@@ -212,8 +212,8 @@
                 <table class="data-table" style="margin-top:6px;">
                   <thead><tr><th>Evento Iniciador</th><th>f_i (/año)</th></tr></thead>
                   <tbody>
-                    ${PSMGo.Libraries.ccpsInitiatingEvents.slice(0, 6).map((e) => `
-                      <tr><td style="font-size:12px;">${e.label}</td><td class="mono"><strong>${PSMGo.RiskEngine.fmtSci(e.freq)}</strong></td></tr>
+                    ${Pesimist.Libraries.ccpsInitiatingEvents.slice(0, 6).map((e) => `
+                      <tr><td style="font-size:12px;">${e.label}</td><td class="mono"><strong>${Pesimist.RiskEngine.fmtSci(e.freq)}</strong></td></tr>
                     `).join('')}
                   </tbody>
                 </table>
@@ -266,13 +266,13 @@
   let activeTopicId = 'overpressure';
 
   function importBibliographyCase(caseId) {
-    const c = (PSMGo.Libraries.bibliographyCases || []).find((x) => x.id === caseId);
+    const c = (Pesimist.Libraries.bibliographyCases || []).find((x) => x.id === caseId);
     if (!c) return;
     let newNodeId = null;
-    PSMGo.Store.mutate((s) => {
+    Pesimist.Store.mutate((s) => {
       let node = s.modules.hazop.nodes.find((n) => n.code === c.nodeCode);
       if (!node) {
-        newNodeId = PSMGo.Schema.uid('node');
+        newNodeId = Pesimist.Schema.uid('node');
         node = {
           id: newNodeId,
           code: c.nodeCode,
@@ -287,7 +287,7 @@
         newNodeId = node.id;
       }
       s.modules.hazop.scenarios.push({
-        id: PSMGo.Schema.uid('sc'),
+        id: Pesimist.Schema.uid('sc'),
         nodeId: node.id,
         parameter: c.parameter,
         guideword: c.guideword,
@@ -298,7 +298,7 @@
         consequence: c.consequence,
         inherentRisk: { ...c.inherentRisk },
         safeguards: (c.safeguards || []).map((g) => ({
-          id: PSMGo.Schema.uid('sg'),
+          id: Pesimist.Schema.uid('sg'),
           text: g.text,
           instrumentTag: g.instrumentTag || '',
           sharedInstrument: false,
@@ -312,17 +312,17 @@
         notes: `Caso importado de bibliografía: ${c.source}`
       });
     });
-    if (PSMGo.Modules.Hazop && PSMGo.Modules.Hazop.focusNode && newNodeId) {
-      PSMGo.Modules.Hazop.focusNode(newNodeId);
+    if (Pesimist.Modules.Hazop && Pesimist.Modules.Hazop.focusNode && newNodeId) {
+      Pesimist.Modules.Hazop.focusNode(newNodeId);
     }
-    PSMGo.UI.closeModal();
-    PSMGo.UI.toast(`Caso "${c.code} — ${c.nodeName}" importado a HAZOP.`);
-    PSMGo.App.navigate('hazop');
+    Pesimist.UI.closeModal();
+    Pesimist.UI.toast(`Caso "${c.code} — ${c.nodeName}" importado a HAZOP.`);
+    Pesimist.App.navigate('hazop');
   }
 
   function renderBiblioHtml() {
-    const cases = PSMGo.Libraries.bibliographyCases || [];
-    const { esc } = PSMGo.UI;
+    const cases = Pesimist.Libraries.bibliographyCases || [];
+    const { esc } = Pesimist.UI;
     return `
       <div class="card">
         <div class="card-header">
@@ -393,7 +393,7 @@
 
   function openContextualHelp(topicId = 'overpressure') {
     activeTopicId = topicId;
-    PSMGo.UI.openModal({
+    Pesimist.UI.openModal({
       title: 'Guía Técnica CCPS / AIChE — Pesimist',
       large: true,
       bodyHtml: `<div id="help-modal-root"></div>`,
@@ -405,5 +405,5 @@
     });
   }
 
-  PSMGo.Modules.Help = { render, openContextualHelp };
+  Pesimist.Modules.Help = { render, openContextualHelp };
 })(window);

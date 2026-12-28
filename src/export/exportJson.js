@@ -3,7 +3,7 @@
    ========================================================================== */
 (function (global) {
   'use strict';
-  const PSMGo = (global.PSMGo = global.PSMGo || {});
+  const Pesimist = (global.Pesimist = global.Pesimist || {});
 
   function sanitizeFilename(name) {
     return (name || 'proyecto_pesimist')
@@ -26,7 +26,7 @@
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
-  PSMGo.ExportJson = {
+  Pesimist.ExportJson = {
     exportProject(project) {
       const dateStr = new Date().toISOString().slice(0, 10);
       const fname = `${sanitizeFilename(project.meta.name)}_${dateStr}.pesimist.json`;

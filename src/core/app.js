@@ -3,30 +3,30 @@
    ========================================================================== */
 (function (global) {
   'use strict';
-  const PSMGo = (global.PSMGo = global.PSMGo || {});
+  const Pesimist = (global.Pesimist = global.Pesimist || {});
 
   let currentRoute = 'hazop';
 
   const ROUTES = {
-    dashboard:  { render: (el) => PSMGo.Modules.Dashboard.render(el), fullBleed: false, helpTopic: 'rbps' },
-    project:    { render: (el) => PSMGo.Modules.Project.render(el), fullBleed: false, helpTopic: 'rbps' },
-    riskMatrix: { render: (el) => PSMGo.Modules.RiskMatrix.render(el), fullBleed: false, helpTopic: 'rbps' },
-    hazop:      { render: (el) => PSMGo.Modules.Hazop.render(el), fullBleed: true, helpTopic: 'hazop' },
-    whatif:     { render: (el) => PSMGo.Modules.WhatIf.render(el), fullBleed: true, helpTopic: 'whatif' },
-    lopa:       { render: (el) => PSMGo.Modules.Lopa.render(el), fullBleed: true, helpTopic: 'lopa' },
-    actions:    { render: (el) => PSMGo.Modules.Actions.render(el), fullBleed: false, helpTopic: 'rbps' },
-    compare:    { render: (el) => PSMGo.Modules.Compare.render(el), fullBleed: false, helpTopic: 'compare' },
-    help:       { render: (el) => PSMGo.Modules.Help.render(el), fullBleed: false, helpTopic: 'hazop' }
+    dashboard:  { render: (el) => Pesimist.Modules.Dashboard.render(el), fullBleed: false, helpTopic: 'rbps' },
+    project:    { render: (el) => Pesimist.Modules.Project.render(el), fullBleed: false, helpTopic: 'rbps' },
+    riskMatrix: { render: (el) => Pesimist.Modules.RiskMatrix.render(el), fullBleed: false, helpTopic: 'rbps' },
+    hazop:      { render: (el) => Pesimist.Modules.Hazop.render(el), fullBleed: true, helpTopic: 'hazop' },
+    whatif:     { render: (el) => Pesimist.Modules.WhatIf.render(el), fullBleed: true, helpTopic: 'whatif' },
+    lopa:       { render: (el) => Pesimist.Modules.Lopa.render(el), fullBleed: true, helpTopic: 'lopa' },
+    actions:    { render: (el) => Pesimist.Modules.Actions.render(el), fullBleed: false, helpTopic: 'rbps' },
+    compare:    { render: (el) => Pesimist.Modules.Compare.render(el), fullBleed: false, helpTopic: 'compare' },
+    help:       { render: (el) => Pesimist.Modules.Help.render(el), fullBleed: false, helpTopic: 'hazop' }
   };
 
   function updateHeader() {
-    const state = PSMGo.Store.getState();
+    const state = Pesimist.Store.getState();
     const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
 
     set('top-proj-name', state.meta.name || 'Sin título');
     set('top-proj-rev', state.meta.revision || 'Rev. 0');
     const saveEl = document.getElementById('top-save-status');
-    const saveStatus = PSMGo.Store.getSaveStatus ? PSMGo.Store.getSaveStatus() : { ok: true };
+    const saveStatus = Pesimist.Store.getSaveStatus ? Pesimist.Store.getSaveStatus() : { ok: true };
     if (saveEl) {
       if (!saveStatus.ok) {
         saveEl.textContent = `⚠ ${saveStatus.error}`;
@@ -48,8 +48,8 @@
 
     const undoBtn = document.getElementById('btn-undo');
     const redoBtn = document.getElementById('btn-redo');
-    if (undoBtn) undoBtn.disabled = !PSMGo.Store.canUndo();
-    if (redoBtn) redoBtn.disabled = !PSMGo.Store.canRedo();
+    if (undoBtn) undoBtn.disabled = !Pesimist.Store.canUndo();
+    if (redoBtn) redoBtn.disabled = !Pesimist.Store.canRedo();
   }
 
   function renderCurrentRoute() {
@@ -66,6 +66,7 @@
     });
 
     route.render(main);
+    if (Pesimist.I18n) Pesimist.I18n.applyDynamicTranslations(main);
     const nextWrap = main.querySelector('.worksheet-table-wrap');
     if (nextWrap && (savedScrollTop || savedScrollLeft)) {
       nextWrap.scrollTop = savedScrollTop;
@@ -81,8 +82,8 @@
   }
 
   function openGlobalSearch() {
-    const state = PSMGo.Store.getState();
-    const { esc } = PSMGo.UI;
+    const state = Pesimist.Store.getState();
+    const { esc } = Pesimist.UI;
     const nodeMap = Object.fromEntries((state.modules.hazop.nodes || []).map((n) => [n.id, n]));
 
     const index = [];
@@ -113,7 +114,7 @@
       index.push({ type: 'Equipo PSI', badge: eq.tag, title: eq.name, sub: `${eq.type} · ${eq.pDesign} · ${eq.fluid}`, route: 'project' });
     });
 
-    PSMGo.UI.openModal({
+    Pesimist.UI.openModal({
       title: '🔍 Búsqueda Global en Pesimist (Ctrl+K)',
       large: true,
       bodyHtml: `
@@ -144,7 +145,7 @@
           resEl.querySelectorAll('[data-gs-idx]').forEach((btn) => {
             btn.addEventListener('click', () => {
               const hit = hits[Number(btn.dataset.gsIdx)];
-              if (hit.nodeId && PSMGo.Modules.Hazop.focusNode) PSMGo.Modules.Hazop.focusNode(hit.nodeId);
+              if (hit.nodeId && Pesimist.Modules.Hazop.focusNode) Pesimist.Modules.Hazop.focusNode(hit.nodeId);
               close();
               navigate(hit.route);
             });
@@ -159,7 +160,8 @@
   }
 
   function init() {
-    PSMGo.Store.init();
+    Pesimist.Store.init();
+    if (Pesimist.I18n) Pesimist.I18n.init();
 
     document.querySelectorAll('.nav-item[data-route]').forEach((btn) => {
       btn.addEventListener('click', () => navigate(btn.dataset.route));
@@ -180,53 +182,69 @@
     if (helpBtn) {
       helpBtn.addEventListener('click', () => {
         const route = ROUTES[currentRoute] || ROUTES.hazop;
-        PSMGo.Modules.Help.openContextualHelp(route.helpTopic || 'hazop');
+        Pesimist.Modules.Help.openContextualHelp(route.helpTopic || 'hazop');
+      });
+    }
+
+    // Language toggle (ES / EN)
+    const langBtn = document.getElementById('btn-lang');
+    if (langBtn && Pesimist.I18n) {
+      langBtn.addEventListener('click', () => {
+        const next = Pesimist.I18n.toggleLang();
+        syncThemeIcon();
+        renderCurrentRoute();
+        Pesimist.UI.toast(next === 'en' ? 'Language switched to English.' : 'Idioma cambiado a Español.');
       });
     }
 
     // Theme toggle
     const themeBtn = document.getElementById('btn-theme');
     const syncThemeIcon = () => {
-      themeBtn.textContent = PSMGo.Store.getTheme() === 'dark' ? '☀ Claro' : '☾ Oscuro';
+      const isDark = Pesimist.Store.getTheme() === 'dark';
+      if (Pesimist.I18n) {
+        themeBtn.textContent = isDark ? Pesimist.I18n.t('theme_light') : Pesimist.I18n.t('theme_dark');
+      } else {
+        themeBtn.textContent = isDark ? '☀ Claro' : '☾ Oscuro';
+      }
     };
     syncThemeIcon();
     themeBtn.addEventListener('click', () => {
-      PSMGo.Store.toggleTheme();
+      Pesimist.Store.toggleTheme();
       syncThemeIcon();
     });
 
     // Undo / Redo
     document.getElementById('btn-undo').addEventListener('click', () => {
-      if (PSMGo.Store.undo()) PSMGo.UI.toast('Cambio deshecho.');
+      if (Pesimist.Store.undo()) Pesimist.UI.toast('Cambio deshecho.');
     });
     document.getElementById('btn-redo').addEventListener('click', () => {
-      if (PSMGo.Store.redo()) PSMGo.UI.toast('Cambio rehecho.');
+      if (Pesimist.Store.redo()) Pesimist.UI.toast('Cambio rehecho.');
     });
 
     // Export / Import .pesimist.json
     document.getElementById('btn-export-json').addEventListener('click', () => {
-      const fname = PSMGo.ExportJson.exportProject(PSMGo.Store.getState());
-      PSMGo.UI.toast(`Proyecto exportado: ${fname}`);
+      const fname = Pesimist.ExportJson.exportProject(Pesimist.Store.getState());
+      Pesimist.UI.toast(`Proyecto exportado: ${fname}`);
     });
     const importInput = document.getElementById('input-import-json');
     document.getElementById('btn-import-json').addEventListener('click', () => importInput.click());
     importInput.addEventListener('change', async () => {
       if (!importInput.files || !importInput.files[0]) return;
       try {
-        const raw = await PSMGo.ExportJson.readJsonFile(importInput.files[0]);
-        const res = PSMGo.Schema.validateProject(raw);
+        const raw = await Pesimist.ExportJson.readJsonFile(importInput.files[0]);
+        const res = Pesimist.Schema.validateProject(raw);
         if (!res.ok) throw new Error(res.error);
-        PSMGo.Store.replaceProject(res.data, 'import');
-        PSMGo.UI.toast(`Proyecto cargado: ${res.data.meta.name}`);
+        Pesimist.Store.replaceProject(res.data, 'import');
+        Pesimist.UI.toast(`Proyecto cargado: ${res.data.meta.name}`);
       } catch (err) {
-        PSMGo.UI.toast(`Error al importar: ${err.message}`, 4000);
+        Pesimist.UI.toast(`Error al importar: ${err.message}`, 4000);
       }
       importInput.value = '';
     });
 
     // Keyboard shortcuts
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') { PSMGo.UI.closeModal(); return; }
+      if (e.key === 'Escape') { Pesimist.UI.closeModal(); return; }
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         openGlobalSearch();
@@ -235,20 +253,20 @@
       if (e.key === 'F1') {
         e.preventDefault();
         const route = ROUTES[currentRoute] || ROUTES.hazop;
-        PSMGo.Modules.Help.openContextualHelp(route.helpTopic || 'hazop');
+        Pesimist.Modules.Help.openContextualHelp(route.helpTopic || 'hazop');
         return;
       }
       const inInput = ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement && document.activeElement.tagName);
       if (!inInput && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
         e.preventDefault();
-        if (e.shiftKey) PSMGo.Store.redo(); else PSMGo.Store.undo();
+        if (e.shiftKey) Pesimist.Store.redo(); else Pesimist.Store.undo();
       } else if (!inInput && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') {
         e.preventDefault();
-        PSMGo.Store.redo();
+        Pesimist.Store.redo();
       }
     });
 
-    PSMGo.Store.subscribe((_state, reason) => {
+    Pesimist.Store.subscribe((_state, reason) => {
       if (reason === 'silent_cell' || reason === 'save_status') {
         updateHeader();
       } else {
@@ -259,6 +277,6 @@
     renderCurrentRoute();
   }
 
-  PSMGo.App = { init, navigate };
+  Pesimist.App = { init, navigate };
   document.addEventListener('DOMContentLoaded', init);
 })(window);

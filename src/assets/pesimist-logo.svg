@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Pesimist — Process Safety Suite Logo">
+  <defs>
+    <linearGradient id="shieldBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="steelRim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Industrial Safety Shield -->
+  <path d="M64 10 L108 26 V64 C108 93 88 111 64 120 C40 111 20 93 20 64 V26 Z"
+        fill="url(#shieldBg)" stroke="url(#steelRim)" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- PSV Relief Valve Silhouette at Top (lifting a tiny puff of steam!) -->
+  <rect x="59" y="18" width="10" height="8" rx="1.5" fill="#94a3b8"/>
+  <path d="M55 18 H73 L70 13 H58 Z" fill="#cbd5e1"/>
+  <!-- Ironic tiny steam puffs escaping -->
+  <circle cx="77" cy="14" r="2.6" fill="#f8fafc" opacity="0.85"/>
+  <circle cx="83" cy="10" r="3.4" fill="#cbd5e1" opacity="0.65"/>
+  <circle cx="90" cy="7" r="2.2" fill="#94a3b8" opacity="0.45"/>
+
+  <!-- Pressure Gauge Dial (Murphy's Law: needle pegged in the RED overpressure zone) -->
+  <circle cx="64" cy="64" r="32" fill="#0b1118" stroke="#475569" stroke-width="3"/>
+
+  <!-- Gauge Arcs: Green (Safe), Amber (Warning), Red (Pesimist Zone!) -->
+  <path d="M40 74 A26 26 0 0 1 56 39" fill="none" stroke="#16a34a" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M59 38.5 A26 26 0 0 1 78 42" fill="none" stroke="#eab308" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M81 45 A26 26 0 0 1 88 74" fill="none" stroke="#dc2626" stroke-width="6.5" stroke-linecap="round"/>
+
+  <!-- Subtle skeptical / wry brow over the dial (the "Pesimist" wink) -->
+  <path d="M48 55 L58 57" stroke="#94a3b8" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M70 57 L80 53" stroke="#f97316" stroke-width="2.4" stroke-linecap="round"/>
+
+  <!-- Gauge Needle pegged firmly into the RED zone -->
+  <line x1="64" y1="68" x2="86" y2="59" stroke="#ef4444" stroke-width="3.6" stroke-linecap="round"/>
+  <circle cx="64" cy="68" r="5" fill="#f8fafc" stroke="#0284c7" stroke-width="2"/>
+
+  <!-- Wry flat/skeptical mouth / baseline ("What could go wrong?") -->
+  <path d="M50 82 Q64 78 78 83" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Small exclamation hazard badge at bottom of shield -->
+  <polygon points="64,95 73,110 55,110" fill="#eab308" stroke="#0f172a" stroke-width="1.5" stroke-linejoin="round"/>
+  <rect x="63" y="100" width="2" height="5" rx="1" fill="#0f172a"/>
+  <circle cx="64" cy="107.2" r="1.2" fill="#0f172a"/>
+</svg>

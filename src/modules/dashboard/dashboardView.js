@@ -3,12 +3,12 @@
    ========================================================================== */
 (function (global) {
   'use strict';
-  const PSMGo = (global.PSMGo = global.PSMGo || {});
-  PSMGo.Modules = PSMGo.Modules || {};
+  const Pesimist = (global.Pesimist = global.Pesimist || {});
+  Pesimist.Modules = Pesimist.Modules || {};
 
   function renderHeatmap(title, scenarios, kind, matrix) {
-    const { esc } = PSMGo.UI;
-    const { evaluateRisk } = PSMGo.RiskEngine;
+    const { esc } = Pesimist.UI;
+    const { evaluateRisk } = Pesimist.RiskEngine;
     const counts = {};
     let total = 0;
 
@@ -60,10 +60,10 @@
   }
 
   function render(container) {
-    const state = PSMGo.Store.getState();
+    const state = Pesimist.Store.getState();
     const matrix = state.riskMatrix;
-    const { esc } = PSMGo.UI;
-    const { evaluateRisk, evaluateLopa, fmtSci } = PSMGo.RiskEngine;
+    const { esc } = Pesimist.UI;
+    const { evaluateRisk, evaluateLopa, fmtSci } = Pesimist.RiskEngine;
 
     const nodes = state.modules.hazop.nodes || [];
     const hzSc = state.modules.hazop.scenarios || [];
@@ -73,12 +73,12 @@
     const actions = state.actions || [];
 
     // Global node progress
-    const stdTotal = (PSMGo.Libraries.standardNodeDeviations || []).length || 12;
+    const stdTotal = (Pesimist.Libraries.standardNodeDeviations || []).length || 12;
     let totalCov = 0;
     const nodeRows = nodes.map((n) => {
       const list = hzSc.filter((s) => s.nodeId === n.id);
-      const cov = PSMGo.Modules.Hazop && PSMGo.Modules.Hazop.computeNodeCoverage
-        ? PSMGo.Modules.Hazop.computeNodeCoverage(list)
+      const cov = Pesimist.Modules.Hazop && Pesimist.Modules.Hazop.computeNodeCoverage
+        ? Pesimist.Modules.Hazop.computeNodeCoverage(list)
         : { covered: [], total: stdTotal };
       totalCov += cov.covered.length;
       const pct = Math.round((cov.covered.length / cov.total) * 100);
@@ -206,17 +206,17 @@
     `;
 
     container.querySelector('#rep-excel').addEventListener('click', () => {
-      const fname = PSMGo.ExportReports.exportExcelWorkbook(PSMGo.Store.getState());
-      PSMGo.UI.toast(`Excel multi-hoja generado: ${fname}`);
+      const fname = Pesimist.ExportReports.exportExcelWorkbook(Pesimist.Store.getState());
+      Pesimist.UI.toast(`Excel multi-hoja generado: ${fname}`);
     });
     container.querySelector('#rep-print').addEventListener('click', () => {
-      PSMGo.ExportReports.printExecutiveReport();
+      Pesimist.ExportReports.printExecutiveReport();
     });
     container.querySelector('#rep-md').addEventListener('click', () => {
-      const fname = PSMGo.ExportReports.exportMarkdown(PSMGo.Store.getState());
-      PSMGo.UI.toast(`Markdown generado: ${fname}`);
+      const fname = Pesimist.ExportReports.exportMarkdown(Pesimist.Store.getState());
+      Pesimist.UI.toast(`Markdown generado: ${fname}`);
     });
   }
 
-  PSMGo.Modules.Dashboard = { render };
+  Pesimist.Modules.Dashboard = { render };
 })(window);

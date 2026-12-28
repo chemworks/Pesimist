@@ -1,9 +1,9 @@
 /* ==========================================================================
-   PSMGo — Shared UI Utilities (Escaping, Toasts, Modal, 5x5 Risk Picker)
+   Pesimist — Shared UI Utilities (Escaping, Toasts, Modal, 5x5 Risk Picker)
    ========================================================================== */
 (function (global) {
   'use strict';
-  const PSMGo = (global.PSMGo = global.PSMGo || {});
+  const Pesimist = (global.Pesimist = global.Pesimist || {});
 
   function esc(str) {
     return String(str == null ? '' : str)
@@ -50,6 +50,7 @@
     backdrop.querySelector('#modal-close-x').addEventListener('click', close);
     backdrop.onclick = (e) => { if (e.target === backdrop) close(); };
     if (typeof onMount === 'function') onMount(backdrop, close);
+    if (Pesimist.I18n) Pesimist.I18n.applyDynamicTranslations(backdrop);
   }
 
   function closeModal() {
@@ -73,8 +74,8 @@
     };
 
     const renderBody = () => {
-      const ev = PSMGo.RiskEngine.evaluateRisk(draft, matrix);
-      const receptorRows = PSMGo.Libraries.receptors.map((rec) => {
+      const ev = Pesimist.RiskEngine.evaluateRisk(draft, matrix);
+      const receptorRows = Pesimist.Libraries.receptors.map((rec) => {
         const val = draft[rec.key];
         const sevObj = matrix.severities.find((s) => s.level === val);
         return `
@@ -213,8 +214,8 @@
    * Includes plain-Spanish explanation of IPL, PFD, and live Risk Reduction preview.
    */
   function openSafeguardModal({ onAdd }) {
-    const state = PSMGo.Store.getState();
-    const lib = (state.libraries && state.libraries.safeguards) || PSMGo.Libraries.defaultSafeguards;
+    const state = Pesimist.Store.getState();
+    const lib = (state.libraries && state.libraries.safeguards) || Pesimist.Libraries.defaultSafeguards;
 
     const TYPE_INFO = {
       alarm:      { name: 'Alarma DCS + Operador (>10 min)', defaultPfd: '0.1',   reduces: 'Frecuencia', note: 'Requiere transmisor independiente y >10–15 min de tiempo de respuesta humana.' },
@@ -387,7 +388,7 @@
           const val = txt.value.trim();
           if (!val) { toast('Escribe una descripción para la salvaguarda.'); return; }
           onAdd({
-            id: PSMGo.Schema.uid('sg'),
+            id: Pesimist.Schema.uid('sg'),
             text: val,
             iplType: typeSel.value,
             instrumentTag: tagInp.value.trim().toUpperCase(),
@@ -409,7 +410,7 @@
    * and importing their validated safeguards/IPLs with full traceability.
    */
   function openLinkConsequenceModal({ excludeId, onImport }) {
-    const state = PSMGo.Store.getState();
+    const state = Pesimist.Store.getState();
     const nodeMap = Object.fromEntries((state.modules.hazop.nodes || []).map((n) => [n.id, n]));
     const secMap = Object.fromEntries((state.modules.whatif.sections || []).map((s) => [s.id, s]));
 
@@ -499,7 +500,7 @@
     });
   }
 
-  PSMGo.UI = {
+  Pesimist.UI = {
     esc,
     toast,
     openModal,

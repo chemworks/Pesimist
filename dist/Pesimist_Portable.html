@@ -1,13 +1,14 @@
-<!-- Pesimist Portable Build — generado 2026-12-27T22:17:33 -->
+<!-- Pesimist Portable Build — generado 2026-12-27T22:21:35 -->
 <!DOCTYPE html>
 <html lang="es" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pesimist — Suite Universal de Seguridad de Procesos (PSM)</title>
+  <title>Pesimist — Process Safety Suite (HAZOP · What-If · LOPA/SIL)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cpath d='M64 10 L108 26 V64 C108 93 88 111 64 120 C40 111 20 93 20 64 V26 Z' fill='%230f172a' stroke='%230284c7' stroke-width='5'/%3E%3Ccircle cx='64' cy='64' r='30' fill='%230b1118' stroke='%23475569' stroke-width='3'/%3E%3Cpath d='M42 74 A24 24 0 0 1 56 41' fill='none' stroke='%2316a34a' stroke-width='6'/%3E%3Cpath d='M78 44 A24 24 0 0 1 86 74' fill='none' stroke='%23dc2626' stroke-width='7'/%3E%3Cline x1='64' y1='68' x2='85' y2='59' stroke='%23ef4444' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
   <style data-source="styles/tokens.css">
 /* ==========================================================================
-   PSMGo — Design Tokens (8pt Grid, Industrial Precision, WCAG 2.2 AA)
+   Pesimist — Design Tokens (8pt Grid, Industrial Precision, WCAG 2.2 AA)
    ========================================================================== */
 :root {
   /* Typography */
@@ -136,7 +137,7 @@
 </style>
   <style data-source="styles/layout.css">
 /* ==========================================================================
-   PSMGo — Base Reset & Application Shell Layout
+   Pesimist — Base Reset & Application Shell Layout
    ========================================================================== */
 *, *::before, *::after {
   box-sizing: border-box;
@@ -498,7 +499,7 @@ html, body {
 </style>
   <style data-source="styles/components.css">
 /* ==========================================================================
-   PSMGo — Reusable UI Components (Buttons, Cards, Forms, Tables, Matrix)
+   Pesimist — Reusable UI Components (Buttons, Cards, Forms, Tables, Matrix)
    ========================================================================== */
 
 /* Buttons */
@@ -1196,63 +1197,78 @@ html, body {
   <div class="app-shell">
     <!-- Sidebar -->
     <aside class="sidebar" aria-label="Navegación Pesimist">
-      <div class="sidebar-brand">
-        <div class="brand-mark">PSM</div>
+      <div class="sidebar-brand" title="Pesimist — Si puede fallar, lo encontraremos antes.">
+        <div class="brand-mark" style="background:transparent;padding:0;width:36px;height:36px;">
+          <svg viewBox="0 0 128 128" width="36" height="36" aria-hidden="true">
+            <path d="M64 10 L108 26 V64 C108 93 88 111 64 120 C40 111 20 93 20 64 V26 Z" fill="#0f172a" stroke="#38bdf8" stroke-width="5" stroke-linejoin="round"/>
+            <rect x="59" y="18" width="10" height="8" rx="1.5" fill="#94a3b8"/>
+            <path d="M55 18 H73 L70 13 H58 Z" fill="#cbd5e1"/>
+            <circle cx="78" cy="14" r="3" fill="#f8fafc" opacity="0.85"/>
+            <circle cx="85" cy="9" r="3.5" fill="#cbd5e1" opacity="0.65"/>
+            <circle cx="64" cy="64" r="31" fill="#0b1118" stroke="#475569" stroke-width="3"/>
+            <path d="M40 74 A26 26 0 0 1 56 39" fill="none" stroke="#16a34a" stroke-width="6" stroke-linecap="round"/>
+            <path d="M59 38.5 A26 26 0 0 1 78 42" fill="none" stroke="#eab308" stroke-width="6" stroke-linecap="round"/>
+            <path d="M81 45 A26 26 0 0 1 88 74" fill="none" stroke="#dc2626" stroke-width="7" stroke-linecap="round"/>
+            <line x1="64" y1="68" x2="86" y2="59" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="64" cy="68" r="5" fill="#f8fafc" stroke="#0284c7" stroke-width="2"/>
+            <path d="M50 82 Q64 78 78 83" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
         <div class="brand-title">
           <strong>Pesimist</strong>
-          <span>Suite Universal PSM</span>
+          <span data-i18n="brand_sub">Suite Universal PSM</span>
         </div>
       </div>
 
       <nav class="sidebar-nav">
-        <div class="nav-section-label">Núcleo del Proyecto</div>
+        <div class="nav-section-label" data-i18n="sec_core">Núcleo del Proyecto</div>
         <button type="button" class="nav-item" data-route="project">
           <span class="nav-icon">◫</span>
-          <span class="nav-label">Proyecto y PSI</span>
+          <span class="nav-label" data-i18n="nav_project">Proyecto y PSI</span>
         </button>
         <button type="button" class="nav-item" data-route="riskMatrix">
           <span class="nav-icon">▦</span>
-          <span class="nav-label">Matriz de Riesgo 5×5</span>
+          <span class="nav-label" data-i18n="nav_matrix">Matriz de Riesgo 5×5</span>
         </button>
 
-        <div class="nav-section-label">Módulos PHA</div>
+        <div class="nav-section-label" data-i18n="sec_pha">Módulos PHA</div>
         <button type="button" class="nav-item active" data-route="hazop">
           <span class="nav-icon">⚡</span>
-          <span class="nav-label">HAZOP</span>
+          <span class="nav-label" data-i18n="nav_hazop">HAZOP</span>
           <span class="nav-badge" id="badge-hazop-count">0</span>
         </button>
         <button type="button" class="nav-item" data-route="whatif">
           <span class="nav-icon">?</span>
-          <span class="nav-label">What-If / Checklist</span>
+          <span class="nav-label" data-i18n="nav_whatif">What-If / Checklist</span>
           <span class="nav-badge" id="badge-whatif-count">0</span>
         </button>
         <button type="button" class="nav-item" data-route="lopa">
           <span class="nav-icon">◈</span>
-          <span class="nav-label">LOPA / SIL</span>
+          <span class="nav-label" data-i18n="nav_lopa">LOPA / SIL</span>
           <span class="nav-badge" id="badge-lopa-count">0</span>
         </button>
         <button type="button" class="nav-item" data-route="actions">
           <span class="nav-icon">✓</span>
-          <span class="nav-label">Acciones</span>
+          <span class="nav-label" data-i18n="nav_actions">Acciones</span>
           <span class="nav-badge" id="badge-actions-count">0</span>
         </button>
 
-        <div class="nav-section-label">Reportes y Conocimiento</div>
+        <div class="nav-section-label" data-i18n="sec_reports">Reportes y Conocimiento</div>
         <button type="button" class="nav-item" data-route="dashboard">
           <span class="nav-icon">◔</span>
-          <span class="nav-label">Dashboard &amp; Reportes</span>
+          <span class="nav-label" data-i18n="nav_dashboard">Dashboard &amp; Reportes</span>
         </button>
         <button type="button" class="nav-item" data-route="compare">
           <span class="nav-icon">⚖</span>
-          <span class="nav-label">Comparar &amp; Snapshots</span>
+          <span class="nav-label" data-i18n="nav_compare">Comparar &amp; Snapshots</span>
           <span class="nav-badge" id="badge-snap-count">0</span>
         </button>
         <button type="button" class="nav-item" data-route="help">
           <span class="nav-icon">📘</span>
-          <span class="nav-label">Guía CCPS / AIChE</span>
+          <span class="nav-label" data-i18n="nav_help">Guía CCPS / AIChE</span>
         </button>
 
-        <div class="nav-section-label">Próxima Fase</div>
+        <div class="nav-section-label" data-i18n="sec_next">Próxima Fase</div>
         <button type="button" class="nav-item" disabled title="Disponible en Fase 4">
           <span class="nav-icon">⧖</span>
           <span class="nav-label">BowTie / MOC / PSSR</span>
@@ -1261,15 +1277,15 @@ html, body {
       </nav>
 
       <div class="sidebar-footer">
-        <span>Offline · 100% Local</span>
-        <span class="mono">v0.5.0</span>
+        <span data-i18n="footer_offline">Offline · 100% Local</span>
+        <span class="mono">v0.5.1</span>
       </div>
     </aside>
 
     <!-- Topbar -->
     <header class="topbar">
       <div class="topbar-left">
-        <button type="button" class="btn btn-sm btn-icon" id="btn-toggle-sidebar" title="Colapsar / Expandir menú lateral para más espacio">☰</button>
+        <button type="button" class="btn btn-sm btn-icon" id="btn-toggle-sidebar" title="Colapsar / Expandir menú lateral">☰</button>
         <div class="project-pill">
           <span class="dot" aria-hidden="true"></span>
           <span class="proj-name" id="top-proj-name">Cargando...</span>
@@ -1279,13 +1295,14 @@ html, body {
       </div>
 
       <div class="topbar-actions">
-        <button type="button" class="btn btn-sm" id="btn-global-search" title="Búsqueda global en todo el proyecto (Ctrl+K)">🔍 Buscar (Ctrl+K)</button>
-        <button type="button" class="btn btn-sm" id="btn-quick-help" title="Ayuda contextual CCPS / AIChE (F1)">📘 Guía CCPS</button>
-        <button type="button" class="btn btn-sm" id="btn-undo" title="Deshacer (Ctrl+Z)" disabled>↶</button>
-        <button type="button" class="btn btn-sm" id="btn-redo" title="Rehacer (Ctrl+Y)" disabled>↷</button>
-        <button type="button" class="btn btn-sm" id="btn-import-json">Abrir JSON</button>
-        <input type="file" id="input-import-json" accept=".json,.pesimist.json,.psmgo.json" style="display:none;" />
-        <button type="button" class="btn btn-sm btn-primary" id="btn-export-json">Guardar JSON</button>
+        <button type="button" class="btn btn-sm" id="btn-global-search" data-i18n="btn_search" title="Búsqueda global (Ctrl+K)">🔍 Buscar (Ctrl+K)</button>
+        <button type="button" class="btn btn-sm" id="btn-quick-help" data-i18n="btn_guide" title="Guía CCPS / AIChE (F1)">📘 Guía CCPS</button>
+        <button type="button" class="btn btn-sm" id="btn-undo" title="Undo (Ctrl+Z)" disabled>↶</button>
+        <button type="button" class="btn btn-sm" id="btn-redo" title="Redo (Ctrl+Y)" disabled>↷</button>
+        <button type="button" class="btn btn-sm" id="btn-import-json" data-i18n="btn_open">Abrir JSON</button>
+        <input type="file" id="input-import-json" accept=".json,.pesimist.json" style="display:none;" />
+        <button type="button" class="btn btn-sm btn-primary" id="btn-export-json" data-i18n="btn_save">Guardar JSON</button>
+        <button type="button" class="btn btn-sm" id="btn-lang" title="Cambiar idioma / Switch language (ES / EN)">🌐 EN</button>
         <button type="button" class="btn btn-sm" id="btn-theme">☾ Oscuro</button>
       </div>
     </header>
@@ -1299,15 +1316,244 @@ html, body {
   <div id="toast-container" class="toast-container"></div>
 
   <!-- Modular Scripts (Deterministic Order — Works on file:// and Portable Build) -->
+  <script data-source="core/i18n.js">
+/* ==========================================================================
+   Pesimist — Bilingual i18n Engine (Español / English)
+   ========================================================================== */
+(function (global) {
+  'use strict';
+  const Pesimist = (global.Pesimist = global.Pesimist || {});
+  const LANG_KEY = 'pesimist_lang_v1';
+
+  const STATIC_EN = {
+    brand_sub: 'Universal PSM Suite',
+    sec_core: 'Project Core',
+    sec_pha: 'PHA Modules',
+    sec_reports: 'Reports & Knowledge',
+    sec_next: 'Next Phase',
+    nav_project: 'Project & PSI',
+    nav_matrix: '5×5 Risk Matrix',
+    nav_hazop: 'HAZOP',
+    nav_whatif: 'What-If / Checklist',
+    nav_lopa: 'LOPA / SIL',
+    nav_actions: 'Actions & Parking Lot',
+    nav_dashboard: 'Dashboard & Reports',
+    nav_compare: 'Compare & Snapshots',
+    nav_help: 'CCPS / AIChE Guide',
+    footer_offline: 'Offline · 100% Local',
+    btn_search: '🔍 Search (Ctrl+K)',
+    btn_guide: '📘 CCPS Guide',
+    btn_open: 'Open JSON',
+    btn_save: 'Save JSON',
+    theme_dark: '☾ Dark',
+    theme_light: '☀ Light'
+  };
+
+  const STATIC_ES = {
+    brand_sub: 'Suite Universal PSM',
+    sec_core: 'Núcleo del Proyecto',
+    sec_pha: 'Módulos PHA',
+    sec_reports: 'Reportes y Conocimiento',
+    sec_next: 'Próxima Fase',
+    nav_project: 'Proyecto y PSI',
+    nav_matrix: 'Matriz de Riesgo 5×5',
+    nav_hazop: 'HAZOP',
+    nav_whatif: 'What-If / Checklist',
+    nav_lopa: 'LOPA / SIL',
+    nav_actions: 'Acciones',
+    nav_dashboard: 'Dashboard & Reportes',
+    nav_compare: 'Comparar & Snapshots',
+    nav_help: 'Guía CCPS / AIChE',
+    footer_offline: 'Offline · 100% Local',
+    btn_search: '🔍 Buscar (Ctrl+K)',
+    btn_guide: '📘 Guía CCPS',
+    btn_open: 'Abrir JSON',
+    btn_save: 'Guardar JSON',
+    theme_dark: '☾ Oscuro',
+    theme_light: '☀ Claro'
+  };
+
+  /* Exact UI phrase map for instant EN translation across all views */
+  const PHRASE_EN = {
+    // Page headers
+    'Proyecto, PSI y Equipo de Estudio': 'Project, PSI & Study Team',
+    'Información de Seguridad de Procesos (PSI) compartida por todos los módulos de Pesimist.': 'Process Safety Information (PSI) shared across all Pesimist modules.',
+    'Matriz de Riesgo 5×5 Configurable': 'Configurable 5×5 Risk Matrix',
+    'Dashboard Ejecutivo y Reportes PSM': 'Executive PSM Dashboard & Reports',
+    'Registro Global de Acciones y Parking Lot': 'Global Actions & Parking Lot Register',
+    'Comparador de Escenarios e Instantáneas (Snapshots)': 'Scenario Comparator & Project Snapshots',
+    'Centro de Ayuda y Bibliografía CCPS / AIChE': 'CCPS / AIChE Knowledge & Help Center',
+
+    // Common buttons & headers
+    'Cargar Proyecto Demo': 'Load Demo Project',
+    'Nuevo Proyecto en Blanco': 'New Blank Project',
+    'Datos Generales del Estudio': 'General Study Information',
+    'Planos P&ID de Referencia': 'Reference P&ID Drawings',
+    'Equipo Multidisciplinario': 'Multidisciplinary Team',
+    'Equipos Principales y Condiciones de Diseño (PSI)': 'Major Equipment & Design Conditions (PSI)',
+    'Registro de Asistencia por Sesión de Taller (Attendance Log)': 'Workshop Session Attendance Log',
+    'Incidentes Previos y Lecciones Aprendidas (OSHA 1910.119(e)(3)(ii))': 'Previous Incidents & Lessons Learned (OSHA 1910.119(e)(3)(ii))',
+    '+ Agregar P&ID': '+ Add P&ID',
+    '+ Integrante': '+ Member',
+    '+ Agregar Equipo': '+ Add Equipment',
+    '+ Registrar Sesión': '+ Add Session',
+    '+ Registrar Incidente': '+ Add Incident',
+    '+ Nodo': '+ Node',
+    '+ 🌐 Global': '+ 🌐 Global',
+    '+ Agregar Escenario': '+ Add Scenario',
+    '✓ Sin consecuencias': '✓ No Consequences',
+    '⇅ Compacto': '⇅ Compact',
+    '⚙ Columnas': '⚙ Columns',
+    '? Guía': '? Guide',
+    'Editar': 'Edit',
+    'Cancelar': 'Cancel',
+    'Cerrar': 'Close',
+    'Aplicar': 'Apply',
+    'Eliminar': 'Delete',
+    'Guardar': 'Save',
+    'Exportar Plantilla': 'Export Template',
+    'Importar Plantilla': 'Import Template',
+    'Restaurar Estándar': 'Restore Standard',
+    '📊 Exportar Excel (7 hojas)': '📊 Export Excel (8 Sheets)',
+    '🖨 Imprimir / PDF Ejecutivo': '🖨 Print / Executive PDF',
+    '📝 Exportar Markdown (Obsidian/Logseq)': '📝 Export Markdown (Obsidian/Logseq)',
+    '📸 Guardar Instantánea': '📸 Save Snapshot',
+    '↻ Sincronizar desde HAZOP / What-If': '↻ Sync from HAZOP / What-If',
+    '+ Nueva Acción': '+ New Action',
+    '+ 🅿 Tema a Parking Lot': '+ 🅿 Add Parking Lot Item',
+
+    // Table headers & labels
+    'Avance Global Nodos': 'Global Node Progress',
+    'Avance Global de Nodos': 'Global Node Progress',
+    'Desviación': 'Deviation',
+    'Causa Raíz e Instrumento': 'Root Cause & Instrument',
+    'Causa Raíz': 'Root Cause',
+    'Consecuencia': 'Consequence',
+    'R. Inherente': 'Inherent Risk',
+    'Salvaguardas / IPL': 'Safeguards / IPL',
+    'R. Residual': 'Residual Risk',
+    'Recomendaciones': 'Recommendations',
+    '+ Salvaguarda / IPL': '+ Safeguard / IPL',
+    '🔗 Nodo': '🔗 Link Node',
+    'Evaluar': 'Assess',
+    'BAJO': 'LOW',
+    'MEDIO': 'MEDIUM',
+    'ALTO': 'HIGH',
+    'EXTREMO': 'EXTREME',
+    'Pendiente': 'Pending',
+    'En taller': 'In Workshop',
+    'Completado': 'Completed',
+    'Abierta': 'Open',
+    'En Proceso': 'In Progress',
+    'Cerrada': 'Closed',
+    'Rechazada': 'Rejected',
+    'Escenarios PHA Totales': 'Total PHA Scenarios',
+    'Riesgo Residual Alto / Brechas LOPA': 'High Residual Risk / LOPA Gaps',
+    'Cierre de Acciones': 'Action Closure',
+    'Matriz de Calor — Riesgo Inherente (Sin Salvaguardas)': 'Risk Heatmap — Inherent Risk (Unmitigated)',
+    'Matriz de Calor — Riesgo Residual (Con Salvaguardas)': 'Risk Heatmap — Residual Risk (Mitigated)',
+    'Avance y Cobertura IEC 61882 por Nodo HAZOP': 'IEC 61882 Deviation Coverage by HAZOP Node',
+    'Resumen Cuantitativo LOPA / SIL (IEC 61511)': 'Quantitative LOPA / SIL Summary (IEC 61511)',
+    'Frecuencia No Mitigada': 'Unmitigated Frequency',
+    'Frecuencia Mitigada (f_C)': 'Mitigated Frequency (f_C)',
+    'RRF Requerido vs Objetivo': 'Required RRF vs Target',
+    'Asignación IEC 61511': 'IEC 61511 SIL Allocation',
+    '1. Consecuencia y Criterio de Tolerabilidad': '1. Consequence & Tolerability Target',
+    '2. Evento Iniciador (f_i) — Tabla CCPS': '2. Initiating Event (f_i) — CCPS Table',
+    '3. Modificadores Condicionales (P_ignición, P_ocupación, P_fatalidad)': '3. Conditional Modifiers (P_ignition, P_occupancy, P_fatality)',
+    '4. Capas de Protección Independientes (IPLs) — Reglas CCPS': '4. Independent Protection Layers (IPLs) — CCPS Rules',
+    'Notas Técnicas y Conclusión LOPA': 'Technical Notes & LOPA Conclusion',
+    'Tolerable (Sin SIF)': 'Tolerable (No SIF Required)',
+    '⧉ Clonar Alternativa': '⧉ Clone Alternative',
+    '? Guía LOPA / SIL': '? LOPA / SIL Guide',
+    '? Guía What-If': '? What-If Guide',
+    '📋 Plantillas CCPS': '📋 CCPS Templates',
+    '+ Pregunta What-If': '+ What-If Question',
+    '+ Ítem Checklist': '+ Checklist Item',
+    'Comparar': 'Compare',
+    'Restaurar': 'Restore'
+  };
+
+  let currentLang = 'es';
+
+  function getLang() { return currentLang; }
+
+  function setLang(lang, save = true) {
+    currentLang = lang === 'en' ? 'en' : 'es';
+    document.documentElement.setAttribute('lang', currentLang);
+    if (save) {
+      try { global.localStorage.setItem(LANG_KEY, currentLang); } catch (_) {}
+    }
+    applyStaticShell();
+  }
+
+  function toggleLang() {
+    setLang(currentLang === 'es' ? 'en' : 'es', true);
+    return currentLang;
+  }
+
+  function t(key) {
+    const dict = currentLang === 'en' ? STATIC_EN : STATIC_ES;
+    return dict[key] || STATIC_ES[key] || key;
+  }
+
+  function applyStaticShell() {
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.getAttribute('data-i18n');
+      if (key) el.textContent = t(key);
+    });
+    const langBtn = document.getElementById('btn-lang');
+    if (langBtn) langBtn.textContent = currentLang === 'es' ? '🌐 EN' : '🌐 ES';
+  }
+
+  /**
+   * Translates rendered view text nodes cleanly when English is active.
+   */
+  function applyDynamicTranslations(root) {
+    if (currentLang !== 'en' || !root) return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    let node;
+    while ((node = walker.nextNode())) {
+      const parent = node.parentElement;
+      if (!parent || ['INPUT', 'TEXTAREA', 'SCRIPT', 'STYLE'].includes(parent.tagName)) continue;
+      const raw = node.nodeValue;
+      const trimmed = raw.trim();
+      if (!trimmed) continue;
+      if (PHRASE_EN[trimmed]) {
+        node.nodeValue = raw.replace(trimmed, PHRASE_EN[trimmed]);
+      } else if (trimmed.includes(' · BAJO')) {
+        node.nodeValue = raw.replace(' · BAJO', ' · LOW');
+      } else if (trimmed.includes(' · MEDIO')) {
+        node.nodeValue = raw.replace(' · MEDIO', ' · MEDIUM');
+      } else if (trimmed.includes(' · ALTO')) {
+        node.nodeValue = raw.replace(' · ALTO', ' · HIGH');
+      } else if (trimmed.includes(' · EXTREMO')) {
+        node.nodeValue = raw.replace(' · EXTREMO', ' · EXTREME');
+      }
+    }
+  }
+
+  function init() {
+    try {
+      const saved = global.localStorage.getItem(LANG_KEY);
+      if (saved === 'en' || saved === 'es') currentLang = saved;
+    } catch (_) {}
+    setLang(currentLang, false);
+  }
+
+  Pesimist.I18n = { init, getLang, setLang, toggleLang, t, applyStaticShell, applyDynamicTranslations };
+})(window);
+
+</script>
   <script data-source="core/libraries.js">
 /* ==========================================================================
    Pesimist — Standard Engineering Libraries (CCPS / AIChE / IEC 61882 / IEC 61511)
    ========================================================================== */
 (function (global) {
   'use strict';
-  const PSMGo = (global.PSMGo = global.PSMGo || {});
+  const Pesimist = (global.Pesimist = global.Pesimist || {});
 
-  PSMGo.Libraries = {
+  Pesimist.Libraries = {
     hazopParameters: [
       'Flujo',
       'Presión',
@@ -1592,7 +1838,7 @@ html, body {
    ========================================================================== */
 (function (global) {
   'use strict';
-  const PSMGo = (global.PSMGo = global.PSMGo || {});
+  const Pesimist = (global.Pesimist = global.Pesimist || {});
 
   function createDefaultRiskMatrix() {
     return {
@@ -1914,7 +2160,7 @@ html, body {
     return alerts;
   }
 
-  PSMGo.RiskEngine = {
+  Pesimist.RiskEngine = {
     createDefaultRiskMatrix,
     evaluateRisk,
     cycleCellLevel,
@@ -1931,7 +2177,7 @@ html, body {
    ========================================================================== */
 (function (global) {
   'use strict';
-  const PSMGo = (global.PSMGo = global.PSMGo || {});
+  const Pesimist = (global.Pesimist = global.Pesimist || {});
 
   function uid(prefix) {
     return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
@@ -1959,9 +2205,9 @@ html, body {
       previousIncidents: [], // { id, date, source, title, lesson, relevance }
       parkingLot: [],        // { id, date, topic, disposition, owner, status }
       revalidationMocs: [],  // { id, mocCode, title, date, impactOnPha, reviewed }
-      riskMatrix: PSMGo.RiskEngine.createDefaultRiskMatrix(),
+      riskMatrix: Pesimist.RiskEngine.createDefaultRiskMatrix(),
       libraries: {
-        safeguards: JSON.parse(JSON.stringify(PSMGo.Libraries.defaultSafeguards))
+        safeguards: JSON.parse(JSON.stringify(Pesimist.Libraries.defaultSafeguards))
       },
       modules: {
         hazop: { nodes: [], scenarios: [] },
@@ -2294,14 +2540,14 @@ html, body {
       return { ok: false, error: 'Estructura incompatible con Pesimist (faltan campos meta o modules.hazop).' };
     }
     data.app = 'Pesimist';
-    if (!data.riskMatrix) data.riskMatrix = PSMGo.RiskEngine.createDefaultRiskMatrix();
+    if (!data.riskMatrix) data.riskMatrix = Pesimist.RiskEngine.createDefaultRiskMatrix();
     if (!data.psi) data.psi = { pids: [], equipment: [], notes: '' };
     if (!Array.isArray(data.team)) data.team = [];
     if (!Array.isArray(data.sessions)) data.sessions = [];
     if (!Array.isArray(data.previousIncidents)) data.previousIncidents = [];
     if (!Array.isArray(data.parkingLot)) data.parkingLot = [];
     if (!Array.isArray(data.revalidationMocs)) data.revalidationMocs = [];
-    if (!data.libraries) data.libraries = { safeguards: JSON.parse(JSON.stringify(PSMGo.Libraries.defaultSafeguards)) };
+    if (!data.libraries) data.libraries = { safeguards: JSON.parse(JSON.stringify(Pesimist.Libraries.defaultSafeguards)) };
     if (!data.modules.whatif) data.modules.whatif = { sections: [], scenarios: [] };
     if (!data.modules.lopa) data.modules.lopa = { studies: [] };
     if (!Array.isArray(data.actions)) data.actions = [];
@@ -2309,7 +2555,7 @@ html, body {
     return { ok: true, data };
   }
 
-  PSMGo.Schema = {
+  Pesimist.Schema = {
     uid,
     createEmptyProject,
     createDemoProject,
@@ -2324,7 +2570,7 @@ html, body {
    ========================================================================== */
 (function (global) {
   'use strict';
-  const PSMGo = (global.PSMGo = global.PSMGo || {});
+  const Pesimist = (global.Pesimist = global.Pesimist || {});
 
   const STORAGE_KEY = 'pesimist_project_v1';
   const LEGACY_KEYS = ['pesimistgo_project_v1', 'psmgo_project_v1'];
@@ -2381,13 +2627,13 @@ html, body {
       }
       if (raw) {
         const parsed = JSON.parse(raw);
-        const res = PSMGo.Schema.validateProject(parsed);
+        const res = Pesimist.Schema.validateProject(parsed);
         if (res.ok) return res.data;
       }
     } catch (err) {
       console.warn('[Pesimist] No se pudo leer localStorage:', err);
     }
-    return PSMGo.Schema.createDemoProject();
+    return Pesimist.Schema.createDemoProject();
   }
 
   function persist() {
@@ -2440,7 +2686,7 @@ html, body {
           const idbTime = Date.parse(idbProj.meta.updatedAt) || 0;
           const lsTime = Date.parse(state.meta.updatedAt) || 0;
           if (idbTime > lsTime) {
-            const res = PSMGo.Schema.validateProject(idbProj);
+            const res = Pesimist.Schema.validateProject(idbProj);
             if (res.ok) {
               state = res.data;
               notify('idb_hydrate');
@@ -2486,7 +2732,7 @@ html, body {
       const clone = JSON.parse(JSON.stringify(state));
       clone.snapshots = [];
       const snap = {
-        id: PSMGo.Schema.uid('snap'),
+        id: Pesimist.Schema.uid('snap'),
         name: name || `Instantánea ${(state.snapshots || []).length + 1}`,
         notes: notes || '',
         createdAt: new Date().toISOString(),
@@ -2550,7 +2796,7 @@ html, body {
     }
   };
 
-  PSMGo.Store = Store;
+  Pesimist.Store = Store;
 })(window);
 
 </script>
@@ -2560,7 +2806,7 @@ html, body {
    ========================================================================== */
 (function (global) {
   'use strict';
-  const PSMGo = (global.PSMGo = global.PSMGo || {});
+  const Pesimist = (global.Pesimist = global.Pesimist || {});
 
   function sanitizeFilename(name) {
     return (name || 'proyecto_pesimist')
@@ -2583,7 +2829,7 @@ html, body {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
-  PSMGo.ExportJson = {
+  Pesimist.ExportJson = {
     exportProject(project) {
       const dateStr = new Date().toISOString().slice(0, 10);
       const fname = `${sanitizeFilename(project.meta.name)}_${dateStr}.pesimist.json`;
@@ -2622,7 +2868,7 @@ html, body {
    ========================================================================== */
 (function (global) {
   'use strict';
-  const PSMGo = (global.PSMGo = global.PSMGo || {});
+  const Pesimist = (global.Pesimist = global.Pesimist || {});
 
   function xmlEsc(val) {
     return String(val == null ? '' : val)
@@ -2684,7 +2930,7 @@ html, body {
    * 1. Official Multi-Sheet Excel Workbook (.xls SpreadsheetML — opens in Excel & LibreOffice)
    */
   function exportExcelWorkbook(project) {
-    const { evaluateRisk, evaluateLopa, fmtSci } = PSMGo.RiskEngine;
+    const { evaluateRisk, evaluateLopa, fmtSci } = Pesimist.RiskEngine;
     const matrix = project.riskMatrix;
     const nodeMap = Object.fromEntries((project.modules.hazop.nodes || []).map((n) => [n.id, n]));
     const secMap = Object.fromEntries((project.modules.whatif.sections || []).map((s) => [s.id, s]));
@@ -2834,7 +3080,7 @@ html, body {
    * 2. Markdown Export (Obsidian & Logseq compatible with YAML frontmatter & wikilinks)
    */
   function exportMarkdown(project) {
-    const { evaluateRisk, evaluateLopa, fmtSci } = PSMGo.RiskEngine;
+    const { evaluateRisk, evaluateLopa, fmtSci } = Pesimist.RiskEngine;
     const matrix = project.riskMatrix;
     const nodeMap = Object.fromEntries((project.modules.hazop.nodes || []).map((n) => [n.id, n]));
     const mdEsc = (s) => String(s == null ? '' : s).replace(/\|/g, '\\|').replace(/\r?\n/g, '<br>');
@@ -2922,7 +3168,7 @@ html, body {
     window.print();
   }
 
-  PSMGo.ExportReports = {
+  Pesimist.ExportReports = {
     exportExcelWorkbook,
     exportMarkdown,
     printExecutiveReport
@@ -2932,11 +3178,11 @@ html, body {
 </script>
   <script data-source="core/ui.js">
 /* ==========================================================================
-   PSMGo — Shared UI Utilities (Escaping, Toasts, Modal, 5x5 Risk Picker)
+   Pesimist — Shared UI Utilities (Escaping, Toasts, Modal, 5x5 Risk Picker)
    ========================================================================== */
 (function (global) {
   'use strict';
-  const PSMGo = (global.PSMGo = global.PSMGo || {});
+  const Pesimist = (global.Pesimist = global.Pesimist || {});
 
   function esc(str) {
     return String(str == null ? '' : str)
@@ -2983,6 +3229,7 @@ html, body {
     backdrop.querySelector('#modal-close-x').addEventListener('click', close);
     backdrop.onclick = (e) => { if (e.target === backdrop) close(); };
     if (typeof onMount === 'function') onMount(backdrop, close);
+    if (Pesimist.I18n) Pesimist.I18n.applyDynamicTranslations(backdrop);
   }
 
   function closeModal() {
@@ -3006,8 +3253,8 @@ html, body {
     };
 
     const renderBody = () => {
-      const ev = PSMGo.RiskEngine.evaluateRisk(draft, matrix);
-      const receptorRows = PSMGo.Libraries.receptors.map((rec) => {
+      const ev = Pesimist.RiskEngine.evaluateRisk(draft, matrix);
+      const receptorRows = Pesimist.Libraries.receptors.map((rec) => {
         const val = draft[rec.key];
         const sevObj = matrix.severities.find((s) => s.level === val);
         return `
@@ -3146,8 +3393,8 @@ html, body {
    * Includes plain-Spanish explanation of IPL, PFD, and live Risk Reduction preview.
    */
   function openSafeguardModal({ onAdd }) {
-    const state = PSMGo.Store.getState();
-    const lib = (state.libraries && state.libraries.safeguards) || PSMGo.Libraries.defaultSafeguards;
+    const state = Pesimist.Store.getState();
+    const lib = (state.libraries && state.libraries.safeguards) || Pesimist.Libraries.defaultSafeguards;
 
     const TYPE_INFO = {
       alarm:      { name: 'Alarma DCS + Operador (>10 min)', defaultPfd: '0.1',   reduces: 'Frecuencia', note: 'Requiere transmisor independiente y >10–15 min de tiempo de respuesta humana.' },
@@ -3320,7 +3567,7 @@ html, body {
           const val = txt.value.trim();
           if (!val) { toast('Escribe una descripción para la salvaguarda.'); return; }
           onAdd({
-            id: PSMGo.Schema.uid('sg'),
+            id: Pesimist.Schema.uid('sg'),
             text: val,
             iplType: typeSel.value,
             instrumentTag: tagInp.value.trim().toUpperCase(),
@@ -3342,7 +3589,7 @@ html, body {
    * and importing their validated safeguards/IPLs with full traceability.
    */
   function openLinkConsequenceModal({ excludeId, onImport }) {
-    const state = PSMGo.Store.getState();
+    const state = Pesimist.Store.getState();
     const nodeMap = Object.fromEntries((state.modules.hazop.nodes || []).map((n) => [n.id, n]));
     const secMap = Object.fromEntries((state.modules.whatif.sections || []).map((s) => [s.id, s]));
 
@@ -3432,7 +3679,7 @@ html, body {
     });
   }
 
-  PSMGo.UI = {
+  Pesimist.UI = {
     esc,
     toast,
     openModal,
@@ -3450,8 +3697,8 @@ html, body {
    ========================================================================== */
 (function (global) {
   'use strict';
-  const PSMGo = (global.PSMGo = global.PSMGo || {});
-  PSMGo.Modules = PSMGo.Modules || {};
+  const Pesimist = (global.Pesimist = global.Pesimist || {});
+  Pesimist.Modules = Pesimist.Modules || {};
 
   const TOPICS = [
     {
@@ -3659,8 +3906,8 @@ html, body {
                 <table class="data-table" style="margin-top:6px;">
                   <thead><tr><th>Evento Iniciador</th><th>f_i (/año)</th></tr></thead>
                   <tbody>
-                    ${PSMGo.Libraries.ccpsInitiatingEvents.slice(0, 6).map((e) => `
-                      <tr><td style="font-size:12px;">${e.label}</td><td class="mono"><strong>${PSMGo.RiskEngine.fmtSci(e.freq)}</strong></td></tr>
+                    ${Pesimist.Libraries.ccpsInitiatingEvents.slice(0, 6).map((e) => `
+                      <tr><td style="font-size:12px;">${e.label}</td><td class="mono"><strong>${Pesimist.RiskEngine.fmtSci(e.freq)}</strong></td></tr>
                     `).join('')}
                   </tbody>
                 </table>
@@ -3713,13 +3960,13 @@ html, body {
   let activeTopicId = 'overpressure';
 
   function importBibliographyCase(caseId) {
-    const c = (PSMGo.Libraries.bibliographyCases || []).find((x) => x.id === caseId);
+    const c = (Pesimist.Libraries.bibliographyCases || []).find((x) => x.id === caseId);
     if (!c) return;
     let newNodeId = null;
-    PSMGo.Store.mutate((s) => {
+    Pesimist.Store.mutate((s) => {
       let node = s.modules.hazop.nodes.find((n) => n.code === c.nodeCode);
       if (!node) {
-        newNodeId = PSMGo.Schema.uid('node');
+        newNodeId = Pesimist.Schema.uid('node');
         node = {
           id: newNodeId,
           code: c.nodeCode,
@@ -3734,7 +3981,7 @@ html, body {
         newNodeId = node.id;
       }
       s.modules.hazop.scenarios.push({
-        id: PSMGo.Schema.uid('sc'),
+        id: Pesimist.Schema.uid('sc'),
         nodeId: node.id,
         parameter: c.parameter,
         guideword: c.guideword,
@@ -3745,7 +3992,7 @@ html, body {
         consequence: c.consequence,
         inherentRisk: { ...c.inherentRisk },
         safeguards: (c.safeguards || []).map((g) => ({
-          id: PSMGo.Schema.uid('sg'),
+          id: Pesimist.Schema.uid('sg'),
           text: g.text,
           instrumentTag: g.instrumentTag || '',
           sharedInstrument: false,
@@ -3759,17 +4006,17 @@ html, body {
         notes: `Caso importado de bibliografía: ${c.source}`
       });
     });
-    if (PSMGo.Modules.Hazop && PSMGo.Modules.Hazop.focusNode && newNodeId) {
-      PSMGo.Modules.Hazop.focusNode(newNodeId);
+    if (Pesimist.Modules.Hazop && Pesimist.Modules.Hazop.focusNode && newNodeId) {
+      Pesimist.Modules.Hazop.focusNode(newNodeId);
     }
-    PSMGo.UI.closeModal();
-    PSMGo.UI.toast(`Caso "${c.code} — ${c.nodeName}" importado a HAZOP.`);
-    PSMGo.App.navigate('hazop');
+    Pesimist.UI.closeModal();
+    Pesimist.UI.toast(`Caso "${c.code} — ${c.nodeName}" importado a HAZOP.`);
+    Pesimist.App.navigate('hazop');
   }
 
   function renderBiblioHtml() {
-    const cases = PSMGo.Libraries.bibliographyCases || [];
-    const { esc } = PSMGo.UI;
+    const cases = Pesimist.Libraries.bibliographyCases || [];
+    const { esc } = Pesimist.UI;
     return `
       <div class="card">
         <div class="card-header">
@@ -3840,7 +4087,7 @@ html, body {
 
   function openContextualHelp(topicId = 'overpressure') {
     activeTopicId = topicId;
-    PSMGo.UI.openModal({
+    Pesimist.UI.openModal({
       title: 'Guía Técnica CCPS / AIChE — Pesimist',
       large: true,
       bodyHtml: `<div id="help-modal-root"></div>`,
@@ -3852,7 +4099,7 @@ html, body {
     });
   }
 
-  PSMGo.Modules.Help = { render, openContextualHelp };
+  Pesimist.Modules.Help = { render, openContextualHelp };
 })(window);
 
 </script>
@@ -3862,12 +4109,12 @@ html, body {
    ========================================================================== */
 (function (global) {
   'use strict';
-  const PSMGo = (global.PSMGo = global.PSMGo || {});
-  PSMGo.Modules = PSMGo.Modules || {};
+  const Pesimist = (global.Pesimist = global.Pesimist || {});
+  Pesimist.Modules = Pesimist.Modules || {};
 
   function renderHeatmap(title, scenarios, kind, matrix) {
-    const { esc } = PSMGo.UI;
-    const { evaluateRisk } = PSMGo.RiskEngine;
+    const { esc } = Pesimist.UI;
+    const { evaluateRisk } = Pesimist.RiskEngine;
     const counts = {};
     let total = 0;
 
@@ -3919,10 +4166,10 @@ html, body {
   }
 
   function render(container) {
-    const state = PSMGo.Store.getState();
+    const state = Pesimist.Store.getState();
     const matrix = state.riskMatrix;
-    const { esc } = PSMGo.UI;
-    const { evaluateRisk, evaluateLopa, fmtSci } = PSMGo.RiskEngine;
+    const { esc } = Pesimist.UI;
+    const { evaluateRisk, evaluateLopa, fmtSci } = Pesimist.RiskEngine;
 
     const nodes = state.modules.hazop.nodes || [];
     const hzSc = state.modules.hazop.scenarios || [];
@@ -3932,12 +4179,12 @@ html, body {
     const actions = state.actions || [];
 
     // Global node progress
-    const stdTotal = (PSMGo.Libraries.standardNodeDeviations || []).length || 12;
+    const stdTotal = (Pesimist.Libraries.standardNodeDeviations || []).length || 12;
     let totalCov = 0;
     const nodeRows = nodes.map((n) => {
       const list = hzSc.filter((s) => s.nodeId === n.id);
-      const cov = PSMGo.Modules.Hazop && PSMGo.Modules.Hazop.computeNodeCoverage
-        ? PSMGo.Modules.Hazop.computeNodeCoverage(list)
+      const cov = Pesimist.Modules.Hazop && Pesimist.Modules.Hazop.computeNodeCoverage
+        ? Pesimist.Modules.Hazop.computeNodeCoverage(list)
         : { covered: [], total: stdTotal };
       totalCov += cov.covered.length;
       const pct = Math.round((cov.covered.length / cov.total) * 100);
@@ -4065,39 +4312,39 @@ html, body {
     `;
 
     container.querySelector('#rep-excel').addEventListener('click', () => {
-      const fname = PSMGo.ExportReports.exportExcelWorkbook(PSMGo.Store.getState());
-      PSMGo.UI.toast(`Excel multi-hoja generado: ${fname}`);
+      const fname = Pesimist.ExportReports.exportExcelWorkbook(Pesimist.Store.getState());
+      Pesimist.UI.toast(`Excel multi-hoja generado: ${fname}`);
     });
     container.querySelector('#rep-print').addEventListener('click', () => {
-      PSMGo.ExportReports.printExecutiveReport();
+      Pesimist.ExportReports.printExecutiveReport();
     });
     container.querySelector('#rep-md').addEventListener('click', () => {
-      const fname = PSMGo.ExportReports.exportMarkdown(PSMGo.Store.getState());
-      PSMGo.UI.toast(`Markdown generado: ${fname}`);
+      const fname = Pesimist.ExportReports.exportMarkdown(Pesimist.Store.getState());
+      Pesimist.UI.toast(`Markdown generado: ${fname}`);
     });
   }
 
-  PSMGo.Modules.Dashboard = { render };
+  Pesimist.Modules.Dashboard = { render };
 })(window);
 
 </script>
   <script data-source="modules/project/projectView.js">
 /* ==========================================================================
-   PSMGo — Project, PSI (P&IDs / Equipment) & Team View
+   Pesimist — Project, PSI (P&IDs / Equipment) & Team View
    ========================================================================== */
 (function (global) {
   'use strict';
-  const PSMGo = (global.PSMGo = global.PSMGo || {});
-  PSMGo.Modules = PSMGo.Modules || {};
+  const Pesimist = (global.Pesimist = global.Pesimist || {});
+  Pesimist.Modules = Pesimist.Modules || {};
 
   function render(container) {
-    const state = PSMGo.Store.getState();
-    const { esc } = PSMGo.UI;
+    const state = Pesimist.Store.getState();
+    const { esc } = Pesimist.UI;
     const nodes = state.modules.hazop.nodes;
     const scenarios = state.modules.hazop.scenarios;
 
     const highResCount = scenarios.filter((sc) => {
-      const ev = PSMGo.RiskEngine.evaluateRisk(sc.residualRisk, state.riskMatrix);
+      const ev = Pesimist.RiskEngine.evaluateRisk(sc.residualRisk, state.riskMatrix);
       return ev.level === 'high' || ev.level === 'extreme';
     }).length;
     const lopaCount = scenarios.filter((sc) => sc.requireLopa).length;
@@ -4106,7 +4353,7 @@ html, body {
       <div class="page-header">
         <div>
           <h1>Proyecto, PSI y Equipo de Estudio</h1>
-          <p>Información de Seguridad de Procesos (PSI) compartida por todos los módulos de PSMGo.</p>
+          <p>Información de Seguridad de Procesos (PSI) compartida por todos los módulos de Pesimist.</p>
         </div>
         <div class="row">
           <button type="button" class="btn" id="proj-btn-demo">Cargar Proyecto Demo</button>
@@ -4339,33 +4586,33 @@ html, body {
     ['name', 'facility', 'unit', 'client', 'revision', 'standard'].forEach((field) => {
       const el = container.querySelector(`#meta-${field}`);
       el.addEventListener('change', () => {
-        PSMGo.Store.mutate((s) => { s.meta[field] = el.value.trim(); }, { reason: 'meta' });
+        Pesimist.Store.mutate((s) => { s.meta[field] = el.value.trim(); }, { reason: 'meta' });
       });
     });
 
     // Demo / New Project buttons
     container.querySelector('#proj-btn-demo').addEventListener('click', () => {
-      if (confirm('¿Reemplazar el proyecto actual con el Proyecto Demo de PSMGo? (Exporta tu JSON antes si deseas conservar cambios)')) {
-        PSMGo.Store.replaceProject(PSMGo.Schema.createDemoProject(), 'demo');
-        PSMGo.UI.toast('Proyecto Demo cargado.');
+      if (confirm('¿Reemplazar el proyecto actual con el Proyecto Demo de Pesimist? (Exporta tu JSON antes si deseas conservar cambios)')) {
+        Pesimist.Store.replaceProject(Pesimist.Schema.createDemoProject(), 'demo');
+        Pesimist.UI.toast('Proyecto Demo cargado.');
       }
     });
     container.querySelector('#proj-btn-new').addEventListener('click', () => {
       if (confirm('¿Crear un proyecto en blanco? Se perderán los datos no exportados en JSON.')) {
-        PSMGo.Store.replaceProject(PSMGo.Schema.createEmptyProject(), 'new');
-        PSMGo.UI.toast('Nuevo proyecto en blanco creado.');
+        Pesimist.Store.replaceProject(Pesimist.Schema.createEmptyProject(), 'new');
+        Pesimist.UI.toast('Nuevo proyecto en blanco creado.');
       }
     });
 
     // P&IDs
     container.querySelector('#btn-add-pid').addEventListener('click', () => {
-      PSMGo.Store.mutate((s) => {
-        s.psi.pids.push({ id: PSMGo.Schema.uid('pid'), code: `PID-${s.psi.pids.length + 1}`, title: '', rev: 'Rev. 0' });
+      Pesimist.Store.mutate((s) => {
+        s.psi.pids.push({ id: Pesimist.Schema.uid('pid'), code: `PID-${s.psi.pids.length + 1}`, title: '', rev: 'Rev. 0' });
       });
     });
     container.querySelectorAll('[data-pid-id]').forEach((inp) => {
       inp.addEventListener('change', () => {
-        PSMGo.Store.mutate((s) => {
+        Pesimist.Store.mutate((s) => {
           const item = s.psi.pids.find((x) => x.id === inp.dataset.pidId);
           if (item) item[inp.dataset.pidField] = inp.value;
         }, { recordHistory: false });
@@ -4373,7 +4620,7 @@ html, body {
     });
     container.querySelectorAll('[data-del-pid]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        PSMGo.Store.mutate((s) => {
+        Pesimist.Store.mutate((s) => {
           s.psi.pids = s.psi.pids.filter((x) => x.id !== btn.dataset.delPid);
         });
       });
@@ -4381,13 +4628,13 @@ html, body {
 
     // Team
     container.querySelector('#btn-add-member').addEventListener('click', () => {
-      PSMGo.Store.mutate((s) => {
-        s.team.push({ id: PSMGo.Schema.uid('tm'), name: '', role: 'Participante', discipline: '', company: '' });
+      Pesimist.Store.mutate((s) => {
+        s.team.push({ id: Pesimist.Schema.uid('tm'), name: '', role: 'Participante', discipline: '', company: '' });
       });
     });
     container.querySelectorAll('[data-tm-id]').forEach((inp) => {
       inp.addEventListener('change', () => {
-        PSMGo.Store.mutate((s) => {
+        Pesimist.Store.mutate((s) => {
           const item = s.team.find((x) => x.id === inp.dataset.tmId);
           if (item) item[inp.dataset.tmField] = inp.value;
         }, { recordHistory: false });
@@ -4395,7 +4642,7 @@ html, body {
     });
     container.querySelectorAll('[data-del-tm]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        PSMGo.Store.mutate((s) => {
+        Pesimist.Store.mutate((s) => {
           s.team = s.team.filter((x) => x.id !== btn.dataset.delTm);
         });
       });
@@ -4403,13 +4650,13 @@ html, body {
 
     // Equipment
     container.querySelector('#btn-add-eq').addEventListener('click', () => {
-      PSMGo.Store.mutate((s) => {
-        s.psi.equipment.push({ id: PSMGo.Schema.uid('eq'), tag: '', name: '', type: '', pDesign: '', tDesign: '', fluid: '' });
+      Pesimist.Store.mutate((s) => {
+        s.psi.equipment.push({ id: Pesimist.Schema.uid('eq'), tag: '', name: '', type: '', pDesign: '', tDesign: '', fluid: '' });
       });
     });
     container.querySelectorAll('[data-eq-id]').forEach((inp) => {
       inp.addEventListener('change', () => {
-        PSMGo.Store.mutate((s) => {
+        Pesimist.Store.mutate((s) => {
           const item = s.psi.equipment.find((x) => x.id === inp.dataset.eqId);
           if (item) item[inp.dataset.eqField] = inp.value;
         }, { recordHistory: false });
@@ -4417,7 +4664,7 @@ html, body {
     });
     container.querySelectorAll('[data-del-eq]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        PSMGo.Store.mutate((s) => {
+        Pesimist.Store.mutate((s) => {
           s.psi.equipment = s.psi.equipment.filter((x) => x.id !== btn.dataset.delEq);
         });
       });
@@ -4425,10 +4672,10 @@ html, body {
 
     // Sessions (Attendance Log)
     container.querySelector('#btn-add-ses').addEventListener('click', () => {
-      PSMGo.Store.mutate((s) => {
+      Pesimist.Store.mutate((s) => {
         if (!Array.isArray(s.sessions)) s.sessions = [];
         s.sessions.push({
-          id: PSMGo.Schema.uid('ses'),
+          id: Pesimist.Schema.uid('ses'),
           date: new Date().toISOString().slice(0, 10),
           hours: '4',
           nodesCovered: '',
@@ -4439,7 +4686,7 @@ html, body {
     });
     container.querySelectorAll('[data-ses-id]').forEach((inp) => {
       inp.addEventListener('change', () => {
-        PSMGo.Store.mutate((s) => {
+        Pesimist.Store.mutate((s) => {
           const item = (s.sessions || []).find((x) => x.id === inp.dataset.sesId);
           if (item) item[inp.dataset.sesF] = inp.value;
         }, { recordHistory: false, reason: 'silent_cell' });
@@ -4447,16 +4694,16 @@ html, body {
     });
     container.querySelectorAll('[data-del-ses]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        PSMGo.Store.mutate((s) => { s.sessions = (s.sessions || []).filter((x) => x.id !== btn.dataset.delSes); });
+        Pesimist.Store.mutate((s) => { s.sessions = (s.sessions || []).filter((x) => x.id !== btn.dataset.delSes); });
       });
     });
 
     // Previous Incidents
     container.querySelector('#btn-add-inc').addEventListener('click', () => {
-      PSMGo.Store.mutate((s) => {
+      Pesimist.Store.mutate((s) => {
         if (!Array.isArray(s.previousIncidents)) s.previousIncidents = [];
         s.previousIncidents.push({
-          id: PSMGo.Schema.uid('inc'),
+          id: Pesimist.Schema.uid('inc'),
           date: new Date().toISOString().slice(0, 10),
           source: 'Planta / Industria',
           title: '',
@@ -4467,7 +4714,7 @@ html, body {
     });
     container.querySelectorAll('[data-inc-id]').forEach((inp) => {
       inp.addEventListener('change', () => {
-        PSMGo.Store.mutate((s) => {
+        Pesimist.Store.mutate((s) => {
           const item = (s.previousIncidents || []).find((x) => x.id === inp.dataset.incId);
           if (item) item[inp.dataset.incF] = inp.value;
         }, { recordHistory: false, reason: 'silent_cell' });
@@ -4475,33 +4722,33 @@ html, body {
     });
     container.querySelectorAll('[data-del-inc]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        PSMGo.Store.mutate((s) => { s.previousIncidents = (s.previousIncidents || []).filter((x) => x.id !== btn.dataset.delInc); });
+        Pesimist.Store.mutate((s) => { s.previousIncidents = (s.previousIncidents || []).filter((x) => x.id !== btn.dataset.delInc); });
       });
     });
   }
 
-  PSMGo.Modules.Project = { render };
+  Pesimist.Modules.Project = { render };
 })(window);
 
 </script>
   <script data-source="modules/riskMatrix/riskMatrixView.js">
 /* ==========================================================================
-   PSMGo — Configurable 5x5 Risk Matrix Editor View
+   Pesimist — Configurable 5x5 Risk Matrix Editor View
    ========================================================================== */
 (function (global) {
   'use strict';
-  const PSMGo = (global.PSMGo = global.PSMGo || {});
-  PSMGo.Modules = PSMGo.Modules || {};
+  const Pesimist = (global.Pesimist = global.Pesimist || {});
+  Pesimist.Modules = Pesimist.Modules || {};
 
   function render(container) {
-    const state = PSMGo.Store.getState();
+    const state = Pesimist.Store.getState();
     const matrix = state.riskMatrix;
-    const { esc } = PSMGo.UI;
+    const { esc } = Pesimist.UI;
 
     // Count scenarios per cell (residual) to show live heat overlay
     const heat = {};
     state.modules.hazop.scenarios.forEach((sc) => {
-      const ev = PSMGo.RiskEngine.evaluateRisk(sc.residualRisk, matrix);
+      const ev = Pesimist.RiskEngine.evaluateRisk(sc.residualRisk, matrix);
       if (ev.assigned) {
         const k = `${ev.maxSeverity}-${ev.freqIndex}`;
         heat[k] = (heat[k] || 0) + 1;
@@ -4639,7 +4886,7 @@ html, body {
 
     // Bind matrix name
     container.querySelector('#mx-name').addEventListener('change', (e) => {
-      PSMGo.Store.mutate((s) => { s.riskMatrix.name = e.target.value.trim(); });
+      Pesimist.Store.mutate((s) => { s.riskMatrix.name = e.target.value.trim(); });
     });
 
     // Click cell to cycle risk level
@@ -4647,8 +4894,8 @@ html, body {
       cell.addEventListener('click', () => {
         const sIdx = Number(cell.dataset.sidx);
         const fIdx = Number(cell.dataset.fidx);
-        PSMGo.Store.mutate((s) => {
-          s.riskMatrix.grid[sIdx][fIdx] = PSMGo.RiskEngine.cycleCellLevel(s.riskMatrix.grid[sIdx][fIdx]);
+        Pesimist.Store.mutate((s) => {
+          s.riskMatrix.grid[sIdx][fIdx] = Pesimist.RiskEngine.cycleCellLevel(s.riskMatrix.grid[sIdx][fIdx]);
         });
       });
     });
@@ -4658,7 +4905,7 @@ html, body {
       inp.addEventListener('change', () => {
         const idx = Number(inp.dataset.sevIdx);
         const field = inp.dataset.sevField;
-        PSMGo.Store.mutate((s) => {
+        Pesimist.Store.mutate((s) => {
           if (field === 'targetFreq') {
             const num = Number(inp.value);
             if (!isNaN(num) && num > 0) s.riskMatrix.severities[idx].targetFreq = num;
@@ -4674,7 +4921,7 @@ html, body {
       inp.addEventListener('change', () => {
         const idx = Number(inp.dataset.frqIdx);
         const field = inp.dataset.frqField;
-        PSMGo.Store.mutate((s) => {
+        Pesimist.Store.mutate((s) => {
           s.riskMatrix.frequencies[idx][field] = inp.value;
         }, { recordHistory: false });
       });
@@ -4682,45 +4929,45 @@ html, body {
 
     // Export / Import / Reset
     container.querySelector('#mx-export').addEventListener('click', () => {
-      const fname = PSMGo.ExportJson.exportRiskMatrix(PSMGo.Store.getState().riskMatrix);
-      PSMGo.UI.toast(`Plantilla exportada: ${fname}`);
+      const fname = Pesimist.ExportJson.exportRiskMatrix(Pesimist.Store.getState().riskMatrix);
+      Pesimist.UI.toast(`Plantilla exportada: ${fname}`);
     });
     const fileInp = container.querySelector('#mx-import-file');
     container.querySelector('#mx-import-btn').addEventListener('click', () => fileInp.click());
     fileInp.addEventListener('change', async () => {
       if (!fileInp.files || !fileInp.files[0]) return;
       try {
-        const json = await PSMGo.ExportJson.readJsonFile(fileInp.files[0]);
+        const json = await Pesimist.ExportJson.readJsonFile(fileInp.files[0]);
         if (!Array.isArray(json.severities) || !Array.isArray(json.frequencies) || !Array.isArray(json.grid)) {
           throw new Error('La plantilla no tiene estructura 5×5 válida.');
         }
-        PSMGo.Store.mutate((s) => { s.riskMatrix = json; });
-        PSMGo.UI.toast('Plantilla de matriz importada.');
+        Pesimist.Store.mutate((s) => { s.riskMatrix = json; });
+        Pesimist.UI.toast('Plantilla de matriz importada.');
       } catch (err) {
-        PSMGo.UI.toast(`Error: ${err.message}`);
+        Pesimist.UI.toast(`Error: ${err.message}`);
       }
       fileInp.value = '';
     });
     container.querySelector('#mx-reset').addEventListener('click', () => {
-      if (confirm('¿Restaurar la Matriz de Riesgo 5×5 al estándar Oil & Gas de PSMGo?')) {
-        PSMGo.Store.mutate((s) => { s.riskMatrix = PSMGo.RiskEngine.createDefaultRiskMatrix(); });
-        PSMGo.UI.toast('Matriz restaurada al estándar.');
+      if (confirm('¿Restaurar la Matriz de Riesgo 5×5 al estándar Oil & Gas de Pesimist?')) {
+        Pesimist.Store.mutate((s) => { s.riskMatrix = Pesimist.RiskEngine.createDefaultRiskMatrix(); });
+        Pesimist.UI.toast('Matriz restaurada al estándar.');
       }
     });
   }
 
-  PSMGo.Modules.RiskMatrix = { render };
+  Pesimist.Modules.RiskMatrix = { render };
 })(window);
 
 </script>
   <script data-source="modules/hazop/hazopView.js">
 /* ==========================================================================
-   PSMGo — HAZOP Module (Nodes Pane + Live-Workshop Worksheet)
+   Pesimist — HAZOP Module (Nodes Pane + Live-Workshop Worksheet)
    ========================================================================== */
 (function (global) {
   'use strict';
-  const PSMGo = (global.PSMGo = global.PSMGo || {});
-  PSMGo.Modules = PSMGo.Modules || {};
+  const Pesimist = (global.Pesimist = global.Pesimist || {});
+  Pesimist.Modules = Pesimist.Modules || {};
 
   let selectedNodeId = null;
   let searchQuery = '';
@@ -4781,7 +5028,7 @@ html, body {
       ['lopa', 'LOPA'],
       ['recommendations', 'Recomendaciones']
     ];
-    PSMGo.UI.openModal({
+    Pesimist.UI.openModal({
       title: '⚙ Mostrar / Ocultar Columnas (Modo Lectura Amplia)',
       bodyHtml: `
         <div class="row" style="flex-wrap:wrap;gap:6px;margin-bottom:8px;">
@@ -4820,7 +5067,7 @@ html, body {
   }
 
   function computeNodeCoverage(nodeScenarios) {
-    const std = PSMGo.Libraries.standardNodeDeviations || [];
+    const std = Pesimist.Libraries.standardNodeDeviations || [];
     const covered = [];
     const missing = [];
     std.forEach((d) => {
@@ -4834,9 +5081,9 @@ html, body {
   }
 
   function addScenarioForNode(nodeId, guideword, parameter, noConsequence = false) {
-    PSMGo.Store.mutate((s) => {
+    Pesimist.Store.mutate((s) => {
       s.modules.hazop.scenarios.push({
-        id: PSMGo.Schema.uid('sc'),
+        id: Pesimist.Schema.uid('sc'),
         nodeId,
         parameter,
         guideword,
@@ -4856,9 +5103,9 @@ html, body {
   }
 
   function openCoverageModal(node, nodeScenarios) {
-    const { esc } = PSMGo.UI;
+    const { esc } = Pesimist.UI;
     const renderBody = () => {
-      const state = PSMGo.Store.getState();
+      const state = Pesimist.Store.getState();
       const freshSc = state.modules.hazop.scenarios.filter((sc) => sc.nodeId === node.id);
       const cov = computeNodeCoverage(freshSc);
       return `
@@ -4872,7 +5119,7 @@ html, body {
         <table class="data-table">
           <thead><tr><th>Desvío Estándar (IEC 61882)</th><th style="width:120px;text-align:center;">Estado</th><th style="width:240px;text-align:right;">Acción Rápida</th></tr></thead>
           <tbody>
-            ${PSMGo.Libraries.standardNodeDeviations.map((d) => {
+            ${Pesimist.Libraries.standardNodeDeviations.map((d) => {
               const isCov = cov.covered.some((x) => x.key === d.key);
               return `
                 <tr>
@@ -4894,7 +5141,7 @@ html, body {
       `;
     };
 
-    PSMGo.UI.openModal({
+    Pesimist.UI.openModal({
       title: `Checklist de Cobertura de Desvíos — ${node.code}`,
       large: true,
       bodyHtml: `<div id="cov-root" style="display:flex;flex-direction:column;gap:12px;">${renderBody()}</div>`,
@@ -4906,23 +5153,23 @@ html, body {
           const allNc = root.querySelector('#cov-mark-all-nc');
           if (allNc) {
             allNc.addEventListener('click', () => {
-              const st = PSMGo.Store.getState();
+              const st = Pesimist.Store.getState();
               const freshSc = st.modules.hazop.scenarios.filter((sc) => sc.nodeId === node.id);
               const cov = computeNodeCoverage(freshSc);
               cov.missing.forEach((d) => addScenarioForNode(node.id, d.guideword, d.parameter, true));
-              PSMGo.UI.toast(`${cov.missing.length} desvíos registrados como "Sin consecuencias".`);
+              Pesimist.UI.toast(`${cov.missing.length} desvíos registrados como "Sin consecuencias".`);
               rebind();
             });
           }
           root.querySelectorAll('[data-cov-add]').forEach((btn) => {
             btn.addEventListener('click', () => {
-              const d = PSMGo.Libraries.standardNodeDeviations.find((x) => x.key === btn.dataset.covAdd);
+              const d = Pesimist.Libraries.standardNodeDeviations.find((x) => x.key === btn.dataset.covAdd);
               if (d) { addScenarioForNode(node.id, d.guideword, d.parameter, false); close(); }
             });
           });
           root.querySelectorAll('[data-cov-nc]').forEach((btn) => {
             btn.addEventListener('click', () => {
-              const d = PSMGo.Libraries.standardNodeDeviations.find((x) => x.key === btn.dataset.covNc);
+              const d = Pesimist.Libraries.standardNodeDeviations.find((x) => x.key === btn.dataset.covNc);
               if (d) { addScenarioForNode(node.id, d.guideword, d.parameter, true); rebind(); }
             });
           });
@@ -4941,7 +5188,7 @@ html, body {
 
   function openNodeModal(existingNode) {
     const isEdit = Boolean(existingNode);
-    const state = PSMGo.Store.getState();
+    const state = Pesimist.Store.getState();
     const nextNum = state.modules.hazop.nodes.length + 1;
     const node = existingNode || {
       code: `N-${String(nextNum).padStart(2, '0')}`,
@@ -4951,9 +5198,9 @@ html, body {
       pids: '',
       status: 'pendiente'
     };
-    const { esc } = PSMGo.UI;
+    const { esc } = Pesimist.UI;
 
-    PSMGo.UI.openModal({
+    Pesimist.UI.openModal({
       title: isEdit ? `Editar Nodo ${node.code}` : 'Nuevo Nodo HAZOP',
       bodyHtml: `
         <div class="grid-2">
@@ -5000,13 +5247,13 @@ html, body {
         if (delBtn) {
           delBtn.addEventListener('click', () => {
             if (confirm(`¿Eliminar el nodo ${node.code} y todos sus escenarios HAZOP?`)) {
-              PSMGo.Store.mutate((s) => {
+              Pesimist.Store.mutate((s) => {
                 s.modules.hazop.nodes = s.modules.hazop.nodes.filter((n) => n.id !== node.id);
                 s.modules.hazop.scenarios = s.modules.hazop.scenarios.filter((sc) => sc.nodeId !== node.id);
               });
               selectedNodeId = null;
               close();
-              PSMGo.UI.toast(`Nodo ${node.code} eliminado.`);
+              Pesimist.UI.toast(`Nodo ${node.code} eliminado.`);
             }
           });
         }
@@ -5014,7 +5261,7 @@ html, body {
           const name = backdrop.querySelector('#nd-name').value.trim();
           const code = backdrop.querySelector('#nd-code').value.trim() || `N-${nextNum}`;
           if (!name) {
-            PSMGo.UI.toast('Ingresa un nombre para el nodo.');
+            Pesimist.UI.toast('Ingresa un nombre para el nodo.');
             return;
           }
           const payload = {
@@ -5025,27 +5272,27 @@ html, body {
             pids: backdrop.querySelector('#nd-pids').value.trim(),
             status: backdrop.querySelector('#nd-status').value
           };
-          PSMGo.Store.mutate((s) => {
+          Pesimist.Store.mutate((s) => {
             if (isEdit) {
               const target = s.modules.hazop.nodes.find((n) => n.id === node.id);
               if (target) Object.assign(target, payload);
             } else {
-              const newId = PSMGo.Schema.uid('node');
+              const newId = Pesimist.Schema.uid('node');
               s.modules.hazop.nodes.push({ id: newId, ...payload });
               selectedNodeId = newId;
             }
           });
           close();
-          PSMGo.UI.toast(isEdit ? `Nodo ${code} actualizado.` : `Nodo ${code} creado.`);
+          Pesimist.UI.toast(isEdit ? `Nodo ${code} actualizado.` : `Nodo ${code} creado.`);
         });
       }
     });
   }
 
   function openAddSafeguardModal(scenarioId) {
-    PSMGo.UI.openSafeguardModal({
+    Pesimist.UI.openSafeguardModal({
       onAdd(sg) {
-        PSMGo.Store.mutate((s) => {
+        Pesimist.Store.mutate((s) => {
           const sc = s.modules.hazop.scenarios.find((x) => x.id === scenarioId);
           if (sc) {
             if (!Array.isArray(sc.safeguards)) sc.safeguards = [];
@@ -5057,11 +5304,11 @@ html, body {
   }
 
   function openLinkOtherNodeModal(scenarioId) {
-    PSMGo.UI.openLinkConsequenceModal({
+    Pesimist.UI.openLinkConsequenceModal({
       excludeId: scenarioId,
       onImport(cand) {
         let added = 0;
-        PSMGo.Store.mutate((s) => {
+        Pesimist.Store.mutate((s) => {
           const sc = s.modules.hazop.scenarios.find((x) => x.id === scenarioId);
           if (!sc) return;
           if (!Array.isArray(sc.safeguards)) sc.safeguards = [];
@@ -5070,7 +5317,7 @@ html, body {
             if (!existingTexts.has(g.text.trim().toLowerCase())) {
               sc.safeguards.push({
                 ...JSON.parse(JSON.stringify(g)),
-                id: PSMGo.Schema.uid('sg'),
+                id: Pesimist.Schema.uid('sg'),
                 sharedInstrument: false,
                 importedFrom: `${cand.nodeCode} (${cand.origin})`
               });
@@ -5079,16 +5326,16 @@ html, body {
           });
           sc.linkedConsequenceRef = `${cand.nodeCode} · ${cand.title}`;
         });
-        PSMGo.UI.toast(`Relacionado con ${cand.nodeCode}: ${added} salvaguarda(s) importada(s).`);
+        Pesimist.UI.toast(`Relacionado con ${cand.nodeCode}: ${added} salvaguarda(s) importada(s).`);
       }
     });
   }
 
   function render(container) {
-    const state = PSMGo.Store.getState();
+    const state = Pesimist.Store.getState();
     const { nodes, scenarios } = state.modules.hazop;
     const matrix = state.riskMatrix;
-    const { esc } = PSMGo.UI;
+    const { esc } = Pesimist.UI;
 
     if (!selectedNodeId || !nodes.some((n) => n.id === selectedNodeId)) {
       selectedNodeId = nodes.length ? nodes[0].id : null;
@@ -5106,7 +5353,7 @@ html, body {
       if (riskFilter === 'hide_nc' && sc.noConsequence) return false;
       if (riskFilter === 'lopa' && !sc.requireLopa) return false;
       if (riskFilter === 'high_ext') {
-        const ev = PSMGo.RiskEngine.evaluateRisk(sc.residualRisk, matrix);
+        const ev = Pesimist.RiskEngine.evaluateRisk(sc.residualRisk, matrix);
         if (ev.level !== 'high' && ev.level !== 'extreme') return false;
       }
       if (searchQuery.trim()) {
@@ -5121,7 +5368,7 @@ html, body {
     });
 
     // Global progress across ALL nodes (based on IEC 61882 deviation coverage)
-    const stdTotalPerNode = (PSMGo.Libraries.standardNodeDeviations || []).length || 12;
+    const stdTotalPerNode = (Pesimist.Libraries.standardNodeDeviations || []).length || 12;
     let totalCoveredAll = 0;
     const nodeCovMap = {};
     nodes.forEach((n) => {
@@ -5161,7 +5408,7 @@ html, body {
               const nCov = nodeCovMap[n.id] || { covered: [], total: stdTotalPerNode };
               const nPct = Math.round((nCov.covered.length / nCov.total) * 100);
               const critCount = scList.filter((s) => {
-                const ev = PSMGo.RiskEngine.evaluateRisk(s.residualRisk, matrix);
+                const ev = Pesimist.RiskEngine.evaluateRisk(s.residualRisk, matrix);
                 return ev.level === 'high' || ev.level === 'extreme';
               }).length;
               return `
@@ -5221,10 +5468,10 @@ html, body {
             <div class="worksheet-toolbar">
               <div class="row" style="flex-wrap:wrap;">
                 <select class="select" id="hz-quick-guide" style="width:auto;padding:5px 8px;font-size:12.5px;">
-                  ${PSMGo.Libraries.hazopGuidewords.map((g) => `<option value="${esc(g)}" ${g === quickGuide ? 'selected' : ''}>${esc(g)}</option>`).join('')}
+                  ${Pesimist.Libraries.hazopGuidewords.map((g) => `<option value="${esc(g)}" ${g === quickGuide ? 'selected' : ''}>${esc(g)}</option>`).join('')}
                 </select>
                 <select class="select" id="hz-quick-param" style="width:auto;padding:5px 8px;font-size:12.5px;">
-                  ${PSMGo.Libraries.hazopParameters.map((p) => `<option value="${esc(p)}" ${p === quickParam ? 'selected' : ''}>${esc(p)}</option>`).join('')}
+                  ${Pesimist.Libraries.hazopParameters.map((p) => `<option value="${esc(p)}" ${p === quickParam ? 'selected' : ''}>${esc(p)}</option>`).join('')}
                 </select>
                 <button type="button" class="btn btn-sm btn-primary" id="hz-add-scenario">+ Agregar Escenario</button>
                 <button type="button" class="btn btn-sm" id="hz-add-nc" title="Registrar este desvío como evaluado sin consecuencias creíbles (auditoría IEC 61882)">✓ Sin consecuencias</button>
@@ -5233,7 +5480,7 @@ html, body {
                 <input type="search" id="hz-search" class="input" style="width:170px;padding:5px 9px;font-size:12.5px;" placeholder="Filtrar texto / Tag..." value="${esc(searchQuery)}" />
                 <select class="select" id="hz-param-filter" style="width:auto;padding:5px 8px;font-size:12.5px;" title="Filtrar por Parámetro">
                   <option value="all" ${paramFilter === 'all' ? 'selected' : ''}>Parámetro: Todos</option>
-                  ${PSMGo.Libraries.hazopParameters.map((p) => `<option value="${esc(p)}" ${paramFilter === p ? 'selected' : ''}>${esc(p)}</option>`).join('')}
+                  ${Pesimist.Libraries.hazopParameters.map((p) => `<option value="${esc(p)}" ${paramFilter === p ? 'selected' : ''}>${esc(p)}</option>`).join('')}
                 </select>
                 <select class="select" id="hz-filter" style="width:auto;padding:5px 8px;font-size:12.5px;">
                   <option value="all" ${riskFilter === 'all' ? 'selected' : ''}>Todos (${nodeScenarios.length})</option>
@@ -5279,10 +5526,10 @@ html, body {
                           </tr>
                         `;
                       }
-                      const inh = PSMGo.RiskEngine.evaluateRisk(sc.inherentRisk, matrix);
-                      const res = PSMGo.RiskEngine.evaluateRisk(sc.residualRisk, matrix);
+                      const inh = Pesimist.RiskEngine.evaluateRisk(sc.inherentRisk, matrix);
+                      const res = Pesimist.RiskEngine.evaluateRisk(sc.residualRisk, matrix);
                       const sgs = Array.isArray(sc.safeguards) ? sc.safeguards : [];
-                      const guardrails = PSMGo.RiskEngine.auditScenarioGuardrails(sc, matrix);
+                      const guardrails = Pesimist.RiskEngine.auditScenarioGuardrails(sc, matrix);
                       return `
                         <tr data-sc-row="${sc.id}">
                           <td class="mono" style="text-align:center;">
@@ -5395,10 +5642,10 @@ html, body {
     container.querySelector('#hz-toggle-nodes').addEventListener('click', () => { nodesCollapsed = !nodesCollapsed; render(container); });
     container.querySelector('#hz-toggle-compact').addEventListener('click', () => { compactMode = !compactMode; render(container); });
     container.querySelector('#hz-coverage-btn').addEventListener('click', () => openCoverageModal(activeNode, nodeScenarios));
-    container.querySelector('#hz-help-btn').addEventListener('click', () => PSMGo.Modules.Help.openContextualHelp('hazop'));
+    container.querySelector('#hz-help-btn').addEventListener('click', () => Pesimist.Modules.Help.openContextualHelp('hazop'));
     container.querySelector('#hz-edit-node').addEventListener('click', () => openNodeModal(activeNode));
     container.querySelector('#hz-node-status').addEventListener('change', (e) => {
-      PSMGo.Store.mutate((s) => {
+      Pesimist.Store.mutate((s) => {
         const nd = s.modules.hazop.nodes.find((n) => n.id === activeNode.id);
         if (nd) nd.status = e.target.value;
       });
@@ -5413,12 +5660,12 @@ html, body {
     container.querySelector('#hz-add-scenario').addEventListener('click', () => addScenarioForNode(activeNode.id, quickGuide, quickParam, false));
     container.querySelector('#hz-add-nc').addEventListener('click', () => {
       addScenarioForNode(activeNode.id, quickGuide, quickParam, true);
-      PSMGo.UI.toast(`Desvío "${quickGuide} ${quickParam}" registrado como Sin consecuencias.`);
+      Pesimist.UI.toast(`Desvío "${quickGuide} ${quickParam}" registrado como Sin consecuencias.`);
     });
 
     container.querySelectorAll('[data-expand-nc]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        PSMGo.Store.mutate((s) => {
+        Pesimist.Store.mutate((s) => {
           const sc = s.modules.hazop.scenarios.find((x) => x.id === btn.dataset.expandNc);
           if (sc) { sc.noConsequence = false; sc.cause = ''; sc.consequence = ''; }
         });
@@ -5451,7 +5698,7 @@ html, body {
         const scId = el.dataset.scId;
         const field = el.dataset.scField;
         const affectsGuardrails = (field === 'causeInstrumentTag' || field === 'recommendations');
-        PSMGo.Store.mutate((s) => {
+        Pesimist.Store.mutate((s) => {
           const sc = s.modules.hazop.scenarios.find((x) => x.id === scId);
           if (sc) sc[field] = field === 'causeInstrumentTag' ? el.value.trim().toUpperCase() : el.value;
         }, { recordHistory: true, reason: affectsGuardrails ? 'update' : 'silent_cell' });
@@ -5462,15 +5709,15 @@ html, body {
     container.querySelectorAll('[data-dup-sc]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const scId = btn.dataset.dupSc;
-        PSMGo.Store.mutate((s) => {
+        Pesimist.Store.mutate((s) => {
           const idx = s.modules.hazop.scenarios.findIndex((x) => x.id === scId);
           if (idx >= 0) {
             const clone = JSON.parse(JSON.stringify(s.modules.hazop.scenarios[idx]));
-            clone.id = PSMGo.Schema.uid('sc');
+            clone.id = Pesimist.Schema.uid('sc');
             s.modules.hazop.scenarios.splice(idx + 1, 0, clone);
           }
         });
-        PSMGo.UI.toast('Escenario duplicado.');
+        Pesimist.UI.toast('Escenario duplicado.');
       });
     });
 
@@ -5478,7 +5725,7 @@ html, body {
       btn.addEventListener('click', () => {
         if (confirm('¿Eliminar este escenario HAZOP?')) {
           const scId = btn.dataset.delSc;
-          PSMGo.Store.mutate((s) => {
+          Pesimist.Store.mutate((s) => {
             s.modules.hazop.scenarios = s.modules.hazop.scenarios.filter((x) => x.id !== scId);
           });
         }
@@ -5492,12 +5739,12 @@ html, body {
         const kind = btn.dataset.riskKind;
         const sc = state.modules.hazop.scenarios.find((x) => x.id === scId);
         if (!sc) return;
-        PSMGo.UI.openRiskPickerModal({
+        Pesimist.UI.openRiskPickerModal({
           title: kind === 'inherentRisk' ? `Riesgo Inherente — ${sc.deviation}` : `Riesgo Residual — ${sc.deviation}`,
           currentRisk: sc[kind],
           matrix,
           onSave(nextRisk) {
-            PSMGo.Store.mutate((s) => {
+            Pesimist.Store.mutate((s) => {
               const target = s.modules.hazop.scenarios.find((x) => x.id === scId);
               if (target) target[kind] = nextRisk;
             });
@@ -5517,7 +5764,7 @@ html, body {
       btn.addEventListener('click', () => {
         const sgId = btn.dataset.delSg;
         const scId = btn.dataset.sgSc;
-        PSMGo.Store.mutate((s) => {
+        Pesimist.Store.mutate((s) => {
           const sc = s.modules.hazop.scenarios.find((x) => x.id === scId);
           if (sc && Array.isArray(sc.safeguards)) {
             sc.safeguards = sc.safeguards.filter((g) => g.id !== sgId);
@@ -5530,7 +5777,7 @@ html, body {
     container.querySelectorAll('[data-sc-lopa]').forEach((chk) => {
       chk.addEventListener('change', () => {
         const scId = chk.dataset.scLopa;
-        PSMGo.Store.mutate((s) => {
+        Pesimist.Store.mutate((s) => {
           const sc = s.modules.hazop.scenarios.find((x) => x.id === scId);
           if (sc) sc.requireLopa = chk.checked;
         });
@@ -5538,24 +5785,24 @@ html, body {
     });
     container.querySelectorAll('[data-hz-to-lopa]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        if (PSMGo.Modules.Lopa && PSMGo.Modules.Lopa.promoteScenario) {
-          PSMGo.Modules.Lopa.promoteScenario('HAZOP', btn.dataset.hzToLopa);
+        if (Pesimist.Modules.Lopa && Pesimist.Modules.Lopa.promoteScenario) {
+          Pesimist.Modules.Lopa.promoteScenario('HAZOP', btn.dataset.hzToLopa);
         }
       });
     });
   }
 
   function createGlobalNodeTemplate() {
-    const state = PSMGo.Store.getState();
+    const state = Pesimist.Store.getState();
     const existing = state.modules.hazop.nodes.find((n) => n.code === 'N-00');
     if (existing) {
       selectedNodeId = existing.id;
-      PSMGo.UI.toast('El Nodo Global N-00 ya existe en este proyecto.');
-      PSMGo.App.navigate('hazop');
+      Pesimist.UI.toast('El Nodo Global N-00 ya existe en este proyecto.');
+      Pesimist.App.navigate('hazop');
       return;
     }
-    const gId = PSMGo.Schema.uid('node');
-    PSMGo.Store.mutate((s) => {
+    const gId = Pesimist.Schema.uid('node');
+    Pesimist.Store.mutate((s) => {
       s.modules.hazop.nodes.unshift({
         id: gId,
         code: 'N-00',
@@ -5574,7 +5821,7 @@ html, body {
       ];
       templates.forEach((t) => {
         s.modules.hazop.scenarios.push({
-          id: PSMGo.Schema.uid('sc'),
+          id: Pesimist.Schema.uid('sc'),
           nodeId: gId,
           parameter: t.p,
           guideword: t.g,
@@ -5593,13 +5840,13 @@ html, body {
       });
     });
     selectedNodeId = gId;
-    PSMGo.UI.toast('Nodo Global N-00 creado con 5 escenarios Plant-Wide (Servicios Aux., Antorcha, Siting).');
+    Pesimist.UI.toast('Nodo Global N-00 creado con 5 escenarios Plant-Wide (Servicios Aux., Antorcha, Siting).');
   }
   function focusNode(nodeId) {
     selectedNodeId = nodeId;
   }
 
-  PSMGo.Modules.Hazop = { render, focusNode, computeNodeCoverage };
+  Pesimist.Modules.Hazop = { render, focusNode, computeNodeCoverage };
 })(window);
 
 </script>
@@ -5609,8 +5856,8 @@ html, body {
    ========================================================================== */
 (function (global) {
   'use strict';
-  const PSMGo = (global.PSMGo = global.PSMGo || {});
-  PSMGo.Modules = PSMGo.Modules || {};
+  const Pesimist = (global.Pesimist = global.Pesimist || {});
+  Pesimist.Modules = Pesimist.Modules || {};
 
   let selectedSectionId = null;
   let searchQuery = '';
@@ -5624,7 +5871,7 @@ html, body {
 
   function openSectionModal(existing) {
     const isEdit = Boolean(existing);
-    const state = PSMGo.Store.getState();
+    const state = Pesimist.Store.getState();
     const nextNum = state.modules.whatif.sections.length + 1;
     const sec = existing || {
       code: `WI-${String(nextNum).padStart(2, '0')}`,
@@ -5633,9 +5880,9 @@ html, body {
       pids: '',
       status: 'pendiente'
     };
-    const { esc } = PSMGo.UI;
+    const { esc } = Pesimist.UI;
 
-    PSMGo.UI.openModal({
+    Pesimist.UI.openModal({
       title: isEdit ? `Editar Sección ${sec.code}` : 'Nueva Sección What-If / Checklist',
       bodyHtml: `
         <div class="grid-2">
@@ -5676,20 +5923,20 @@ html, body {
         if (delBtn) {
           delBtn.addEventListener('click', () => {
             if (confirm(`¿Eliminar la sección ${sec.code} y todas sus preguntas What-If?`)) {
-              PSMGo.Store.mutate((s) => {
+              Pesimist.Store.mutate((s) => {
                 s.modules.whatif.sections = s.modules.whatif.sections.filter((x) => x.id !== sec.id);
                 s.modules.whatif.scenarios = s.modules.whatif.scenarios.filter((x) => x.sectionId !== sec.id);
               });
               selectedSectionId = null;
               close();
-              PSMGo.UI.toast(`Sección ${sec.code} eliminada.`);
+              Pesimist.UI.toast(`Sección ${sec.code} eliminada.`);
             }
           });
         }
         backdrop.querySelector('#wi-save').addEventListener('click', () => {
           const name = backdrop.querySelector('#wi-name').value.trim();
           const code = backdrop.querySelector('#wi-code').value.trim() || `WI-${nextNum}`;
-          if (!name) { PSMGo.UI.toast('Ingresa un nombre para la sección.'); return; }
+          if (!name) { Pesimist.UI.toast('Ingresa un nombre para la sección.'); return; }
           const payload = {
             code,
             name,
@@ -5697,28 +5944,28 @@ html, body {
             pids: backdrop.querySelector('#wi-pids').value.trim(),
             status: backdrop.querySelector('#wi-status').value
           };
-          PSMGo.Store.mutate((s) => {
+          Pesimist.Store.mutate((s) => {
             if (isEdit) {
               const target = s.modules.whatif.sections.find((x) => x.id === sec.id);
               if (target) Object.assign(target, payload);
             } else {
-              const newId = PSMGo.Schema.uid('wi_sec');
+              const newId = Pesimist.Schema.uid('wi_sec');
               s.modules.whatif.sections.push({ id: newId, ...payload });
               selectedSectionId = newId;
             }
           });
           close();
-          PSMGo.UI.toast(isEdit ? `Sección ${code} actualizada.` : `Sección ${code} creada.`);
+          Pesimist.UI.toast(isEdit ? `Sección ${code} actualizada.` : `Sección ${code} creada.`);
         });
       }
     });
   }
 
   function openTemplateModal(sectionId) {
-    const templates = PSMGo.Libraries.whatIfTemplates;
-    const { esc } = PSMGo.UI;
+    const templates = Pesimist.Libraries.whatIfTemplates;
+    const { esc } = Pesimist.UI;
 
-    PSMGo.UI.openModal({
+    Pesimist.UI.openModal({
       title: 'Cargar Plantilla Checklist / What-If (CCPS / API / OSHA)',
       large: true,
       bodyHtml: `
@@ -5746,10 +5993,10 @@ html, body {
           btn.addEventListener('click', () => {
             const tpl = templates.find((t) => t.id === btn.dataset.loadTpl);
             if (!tpl) return;
-            PSMGo.Store.mutate((s) => {
+            Pesimist.Store.mutate((s) => {
               tpl.items.forEach((it) => {
                 s.modules.whatif.scenarios.push({
-                  id: PSMGo.Schema.uid('wi'),
+                  id: Pesimist.Schema.uid('wi'),
                   sectionId,
                   category: it.cat,
                   question: it.q,
@@ -5765,7 +6012,7 @@ html, body {
               });
             });
             close();
-            PSMGo.UI.toast(`Se insertaron ${tpl.items.length} preguntas de "${tpl.name}".`);
+            Pesimist.UI.toast(`Se insertaron ${tpl.items.length} preguntas de "${tpl.name}".`);
           });
         });
       }
@@ -5773,9 +6020,9 @@ html, body {
   }
 
   function openAddSafeguardModal(scenarioId) {
-    PSMGo.UI.openSafeguardModal({
+    Pesimist.UI.openSafeguardModal({
       onAdd(sg) {
-        PSMGo.Store.mutate((s) => {
+        Pesimist.Store.mutate((s) => {
           const sc = s.modules.whatif.scenarios.find((x) => x.id === scenarioId);
           if (sc) {
             if (!Array.isArray(sc.safeguards)) sc.safeguards = [];
@@ -5787,11 +6034,11 @@ html, body {
   }
 
   function openLinkOtherNodeModal(scenarioId) {
-    PSMGo.UI.openLinkConsequenceModal({
+    Pesimist.UI.openLinkConsequenceModal({
       excludeId: scenarioId,
       onImport(cand) {
         let added = 0;
-        PSMGo.Store.mutate((s) => {
+        Pesimist.Store.mutate((s) => {
           const sc = s.modules.whatif.scenarios.find((x) => x.id === scenarioId);
           if (!sc) return;
           if (!Array.isArray(sc.safeguards)) sc.safeguards = [];
@@ -5800,7 +6047,7 @@ html, body {
             if (!existingTexts.has(g.text.trim().toLowerCase())) {
               sc.safeguards.push({
                 ...JSON.parse(JSON.stringify(g)),
-                id: PSMGo.Schema.uid('wsg'),
+                id: Pesimist.Schema.uid('wsg'),
                 sharedInstrument: false,
                 importedFrom: `${cand.nodeCode} (${cand.origin})`
               });
@@ -5809,16 +6056,16 @@ html, body {
           });
           sc.linkedConsequenceRef = `${cand.nodeCode} · ${cand.title}`;
         });
-        PSMGo.UI.toast(`Relacionado con ${cand.nodeCode}: ${added} salvaguarda(s) importada(s).`);
+        Pesimist.UI.toast(`Relacionado con ${cand.nodeCode}: ${added} salvaguarda(s) importada(s).`);
       }
     });
   }
 
   function render(container) {
-    const state = PSMGo.Store.getState();
+    const state = Pesimist.Store.getState();
     const { sections, scenarios } = state.modules.whatif;
     const matrix = state.riskMatrix;
-    const { esc } = PSMGo.UI;
+    const { esc } = Pesimist.UI;
 
     if (!selectedSectionId || !sections.some((s) => s.id === selectedSectionId)) {
       selectedSectionId = sections.length ? sections[0].id : null;
@@ -5830,7 +6077,7 @@ html, body {
       if (catFilter === 'What-If' && sc.category !== 'What-If') return false;
       if (catFilter === 'Checklist' && sc.category !== 'Checklist') return false;
       if (catFilter === 'high_ext') {
-        const ev = PSMGo.RiskEngine.evaluateRisk(sc.residualRisk, matrix);
+        const ev = Pesimist.RiskEngine.evaluateRisk(sc.residualRisk, matrix);
         if (ev.level !== 'high' && ev.level !== 'extreme') return false;
       }
       if (searchQuery.trim()) {
@@ -5852,7 +6099,7 @@ html, body {
             ${sections.length ? sections.map((sec) => {
               const list = scenarios.filter((x) => x.sectionId === sec.id);
               const crit = list.filter((x) => {
-                const ev = PSMGo.RiskEngine.evaluateRisk(x.residualRisk, matrix);
+                const ev = Pesimist.RiskEngine.evaluateRisk(x.residualRisk, matrix);
                 return ev.level === 'high' || ev.level === 'extreme';
               }).length;
               return `
@@ -5929,10 +6176,10 @@ html, body {
                   </thead>
                   <tbody>
                     ${filtered.map((sc, idx) => {
-                      const inh = PSMGo.RiskEngine.evaluateRisk(sc.inherentRisk, matrix);
-                      const res = PSMGo.RiskEngine.evaluateRisk(sc.residualRisk, matrix);
+                      const inh = Pesimist.RiskEngine.evaluateRisk(sc.inherentRisk, matrix);
+                      const res = Pesimist.RiskEngine.evaluateRisk(sc.residualRisk, matrix);
                       const sgs = Array.isArray(sc.safeguards) ? sc.safeguards : [];
-                      const guardrails = PSMGo.RiskEngine.auditScenarioGuardrails(sc, matrix);
+                      const guardrails = Pesimist.RiskEngine.auditScenarioGuardrails(sc, matrix);
                       const linkedLopa = state.modules.lopa.studies.find((l) => l.sourceType === 'WHATIF' && l.sourceId === sc.id);
                       return `
                         <tr>
@@ -6020,14 +6267,14 @@ html, body {
 
     if (!activeSec) return;
 
-    container.querySelector('#wi-help-btn').addEventListener('click', () => PSMGo.Modules.Help.openContextualHelp('whatif'));
+    container.querySelector('#wi-help-btn').addEventListener('click', () => Pesimist.Modules.Help.openContextualHelp('whatif'));
     container.querySelector('#wi-tpl-btn').addEventListener('click', () => openTemplateModal(activeSec.id));
     container.querySelector('#wi-edit-sec').addEventListener('click', () => openSectionModal(activeSec));
 
     const addItem = (category) => {
-      PSMGo.Store.mutate((s) => {
+      Pesimist.Store.mutate((s) => {
         s.modules.whatif.scenarios.push({
-          id: PSMGo.Schema.uid('wi'),
+          id: Pesimist.Schema.uid('wi'),
           sectionId: activeSec.id,
           category,
           question: category === 'What-If' ? '¿Qué pasaría si ' : '',
@@ -6059,7 +6306,7 @@ html, body {
       el.addEventListener('change', () => {
         const field = el.dataset.wiField;
         const affectsGuardrails = (field === 'causeInstrumentTag' || field === 'recommendations');
-        PSMGo.Store.mutate((s) => {
+        Pesimist.Store.mutate((s) => {
           const sc = s.modules.whatif.scenarios.find((x) => x.id === el.dataset.wiId);
           if (sc) sc[field] = field === 'causeInstrumentTag' ? el.value.trim().toUpperCase() : el.value;
         }, { reason: affectsGuardrails ? 'update' : 'silent_cell' });
@@ -6068,22 +6315,22 @@ html, body {
 
     container.querySelectorAll('[data-dup-wi]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        PSMGo.Store.mutate((s) => {
+        Pesimist.Store.mutate((s) => {
           const idx = s.modules.whatif.scenarios.findIndex((x) => x.id === btn.dataset.dupWi);
           if (idx >= 0) {
             const clone = JSON.parse(JSON.stringify(s.modules.whatif.scenarios[idx]));
-            clone.id = PSMGo.Schema.uid('wi');
+            clone.id = Pesimist.Schema.uid('wi');
             s.modules.whatif.scenarios.splice(idx + 1, 0, clone);
           }
         });
-        PSMGo.UI.toast('Escenario What-If duplicado.');
+        Pesimist.UI.toast('Escenario What-If duplicado.');
       });
     });
 
     container.querySelectorAll('[data-del-wi]').forEach((btn) => {
       btn.addEventListener('click', () => {
         if (confirm('¿Eliminar este ítem What-If?')) {
-          PSMGo.Store.mutate((s) => {
+          Pesimist.Store.mutate((s) => {
             s.modules.whatif.scenarios = s.modules.whatif.scenarios.filter((x) => x.id !== btn.dataset.delWi);
           });
         }
@@ -6096,12 +6343,12 @@ html, body {
         const kind = btn.dataset.riskKind;
         const sc = state.modules.whatif.scenarios.find((x) => x.id === scId);
         if (!sc) return;
-        PSMGo.UI.openRiskPickerModal({
+        Pesimist.UI.openRiskPickerModal({
           title: kind === 'inherentRisk' ? 'Riesgo Inherente (What-If)' : 'Riesgo Residual (What-If)',
           currentRisk: sc[kind],
           matrix,
           onSave(nextRisk) {
-            PSMGo.Store.mutate((s) => {
+            Pesimist.Store.mutate((s) => {
               const target = s.modules.whatif.scenarios.find((x) => x.id === scId);
               if (target) target[kind] = nextRisk;
             });
@@ -6118,7 +6365,7 @@ html, body {
     });
     container.querySelectorAll('[data-del-wsg]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        PSMGo.Store.mutate((s) => {
+        Pesimist.Store.mutate((s) => {
           const sc = s.modules.whatif.scenarios.find((x) => x.id === btn.dataset.wsgSc);
           if (sc && Array.isArray(sc.safeguards)) sc.safeguards = sc.safeguards.filter((g) => g.id !== btn.dataset.delWsg);
         });
@@ -6127,14 +6374,14 @@ html, body {
 
     container.querySelectorAll('[data-wi-to-lopa]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        if (PSMGo.Modules.Lopa && PSMGo.Modules.Lopa.promoteScenario) {
-          PSMGo.Modules.Lopa.promoteScenario('WHATIF', btn.dataset.wiToLopa);
+        if (Pesimist.Modules.Lopa && Pesimist.Modules.Lopa.promoteScenario) {
+          Pesimist.Modules.Lopa.promoteScenario('WHATIF', btn.dataset.wiToLopa);
         }
       });
     });
   }
 
-  PSMGo.Modules.WhatIf = { render };
+  Pesimist.Modules.WhatIf = { render };
 })(window);
 
 </script>
@@ -6144,17 +6391,17 @@ html, body {
    ========================================================================== */
 (function (global) {
   'use strict';
-  const PSMGo = (global.PSMGo = global.PSMGo || {});
-  PSMGo.Modules = PSMGo.Modules || {};
+  const Pesimist = (global.Pesimist = global.Pesimist || {});
+  Pesimist.Modules = Pesimist.Modules || {};
 
   let selectedLopaId = null;
 
   function promoteScenario(sourceType, sourceId) {
-    const state = PSMGo.Store.getState();
+    const state = Pesimist.Store.getState();
     const existing = state.modules.lopa.studies.find((l) => l.sourceType === sourceType && l.sourceId === sourceId);
     if (existing) {
       selectedLopaId = existing.id;
-      PSMGo.App.navigate('lopa');
+      Pesimist.App.navigate('lopa');
       return;
     }
 
@@ -6162,16 +6409,16 @@ html, body {
     const sc = srcList.find((x) => x.id === sourceId);
     if (!sc) return;
 
-    const inh = PSMGo.RiskEngine.evaluateRisk(sc.inherentRisk, state.riskMatrix);
+    const inh = Pesimist.RiskEngine.evaluateRisk(sc.inherentRisk, state.riskMatrix);
     const sevLevel = inh.maxSeverity || 4;
     const sevObj = state.riskMatrix.severities.find((s) => s.level === sevLevel) || state.riskMatrix.severities[3];
 
-    const newId = PSMGo.Schema.uid('lopa');
+    const newId = Pesimist.Schema.uid('lopa');
     const code = `LOPA-${String(state.modules.lopa.studies.length + 1).padStart(2, '0')}`;
     const ipls = (sc.safeguards || [])
       .filter((g) => g.isIpl || g.sharedInstrument)
       .map((g) => ({
-        id: PSMGo.Schema.uid('lipl'),
+        id: Pesimist.Schema.uid('lipl'),
         text: g.text,
         instrumentTag: g.instrumentTag || '',
         sharedInstrument: Boolean(g.sharedInstrument),
@@ -6180,7 +6427,7 @@ html, body {
         enabled: !g.sharedInstrument
       }));
 
-    PSMGo.Store.mutate((s) => {
+    Pesimist.Store.mutate((s) => {
       sc.requireLopa = true;
       s.modules.lopa.studies.push({
         id: newId,
@@ -6202,15 +6449,15 @@ html, body {
     });
 
     selectedLopaId = newId;
-    PSMGo.UI.toast(`Estudio ${code} creado desde ${sourceType}.`);
-    PSMGo.App.navigate('lopa');
+    Pesimist.UI.toast(`Estudio ${code} creado desde ${sourceType}.`);
+    Pesimist.App.navigate('lopa');
   }
 
   function createManualLopa() {
-    const state = PSMGo.Store.getState();
-    const newId = PSMGo.Schema.uid('lopa');
+    const state = Pesimist.Store.getState();
+    const newId = Pesimist.Schema.uid('lopa');
     const code = `LOPA-${String(state.modules.lopa.studies.length + 1).padStart(2, '0')}`;
-    PSMGo.Store.mutate((s) => {
+    Pesimist.Store.mutate((s) => {
       s.modules.lopa.studies.push({
         id: newId,
         code,
@@ -6232,11 +6479,11 @@ html, body {
   }
 
   function render(container) {
-    const state = PSMGo.Store.getState();
+    const state = Pesimist.Store.getState();
     const studies = state.modules.lopa.studies;
     const matrix = state.riskMatrix;
-    const { esc } = PSMGo.UI;
-    const { evaluateLopa, fmtSci } = PSMGo.RiskEngine;
+    const { esc } = Pesimist.UI;
+    const { evaluateLopa, fmtSci } = Pesimist.RiskEngine;
 
     if (!selectedLopaId || !studies.some((l) => l.id === selectedLopaId)) {
       selectedLopaId = studies.length ? studies[0].id : null;
@@ -6361,7 +6608,7 @@ html, body {
                       <label>Cargar Preset CCPS (opcional)</label>
                       <select id="lp-ie-preset" class="select">
                         <option value="">— Seleccionar frecuencia estándar CCPS —</option>
-                        ${PSMGo.Libraries.ccpsInitiatingEvents.map((e) => `<option value="${e.id}">[${fmtSci(e.freq)}/año] ${esc(e.label)}</option>`).join('')}
+                        ${Pesimist.Libraries.ccpsInitiatingEvents.map((e) => `<option value="${e.id}">[${fmtSci(e.freq)}/año] ${esc(e.label)}</option>`).join('')}
                       </select>
                     </div>
                     <div class="field">
@@ -6399,7 +6646,7 @@ html, body {
                   <div class="row">
                     <select id="lp-mod-preset" class="select" style="width:auto;max-width:340px;padding:4px 8px;font-size:12px;">
                       <option value="">+ Agregar preset CCPS...</option>
-                      ${PSMGo.Libraries.ccpsConditionalModifiers.map((m, i) => `<option value="${i}">[${m.prob}] ${esc(m.label)}</option>`).join('')}
+                      ${Pesimist.Libraries.ccpsConditionalModifiers.map((m, i) => `<option value="${i}">[${m.prob}] ${esc(m.label)}</option>`).join('')}
                     </select>
                     <button type="button" class="btn btn-sm" id="lp-add-mod">+ Personalizado</button>
                   </div>
@@ -6429,7 +6676,7 @@ html, body {
                   <div class="row">
                     <select id="lp-ipl-preset" class="select" style="width:auto;max-width:340px;padding:4px 8px;font-size:12px;">
                       <option value="">+ Agregar IPL de biblioteca CCPS...</option>
-                      ${PSMGo.Libraries.defaultSafeguards.filter((g) => g.isIpl).map((g) => `<option value="${g.id}">[PFD ${g.pfd}] ${esc(g.text)}</option>`).join('')}
+                      ${Pesimist.Libraries.defaultSafeguards.filter((g) => g.isIpl).map((g) => `<option value="${g.id}">[PFD ${g.pfd}] ${esc(g.text)}</option>`).join('')}
                     </select>
                     <button type="button" class="btn btn-sm btn-primary" id="lp-add-ipl">+ IPL Manual</button>
                   </div>
@@ -6508,16 +6755,16 @@ html, body {
     if (!active) return;
 
     const patchActive = (fn, silent = false) => {
-      PSMGo.Store.mutate((s) => {
+      Pesimist.Store.mutate((s) => {
         const target = s.modules.lopa.studies.find((x) => x.id === active.id);
         if (target) fn(target);
       }, { reason: silent ? 'silent_cell' : 'update' });
     };
 
-    container.querySelector('#lp-help').addEventListener('click', () => PSMGo.Modules.Help.openContextualHelp('lopa'));
+    container.querySelector('#lp-help').addEventListener('click', () => Pesimist.Modules.Help.openContextualHelp('lopa'));
     container.querySelector('#lp-dup').addEventListener('click', () => {
-      const newId = PSMGo.Schema.uid('lopa');
-      PSMGo.Store.mutate((s) => {
+      const newId = Pesimist.Schema.uid('lopa');
+      Pesimist.Store.mutate((s) => {
         const clone = JSON.parse(JSON.stringify(active));
         clone.id = newId;
         clone.code = `${active.code}-ALT`;
@@ -6525,11 +6772,11 @@ html, body {
         s.modules.lopa.studies.push(clone);
       });
       selectedLopaId = newId;
-      PSMGo.UI.toast('Alternativa LOPA clonada. Modifica IPLs y compárala en el Comparador.');
+      Pesimist.UI.toast('Alternativa LOPA clonada. Modifica IPLs y compárala en el Comparador.');
     });
     container.querySelector('#lp-del').addEventListener('click', () => {
       if (confirm(`¿Eliminar el estudio ${active.code}?`)) {
-        PSMGo.Store.mutate((s) => {
+        Pesimist.Store.mutate((s) => {
           s.modules.lopa.studies = s.modules.lopa.studies.filter((x) => x.id !== active.id);
         });
         selectedLopaId = null;
@@ -6553,7 +6800,7 @@ html, body {
     });
 
     container.querySelector('#lp-ie-preset').addEventListener('change', (e) => {
-      const ie = PSMGo.Libraries.ccpsInitiatingEvents.find((x) => x.id === e.target.value);
+      const ie = Pesimist.Libraries.ccpsInitiatingEvents.find((x) => x.id === e.target.value);
       if (!ie) return;
       patchActive((t) => {
         t.initiatingEvent = ie.label;
@@ -6572,13 +6819,13 @@ html, body {
     // Modifiers
     container.querySelector('#lp-mod-preset').addEventListener('change', (e) => {
       if (e.target.value === '') return;
-      const preset = PSMGo.Libraries.ccpsConditionalModifiers[Number(e.target.value)];
+      const preset = Pesimist.Libraries.ccpsConditionalModifiers[Number(e.target.value)];
       if (preset) {
-        patchActive((t) => { t.modifiers.push({ id: PSMGo.Schema.uid('mod'), label: preset.label, prob: preset.prob }); });
+        patchActive((t) => { t.modifiers.push({ id: Pesimist.Schema.uid('mod'), label: preset.label, prob: preset.prob }); });
       }
     });
     container.querySelector('#lp-add-mod').addEventListener('click', () => {
-      patchActive((t) => { t.modifiers.push({ id: PSMGo.Schema.uid('mod'), label: 'Modificador condicional', prob: 0.5 }); });
+      patchActive((t) => { t.modifiers.push({ id: Pesimist.Schema.uid('mod'), label: 'Modificador condicional', prob: 0.5 }); });
     });
     container.querySelectorAll('[data-mod-id]').forEach((el) => {
       el.addEventListener('change', () => {
@@ -6600,16 +6847,16 @@ html, body {
 
     // IPLs
     container.querySelector('#lp-ipl-preset').addEventListener('change', (e) => {
-      const g = PSMGo.Libraries.defaultSafeguards.find((x) => x.id === e.target.value);
+      const g = Pesimist.Libraries.defaultSafeguards.find((x) => x.id === e.target.value);
       if (g) {
         patchActive((t) => {
-          t.ipls.push({ id: PSMGo.Schema.uid('lipl'), text: g.text, pfd: g.pfd, iplType: g.iplType || 'other', enabled: true });
+          t.ipls.push({ id: Pesimist.Schema.uid('lipl'), text: g.text, pfd: g.pfd, iplType: g.iplType || 'other', enabled: true });
         });
       }
     });
     container.querySelector('#lp-add-ipl').addEventListener('click', () => {
       patchActive((t) => {
-        t.ipls.push({ id: PSMGo.Schema.uid('lipl'), text: 'Nueva Capa de Protección Independiente', pfd: 1e-1, iplType: 'other', enabled: true });
+        t.ipls.push({ id: Pesimist.Schema.uid('lipl'), text: 'Nueva Capa de Protección Independiente', pfd: 1e-1, iplType: 'other', enabled: true });
       });
     });
     container.querySelectorAll('[data-ipl-en]').forEach((chk) => {
@@ -6646,7 +6893,7 @@ html, body {
     });
   }
 
-  PSMGo.Modules.Lopa = { render, promoteScenario };
+  Pesimist.Modules.Lopa = { render, promoteScenario };
 })(window);
 
 </script>
@@ -6656,8 +6903,8 @@ html, body {
    ========================================================================== */
 (function (global) {
   'use strict';
-  const PSMGo = (global.PSMGo = global.PSMGo || {});
-  PSMGo.Modules = PSMGo.Modules || {};
+  const Pesimist = (global.Pesimist = global.Pesimist || {});
+  Pesimist.Modules = Pesimist.Modules || {};
 
   let activeSubTab = 'actions'; // 'actions' | 'parking'
   let statusFilter = 'all';
@@ -6665,7 +6912,7 @@ html, body {
 
   function syncRecommendationsFromPha() {
     let added = 0;
-    PSMGo.Store.mutate((s) => {
+    Pesimist.Store.mutate((s) => {
       const existingKeys = new Set(s.actions.map((a) => `${a.origin}:${a.originId}`));
       const pushIfNew = (origin, sc, text) => {
         const clean = (text || '').trim();
@@ -6675,7 +6922,7 @@ html, body {
         existingKeys.add(key);
         const num = s.actions.length + 1;
         s.actions.push({
-          id: PSMGo.Schema.uid('act'),
+          id: Pesimist.Schema.uid('act'),
           code: `REC-${String(num).padStart(3, '0')}`,
           origin,
           originId: sc.id,
@@ -6692,14 +6939,14 @@ html, body {
       s.modules.hazop.scenarios.forEach((sc) => pushIfNew('HAZOP', sc, sc.recommendations));
       s.modules.whatif.scenarios.forEach((sc) => pushIfNew('WHATIF', sc, sc.recommendations));
     });
-    PSMGo.UI.toast(added > 0 ? `Se sincronizaron ${added} recomendaciones desde HAZOP / What-If.` : 'Todas las recomendaciones ya están sincronizadas.');
+    Pesimist.UI.toast(added > 0 ? `Se sincronizaron ${added} recomendaciones desde HAZOP / What-If.` : 'Todas las recomendaciones ya están sincronizadas.');
   }
 
   function render(container) {
-    const state = PSMGo.Store.getState();
+    const state = Pesimist.Store.getState();
     const actions = state.actions || [];
     const parking = state.parkingLot || [];
-    const { esc } = PSMGo.UI;
+    const { esc } = Pesimist.UI;
 
     const openCnt = actions.filter((a) => a.status === 'Abierta').length;
     const progCnt = actions.filter((a) => a.status === 'En Proceso').length;
@@ -6882,10 +7129,10 @@ html, body {
 
     container.querySelector('#pk-add').addEventListener('click', () => {
       activeSubTab = 'parking';
-      PSMGo.Store.mutate((s) => {
+      Pesimist.Store.mutate((s) => {
         if (!Array.isArray(s.parkingLot)) s.parkingLot = [];
         s.parkingLot.push({
-          id: PSMGo.Schema.uid('pk'),
+          id: Pesimist.Schema.uid('pk'),
           date: new Date().toISOString().slice(0, 10),
           topic: '',
           disposition: 'A Mantenimiento',
@@ -6898,10 +7145,10 @@ html, body {
     container.querySelector('#act-sync').addEventListener('click', syncRecommendationsFromPha);
     container.querySelector('#act-add').addEventListener('click', () => {
       activeSubTab = 'actions';
-      PSMGo.Store.mutate((s) => {
+      Pesimist.Store.mutate((s) => {
         const num = s.actions.length + 1;
         s.actions.push({
-          id: PSMGo.Schema.uid('act'),
+          id: Pesimist.Schema.uid('act'),
           code: `REC-${String(num).padStart(3, '0')}`,
           origin: 'MANUAL',
           originId: '',
@@ -6919,7 +7166,7 @@ html, body {
     if (activeSubTab === 'parking') {
       container.querySelectorAll('[data-pk-id]').forEach((el) => {
         el.addEventListener('change', () => {
-          PSMGo.Store.mutate((s) => {
+          Pesimist.Store.mutate((s) => {
             const item = (s.parkingLot || []).find((x) => x.id === el.dataset.pkId);
             if (item) item[el.dataset.pkF] = el.value;
           }, { reason: el.dataset.pkF === 'status' ? 'update' : 'silent_cell' });
@@ -6929,10 +7176,10 @@ html, body {
         btn.addEventListener('click', () => {
           const item = (state.parkingLot || []).find((x) => x.id === btn.dataset.pkPromote);
           if (!item) return;
-          PSMGo.Store.mutate((s) => {
+          Pesimist.Store.mutate((s) => {
             const num = s.actions.length + 1;
             s.actions.push({
-              id: PSMGo.Schema.uid('act'),
+              id: Pesimist.Schema.uid('act'),
               code: `REC-${String(num).padStart(3, '0')}`,
               origin: 'PARKING',
               originId: item.id,
@@ -6947,12 +7194,12 @@ html, body {
             const pk = s.parkingLot.find((x) => x.id === item.id);
             if (pk) pk.status = 'Resuelto';
           });
-          PSMGo.UI.toast('Tema promovido a Acción formal y marcado como Resuelto en Parking Lot.');
+          Pesimist.UI.toast('Tema promovido a Acción formal y marcado como Resuelto en Parking Lot.');
         });
       });
       container.querySelectorAll('[data-del-pk]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          PSMGo.Store.mutate((s) => { s.parkingLot = (s.parkingLot || []).filter((x) => x.id !== btn.dataset.delPk); });
+          Pesimist.Store.mutate((s) => { s.parkingLot = (s.parkingLot || []).filter((x) => x.id !== btn.dataset.delPk); });
         });
       });
       return;
@@ -6964,7 +7211,7 @@ html, body {
     container.querySelectorAll('[data-act-id]').forEach((el) => {
       el.addEventListener('change', () => {
         const isStatus = el.dataset.actF === 'status';
-        PSMGo.Store.mutate((s) => {
+        Pesimist.Store.mutate((s) => {
           const item = s.actions.find((x) => x.id === el.dataset.actId);
           if (item) item[el.dataset.actF] = el.value;
         }, { reason: isStatus ? 'update' : 'silent_cell' });
@@ -6974,13 +7221,13 @@ html, body {
     container.querySelectorAll('[data-del-act]').forEach((btn) => {
       btn.addEventListener('click', () => {
         if (confirm('¿Eliminar esta acción?')) {
-          PSMGo.Store.mutate((s) => { s.actions = s.actions.filter((x) => x.id !== btn.dataset.delAct); });
+          Pesimist.Store.mutate((s) => { s.actions = s.actions.filter((x) => x.id !== btn.dataset.delAct); });
         }
       });
     });
   }
 
-  PSMGo.Modules.Actions = { render };
+  Pesimist.Modules.Actions = { render };
 })(window);
 
 </script>
@@ -6990,8 +7237,8 @@ html, body {
    ========================================================================== */
 (function (global) {
   'use strict';
-  const PSMGo = (global.PSMGo = global.PSMGo || {});
-  PSMGo.Modules = PSMGo.Modules || {};
+  const Pesimist = (global.Pesimist = global.Pesimist || {});
+  Pesimist.Modules = Pesimist.Modules || {};
 
   let activeTab = 'scenarios'; // 'scenarios' | 'snapshots' | 'revalidation'
   let selA = '';
@@ -7055,14 +7302,14 @@ html, body {
   }
 
   function summarizeProject(proj) {
-    const matrix = proj.riskMatrix || PSMGo.RiskEngine.createDefaultRiskMatrix();
+    const matrix = proj.riskMatrix || Pesimist.RiskEngine.createDefaultRiskMatrix();
     const allPha = [...(proj.modules.hazop.scenarios || []), ...(proj.modules.whatif.scenarios || [])];
     const counts = { low: 0, medium: 0, high: 0, extreme: 0, none: 0 };
     allPha.forEach((sc) => {
-      const ev = PSMGo.RiskEngine.evaluateRisk(sc.residualRisk, matrix);
+      const ev = Pesimist.RiskEngine.evaluateRisk(sc.residualRisk, matrix);
       counts[ev.level] = (counts[ev.level] || 0) + 1;
     });
-    const lopaSil = (proj.modules.lopa.studies || []).filter((st) => PSMGo.RiskEngine.evaluateLopa(st).rrf > 1).length;
+    const lopaSil = (proj.modules.lopa.studies || []).filter((st) => Pesimist.RiskEngine.evaluateLopa(st).rrf > 1).length;
     const openActions = (proj.actions || []).filter((a) => a.status !== 'Cerrada' && a.status !== 'Rechazada').length;
     return {
       hazopCount: (proj.modules.hazop.scenarios || []).length,
@@ -7075,8 +7322,8 @@ html, body {
   }
 
   function renderScenarioCard(item, matrix) {
-    const { esc } = PSMGo.UI;
-    const { evaluateRisk, evaluateLopa, fmtSci } = PSMGo.RiskEngine;
+    const { esc } = Pesimist.UI;
+    const { evaluateRisk, evaluateLopa, fmtSci } = Pesimist.RiskEngine;
     if (!item) return `<div class="empty-state"><p>Selecciona un escenario para comparar.</p></div>`;
 
     if (item.kind === 'LOPA') {
@@ -7152,10 +7399,10 @@ html, body {
   }
 
   function render(container) {
-    const state = PSMGo.Store.getState();
+    const state = Pesimist.Store.getState();
     const matrix = state.riskMatrix;
-    const { esc } = PSMGo.UI;
-    const { evaluateRisk, evaluateLopa, fmtSci } = PSMGo.RiskEngine;
+    const { esc } = Pesimist.UI;
+    const { evaluateRisk, evaluateLopa, fmtSci } = Pesimist.RiskEngine;
     const items = collectAllComparableItems(state);
     const snaps = state.snapshots || [];
 
@@ -7337,7 +7584,7 @@ html, body {
             <h3>Instantáneas Guardadas en el Proyecto (${snaps.length})</h3>
             <div class="row">
               <button type="button" class="btn btn-sm" id="cmp-load-ext-btn">📂 Comparar contra archivo JSON externo</button>
-              <input type="file" id="cmp-load-ext-file" accept=".json,.pesimist.json,.psmgo.json" style="display:none;" />
+              <input type="file" id="cmp-load-ext-file" accept=".json,.pesimist.json,.pesimist.json" style="display:none;" />
             </div>
           </div>
           <div class="card-body" style="padding:0;">
@@ -7366,13 +7613,13 @@ html, body {
       `}
     `;
 
-    container.querySelector('#cmp-help').addEventListener('click', () => PSMGo.Modules.Help.openContextualHelp('compare'));
+    container.querySelector('#cmp-help').addEventListener('click', () => Pesimist.Modules.Help.openContextualHelp('compare'));
     container.querySelector('#tab-scenarios').addEventListener('click', () => { activeTab = 'scenarios'; render(container); });
     container.querySelector('#tab-snapshots').addEventListener('click', () => { activeTab = 'snapshots'; render(container); });
     container.querySelector('#tab-reval').addEventListener('click', () => { activeTab = 'revalidation'; render(container); });
 
     container.querySelector('#cmp-save-snap').addEventListener('click', () => {
-      PSMGo.UI.openModal({
+      Pesimist.UI.openModal({
         title: 'Guardar Instantánea (Snapshot) del Proyecto',
         bodyHtml: `
           <div class="field">
@@ -7393,12 +7640,12 @@ html, body {
           backdrop.querySelector('#sn-save').addEventListener('click', () => {
             const name = backdrop.querySelector('#sn-name').value.trim() || `Instantánea ${snaps.length + 1}`;
             const notes = backdrop.querySelector('#sn-notes').value.trim();
-            const saved = PSMGo.Store.saveSnapshot(name, notes);
+            const saved = Pesimist.Store.saveSnapshot(name, notes);
             compareSnapId = saved.id;
             externalProject = null;
             activeTab = 'snapshots';
             close();
-            PSMGo.UI.toast(`Instantánea "${name}" guardada.`);
+            Pesimist.UI.toast(`Instantánea "${name}" guardada.`);
           });
         }
       });
@@ -7408,10 +7655,10 @@ html, body {
       const addMoc = container.querySelector('#reval-add-moc');
       if (addMoc) {
         addMoc.addEventListener('click', () => {
-          PSMGo.Store.mutate((s) => {
+          Pesimist.Store.mutate((s) => {
             if (!Array.isArray(s.revalidationMocs)) s.revalidationMocs = [];
             s.revalidationMocs.push({
-              id: PSMGo.Schema.uid('moc'),
+              id: Pesimist.Schema.uid('moc'),
               mocCode: `MOC-${new Date().getFullYear()}-${String(s.revalidationMocs.length + 1).padStart(3, '0')}`,
               title: '',
               date: new Date().toISOString().slice(0, 10),
@@ -7423,7 +7670,7 @@ html, body {
       }
       container.querySelectorAll('[data-moc-chk]').forEach((chk) => {
         chk.addEventListener('change', () => {
-          PSMGo.Store.mutate((s) => {
+          Pesimist.Store.mutate((s) => {
             const m = (s.revalidationMocs || []).find((x) => x.id === chk.dataset.mocChk);
             if (m) m.reviewed = chk.checked;
           });
@@ -7431,7 +7678,7 @@ html, body {
       });
       container.querySelectorAll('[data-moc-id]').forEach((el) => {
         el.addEventListener('change', () => {
-          PSMGo.Store.mutate((s) => {
+          Pesimist.Store.mutate((s) => {
             const m = (s.revalidationMocs || []).find((x) => x.id === el.dataset.mocId);
             if (m) m[el.dataset.mocF] = el.value;
           }, { reason: 'silent_cell' });
@@ -7439,7 +7686,7 @@ html, body {
       });
       container.querySelectorAll('[data-del-moc]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          PSMGo.Store.mutate((s) => { s.revalidationMocs = (s.revalidationMocs || []).filter((x) => x.id !== btn.dataset.delMoc); });
+          Pesimist.Store.mutate((s) => { s.revalidationMocs = (s.revalidationMocs || []).filter((x) => x.id !== btn.dataset.delMoc); });
         });
       });
     } else if (activeTab === 'scenarios') {
@@ -7455,14 +7702,14 @@ html, body {
         extFile.addEventListener('change', async () => {
           if (!extFile.files || !extFile.files[0]) return;
           try {
-            const raw = await PSMGo.ExportJson.readJsonFile(extFile.files[0]);
-            const res = PSMGo.Schema.validateProject(raw);
+            const raw = await Pesimist.ExportJson.readJsonFile(extFile.files[0]);
+            const res = Pesimist.Schema.validateProject(raw);
             if (!res.ok) throw new Error(res.error);
             externalProject = res.data;
             render(container);
-            PSMGo.UI.toast('Archivo externo cargado para comparación.');
+            Pesimist.UI.toast('Archivo externo cargado para comparación.');
           } catch (err) {
-            PSMGo.UI.toast(`Error: ${err.message}`);
+            Pesimist.UI.toast(`Error: ${err.message}`);
           }
           extFile.value = '';
         });
@@ -7480,22 +7727,22 @@ html, body {
       container.querySelectorAll('[data-rest-snap]').forEach((btn) => {
         btn.addEventListener('click', () => {
           if (confirm('¿Restaurar el proyecto al estado de esta instantánea? (Puedes deshacerlo con Ctrl+Z)')) {
-            PSMGo.Store.restoreSnapshot(btn.dataset.restSnap);
-            PSMGo.UI.toast('Instantánea restaurada.');
+            Pesimist.Store.restoreSnapshot(btn.dataset.restSnap);
+            Pesimist.UI.toast('Instantánea restaurada.');
           }
         });
       });
       container.querySelectorAll('[data-del-snap]').forEach((btn) => {
         btn.addEventListener('click', () => {
           if (confirm('¿Eliminar esta instantánea?')) {
-            PSMGo.Store.mutate((s) => { s.snapshots = (s.snapshots || []).filter((x) => x.id !== btn.dataset.delSnap); });
+            Pesimist.Store.mutate((s) => { s.snapshots = (s.snapshots || []).filter((x) => x.id !== btn.dataset.delSnap); });
           }
         });
       });
     }
   }
 
-  PSMGo.Modules.Compare = { render };
+  Pesimist.Modules.Compare = { render };
 })(window);
 
 </script>
@@ -7505,30 +7752,30 @@ html, body {
    ========================================================================== */
 (function (global) {
   'use strict';
-  const PSMGo = (global.PSMGo = global.PSMGo || {});
+  const Pesimist = (global.Pesimist = global.Pesimist || {});
 
   let currentRoute = 'hazop';
 
   const ROUTES = {
-    dashboard:  { render: (el) => PSMGo.Modules.Dashboard.render(el), fullBleed: false, helpTopic: 'rbps' },
-    project:    { render: (el) => PSMGo.Modules.Project.render(el), fullBleed: false, helpTopic: 'rbps' },
-    riskMatrix: { render: (el) => PSMGo.Modules.RiskMatrix.render(el), fullBleed: false, helpTopic: 'rbps' },
-    hazop:      { render: (el) => PSMGo.Modules.Hazop.render(el), fullBleed: true, helpTopic: 'hazop' },
-    whatif:     { render: (el) => PSMGo.Modules.WhatIf.render(el), fullBleed: true, helpTopic: 'whatif' },
-    lopa:       { render: (el) => PSMGo.Modules.Lopa.render(el), fullBleed: true, helpTopic: 'lopa' },
-    actions:    { render: (el) => PSMGo.Modules.Actions.render(el), fullBleed: false, helpTopic: 'rbps' },
-    compare:    { render: (el) => PSMGo.Modules.Compare.render(el), fullBleed: false, helpTopic: 'compare' },
-    help:       { render: (el) => PSMGo.Modules.Help.render(el), fullBleed: false, helpTopic: 'hazop' }
+    dashboard:  { render: (el) => Pesimist.Modules.Dashboard.render(el), fullBleed: false, helpTopic: 'rbps' },
+    project:    { render: (el) => Pesimist.Modules.Project.render(el), fullBleed: false, helpTopic: 'rbps' },
+    riskMatrix: { render: (el) => Pesimist.Modules.RiskMatrix.render(el), fullBleed: false, helpTopic: 'rbps' },
+    hazop:      { render: (el) => Pesimist.Modules.Hazop.render(el), fullBleed: true, helpTopic: 'hazop' },
+    whatif:     { render: (el) => Pesimist.Modules.WhatIf.render(el), fullBleed: true, helpTopic: 'whatif' },
+    lopa:       { render: (el) => Pesimist.Modules.Lopa.render(el), fullBleed: true, helpTopic: 'lopa' },
+    actions:    { render: (el) => Pesimist.Modules.Actions.render(el), fullBleed: false, helpTopic: 'rbps' },
+    compare:    { render: (el) => Pesimist.Modules.Compare.render(el), fullBleed: false, helpTopic: 'compare' },
+    help:       { render: (el) => Pesimist.Modules.Help.render(el), fullBleed: false, helpTopic: 'hazop' }
   };
 
   function updateHeader() {
-    const state = PSMGo.Store.getState();
+    const state = Pesimist.Store.getState();
     const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
 
     set('top-proj-name', state.meta.name || 'Sin título');
     set('top-proj-rev', state.meta.revision || 'Rev. 0');
     const saveEl = document.getElementById('top-save-status');
-    const saveStatus = PSMGo.Store.getSaveStatus ? PSMGo.Store.getSaveStatus() : { ok: true };
+    const saveStatus = Pesimist.Store.getSaveStatus ? Pesimist.Store.getSaveStatus() : { ok: true };
     if (saveEl) {
       if (!saveStatus.ok) {
         saveEl.textContent = `⚠ ${saveStatus.error}`;
@@ -7550,8 +7797,8 @@ html, body {
 
     const undoBtn = document.getElementById('btn-undo');
     const redoBtn = document.getElementById('btn-redo');
-    if (undoBtn) undoBtn.disabled = !PSMGo.Store.canUndo();
-    if (redoBtn) redoBtn.disabled = !PSMGo.Store.canRedo();
+    if (undoBtn) undoBtn.disabled = !Pesimist.Store.canUndo();
+    if (redoBtn) redoBtn.disabled = !Pesimist.Store.canRedo();
   }
 
   function renderCurrentRoute() {
@@ -7568,6 +7815,7 @@ html, body {
     });
 
     route.render(main);
+    if (Pesimist.I18n) Pesimist.I18n.applyDynamicTranslations(main);
     const nextWrap = main.querySelector('.worksheet-table-wrap');
     if (nextWrap && (savedScrollTop || savedScrollLeft)) {
       nextWrap.scrollTop = savedScrollTop;
@@ -7583,8 +7831,8 @@ html, body {
   }
 
   function openGlobalSearch() {
-    const state = PSMGo.Store.getState();
-    const { esc } = PSMGo.UI;
+    const state = Pesimist.Store.getState();
+    const { esc } = Pesimist.UI;
     const nodeMap = Object.fromEntries((state.modules.hazop.nodes || []).map((n) => [n.id, n]));
 
     const index = [];
@@ -7615,7 +7863,7 @@ html, body {
       index.push({ type: 'Equipo PSI', badge: eq.tag, title: eq.name, sub: `${eq.type} · ${eq.pDesign} · ${eq.fluid}`, route: 'project' });
     });
 
-    PSMGo.UI.openModal({
+    Pesimist.UI.openModal({
       title: '🔍 Búsqueda Global en Pesimist (Ctrl+K)',
       large: true,
       bodyHtml: `
@@ -7646,7 +7894,7 @@ html, body {
           resEl.querySelectorAll('[data-gs-idx]').forEach((btn) => {
             btn.addEventListener('click', () => {
               const hit = hits[Number(btn.dataset.gsIdx)];
-              if (hit.nodeId && PSMGo.Modules.Hazop.focusNode) PSMGo.Modules.Hazop.focusNode(hit.nodeId);
+              if (hit.nodeId && Pesimist.Modules.Hazop.focusNode) Pesimist.Modules.Hazop.focusNode(hit.nodeId);
               close();
               navigate(hit.route);
             });
@@ -7661,7 +7909,8 @@ html, body {
   }
 
   function init() {
-    PSMGo.Store.init();
+    Pesimist.Store.init();
+    if (Pesimist.I18n) Pesimist.I18n.init();
 
     document.querySelectorAll('.nav-item[data-route]').forEach((btn) => {
       btn.addEventListener('click', () => navigate(btn.dataset.route));
@@ -7682,53 +7931,69 @@ html, body {
     if (helpBtn) {
       helpBtn.addEventListener('click', () => {
         const route = ROUTES[currentRoute] || ROUTES.hazop;
-        PSMGo.Modules.Help.openContextualHelp(route.helpTopic || 'hazop');
+        Pesimist.Modules.Help.openContextualHelp(route.helpTopic || 'hazop');
+      });
+    }
+
+    // Language toggle (ES / EN)
+    const langBtn = document.getElementById('btn-lang');
+    if (langBtn && Pesimist.I18n) {
+      langBtn.addEventListener('click', () => {
+        const next = Pesimist.I18n.toggleLang();
+        syncThemeIcon();
+        renderCurrentRoute();
+        Pesimist.UI.toast(next === 'en' ? 'Language switched to English.' : 'Idioma cambiado a Español.');
       });
     }
 
     // Theme toggle
     const themeBtn = document.getElementById('btn-theme');
     const syncThemeIcon = () => {
-      themeBtn.textContent = PSMGo.Store.getTheme() === 'dark' ? '☀ Claro' : '☾ Oscuro';
+      const isDark = Pesimist.Store.getTheme() === 'dark';
+      if (Pesimist.I18n) {
+        themeBtn.textContent = isDark ? Pesimist.I18n.t('theme_light') : Pesimist.I18n.t('theme_dark');
+      } else {
+        themeBtn.textContent = isDark ? '☀ Claro' : '☾ Oscuro';
+      }
     };
     syncThemeIcon();
     themeBtn.addEventListener('click', () => {
-      PSMGo.Store.toggleTheme();
+      Pesimist.Store.toggleTheme();
       syncThemeIcon();
     });
 
     // Undo / Redo
     document.getElementById('btn-undo').addEventListener('click', () => {
-      if (PSMGo.Store.undo()) PSMGo.UI.toast('Cambio deshecho.');
+      if (Pesimist.Store.undo()) Pesimist.UI.toast('Cambio deshecho.');
     });
     document.getElementById('btn-redo').addEventListener('click', () => {
-      if (PSMGo.Store.redo()) PSMGo.UI.toast('Cambio rehecho.');
+      if (Pesimist.Store.redo()) Pesimist.UI.toast('Cambio rehecho.');
     });
 
     // Export / Import .pesimist.json
     document.getElementById('btn-export-json').addEventListener('click', () => {
-      const fname = PSMGo.ExportJson.exportProject(PSMGo.Store.getState());
-      PSMGo.UI.toast(`Proyecto exportado: ${fname}`);
+      const fname = Pesimist.ExportJson.exportProject(Pesimist.Store.getState());
+      Pesimist.UI.toast(`Proyecto exportado: ${fname}`);
     });
     const importInput = document.getElementById('input-import-json');
     document.getElementById('btn-import-json').addEventListener('click', () => importInput.click());
     importInput.addEventListener('change', async () => {
       if (!importInput.files || !importInput.files[0]) return;
       try {
-        const raw = await PSMGo.ExportJson.readJsonFile(importInput.files[0]);
-        const res = PSMGo.Schema.validateProject(raw);
+        const raw = await Pesimist.ExportJson.readJsonFile(importInput.files[0]);
+        const res = Pesimist.Schema.validateProject(raw);
         if (!res.ok) throw new Error(res.error);
-        PSMGo.Store.replaceProject(res.data, 'import');
-        PSMGo.UI.toast(`Proyecto cargado: ${res.data.meta.name}`);
+        Pesimist.Store.replaceProject(res.data, 'import');
+        Pesimist.UI.toast(`Proyecto cargado: ${res.data.meta.name}`);
       } catch (err) {
-        PSMGo.UI.toast(`Error al importar: ${err.message}`, 4000);
+        Pesimist.UI.toast(`Error al importar: ${err.message}`, 4000);
       }
       importInput.value = '';
     });
 
     // Keyboard shortcuts
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') { PSMGo.UI.closeModal(); return; }
+      if (e.key === 'Escape') { Pesimist.UI.closeModal(); return; }
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         openGlobalSearch();
@@ -7737,20 +8002,20 @@ html, body {
       if (e.key === 'F1') {
         e.preventDefault();
         const route = ROUTES[currentRoute] || ROUTES.hazop;
-        PSMGo.Modules.Help.openContextualHelp(route.helpTopic || 'hazop');
+        Pesimist.Modules.Help.openContextualHelp(route.helpTopic || 'hazop');
         return;
       }
       const inInput = ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement && document.activeElement.tagName);
       if (!inInput && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
         e.preventDefault();
-        if (e.shiftKey) PSMGo.Store.redo(); else PSMGo.Store.undo();
+        if (e.shiftKey) Pesimist.Store.redo(); else Pesimist.Store.undo();
       } else if (!inInput && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') {
         e.preventDefault();
-        PSMGo.Store.redo();
+        Pesimist.Store.redo();
       }
     });
 
-    PSMGo.Store.subscribe((_state, reason) => {
+    Pesimist.Store.subscribe((_state, reason) => {
       if (reason === 'silent_cell' || reason === 'save_status') {
         updateHeader();
       } else {
@@ -7761,7 +8026,7 @@ html, body {
     renderCurrentRoute();
   }
 
-  PSMGo.App = { init, navigate };
+  Pesimist.App = { init, navigate };
   document.addEventListener('DOMContentLoaded', init);
 })(window);
 

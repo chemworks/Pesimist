@@ -1,8 +1,13 @@
-# Pesimist — Suite Universal de Seguridad de Procesos (PSM)
+<p align="center">
+  <img src="src/assets/pesimist-logo.svg" width="96" height="96" alt="Pesimist Logo" />
+</p>
 
-**Autor:** chemworks (`chemworks@users.noreply.github.com`)  
-**Versión:** `v0.5.0` (`R0.9.0`)  
-**Estándares:** CCPS RBPS / LOPA (AIChE), IEC 61882 (HAZOP), IEC 61511 (SIL), OSHA 29 CFR 1910.119(e), API RP 520/521/752/753/754/2000/2350.
+# Pesimist — Process Safety Suite / Suite Universal de Seguridad de Procesos (PSM)
+
+**Author / Autor:** chemworks (`chemworks@users.noreply.github.com`)  
+**Version / Versión:** `v0.5.1` (`R0.9.1`) — **Bilingual ES / EN**  
+**Tagline:** *"If it can fail, we'll find it first."* / *"Si puede fallar, lo encontraremos antes."*  
+**Standards / Estándares:** CCPS RBPS / LOPA (AIChE), IEC 61882 (HAZOP), IEC 61511 (SIL), OSHA 29 CFR 1910.119(e), API RP 520/521/752/753/754/2000/2350.
 
 ## Uso Rápido (100% Offline / Portable)
 1. Abrir [dist/Pesimist_Portable.html](dist/Pesimist_Portable.html) con doble clic en cualquier navegador moderno (sin servidor, sin internet, sin dependencias externas).

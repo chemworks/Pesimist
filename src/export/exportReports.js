@@ -4,7 +4,7 @@
    ========================================================================== */
 (function (global) {
   'use strict';
-  const PSMGo = (global.PSMGo = global.PSMGo || {});
+  const Pesimist = (global.Pesimist = global.Pesimist || {});
 
   function xmlEsc(val) {
     return String(val == null ? '' : val)
@@ -66,7 +66,7 @@
    * 1. Official Multi-Sheet Excel Workbook (.xls SpreadsheetML — opens in Excel & LibreOffice)
    */
   function exportExcelWorkbook(project) {
-    const { evaluateRisk, evaluateLopa, fmtSci } = PSMGo.RiskEngine;
+    const { evaluateRisk, evaluateLopa, fmtSci } = Pesimist.RiskEngine;
     const matrix = project.riskMatrix;
     const nodeMap = Object.fromEntries((project.modules.hazop.nodes || []).map((n) => [n.id, n]));
     const secMap = Object.fromEntries((project.modules.whatif.sections || []).map((s) => [s.id, s]));
@@ -216,7 +216,7 @@
    * 2. Markdown Export (Obsidian & Logseq compatible with YAML frontmatter & wikilinks)
    */
   function exportMarkdown(project) {
-    const { evaluateRisk, evaluateLopa, fmtSci } = PSMGo.RiskEngine;
+    const { evaluateRisk, evaluateLopa, fmtSci } = Pesimist.RiskEngine;
     const matrix = project.riskMatrix;
     const nodeMap = Object.fromEntries((project.modules.hazop.nodes || []).map((n) => [n.id, n]));
     const mdEsc = (s) => String(s == null ? '' : s).replace(/\|/g, '\\|').replace(/\r?\n/g, '<br>');
@@ -304,7 +304,7 @@
     window.print();
   }
 
-  PSMGo.ExportReports = {
+  Pesimist.ExportReports = {
     exportExcelWorkbook,
     exportMarkdown,
     printExecutiveReport

@@ -3,7 +3,7 @@
    ========================================================================== */
 (function (global) {
   'use strict';
-  const PSMGo = (global.PSMGo = global.PSMGo || {});
+  const Pesimist = (global.Pesimist = global.Pesimist || {});
 
   const STORAGE_KEY = 'pesimist_project_v1';
   const LEGACY_KEYS = ['pesimistgo_project_v1', 'psmgo_project_v1'];
@@ -60,13 +60,13 @@
       }
       if (raw) {
         const parsed = JSON.parse(raw);
-        const res = PSMGo.Schema.validateProject(parsed);
+        const res = Pesimist.Schema.validateProject(parsed);
         if (res.ok) return res.data;
       }
     } catch (err) {
       console.warn('[Pesimist] No se pudo leer localStorage:', err);
     }
-    return PSMGo.Schema.createDemoProject();
+    return Pesimist.Schema.createDemoProject();
   }
 
   function persist() {
@@ -119,7 +119,7 @@
           const idbTime = Date.parse(idbProj.meta.updatedAt) || 0;
           const lsTime = Date.parse(state.meta.updatedAt) || 0;
           if (idbTime > lsTime) {
-            const res = PSMGo.Schema.validateProject(idbProj);
+            const res = Pesimist.Schema.validateProject(idbProj);
             if (res.ok) {
               state = res.data;
               notify('idb_hydrate');
@@ -165,7 +165,7 @@
       const clone = JSON.parse(JSON.stringify(state));
       clone.snapshots = [];
       const snap = {
-        id: PSMGo.Schema.uid('snap'),
+        id: Pesimist.Schema.uid('snap'),
         name: name || `Instantánea ${(state.snapshots || []).length + 1}`,
         notes: notes || '',
         createdAt: new Date().toISOString(),
@@ -229,5 +229,5 @@
     }
   };
 
-  PSMGo.Store = Store;
+  Pesimist.Store = Store;
 })(window);

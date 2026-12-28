@@ -3,17 +3,17 @@
    ========================================================================== */
 (function (global) {
   'use strict';
-  const PSMGo = (global.PSMGo = global.PSMGo || {});
-  PSMGo.Modules = PSMGo.Modules || {};
+  const Pesimist = (global.Pesimist = global.Pesimist || {});
+  Pesimist.Modules = Pesimist.Modules || {};
 
   let selectedLopaId = null;
 
   function promoteScenario(sourceType, sourceId) {
-    const state = PSMGo.Store.getState();
+    const state = Pesimist.Store.getState();
     const existing = state.modules.lopa.studies.find((l) => l.sourceType === sourceType && l.sourceId === sourceId);
     if (existing) {
       selectedLopaId = existing.id;
-      PSMGo.App.navigate('lopa');
+      Pesimist.App.navigate('lopa');
       return;
     }
 
@@ -21,16 +21,16 @@
     const sc = srcList.find((x) => x.id === sourceId);
     if (!sc) return;
 
-    const inh = PSMGo.RiskEngine.evaluateRisk(sc.inherentRisk, state.riskMatrix);
+    const inh = Pesimist.RiskEngine.evaluateRisk(sc.inherentRisk, state.riskMatrix);
     const sevLevel = inh.maxSeverity || 4;
     const sevObj = state.riskMatrix.severities.find((s) => s.level === sevLevel) || state.riskMatrix.severities[3];
 
-    const newId = PSMGo.Schema.uid('lopa');
+    const newId = Pesimist.Schema.uid('lopa');
     const code = `LOPA-${String(state.modules.lopa.studies.length + 1).padStart(2, '0')}`;
     const ipls = (sc.safeguards || [])
       .filter((g) => g.isIpl || g.sharedInstrument)
       .map((g) => ({
-        id: PSMGo.Schema.uid('lipl'),
+        id: Pesimist.Schema.uid('lipl'),
         text: g.text,
         instrumentTag: g.instrumentTag || '',
         sharedInstrument: Boolean(g.sharedInstrument),
@@ -39,7 +39,7 @@
         enabled: !g.sharedInstrument
       }));
 
-    PSMGo.Store.mutate((s) => {
+    Pesimist.Store.mutate((s) => {
       sc.requireLopa = true;
       s.modules.lopa.studies.push({
         id: newId,
@@ -61,15 +61,15 @@
     });
 
     selectedLopaId = newId;
-    PSMGo.UI.toast(`Estudio ${code} creado desde ${sourceType}.`);
-    PSMGo.App.navigate('lopa');
+    Pesimist.UI.toast(`Estudio ${code} creado desde ${sourceType}.`);
+    Pesimist.App.navigate('lopa');
   }
 
   function createManualLopa() {
-    const state = PSMGo.Store.getState();
-    const newId = PSMGo.Schema.uid('lopa');
+    const state = Pesimist.Store.getState();
+    const newId = Pesimist.Schema.uid('lopa');
     const code = `LOPA-${String(state.modules.lopa.studies.length + 1).padStart(2, '0')}`;
-    PSMGo.Store.mutate((s) => {
+    Pesimist.Store.mutate((s) => {
       s.modules.lopa.studies.push({
         id: newId,
         code,
@@ -91,11 +91,11 @@
   }
 
   function render(container) {
-    const state = PSMGo.Store.getState();
+    const state = Pesimist.Store.getState();
     const studies = state.modules.lopa.studies;
     const matrix = state.riskMatrix;
-    const { esc } = PSMGo.UI;
-    const { evaluateLopa, fmtSci } = PSMGo.RiskEngine;
+    const { esc } = Pesimist.UI;
+    const { evaluateLopa, fmtSci } = Pesimist.RiskEngine;
 
     if (!selectedLopaId || !studies.some((l) => l.id === selectedLopaId)) {
       selectedLopaId = studies.length ? studies[0].id : null;
@@ -220,7 +220,7 @@
                       <label>Cargar Preset CCPS (opcional)</label>
                       <select id="lp-ie-preset" class="select">
                         <option value="">— Seleccionar frecuencia estándar CCPS —</option>
-                        ${PSMGo.Libraries.ccpsInitiatingEvents.map((e) => `<option value="${e.id}">[${fmtSci(e.freq)}/año] ${esc(e.label)}</option>`).join('')}
+                        ${Pesimist.Libraries.ccpsInitiatingEvents.map((e) => `<option value="${e.id}">[${fmtSci(e.freq)}/año] ${esc(e.label)}</option>`).join('')}
                       </select>
                     </div>
                     <div class="field">
@@ -258,7 +258,7 @@
                   <div class="row">
                     <select id="lp-mod-preset" class="select" style="width:auto;max-width:340px;padding:4px 8px;font-size:12px;">
                       <option value="">+ Agregar preset CCPS...</option>
-                      ${PSMGo.Libraries.ccpsConditionalModifiers.map((m, i) => `<option value="${i}">[${m.prob}] ${esc(m.label)}</option>`).join('')}
+                      ${Pesimist.Libraries.ccpsConditionalModifiers.map((m, i) => `<option value="${i}">[${m.prob}] ${esc(m.label)}</option>`).join('')}
                     </select>
                     <button type="button" class="btn btn-sm" id="lp-add-mod">+ Personalizado</button>
                   </div>
@@ -288,7 +288,7 @@
                   <div class="row">
                     <select id="lp-ipl-preset" class="select" style="width:auto;max-width:340px;padding:4px 8px;font-size:12px;">
                       <option value="">+ Agregar IPL de biblioteca CCPS...</option>
-                      ${PSMGo.Libraries.defaultSafeguards.filter((g) => g.isIpl).map((g) => `<option value="${g.id}">[PFD ${g.pfd}] ${esc(g.text)}</option>`).join('')}
+                      ${Pesimist.Libraries.defaultSafeguards.filter((g) => g.isIpl).map((g) => `<option value="${g.id}">[PFD ${g.pfd}] ${esc(g.text)}</option>`).join('')}
                     </select>
                     <button type="button" class="btn btn-sm btn-primary" id="lp-add-ipl">+ IPL Manual</button>
                   </div>
@@ -367,16 +367,16 @@
     if (!active) return;
 
     const patchActive = (fn, silent = false) => {
-      PSMGo.Store.mutate((s) => {
+      Pesimist.Store.mutate((s) => {
         const target = s.modules.lopa.studies.find((x) => x.id === active.id);
         if (target) fn(target);
       }, { reason: silent ? 'silent_cell' : 'update' });
     };
 
-    container.querySelector('#lp-help').addEventListener('click', () => PSMGo.Modules.Help.openContextualHelp('lopa'));
+    container.querySelector('#lp-help').addEventListener('click', () => Pesimist.Modules.Help.openContextualHelp('lopa'));
     container.querySelector('#lp-dup').addEventListener('click', () => {
-      const newId = PSMGo.Schema.uid('lopa');
-      PSMGo.Store.mutate((s) => {
+      const newId = Pesimist.Schema.uid('lopa');
+      Pesimist.Store.mutate((s) => {
         const clone = JSON.parse(JSON.stringify(active));
         clone.id = newId;
         clone.code = `${active.code}-ALT`;
@@ -384,11 +384,11 @@
         s.modules.lopa.studies.push(clone);
       });
       selectedLopaId = newId;
-      PSMGo.UI.toast('Alternativa LOPA clonada. Modifica IPLs y compárala en el Comparador.');
+      Pesimist.UI.toast('Alternativa LOPA clonada. Modifica IPLs y compárala en el Comparador.');
     });
     container.querySelector('#lp-del').addEventListener('click', () => {
       if (confirm(`¿Eliminar el estudio ${active.code}?`)) {
-        PSMGo.Store.mutate((s) => {
+        Pesimist.Store.mutate((s) => {
           s.modules.lopa.studies = s.modules.lopa.studies.filter((x) => x.id !== active.id);
         });
         selectedLopaId = null;
@@ -412,7 +412,7 @@
     });
 
     container.querySelector('#lp-ie-preset').addEventListener('change', (e) => {
-      const ie = PSMGo.Libraries.ccpsInitiatingEvents.find((x) => x.id === e.target.value);
+      const ie = Pesimist.Libraries.ccpsInitiatingEvents.find((x) => x.id === e.target.value);
       if (!ie) return;
       patchActive((t) => {
         t.initiatingEvent = ie.label;
@@ -431,13 +431,13 @@
     // Modifiers
     container.querySelector('#lp-mod-preset').addEventListener('change', (e) => {
       if (e.target.value === '') return;
-      const preset = PSMGo.Libraries.ccpsConditionalModifiers[Number(e.target.value)];
+      const preset = Pesimist.Libraries.ccpsConditionalModifiers[Number(e.target.value)];
       if (preset) {
-        patchActive((t) => { t.modifiers.push({ id: PSMGo.Schema.uid('mod'), label: preset.label, prob: preset.prob }); });
+        patchActive((t) => { t.modifiers.push({ id: Pesimist.Schema.uid('mod'), label: preset.label, prob: preset.prob }); });
       }
     });
     container.querySelector('#lp-add-mod').addEventListener('click', () => {
-      patchActive((t) => { t.modifiers.push({ id: PSMGo.Schema.uid('mod'), label: 'Modificador condicional', prob: 0.5 }); });
+      patchActive((t) => { t.modifiers.push({ id: Pesimist.Schema.uid('mod'), label: 'Modificador condicional', prob: 0.5 }); });
     });
     container.querySelectorAll('[data-mod-id]').forEach((el) => {
       el.addEventListener('change', () => {
@@ -459,16 +459,16 @@
 
     // IPLs
     container.querySelector('#lp-ipl-preset').addEventListener('change', (e) => {
-      const g = PSMGo.Libraries.defaultSafeguards.find((x) => x.id === e.target.value);
+      const g = Pesimist.Libraries.defaultSafeguards.find((x) => x.id === e.target.value);
       if (g) {
         patchActive((t) => {
-          t.ipls.push({ id: PSMGo.Schema.uid('lipl'), text: g.text, pfd: g.pfd, iplType: g.iplType || 'other', enabled: true });
+          t.ipls.push({ id: Pesimist.Schema.uid('lipl'), text: g.text, pfd: g.pfd, iplType: g.iplType || 'other', enabled: true });
         });
       }
     });
     container.querySelector('#lp-add-ipl').addEventListener('click', () => {
       patchActive((t) => {
-        t.ipls.push({ id: PSMGo.Schema.uid('lipl'), text: 'Nueva Capa de Protección Independiente', pfd: 1e-1, iplType: 'other', enabled: true });
+        t.ipls.push({ id: Pesimist.Schema.uid('lipl'), text: 'Nueva Capa de Protección Independiente', pfd: 1e-1, iplType: 'other', enabled: true });
       });
     });
     container.querySelectorAll('[data-ipl-en]').forEach((chk) => {
@@ -505,5 +505,5 @@
     });
   }
 
-  PSMGo.Modules.Lopa = { render, promoteScenario };
+  Pesimist.Modules.Lopa = { render, promoteScenario };
 })(window);
