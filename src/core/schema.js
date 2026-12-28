@@ -98,18 +98,51 @@
         id: 'node_1',
         code: 'N-01',
         name: 'Reducción de Presión 900# → 150# y Separador Trifásico V-101',
+        nodeLimits: 'Desde válvula reguladora PV-201 (Spec Break 900#→150#) hasta separador V-101, salida de gas PV-101, salida de líquido LV-101 y PSV-101 a antorcha.',
         designIntent: 'Recibir gas de alta presión (110 barg, 900#) reducido por PV-201 hacia separador V-101 (MAWP 19 barg, 150#) a 14 barg y 45 °C.',
         normalParams: 'P_up = 110 barg (900#) | P_op = 14 barg (150#) | MAWP = 19 barg | T = 45 °C',
         pids: 'PID-100-001',
+        diagramSvg: `<svg viewBox="0 0 560 175" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:560px;background:#0f172a;border-radius:6px;border:1px solid #334155;">
+          <rect x="95" y="14" width="380" height="148" rx="8" fill="none" stroke="#eab308" stroke-width="2" stroke-dasharray="6,4"/>
+          <text x="108" y="30" fill="#fde047" font-size="11" font-family="monospace" font-weight="bold">NODO N-01 (Spec Break 900# → 150# · V-101)</text>
+          <line x1="20" y1="90" x2="210" y2="90" stroke="#f97316" stroke-width="3"/>
+          <text x="22" y="80" fill="#fdba74" font-size="9" font-family="monospace">110 barg (900#)</text>
+          <polygon points="122,83 136,90 122,97" fill="#ef4444"/><polygon points="150,83 136,90 150,97" fill="#ef4444"/>
+          <text x="115" y="75" fill="#fca5a5" font-size="9" font-family="monospace">PV-201</text>
+          <rect x="210" y="60" width="150" height="60" rx="24" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
+          <text x="266" y="94" fill="#f8fafc" font-size="12" font-family="monospace" font-weight="bold">V-101</text>
+          <text x="245" y="109" fill="#94a3b8" font-size="8.5" font-family="monospace">MAWP 19 barg</text>
+          <polygon points="279,60 291,60 285,46" fill="#ef4444"/>
+          <text x="296" y="54" fill="#fca5a5" font-size="9" font-family="monospace">PSV-101 (18.5b)</text>
+          <line x1="330" y1="60" x2="330" y2="42" stroke="#38bdf8" stroke-width="2.2"/><line x1="330" y1="42" x2="520" y2="42" stroke="#38bdf8" stroke-width="2.2"/>
+          <text x="415" y="36" fill="#38bdf8" font-size="9" font-family="monospace">PV-101 (PT-101) → Gas</text>
+          <line x1="330" y1="120" x2="330" y2="142" stroke="#22c55e" stroke-width="2.2"/><line x1="330" y1="142" x2="520" y2="142" stroke="#22c55e" stroke-width="2.2"/>
+          <text x="382" y="136" fill="#86efac" font-size="9" font-family="monospace">LV-101 / XV-102 → Tanque</text>
+        </svg>`,
         status: 'en_taller'
       },
       {
         id: 'node_2',
         code: 'N-02',
         name: 'Sistema de Bombeo de Condensado P-101A/B hacia Estabilizadora',
+        nodeLimits: 'Desde brida de salida de condensado de V-101, bombas P-101A/B, línea de mínimo flujo RO-101 y descarga hasta entrada de E-101 (MAWP 19.5 barg).',
         designIntent: 'Impulsar condensado desde V-101 a 18 barg hacia precalentador E-101 (MAWP E-101 = 19.5 barg; P_shutoff bomba = 20.5 barg, +5.1% sobre MAWP).',
         normalParams: 'P_suc = 13.8 barg | P_desc = 18 barg | P_shutoff = 20.5 barg | T = 45 °C',
         pids: 'PID-100-002',
+        diagramSvg: `<svg viewBox="0 0 560 165" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:560px;background:#0f172a;border-radius:6px;border:1px solid #334155;">
+          <rect x="85" y="14" width="380" height="138" rx="8" fill="none" stroke="#eab308" stroke-width="2" stroke-dasharray="6,4"/>
+          <text x="98" y="30" fill="#fde047" font-size="11" font-family="monospace" font-weight="bold">NODO N-02 (Bombas P-101A/B → E-101 · MAWP 19.5b)</text>
+          <line x1="25" y1="92" x2="220" y2="92" stroke="#38bdf8" stroke-width="2.5"/>
+          <text x="28" y="83" fill="#94a3b8" font-size="9" font-family="monospace">Desde V-101</text>
+          <circle cx="240" cy="92" r="20" fill="#1e293b" stroke="#f97316" stroke-width="2.5"/>
+          <text x="218" y="126" fill="#fdba74" font-size="9.5" font-family="monospace">P-101A/B</text>
+          <line x1="260" y1="92" x2="495" y2="92" stroke="#38bdf8" stroke-width="3"/>
+          <path d="M300 92 V50 H145 V92" fill="none" stroke="#22c55e" stroke-width="2" stroke-dasharray="4,3"/>
+          <text x="175" y="45" fill="#86efac" font-size="9" font-family="monospace">← Mínimo flujo RO-101 (LO)</text>
+          <text x="330" y="82" fill="#fde047" font-size="9" font-family="monospace">HV-110 / P_shutoff 20.5b</text>
+          <rect x="440" y="72" width="80" height="40" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+          <text x="462" y="96" fill="#e2e8f0" font-size="10.5" font-family="monospace">E-101</text>
+        </svg>`,
         status: 'en_taller'
       }
     ];

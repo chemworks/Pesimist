@@ -483,6 +483,7 @@
                   <h2 style="margin:0;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(activeNode.name)}</h2>
                 </div>
                 <div class="row">
+                  ${activeNode.diagramSvg ? `<button type="button" class="btn btn-sm" id="hz-view-pid" title="Ver diagrama P&ID y límites físicos del nodo">📐 Ver P&amp;ID</button>` : ''}
                   <button type="button" class="btn btn-sm ${coverage.missing.length > 0 ? '' : 'btn-primary'}" id="hz-coverage-btn" style="${coverage.missing.length > 0 ? 'border-color:var(--risk-med-solid);background:var(--risk-med-bg);color:var(--risk-med-fg);font-weight:600;' : ''}" title="Ver qué desvíos estándar IEC 61882 faltan correr en este nodo">
                     ${coverage.missing.length > 0 ? `⚠ Faltan ${coverage.missing.length} desvíos (${coverage.covered.length}/${coverage.total})` : `✓ Cobertura ${coverage.covered.length}/${coverage.total}`}
                   </button>
@@ -497,7 +498,7 @@
                 </div>
               </div>
               <div class="row-between" style="flex-wrap:wrap;gap:8px;font-size:12.5px;color:var(--text-secondary);">
-                <div><strong>Intención:</strong> ${esc(activeNode.designIntent || '—')}</div>
+                <div><strong>Intención:</strong> ${esc(activeNode.designIntent || '—')}${activeNode.nodeLimits ? ` <span class="muted">· <strong>Límites:</strong> ${esc(activeNode.nodeLimits)}</span>` : ''}</div>
                 <div class="mono" style="font-size:11.5px;color:var(--text-muted);">${esc(activeNode.normalParams || '')} ${activeNode.pids ? `· P&ID: ${esc(activeNode.pids)}` : ''}</div>
               </div>
             </div>
@@ -676,6 +677,27 @@
 
     if (!activeNode) return;
 
+    const pidBtn = container.querySelector('#hz-view-pid');
+    if (pidBtn) {
+      pidBtn.addEventListener('click', () => {
+        Pesimist.UI.openModal({
+          title: `📐 Esquema P&ID y Límites — ${activeNode.code}: ${activeNode.name}`,
+          large: true,
+          bodyHtml: `
+            <div style="text-align:center;">${activeNode.diagramSvg}</div>
+            <div style="background:var(--bg-surface-alt);padding:10px 14px;border-radius:var(--radius-md);border:1px solid var(--border-subtle);font-size:12.5px;">
+              <div><strong>Límites del Nodo:</strong> ${esc(activeNode.nodeLimits || '—')}</div>
+              <div style="margin-top:4px;"><strong>Intención de Diseño:</strong> ${esc(activeNode.designIntent || '—')}</div>
+              <div class="mono muted" style="margin-top:4px;">${esc(activeNode.normalParams || '')}</div>
+            </div>
+          `,
+          footerHtml: `<button type="button" class="btn btn-primary" id="pid-ok">Cerrar</button>`,
+          onMount(backdrop, close) {
+            backdrop.querySelector('#pid-ok').addEventListener('click', close);
+          }
+        });
+      });
+    }
     container.querySelector('#hz-toggle-nodes').addEventListener('click', () => { nodesCollapsed = !nodesCollapsed; render(container); });
     container.querySelector('#hz-toggle-compact').addEventListener('click', () => { compactMode = !compactMode; render(container); });
     container.querySelector('#hz-coverage-btn').addEventListener('click', () => openCoverageModal(activeNode, nodeScenarios));

@@ -269,6 +269,7 @@
     const c = (Pesimist.Libraries.bibliographyCases || []).find((x) => x.id === caseId);
     if (!c) return;
     let newNodeId = null;
+    const scList = Array.isArray(c.scenarios) ? c.scenarios : [c];
     Pesimist.Store.mutate((s) => {
       let node = s.modules.hazop.nodes.find((n) => n.code === c.nodeCode);
       if (!node) {
@@ -277,46 +278,52 @@
           id: newNodeId,
           code: c.nodeCode,
           name: c.nodeName,
+          nodeLimits: c.nodeLimits || '',
           designIntent: c.designIntent,
           normalParams: c.normalParams,
           pids: c.source,
+          diagramSvg: c.diagramSvg || '',
           status: 'en_taller'
         };
         s.modules.hazop.nodes.push(node);
       } else {
         newNodeId = node.id;
+        if (c.diagramSvg && !node.diagramSvg) node.diagramSvg = c.diagramSvg;
+        if (c.nodeLimits && !node.nodeLimits) node.nodeLimits = c.nodeLimits;
       }
-      s.modules.hazop.scenarios.push({
-        id: Pesimist.Schema.uid('sc'),
-        nodeId: node.id,
-        parameter: c.parameter,
-        guideword: c.guideword,
-        deviation: c.deviation,
-        cause: c.cause,
-        causeInstrumentTag: c.causeInstrumentTag || '',
-        causeInstrumentDetail: c.causeInstrumentDetail || '',
-        consequence: c.consequence,
-        inherentRisk: { ...c.inherentRisk },
-        safeguards: (c.safeguards || []).map((g) => ({
-          id: Pesimist.Schema.uid('sg'),
-          text: g.text,
-          instrumentTag: g.instrumentTag || '',
-          sharedInstrument: false,
-          isIpl: Boolean(g.isIpl),
-          pfd: g.pfd,
-          iplType: g.iplType || 'other'
-        })),
-        residualRisk: { ...c.residualRisk },
-        requireLopa: Boolean(c.requireLopa),
-        recommendations: c.recommendations,
-        notes: `Caso importado de bibliografía: ${c.source}`
+      scList.forEach((sc) => {
+        s.modules.hazop.scenarios.push({
+          id: Pesimist.Schema.uid('sc'),
+          nodeId: node.id,
+          parameter: sc.parameter,
+          guideword: sc.guideword,
+          deviation: sc.deviation,
+          cause: sc.cause,
+          causeInstrumentTag: sc.causeInstrumentTag || '',
+          causeInstrumentDetail: sc.causeInstrumentDetail || '',
+          consequence: sc.consequence,
+          inherentRisk: { ...sc.inherentRisk },
+          safeguards: (sc.safeguards || []).map((g) => ({
+            id: Pesimist.Schema.uid('sg'),
+            text: g.text,
+            instrumentTag: g.instrumentTag || '',
+            sharedInstrument: false,
+            isIpl: Boolean(g.isIpl),
+            pfd: g.pfd,
+            iplType: g.iplType || 'other'
+          })),
+          residualRisk: { ...sc.residualRisk },
+          requireLopa: Boolean(sc.requireLopa),
+          recommendations: sc.recommendations,
+          notes: `Caso importado de bibliografía: ${c.source}`
+        });
       });
     });
     if (Pesimist.Modules.Hazop && Pesimist.Modules.Hazop.focusNode && newNodeId) {
       Pesimist.Modules.Hazop.focusNode(newNodeId);
     }
     Pesimist.UI.closeModal();
-    Pesimist.UI.toast(`Caso "${c.code} — ${c.nodeName}" importado a HAZOP.`);
+    Pesimist.UI.toast(`Nodo ${c.nodeCode} (${scList.length} desvío${scList.length > 1 ? 's' : ''} + P&ID) importado a HAZOP.`);
     Pesimist.App.navigate('hazop');
   }
 
@@ -326,30 +333,51 @@
     return `
       <div class="card">
         <div class="card-header">
-          <h3>Casos Canónicos de Bibliografía HAZOP / PHA (CCPS, Crawley &amp; Tyler, Trevor Kletz, CSB, API 521/2000)</h3>
-          <span class="badge mono">${cases.length} casos listos</span>
+          <h3>Casos Completos de Bibliografía HAZOP (Nodos + Diagramas P&amp;ID + Múltiples Desviaciones)</h3>
+          <span class="badge mono">${cases.length} nodos canónicos</span>
         </div>
-        <div class="card-body" style="display:flex;flex-direction:column;gap:12px;">
-          <p class="muted" style="margin:0;">Cada ejemplo sigue rigurosamente la separación Causa → Consecuencia sin salvaguardas → Salvaguardas/IPL independientes → Recomendaciones. Haz clic en <strong>📥 Importar a HAZOP</strong> para cargarlo directamente en tu proyecto y analizarlo o enviarlo a LOPA.</p>
-          ${cases.map((c) => `
-            <div class="card" style="margin:0;">
-              <div class="card-header" style="padding:10px 14px;">
-                <div class="row" style="flex-wrap:wrap;">
-                  <span class="badge mono" style="color:var(--accent-primary);">${esc(c.code)}</span>
-                  <strong>${esc(c.nodeName)}</strong>
-                  <span class="badge">${esc(c.source)}</span>
+        <div class="card-body" style="display:flex;flex-direction:column;gap:14px;">
+          <p class="muted" style="margin:0;">Cada ejemplo incluye la <strong>referencia exacta del libro/norma</strong>, los <strong>límites físicos del Nodo</strong> marcados en su <strong>diagrama P&amp;ID vectorial</strong>, la intención de diseño y sus desviaciones completas. Pulsa <strong>📥 Importar Nodo + P&amp;ID</strong> para cargarlo en tu estudio.</p>
+          ${cases.map((c) => {
+            const scList = Array.isArray(c.scenarios) ? c.scenarios : [c];
+            return `
+              <div class="card" style="margin:0;">
+                <div class="card-header" style="padding:10px 14px;">
+                  <div class="row" style="flex-wrap:wrap;">
+                    <span class="badge mono" style="color:var(--accent-primary);">${esc(c.code)} · ${esc(c.nodeCode)}</span>
+                    <strong>${esc(c.nodeName)}</strong>
+                  </div>
+                  <button type="button" class="btn btn-sm btn-primary" data-import-bib="${c.id}">📥 Importar Nodo + P&amp;ID (${scList.length})</button>
                 </div>
-                <button type="button" class="btn btn-sm btn-primary" data-import-bib="${c.id}">📥 Importar a HAZOP</button>
+                <div class="card-body" style="padding:12px 14px;font-size:12.5px;display:flex;flex-direction:column;gap:10px;">
+                  <div class="grid-2" style="align-items:center;">
+                    <div style="display:flex;flex-direction:column;gap:5px;">
+                      <div><strong>Referencia bibliográfica:</strong> <span class="badge">${esc(c.source)}</span></div>
+                      <div><strong>Límites del Nodo:</strong> ${esc(c.nodeLimits || '—')}</div>
+                      <div><strong>Intención de Diseño:</strong> ${esc(c.designIntent)}</div>
+                      <div class="mono muted">${esc(c.normalParams)}</div>
+                    </div>
+                    <div style="text-align:center;">
+                      ${c.diagramSvg || ''}
+                    </div>
+                  </div>
+                  <table class="data-table" style="font-size:12px;">
+                    <thead><tr><th style="width:160px;">Desviación</th><th>Causa (Tag)</th><th>Consecuencia (sin salvaguardas)</th><th>Salvaguardas / IPL</th></tr></thead>
+                    <tbody>
+                      ${scList.map((sc) => `
+                        <tr>
+                          <td><strong>${esc(sc.deviation)}</strong></td>
+                          <td>${esc(sc.cause)} ${sc.causeInstrumentTag ? `<span class="badge mono">${esc(sc.causeInstrumentTag)}</span>` : ''}</td>
+                          <td>${esc(sc.consequence)}</td>
+                          <td>${(sc.safeguards || []).map((g) => `<div style="margin-bottom:2px;">${g.isIpl ? '<strong>[IPL]</strong> ' : ''}${esc(g.instrumentTag)}: ${esc(g.text)}</div>`).join('')}</td>
+                        </tr>
+                      `).join('')}
+                    </tbody>
+                  </table>
+                </div>
               </div>
-              <div class="card-body" style="padding:10px 14px;font-size:12.5px;display:flex;flex-direction:column;gap:6px;">
-                <div><strong>Desviación:</strong> ${esc(c.deviation)} · <span class="muted">Intención: ${esc(c.designIntent)}</span></div>
-                <div><strong>Causa (${esc(c.causeInstrumentTag)}):</strong> ${esc(c.cause)}</div>
-                <div><strong>Consecuencia (sin salvaguardas):</strong> ${esc(c.consequence)}</div>
-                <div><strong>Salvaguardas / IPL:</strong> ${(c.safeguards || []).map((g) => `<span class="badge" style="margin-right:4px;">${g.isIpl ? 'IPL · ' : ''}${esc(g.instrumentTag)}: ${esc(g.text)}</span>`).join('')}</div>
-                <div><strong>Recomendación clave:</strong> ${esc(c.recommendations)}</div>
-              </div>
-            </div>
-          `).join('')}
+            `;
+          }).join('')}
         </div>
       </div>
     `;

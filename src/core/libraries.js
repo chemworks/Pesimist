@@ -133,151 +133,329 @@
       { key: 'R', name: 'Reputación', full: 'Reputación / Imagen' }
     ],
 
-    /* 6 Canonical Bibliography HAZOP / PHA Cases (CCPS, Crawley & Tyler, Kletz, CSB, API 521/2000) */
+    /* 6 Complete Canonical Bibliography HAZOP Nodes (Exact Citations, Node Boundaries, SVG P&ID & Multiple Deviations) */
     bibliographyCases: [
       {
         id: 'bib_hx_tube',
         code: 'BIB-01',
-        source: 'CCPS Guidelines for Hazard Evaluation / API 521',
+        source: 'CCPS Guidelines for Hazard Evaluation Procedures (3rd Ed., Cap. 5) · API RP 521 (Sec. 4.4.14)',
         nodeCode: 'N-HX',
-        nodeName: 'Intercambiador Casco y Tubos E-201 (Gas 60 barg / Agua 6 barg)',
-        designIntent: 'Enfriar gas de proceso de 120 °C a 40 °C a 60 barg (lado tubos) usando agua de enfriamiento a 6 barg (lado casco, 150#).',
-        normalParams: 'P_tubos = 60 barg | P_casco = 6 barg (MAWP 12 barg) | ΔP > 2/3 regla API 521',
-        parameter: 'Presión',
-        guideword: 'MÁS',
-        deviation: 'MÁS PRESIÓN / CONTAMINACIÓN (Rotura de Tubo E-201)',
-        cause: 'Rotura completa (guillotina) de tubo por corrosión/fatiga térmica, comunicando gas a 60 barg hacia lado agua de enfriamiento (MAWP 12 barg).',
-        causeInstrumentTag: 'E-201-TUBOS',
-        causeInstrumentDetail: 'Falla mecánica de tubo (regla de los 2/3 de API 521: P_alta > 1.5 × P_baja)',
-        consequence: 'Sobrepresión del casco y cabezal de retorno de agua de enfriamiento; fuga de gas inflamable en torre de enfriamiento con ignición/explosión (S5).',
-        inherentRisk: { P: 5, A: 4, E: 4, R: 4, F: 'C' },
-        safeguards: [
-          { text: 'PSV-201 en lado casco dimensionada para rotura total de tubo (API 521)', instrumentTag: 'PSV-201', isIpl: true, pfd: 1e-2, iplType: 'relief' },
-          { text: 'Alarma de alta presión PAH-201 en retorno de agua de enfriamiento', instrumentTag: 'PT-201', isIpl: true, pfd: 1e-1, iplType: 'alarm' }
-        ],
-        residualRisk: { P: 5, A: 4, E: 4, R: 4, F: 'A' },
-        requireLopa: true,
-        recommendations: 'Verificar capacidad de PSV-201 para rotura total de tubo (flujo bifásico/gas) e instalar detector de gas/hidrocarburo en cabezal de retorno a torre.'
+        nodeName: 'Intercambiador Casco y Tubos E-201 — Lado Agua de Enfriamiento (Casco 150#)',
+        nodeLimits: 'Desde brida de entrada de agua de enfriamiento (CWS) a casco E-201 hasta válvula de bloqueo en retorno (CWR) hacia torre de enfriamiento (incluye PSV-201 y PT-201).',
+        designIntent: 'Enfriar gas de proceso de 120 °C a 40 °C a 60 barg (lado tubos) usando agua de enfriamiento a 6 barg (lado casco, MAWP 12 barg).',
+        normalParams: 'P_tubos = 60 barg (600#) | P_casco = 6 barg (MAWP 12 barg, 150#) | Regla 2/3 API 521 aplica (60 > 1.5×12)',
+        diagramSvg: `<svg viewBox="0 0 560 170" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:560px;background:#0f172a;border-radius:6px;border:1px solid #334155;">
+          <rect x="135" y="18" width="290" height="134" rx="8" fill="none" stroke="#eab308" stroke-width="2" stroke-dasharray="6,4"/>
+          <text x="145" y="34" fill="#fde047" font-size="11" font-family="monospace" font-weight="bold">NODO N-HX (Lado Casco · MAWP 12 barg)</text>
+          <rect x="200" y="64" width="160" height="48" rx="16" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
+          <line x1="60" y1="88" x2="200" y2="88" stroke="#f97316" stroke-width="3"/>
+          <line x1="200" y1="88" x2="360" y2="88" stroke="#f97316" stroke-width="2" stroke-dasharray="4,3"/>
+          <line x1="360" y1="88" x2="500" y2="88" stroke="#f97316" stroke-width="3"/>
+          <text x="65" y="80" fill="#fdba74" font-size="10" font-family="monospace">Gas 60 barg (Tubos)</text>
+          <text x="415" y="80" fill="#fdba74" font-size="10" font-family="monospace">Gas 40°C</text>
+          <text x="262" y="92" fill="#e2e8f0" font-size="11" font-family="monospace" font-weight="bold">E-201</text>
+          <line x1="230" y1="150" x2="230" y2="112" stroke="#22c55e" stroke-width="2.5"/>
+          <text x="150" y="146" fill="#86efac" font-size="10" font-family="monospace">CWS 6 barg ↑</text>
+          <line x1="330" y1="64" x2="330" y2="42" stroke="#22c55e" stroke-width="2.5"/>
+          <line x1="330" y1="42" x2="495" y2="42" stroke="#22c55e" stroke-width="2.5"/>
+          <text x="430" y="36" fill="#86efac" font-size="10" font-family="monospace">CWR → Torre</text>
+          <line x1="280" y1="64" x2="280" y2="42" stroke="#ef4444" stroke-width="2"/>
+          <polygon points="274,42 286,42 280,32" fill="#ef4444"/>
+          <text x="235" y="55" fill="#fca5a5" font-size="10" font-family="monospace">PSV-201</text>
+          <circle cx="388" cy="42" r="10" fill="#0f172a" stroke="#38bdf8" stroke-width="1.8"/>
+          <text x="380" y="45" fill="#38bdf8" font-size="8.5" font-family="monospace">PT</text>
+          <text x="372" y="64" fill="#94a3b8" font-size="9" font-family="monospace">PT-201</text>
+        </svg>`,
+        scenarios: [
+          {
+            parameter: 'Presión',
+            guideword: 'MÁS',
+            deviation: 'MÁS PRESIÓN / CONTAMINACIÓN (Rotura de Tubo E-201)',
+            cause: 'Rotura completa (guillotina) de tubo por corrosión/fatiga térmica, comunicando gas a 60 barg hacia lado agua de enfriamiento (MAWP 12 barg).',
+            causeInstrumentTag: 'E-201-TUBOS',
+            causeInstrumentDetail: 'Falla mecánica de tubo (regla de los 2/3 de API 521: P_alta > 1.5 × P_baja)',
+            consequence: 'Sobrepresión del casco y cabezal de retorno de agua de enfriamiento; fuga de gas inflamable en torre de enfriamiento con ignición/explosión (S5).',
+            inherentRisk: { P: 5, A: 4, E: 4, R: 4, F: 'C' },
+            safeguards: [
+              { text: 'PSV-201 en lado casco dimensionada para rotura total de tubo (API 521)', instrumentTag: 'PSV-201', isIpl: true, pfd: 1e-2, iplType: 'relief' },
+              { text: 'Alarma de alta presión PAH-201 en retorno de agua de enfriamiento', instrumentTag: 'PT-201', isIpl: true, pfd: 1e-1, iplType: 'alarm' }
+            ],
+            residualRisk: { P: 5, A: 4, E: 4, R: 4, F: 'A' },
+            requireLopa: true,
+            recommendations: 'Verificar capacidad de PSV-201 para rotura total de tubo (flujo bifásico/gas) e instalar detector de gas/hidrocarburo en cabezal de retorno a torre.'
+          },
+          {
+            parameter: 'Flujo',
+            guideword: 'NO / NINGUNO',
+            deviation: 'NO / NINGUNO FLUJO (Bloqueo de Agua de Enfriamiento)',
+            cause: 'Válvula manual en CWS o CWR cerrada accidentalmente o falla de bombas de agua de enfriamiento.',
+            causeInstrumentTag: 'HV-201',
+            causeInstrumentDetail: 'Aislamiento del lado agua con gas caliente circulando por tubos (120 °C)',
+            consequence: 'Expansión térmica del agua atrapada en el casco por encima de MAWP (12 barg) y salida de gas caliente (120 °C) hacia equipo aguas abajo.',
+            inherentRisk: { P: 3, A: 2, E: 3, R: 2, F: 'D' },
+            safeguards: [
+              { text: 'PSV-201 de alivio térmico/rotura instalada en lado casco E-201', instrumentTag: 'PSV-201', isIpl: true, pfd: 1e-2, iplType: 'relief' }
+            ],
+            residualRisk: { P: 3, A: 2, E: 3, R: 2, F: 'B' },
+            requireLopa: false,
+            recommendations: 'Verificar alarma de alta temperatura TAH-202 a la salida de gas de E-201.'
+          }
+        ]
       },
       {
         id: 'bib_dist_reflux',
         code: 'BIB-02',
-        source: 'CCPS / Kister (Distillation Operation) / API 521',
+        source: 'CCPS Guidelines for Hazard Evaluation · Kister (Distillation Operation) · API RP 521',
         nodeCode: 'N-COL',
-        nodeName: 'Torre Estabilizadora / Destilación T-301 (Circuito de Reflujo)',
-        designIntent: 'Condensar vapores de tope y retornar reflujo líquido controlado a T-301 para mantener perfil térmico y TVR/RVP de fondos.',
-        normalParams: 'P_tope = 12 barg | T_tope = 55 °C | T_fondo = 165 °C | Reboiler activo',
-        parameter: 'Flujo',
-        guideword: 'NO / NINGUNO',
-        deviation: 'NO / NINGUNO FLUJO (Pérdida de Reflujo T-301)',
-        cause: 'Disparo de bomba de reflujo P-301A sin arranque de respaldo P-301B o cierre intempestivo de válvula FV-301.',
-        causeInstrumentTag: 'FV-301, P-301A',
-        causeInstrumentDetail: 'Falla de bomba o señal 4 mA cerrando FV-301 manteniendo aporte térmico en reboiler',
-        consequence: 'Aumento rápido de temperatura y presión en tope de columna por aporte continuo del reboiler; apertura de PSV a antorcha o sobrepresión si falla alivio (S4).',
-        inherentRisk: { P: 4, A: 3, E: 4, R: 3, F: 'D' },
-        safeguards: [
-          { text: 'FAL-301 alarma de bajo flujo de reflujo en sala de control', instrumentTag: 'FT-301', isIpl: true, pfd: 1e-1, iplType: 'alarm' },
-          { text: 'PSV-301A/B en tope de columna dimensionada para pérdida de reflujo (API 521)', instrumentTag: 'PSV-301', isIpl: true, pfd: 1e-2, iplType: 'relief' }
-        ],
-        residualRisk: { P: 4, A: 3, E: 4, R: 3, F: 'A' },
-        requireLopa: true,
-        recommendations: 'Implementar enclavamiento SIS (PAHH-302 / FALL-302) que corte el suministro de calor al reboiler ante pérdida sostenida de reflujo (>2 min).'
+        nodeName: 'Torre Estabilizadora / Destilación T-301 — Circuito de Tope y Reflujo',
+        nodeLimits: 'Desde tope de columna T-301, condensador E-301, acumulador V-301, bombas de reflujo P-301A/B y válvula FV-301 hasta retorno a plato superior de T-301.',
+        designIntent: 'Condensar vapores de tope y retornar reflujo líquido controlado a T-301 para mantener perfil térmico, presión de tope (12 barg) y TVR/RVP de fondos.',
+        normalParams: 'P_tope = 12 barg | MAWP = 16 barg | T_tope = 55 °C | T_fondo = 165 °C | Reboiler activo',
+        diagramSvg: `<svg viewBox="0 0 560 175" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:560px;background:#0f172a;border-radius:6px;border:1px solid #334155;">
+          <rect x="130" y="14" width="380" height="148" rx="8" fill="none" stroke="#eab308" stroke-width="2" stroke-dasharray="6,4"/>
+          <text x="142" y="30" fill="#fde047" font-size="11" font-family="monospace" font-weight="bold">NODO N-COL (Tope, Condensador y Reflujo T-301)</text>
+          <rect x="60" y="38" width="52" height="118" rx="18" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
+          <text x="69" y="102" fill="#e2e8f0" font-size="11" font-family="monospace" font-weight="bold">T-301</text>
+          <line x1="86" y1="38" x2="86" y2="24" stroke="#38bdf8" stroke-width="2.5"/>
+          <line x1="86" y1="24" x2="220" y2="24" stroke="#38bdf8" stroke-width="2.5"/>
+          <line x1="220" y1="24" x2="220" y2="52" stroke="#38bdf8" stroke-width="2.5"/>
+          <circle cx="220" cy="70" r="18" fill="#1e293b" stroke="#22c55e" stroke-width="2.2"/>
+          <text x="205" y="74" fill="#86efac" font-size="9.5" font-family="monospace">E-301</text>
+          <line x1="238" y1="70" x2="310" y2="70" stroke="#38bdf8" stroke-width="2.5"/>
+          <rect x="310" y="52" width="84" height="36" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2.2"/>
+          <text x="334" y="74" fill="#e2e8f0" font-size="10.5" font-family="monospace">V-301</text>
+          <line x1="352" y1="88" x2="352" y2="128" stroke="#38bdf8" stroke-width="2.5"/>
+          <circle cx="352" cy="136" r="12" fill="#1e293b" stroke="#f97316" stroke-width="2.2"/>
+          <text x="370" y="140" fill="#fdba74" font-size="9.5" font-family="monospace">P-301A/B</text>
+          <line x1="340" y1="136" x2="112" y2="136" stroke="#38bdf8" stroke-width="2.5"/>
+          <polygon points="210,129 226,136 210,143" fill="#eab308"/>
+          <polygon points="242,129 226,136 242,143" fill="#eab308"/>
+          <text x="206" y="122" fill="#fde047" font-size="9.5" font-family="monospace">FV-301</text>
+          <polygon points="150,24 162,24 156,12" fill="#ef4444"/>
+          <text x="165" y="20" fill="#fca5a5" font-size="9.5" font-family="monospace">PSV-301</text>
+        </svg>`,
+        scenarios: [
+          {
+            parameter: 'Flujo',
+            guideword: 'NO / NINGUNO',
+            deviation: 'NO / NINGUNO FLUJO (Pérdida de Reflujo T-301)',
+            cause: 'Disparo de bomba de reflujo P-301A sin arranque de respaldo P-301B o cierre intempestivo de válvula FV-301.',
+            causeInstrumentTag: 'FV-301, P-301A',
+            causeInstrumentDetail: 'Falla de bomba o señal 4 mA cerrando FV-301 manteniendo aporte térmico en reboiler',
+            consequence: 'Aumento rápido de temperatura y presión en tope de columna por aporte continuo del reboiler; apertura de PSV a antorcha o sobrepresión si falla alivio (S4).',
+            inherentRisk: { P: 4, A: 3, E: 4, R: 3, F: 'D' },
+            safeguards: [
+              { text: 'FAL-301 alarma de bajo flujo de reflujo en sala de control', instrumentTag: 'FT-301', isIpl: true, pfd: 1e-1, iplType: 'alarm' },
+              { text: 'PSV-301A/B en tope de columna dimensionada para pérdida de reflujo (API 521)', instrumentTag: 'PSV-301', isIpl: true, pfd: 1e-2, iplType: 'relief' }
+            ],
+            residualRisk: { P: 4, A: 3, E: 4, R: 3, F: 'A' },
+            requireLopa: true,
+            recommendations: 'Implementar enclavamiento SIS (PAHH-302 / FALL-302) que corte el suministro de calor al reboiler ante pérdida sostenida de reflujo (>2 min).'
+          },
+          {
+            parameter: 'Temperatura',
+            guideword: 'MÁS',
+            deviation: 'MÁS TEMPERATURA (Falla de Condensador de Tope E-301)',
+            cause: 'Parada de ventiladores del aeroenfriador E-301 por falla eléctrica o rotura de correas.',
+            causeInstrumentTag: 'E-301',
+            causeInstrumentDetail: 'Pérdida total de condensación de vapores de tope',
+            consequence: 'Sobrepresión rápida de la columna T-301 por acumulación de vapor no condensado; descarga masiva a colector de antorcha (S4).',
+            inherentRisk: { P: 4, A: 3, E: 4, R: 3, F: 'C' },
+            safeguards: [
+              { text: 'PSV-301A/B dimensionada para falla total de condensación (API 521)', instrumentTag: 'PSV-301', isIpl: true, pfd: 1e-2, iplType: 'relief' }
+            ],
+            residualRisk: { P: 4, A: 3, E: 4, R: 3, F: 'A' },
+            requireLopa: false,
+            recommendations: 'Verificar curva de falla de condensación en memoria de cálculo de PSV-301 y alarma de alta presión PAH-301.'
+          }
+        ]
       },
       {
         id: 'bib_tank_overfill',
         code: 'BIB-03',
-        source: 'CSB (Caso Buncefield) / CCPS / API 2350',
+        source: 'CSB / UK HSE Buncefield Report · CCPS · API RP 2350 (Overfill Protection)',
         nodeCode: 'N-TK1',
-        nodeName: 'Tanque Atmosférico de Almacenamiento TK-401 (API 650)',
-        designIntent: 'Recibir nafta/condensado estabilizado desde unidad hasta nivel máximo operativo (85%) a presión atmosférica.',
-        normalParams: 'P = atm | Fluido: HC Inflamable Clase I | Capacidad: 5.000 m³',
-        parameter: 'Nivel',
-        guideword: 'MÁS',
-        deviation: 'MÁS NIVEL (Sobrellenado de Tanque — Caso Buncefield)',
-        cause: 'Transmisor de nivel radar LT-401 queda congelado en lectura fija (stuck) durante recepción continua desde ducto.',
-        causeInstrumentTag: 'LT-401',
-        causeInstrumentDetail: 'Falla congelada de medidor primario de nivel (sin alarma de desviación)',
-        consequence: 'Rebalse de hidrocarburo volátil por venteos de techo, formación de nube de vapor masiva (VCE tipo Buncefield) e incendio generalizado en parque de tanques (S5).',
-        inherentRisk: { P: 5, A: 5, E: 5, R: 5, F: 'C' },
-        safeguards: [
-          { text: 'Recinto / Dique de contención secundaria (110% volumen del tanque)', instrumentTag: 'DIQUE-401', isIpl: true, pfd: 1e-2, iplType: 'passive' },
-          { text: 'Interruptor independiente de muy alto nivel LAHH-402 cerrando XV-401 (SIS SIL 2)', instrumentTag: 'LSHH-402', isIpl: true, pfd: 1e-2, iplType: 'sis' }
-        ],
-        residualRisk: { P: 5, A: 4, E: 5, R: 5, F: 'A' },
-        requireLopa: true,
-        recommendations: 'Asegurar cumplimiento API 2350 Categoría 3: sensor LAHH-402 totalmente independiente de LT-401 con prueba funcional anual y cierre remoto de XV-401.'
+        nodeName: 'Tanque Atmosférico de Almacenamiento TK-401 (Recepción y Dique — API 650)',
+        nodeLimits: 'Desde válvula de corte de entrada XV-401 hasta tanque TK-401, venteos de techo, instrumentación de nivel (LT-401 / LSHH-402) y recinto/dique secundario.',
+        designIntent: 'Recibir nafta/condensado estabilizado desde ducto hasta nivel máximo operativo (85%) a presión atmosférica dentro de dique 110%.',
+        normalParams: 'P = atm (API 650) | Fluido: HC Inflamable Clase I | Capacidad: 5.000 m³',
+        diagramSvg: `<svg viewBox="0 0 560 175" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:560px;background:#0f172a;border-radius:6px;border:1px solid #334155;">
+          <rect x="115" y="14" width="335" height="148" rx="8" fill="none" stroke="#eab308" stroke-width="2" stroke-dasharray="6,4"/>
+          <text x="128" y="30" fill="#fde047" font-size="11" font-family="monospace" font-weight="bold">NODO N-TK1 (TK-401 · API 650 + Dique)</text>
+          <line x1="25" y1="115" x2="225" y2="115" stroke="#38bdf8" stroke-width="3"/>
+          <text x="28" y="106" fill="#94a3b8" font-size="9.5" font-family="monospace">Ducto HC →</text>
+          <polygon points="145,108 161,115 145,122" fill="#ef4444"/>
+          <polygon points="177,108 161,115 177,122" fill="#ef4444"/>
+          <text x="142" y="100" fill="#fca5a5" font-size="9.5" font-family="monospace">XV-401</text>
+          <path d="M225 60 L290 42 L355 60 V138 H225 Z" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
+          <rect x="228" y="88" width="124" height="48" fill="#0284c7" opacity="0.35"/>
+          <text x="268" y="114" fill="#f8fafc" font-size="12" font-family="monospace" font-weight="bold">TK-401</text>
+          <path d="M195 128 V148 H385 V128" fill="none" stroke="#94a3b8" stroke-width="3"/>
+          <text x="245" y="158" fill="#94a3b8" font-size="9" font-family="monospace">Dique 110% (DIQUE-401)</text>
+          <circle cx="255" cy="40" r="10" fill="#0f172a" stroke="#38bdf8" stroke-width="1.8"/>
+          <text x="248" y="43" fill="#38bdf8" font-size="8.5" font-family="monospace">LT</text>
+          <text x="210" y="42" fill="#94a3b8" font-size="8.5" font-family="monospace">LT-401</text>
+          <circle cx="330" cy="40" r="11" fill="#0f172a" stroke="#ef4444" stroke-width="2"/>
+          <text x="319" y="43" fill="#fca5a5" font-size="7.5" font-family="monospace">LSHH</text>
+          <text x="345" y="43" fill="#fca5a5" font-size="8.5" font-family="monospace">LSHH-402 (SIS)</text>
+          <path d="M330 29 V20 H161 V105" fill="none" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="3,3"/>
+        </svg>`,
+        scenarios: [
+          {
+            parameter: 'Nivel',
+            guideword: 'MÁS',
+            deviation: 'MÁS NIVEL (Sobrellenado de Tanque — Caso Buncefield)',
+            cause: 'Transmisor de nivel radar LT-401 queda congelado en lectura fija (stuck) durante recepción continua desde ducto.',
+            causeInstrumentTag: 'LT-401',
+            causeInstrumentDetail: 'Falla congelada de medidor primario de nivel (sin alarma de desviación)',
+            consequence: 'Rebalse de hidrocarburo volátil por venteos de techo, formación de nube de vapor masiva (VCE tipo Buncefield) e incendio generalizado en parque de tanques (S5).',
+            inherentRisk: { P: 5, A: 5, E: 5, R: 5, F: 'C' },
+            safeguards: [
+              { text: 'Recinto / Dique de contención secundaria (110% volumen del tanque)', instrumentTag: 'DIQUE-401', isIpl: true, pfd: 1e-2, iplType: 'passive' },
+              { text: 'Interruptor independiente de muy alto nivel LAHH-402 cerrando XV-401 (SIS SIL 2)', instrumentTag: 'LSHH-402', isIpl: true, pfd: 1e-2, iplType: 'sis' }
+            ],
+            residualRisk: { P: 5, A: 4, E: 5, R: 5, F: 'A' },
+            requireLopa: true,
+            recommendations: 'Asegurar cumplimiento API 2350 Categoría 3: sensor LAHH-402 totalmente independiente de LT-401 con prueba funcional anual y cierre remoto de XV-401.'
+          }
+        ]
       },
       {
         id: 'bib_tank_vacuum',
         code: 'BIB-04',
-        source: 'Trevor Kletz (HAZOP and HAZAN) / Crawley & Tyler / API 2000',
+        source: 'Trevor Kletz (HAZOP and HAZAN, 4th Ed.) · Crawley & Tyler · API 2000',
         nodeCode: 'N-TK2',
-        nodeName: 'Tanque Atmosférico TK-402 (Despacho y Venteo)',
-        designIntent: 'Despachar producto con bomba P-402 manteniendo presión interna atmosférica mediante válvula de presión y vacío (PVV-402).',
-        normalParams: 'P_dis vacío = -2.5 mbar g | Venteo PVV-402',
-        parameter: 'Presión',
-        guideword: 'MENOS',
-        deviation: 'MENOS PRESIÓN (Colapso por Vacío — Caso Kletz)',
-        cause: 'Bombeo de vaciado rápido (o enfriamiento brusco tras vaporizado) con arrestallamas/venteo PVV-402 obstruido por hielo, corrosión o brida ciega olvidada.',
-        causeInstrumentTag: 'PVV-402',
-        causeInstrumentDetail: 'Obstrucción física de venteo de vacío o condensación súbita de vapor',
-        consequence: 'Vacío interno supera resistencia de diseño (-2.5 mbar g), colapso estructural súbito del techo y envolvente del tanque con pérdida de contención (S4).',
-        inherentRisk: { P: 3, A: 4, E: 4, R: 3, F: 'C' },
-        safeguards: [
-          { text: 'Válvula de alivio de vacío dedicada VRV-402 dimensionada según API 2000', instrumentTag: 'VRV-402', isIpl: true, pfd: 1e-2, iplType: 'relief' }
-        ],
-        residualRisk: { P: 3, A: 4, E: 4, R: 3, F: 'A' },
-        requireLopa: false,
-        recommendations: 'Incorporar inspección semestral de malla/arrestallamas de PVV-402 y exigir apertura de boca de hombre antes de vaporizado/enfriamiento en SOP.'
+        nodeName: 'Tanque Atmosférico TK-402 — Despacho y Venteo de Vacío',
+        nodeLimits: 'Tanque TK-402, válvula de presión/vacío PVV-402, válvula de alivio de vacío VRV-402 y línea de succión de bomba de despacho P-402.',
+        designIntent: 'Despachar producto con bomba P-402 manteniendo presión interna atmosférica dentro de límites mecánicos (−2.5 a +20 mbar g).',
+        normalParams: 'P_dis vacío = -2.5 mbar g | Venteo PVV-402 + VRV-402 (API 2000)',
+        diagramSvg: `<svg viewBox="0 0 560 165" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:560px;background:#0f172a;border-radius:6px;border:1px solid #334155;">
+          <rect x="135" y="14" width="315" height="138" rx="8" fill="none" stroke="#eab308" stroke-width="2" stroke-dasharray="6,4"/>
+          <text x="148" y="30" fill="#fde047" font-size="11" font-family="monospace" font-weight="bold">NODO N-TK2 (Vacío y Despacho TK-402)</text>
+          <path d="M180 58 L245 40 L310 58 V132 H180 Z" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
+          <text x="223" y="102" fill="#f8fafc" font-size="12" font-family="monospace" font-weight="bold">TK-402</text>
+          <rect x="212" y="32" width="16" height="12" fill="#eab308"/>
+          <text x="165" y="42" fill="#fde047" font-size="9" font-family="monospace">PVV-402</text>
+          <rect x="275" y="32" width="16" height="12" fill="#22c55e"/>
+          <text x="296" y="42" fill="#86efac" font-size="9" font-family="monospace">VRV-402 (API 2000)</text>
+          <line x1="310" y1="118" x2="490" y2="118" stroke="#38bdf8" stroke-width="3"/>
+          <circle cx="395" cy="118" r="14" fill="#1e293b" stroke="#f97316" stroke-width="2.2"/>
+          <text x="378" y="145" fill="#fdba74" font-size="9.5" font-family="monospace">P-402 →</text>
+        </svg>`,
+        scenarios: [
+          {
+            parameter: 'Presión',
+            guideword: 'MENOS',
+            deviation: 'MENOS PRESIÓN (Colapso por Vacío — Caso Kletz)',
+            cause: 'Bombeo de vaciado rápido con P-402 (o enfriamiento brusco tras vaporizado) con arrestallamas/venteo PVV-402 obstruido por hielo, corrosión o brida ciega olvidada.',
+            causeInstrumentTag: 'PVV-402',
+            causeInstrumentDetail: 'Obstrucción física de venteo de vacío o condensación súbita de vapor',
+            consequence: 'Vacío interno supera resistencia de diseño (−2.5 mbar g), colapso estructural súbito del techo y envolvente del tanque con pérdida de contención (S4).',
+            inherentRisk: { P: 3, A: 4, E: 4, R: 3, F: 'C' },
+            safeguards: [
+              { text: 'Válvula de alivio de vacío dedicada VRV-402 dimensionada según API 2000', instrumentTag: 'VRV-402', isIpl: true, pfd: 1e-2, iplType: 'relief' }
+            ],
+            residualRisk: { P: 3, A: 4, E: 4, R: 3, F: 'A' },
+            requireLopa: false,
+            recommendations: 'Incorporar inspección semestral de malla/arrestallamas de PVV-402 y exigir apertura de boca de hombre antes de vaporizado/enfriamiento en SOP.'
+          }
+        ]
       },
       {
         id: 'bib_reactor_runaway',
         code: 'BIB-05',
-        source: 'CCPS / Levenspiel / IEC 61882',
+        source: 'CCPS Guidelines for Hazard Evaluation · Levenspiel · IEC 61882',
         nodeCode: 'N-RX',
         nodeName: 'Reactor Exotérmico CSTR R-501 con Chaqueta de Enfriamiento',
-        designIntent: 'Mantener reacción exotérmica controlada a 65 °C removiendo calor mediante agua de enfriamiento en chaqueta.',
-        normalParams: 'T_op = 65 °C | T_onset = 95 °C | P_dis = 10 barg',
-        parameter: 'Temperatura',
-        guideword: 'MÁS',
-        deviation: 'MÁS TEMPERATURA (Runaway Térmico — Aceleración Arrhenius)',
-        cause: 'Cierre de válvula de agua de enfriamiento TV-501 o pérdida de agitación seguida de acumulación de reactivo no convertido.',
-        causeInstrumentTag: 'TV-501, TIC-501',
-        causeInstrumentDetail: 'Falla cerrada de control de enfriamiento o parada de agitador AG-501',
-        consequence: 'Reacción desbocada (runaway térmico), generación súbita de gas y vaporización, sobrepresión violenta y ruptura del reactor (S5).',
-        inherentRisk: { P: 5, A: 4, E: 5, R: 5, F: 'C' },
-        safeguards: [
-          { text: 'Alarma de alta temperatura TAH-502 (termocupla independiente TT-502)', instrumentTag: 'TT-502', isIpl: true, pfd: 1e-1, iplType: 'alarm' },
-          { text: 'Disco de ruptura RD-501 dimensionado por DIERS descargando a tanque catch-pot', instrumentTag: 'RD-501', isIpl: true, pfd: 1e-2, iplType: 'relief' },
-          { text: 'Sistema de inyección de inhibidor (Shortstop / Quench) activado por TAHH-503 (SIL 2)', instrumentTag: 'TT-503', isIpl: true, pfd: 1e-2, iplType: 'sis' }
-        ],
-        residualRisk: { P: 5, A: 4, E: 5, R: 5, F: 'A' },
-        requireLopa: true,
-        recommendations: 'Validar dimensionamiento bifásico DIERS del disco de ruptura RD-501 y realizar prueba anual del disparo de inhibidor TAHH-503.'
+        nodeLimits: 'Reactor R-501, agitador AG-501, chaqueta de enfriamiento (válvula TV-501), termocuplas TT-501/502/503, disco de ruptura RD-501 y sistema quench.',
+        designIntent: 'Mantener reacción exotérmica controlada a 65 °C (T_onset = 95 °C) removiendo calor mediante agua de enfriamiento en chaqueta y agitación continua.',
+        normalParams: 'T_op = 65 °C | T_onset = 95 °C | P_dis = 10 barg | Agitador AG-501 activo',
+        diagramSvg: `<svg viewBox="0 0 560 175" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:560px;background:#0f172a;border-radius:6px;border:1px solid #334155;">
+          <rect x="125" y="14" width="320" height="148" rx="8" fill="none" stroke="#eab308" stroke-width="2" stroke-dasharray="6,4"/>
+          <text x="138" y="30" fill="#fde047" font-size="11" font-family="monospace" font-weight="bold">NODO N-RX (Reactor CSTR R-501 · Exotérmico)</text>
+          <rect x="235" y="48" width="90" height="92" rx="22" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
+          <path d="M230 72 V132 Q280 150 330 132 V72" fill="none" stroke="#22c55e" stroke-width="3"/>
+          <line x1="280" y1="36" x2="280" y2="122" stroke="#cbd5e1" stroke-width="2"/>
+          <line x1="262" y1="118" x2="298" y2="118" stroke="#cbd5e1" stroke-width="3"/>
+          <text x="261" y="96" fill="#f8fafc" font-size="11" font-family="monospace" font-weight="bold">R-501</text>
+          <line x1="140" y1="115" x2="230" y2="115" stroke="#22c55e" stroke-width="2.5"/>
+          <polygon points="175,109 189,115 175,121" fill="#eab308"/>
+          <polygon points="203,109 189,115 203,121" fill="#eab308"/>
+          <text x="168" y="102" fill="#fde047" font-size="9.5" font-family="monospace">TV-501</text>
+          <line x1="305" y1="48" x2="305" y2="34" stroke="#ef4444" stroke-width="2"/>
+          <text x="315" y="42" fill="#fca5a5" font-size="9.5" font-family="monospace">RD-501 (DIERS)</text>
+          <line x1="360" y1="68" x2="325" y2="68" stroke="#f97316" stroke-width="2.5"/>
+          <text x="364" y="72" fill="#fdba74" font-size="9.5" font-family="monospace">← Quench (SIL 2)</text>
+          <text x="336" y="106" fill="#38bdf8" font-size="9" font-family="monospace">TT-502 / TT-503</text>
+        </svg>`,
+        scenarios: [
+          {
+            parameter: 'Temperatura',
+            guideword: 'MÁS',
+            deviation: 'MÁS TEMPERATURA (Runaway Térmico — Aceleración Arrhenius)',
+            cause: 'Cierre de válvula de agua de enfriamiento TV-501 o pérdida de agitación (AG-501) seguida de acumulación de reactivo no convertido.',
+            causeInstrumentTag: 'TV-501, TIC-501',
+            causeInstrumentDetail: 'Falla cerrada de control de enfriamiento o parada de agitador AG-501',
+            consequence: 'Reacción desbocada (runaway térmico), generación súbita de gas y vaporización, sobrepresión violenta y ruptura del reactor (S5).',
+            inherentRisk: { P: 5, A: 4, E: 5, R: 5, F: 'C' },
+            safeguards: [
+              { text: 'Alarma de alta temperatura TAH-502 (termocupla independiente TT-502)', instrumentTag: 'TT-502', isIpl: true, pfd: 1e-1, iplType: 'alarm' },
+              { text: 'Disco de ruptura RD-501 dimensionado por DIERS descargando a tanque catch-pot', instrumentTag: 'RD-501', isIpl: true, pfd: 1e-2, iplType: 'relief' },
+              { text: 'Sistema de inyección de inhibidor (Shortstop / Quench) activado por TAHH-503 (SIL 2)', instrumentTag: 'TT-503', isIpl: true, pfd: 1e-2, iplType: 'sis' }
+            ],
+            residualRisk: { P: 5, A: 4, E: 5, R: 5, F: 'A' },
+            requireLopa: true,
+            recommendations: 'Validar dimensionamiento bifásico DIERS del disco de ruptura RD-501 y realizar prueba anual del disparo de inhibidor TAHH-503.'
+          }
+        ]
       },
       {
         id: 'bib_comp_reverse',
         code: 'BIB-06',
-        source: 'Crawley & Tyler / Kletz / API 617',
+        source: 'Crawley & Tyler (HAZOP: Guide to Best Practice, 3rd Ed.) · Kletz · API 617',
         nodeCode: 'N-CMP',
-        nodeName: 'Compresor Centrífugo de Gas K-601 (Succión y Descarga)',
-        designIntent: 'Comprimir gas de proceso desde 15 barg hasta 75 barg con válvula antirretorno en descarga y control antisurge.',
-        normalParams: 'P_suc = 15 barg | P_desc = 75 barg | MAWP succión = 25 barg',
-        parameter: 'Flujo',
-        guideword: 'INVERSO',
-        deviation: 'INVERSO FLUJO (Retroceso de Gas en Compresor K-601)',
-        cause: 'Parada súbita del compresor K-601 por falla eléctrica coincidente con traba abierta de válvula check de descarga CK-601.',
-        causeInstrumentTag: 'K-601, CK-601',
-        causeInstrumentDetail: 'Falla de válvula de retención en descarga permitiendo despresurización inversa a 75 barg',
-        consequence: 'Giro inverso del rotor a sobrevelocidad destructiva, falla de sellos secos, sobrepresión del scrubber de succión (25 barg) y fuga mayor de gas inflamable (S5).',
-        inherentRisk: { P: 5, A: 3, E: 5, R: 4, F: 'C' },
-        safeguards: [
-          { text: 'Válvula de corte rápido SDV-602 en descarga enclavada al disparo de K-601 (cierre < 2 s)', instrumentTag: 'SDV-602', isIpl: true, pfd: 1e-2, iplType: 'sis' },
-          { text: 'PSV-600 en scrubber de succión calibrada a 24.5 barg hacia antorcha', instrumentTag: 'PSV-600', isIpl: true, pfd: 1e-2, iplType: 'relief' }
-        ],
-        residualRisk: { P: 5, A: 3, E: 5, R: 4, F: 'A' },
-        requireLopa: true,
-        recommendations: 'No depender únicamente de la check valve CK-601: verificar tiempo de cierre (<2 s) de SDV-602 y programa de inspección de internos de CK-601.'
+        nodeName: 'Compresor Centrífugo de Gas K-601 (Succión 25 barg → Descarga 75 barg)',
+        nodeLimits: 'Desde scrubber de succión V-600 (MAWP 25 barg), compresor K-601, válvula antirretorno CK-601 y válvula de corte rápido SDV-602 hasta cabezal de descarga (75 barg).',
+        designIntent: 'Comprimir gas de proceso desde 15 barg hasta 75 barg con válvula antirretorno en descarga, SDV enclavada y protección antisurge.',
+        normalParams: 'P_suc = 15 barg (MAWP V-600 = 25 barg) | P_desc = 75 barg',
+        diagramSvg: `<svg viewBox="0 0 560 165" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:560px;background:#0f172a;border-radius:6px;border:1px solid #334155;">
+          <rect x="85" y="14" width="380" height="138" rx="8" fill="none" stroke="#eab308" stroke-width="2" stroke-dasharray="6,4"/>
+          <text x="98" y="30" fill="#fde047" font-size="11" font-family="monospace" font-weight="bold">NODO N-CMP (Compresor K-601 · 15 → 75 barg)</text>
+          <rect x="108" y="54" width="46" height="78" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="2.2"/>
+          <text x="113" y="96" fill="#e2e8f0" font-size="9.5" font-family="monospace">V-600</text>
+          <polygon points="125,54 137,54 131,42" fill="#ef4444"/>
+          <text x="140" y="48" fill="#fca5a5" font-size="9" font-family="monospace">PSV-600</text>
+          <line x1="154" y1="90" x2="235" y2="90" stroke="#38bdf8" stroke-width="2.5"/>
+          <polygon points="235,66 305,78 305,102 235,114" fill="#1e293b" stroke="#f97316" stroke-width="2.5"/>
+          <text x="252" y="94" fill="#fdba74" font-size="11" font-family="monospace" font-weight="bold">K-601</text>
+          <line x1="305" y1="90" x2="515" y2="90" stroke="#f97316" stroke-width="3"/>
+          <polygon points="345,83 360,90 345,97" fill="#eab308"/>
+          <line x1="360" y1="83" x2="360" y2="97" stroke="#eab308" stroke-width="2.5"/>
+          <text x="336" y="74" fill="#fde047" font-size="9" font-family="monospace">CK-601</text>
+          <polygon points="402,83 418,90 402,97" fill="#ef4444"/>
+          <polygon points="434,83 418,90 434,97" fill="#ef4444"/>
+          <text x="396" y="74" fill="#fca5a5" font-size="9" font-family="monospace">SDV-602</text>
+          <text x="472" y="80" fill="#fdba74" font-size="9.5" font-family="monospace">75 barg →</text>
+        </svg>`,
+        scenarios: [
+          {
+            parameter: 'Flujo',
+            guideword: 'INVERSO',
+            deviation: 'INVERSO FLUJO (Retroceso de Gas en Compresor K-601)',
+            cause: 'Parada súbita del compresor K-601 por falla eléctrica coincidente con traba abierta de válvula check de descarga CK-601.',
+            causeInstrumentTag: 'K-601, CK-601',
+            causeInstrumentDetail: 'Falla de válvula de retención en descarga permitiendo despresurización inversa a 75 barg',
+            consequence: 'Giro inverso del rotor a sobrevelocidad destructiva, falla de sellos secos, sobrepresión del scrubber de succión (25 barg) y fuga mayor de gas inflamable (S5).',
+            inherentRisk: { P: 5, A: 3, E: 5, R: 4, F: 'C' },
+            safeguards: [
+              { text: 'Válvula de corte rápido SDV-602 en descarga enclavada al disparo de K-601 (cierre < 2 s)', instrumentTag: 'SDV-602', isIpl: true, pfd: 1e-2, iplType: 'sis' },
+              { text: 'PSV-600 en scrubber de succión calibrada a 24.5 barg hacia antorcha', instrumentTag: 'PSV-600', isIpl: true, pfd: 1e-2, iplType: 'relief' }
+            ],
+            residualRisk: { P: 5, A: 3, E: 5, R: 4, F: 'A' },
+            requireLopa: true,
+            recommendations: 'No depender únicamente de la check valve CK-601: verificar tiempo de cierre (<2 s) de SDV-602 y programa de inspección de internos de CK-601.'
+          }
+        ]
       }
     ]
   };
