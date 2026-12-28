@@ -1,0 +1,16 @@
+{
+  "name": "pesimist-desktop",
+  "version": "1.2.0",
+  "private": true,
+  "description": "Pesimist Universal PSM Suite — Native Tauri v2 Desktop Wrapper (~6 MB)",
+  "author": "chemworks <chemworks@users.noreply.github.com>",
+  "scripts": {
+    "build:html": "python3 ../build/build_portable.py",
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "build": "python3 ../build/build_portable.py && tauri build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.0.0"
+  }
+}

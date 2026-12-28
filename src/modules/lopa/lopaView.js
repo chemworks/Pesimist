@@ -146,6 +146,8 @@
                   <input id="lp-title" class="input" style="font-weight:700;font-size:15px;min-width:340px;" value="${esc(active.title)}" />
                 </div>
                 <div class="row">
+                  <button type="button" class="btn btn-sm" id="lp-to-sif" title="Crear lazo en Verificador Hardware SIF con este objetivo SIL">→ Verificar SIF</button>
+                  <button type="button" class="btn btn-sm" id="lp-to-ce" title="Enviar este enclavamiento a la Matriz Causa–Efecto">→ Enviar a C&amp;E</button>
                   <button type="button" class="btn btn-sm" id="lp-help">? Guía LOPA / SIL</button>
                   <button type="button" class="btn btn-sm" id="lp-dup" title="Duplicar para simular alternativa y comparar">⧉ Clonar Alternativa</button>
                   <button type="button" class="btn btn-sm btn-danger" id="lp-del">Eliminar</button>
@@ -373,6 +375,38 @@
       }, { reason: silent ? 'silent_cell' : 'update' });
     };
 
+    container.querySelector('#lp-to-sif').addEventListener('click', () => {
+      const targetSil = res.silCode === 'SIL 3' || res.silCode === '> SIL 3' ? 3 : res.silCode === 'SIL 2' ? 2 : 1;
+      Pesimist.Store.mutate((s) => {
+        if (!s.modules.sif) s.modules.sif = { loops: [] };
+        s.modules.sif.loops.unshift({
+          id: Pesimist.Schema.uid('sif'),
+          tag: `SIF-${active.code} (${active.ieInstrumentTag || 'Lazo'})`,
+          lopaRef: active.code,
+          targetSil,
+          testIntervalYears: 1,
+          beta: 0.05,
+          sensor:  { desc: `Transmisor dedicado (independiente de ${active.ieInstrumentTag || 'BPCS'})`, arch: targetSil >= 2 ? '1oo2' : '1oo1', lambdaDu: 5e-7 },
+          logic:   { desc: 'PLC de Seguridad SIS (SIL 3 cert.)', arch: '1oo1', lambdaDu: 1e-7 },
+          finalEl: { desc: 'Válvula de corte rápido XV + solenoide', arch: '1oo1', lambdaDu: 1.2e-6 }
+        });
+      });
+      Pesimist.UI.toast(`Lazo SIF creado desde ${active.code} con objetivo SIL ${targetSil}.`);
+      Pesimist.App.navigate('sifCalc');
+    });
+    container.querySelector('#lp-to-ce').addEventListener('click', () => {
+      Pesimist.Store.mutate((s) => {
+        if (!s.modules.causeEffect) s.modules.causeEffect = { causes: [], effects: [], grid: {} };
+        s.modules.causeEffect.causes.push({
+          id: Pesimist.Schema.uid('ce_c'),
+          tag: active.code,
+          desc: active.title,
+          type: `SIS (${res.silCode})`
+        });
+      });
+      Pesimist.UI.toast(`Causa "${active.code}" enviada a Matriz Causa–Efecto.`);
+      Pesimist.App.navigate('causeEffect');
+    });
     container.querySelector('#lp-help').addEventListener('click', () => Pesimist.Modules.Help.openContextualHelp('lopa'));
     container.querySelector('#lp-dup').addEventListener('click', () => {
       const newId = Pesimist.Schema.uid('lopa');

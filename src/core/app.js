@@ -21,7 +21,9 @@
     pidMarkup:  { render: (el) => Pesimist.Modules.PidMarkup.render(el), fullBleed: false, helpTopic: 'pidmarkup' },
     causeEffect:{ render: (el) => Pesimist.Modules.CauseEffect.render(el), fullBleed: false, helpTopic: 'ce' },
     sifCalc:    { render: (el) => Pesimist.Modules.SifCalc.render(el), fullBleed: false, helpTopic: 'sif' },
+    screening:  { render: (el) => Pesimist.Modules.Screening.render(el), fullBleed: false, helpTopic: 'overpressure' },
     fmea:       { render: (el) => Pesimist.Modules.Fmea.render(el), fullBleed: false, helpTopic: 'fmea' },
+    library:    { render: (el) => Pesimist.Modules.Library.render(el), fullBleed: false, helpTopic: 'hazop' },
     moc:        { render: (el) => Pesimist.Modules.Moc.render(el), fullBleed: false, helpTopic: 'rbps' },
     kpi754:     { render: (el) => Pesimist.Modules.Kpi754.render(el), fullBleed: false, helpTopic: 'rbps' },
     help:       { render: (el) => Pesimist.Modules.Help.render(el), fullBleed: false, helpTopic: 'hazop' }

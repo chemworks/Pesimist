@@ -1,4 +1,4 @@
-<!-- Pesimist Portable Build — generado 2026-12-28T19:07:03 -->
+<!-- Pesimist Portable Build — generado 2026-12-28T19:22:02 -->
 <!DOCTYPE html>
 <html lang="es" data-theme="light">
 <head>
@@ -1360,9 +1360,17 @@ html, body {
           <span class="nav-icon">🧮</span>
           <span class="nav-label" data-i18n="nav_sif">Verificador SIF / SRS</span>
         </button>
+        <button type="button" class="nav-item" data-route="screening">
+          <span class="nav-icon">🔥</span>
+          <span class="nav-label" data-i18n="nav_screening">Screening PST / BLEVE</span>
+        </button>
         <button type="button" class="nav-item" data-route="fmea">
           <span class="nav-icon">⚙</span>
           <span class="nav-label" data-i18n="nav_fmea">FMEA / FMECA</span>
+        </button>
+        <button type="button" class="nav-item" data-route="library">
+          <span class="nav-icon">📚</span>
+          <span class="nav-label" data-i18n="nav_library">Biblioteca &amp; CSV</span>
         </button>
         <button type="button" class="nav-item" data-route="moc">
           <span class="nav-icon">🔁</span>
@@ -1376,7 +1384,7 @@ html, body {
 
       <div class="sidebar-footer">
         <span data-i18n="footer_offline">Offline · 100% Local</span>
-        <span class="mono">v1.1.1</span>
+        <span class="mono">v1.2.0</span>
       </div>
     </aside>
 
@@ -1444,7 +1452,9 @@ html, body {
     nav_pid: 'P&ID Markup',
     nav_ce: 'Cause & Effect Matrix',
     nav_sif: 'SIF / SIL Verifier',
+    nav_screening: 'PST / BLEVE Screening',
     nav_fmea: 'FMEA / FMECA',
+    nav_library: 'Master Library & CSV',
     nav_moc: 'MOC & PSSR',
     nav_kpi754: 'API RP 754 (Tier 1–4)',
     footer_offline: 'Offline · 100% Local',
@@ -1475,7 +1485,9 @@ html, body {
     nav_pid: 'Marcador P&ID',
     nav_ce: 'Matriz Causa–Efecto',
     nav_sif: 'Verificador SIF / SRS',
+    nav_screening: 'Screening PST / BLEVE',
     nav_fmea: 'FMEA / FMECA',
+    nav_library: 'Biblioteca & CSV',
     nav_moc: 'MOC & PSSR',
     nav_kpi754: 'API RP 754 (Tier 1–4)',
     footer_offline: 'Offline · 100% Local',
@@ -1751,6 +1763,9 @@ html, body {
     'Matriz Causa–Efecto (C&E) — Enclavamientos y ESD': 'Cause & Effect (C&E) Matrix — Interlocks & ESD',
     'Verificador Hardware SIF / SIL (IEC 61511) y Generador SRS': 'SIF / SIL Hardware Verification (IEC 61511) & SRS Generator',
     'Análisis FMEA / FMECA (Equipos Rotativos y Packages)': 'FMEA / FMECA Analysis (Rotating Equipment & Packages)',
+    'Screening de Consecuencias y Process Safety Time (PST)': 'Consequence Screening & Process Safety Time (PST)',
+    'Biblioteca Maestra Corporativa e Importador HAZOP (CSV)': 'Corporate Master Library & HAZOP CSV Importer',
+    '🖼 Cargar Logo Cliente': '🖼 Upload Client Logo',
     '+ Causa / Iniciador': '+ Cause / Initiator',
     '+ Efecto / Elemento Final': '+ Effect / Final Element',
     '+ Nuevo Lazo SIF': '+ New SIF Loop',
@@ -5395,9 +5410,12 @@ html, body {
 
     container.innerHTML = `
       <div class="page-header">
-        <div>
-          <h1>Dashboard Ejecutivo y Reportes PSM</h1>
-          <p>${esc(state.meta.name)} · ${esc(state.meta.facility || '')} · <strong class="mono">${esc(state.meta.revision)}</strong></p>
+        <div class="row" style="gap:14px;">
+          ${state.meta.clientLogo ? `<img src="${state.meta.clientLogo}" alt="Logo Cliente" style="height:46px;max-width:160px;object-fit:contain;border:1px solid var(--border-subtle);border-radius:6px;padding:4px;background:#fff;" />` : ''}
+          <div>
+            <h1>Dashboard Ejecutivo y Reportes PSM</h1>
+            <p>${esc(state.meta.name)} · ${esc(state.meta.facility || '')} · <strong class="mono">${esc(state.meta.revision)}</strong></p>
+          </div>
         </div>
         <div class="row no-print" style="flex-wrap:wrap;">
           <button type="button" class="btn btn-primary" id="rep-excel">📊 Exportar Excel (7 hojas)</button>
@@ -5611,6 +5629,17 @@ html, body {
               <input id="meta-standard" class="input" value="${esc(state.meta.standard)}" />
             </div>
           </div>
+          <div class="row-between" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border-subtle);flex-wrap:wrap;gap:10px;">
+            <div class="row">
+              ${state.meta.clientLogo ? `<img src="${state.meta.clientLogo}" alt="Logo Cliente" style="height:36px;max-width:140px;object-fit:contain;border:1px solid var(--border-subtle);border-radius:4px;padding:2px;background:#fff;" />` : `<span class="badge">Sin logo de cliente</span>`}
+              <span class="muted">Aparece en la portada del Dashboard y Reporte PDF.</span>
+            </div>
+            <div class="row">
+              <button type="button" class="btn btn-sm" id="btn-logo-upload">🖼 Cargar Logo Cliente</button>
+              <input type="file" id="inp-logo-file" accept="image/png,image/jpeg,image/webp,image/svg+xml" style="display:none;" />
+              ${state.meta.clientLogo ? `<button type="button" class="btn btn-sm btn-danger" id="btn-logo-clear">Quitar</button>` : ''}
+            </div>
+          </div>
         </div>
       </div>
 
@@ -5784,6 +5813,26 @@ html, body {
         Pesimist.Store.mutate((s) => { s.meta[field] = el.value.trim(); }, { reason: 'meta' });
       });
     });
+
+    // Client Logo Upload
+    const logoInp = container.querySelector('#inp-logo-file');
+    container.querySelector('#btn-logo-upload').addEventListener('click', () => logoInp.click());
+    logoInp.addEventListener('change', () => {
+      if (!logoInp.files || !logoInp.files[0]) return;
+      const r = new FileReader();
+      r.onload = () => {
+        Pesimist.Store.mutate((s) => { s.meta.clientLogo = String(r.result || ''); });
+        Pesimist.UI.toast('Logo de cliente guardado para reportes.');
+      };
+      r.readAsDataURL(logoInp.files[0]);
+      logoInp.value = '';
+    });
+    const logoClr = container.querySelector('#btn-logo-clear');
+    if (logoClr) {
+      logoClr.addEventListener('click', () => {
+        Pesimist.Store.mutate((s) => { s.meta.clientLogo = ''; });
+      });
+    }
 
     // Demo / New Project buttons
     container.querySelector('#proj-btn-demo').addEventListener('click', () => {
@@ -7751,6 +7800,8 @@ html, body {
                   <input id="lp-title" class="input" style="font-weight:700;font-size:15px;min-width:340px;" value="${esc(active.title)}" />
                 </div>
                 <div class="row">
+                  <button type="button" class="btn btn-sm" id="lp-to-sif" title="Crear lazo en Verificador Hardware SIF con este objetivo SIL">→ Verificar SIF</button>
+                  <button type="button" class="btn btn-sm" id="lp-to-ce" title="Enviar este enclavamiento a la Matriz Causa–Efecto">→ Enviar a C&amp;E</button>
                   <button type="button" class="btn btn-sm" id="lp-help">? Guía LOPA / SIL</button>
                   <button type="button" class="btn btn-sm" id="lp-dup" title="Duplicar para simular alternativa y comparar">⧉ Clonar Alternativa</button>
                   <button type="button" class="btn btn-sm btn-danger" id="lp-del">Eliminar</button>
@@ -7978,6 +8029,38 @@ html, body {
       }, { reason: silent ? 'silent_cell' : 'update' });
     };
 
+    container.querySelector('#lp-to-sif').addEventListener('click', () => {
+      const targetSil = res.silCode === 'SIL 3' || res.silCode === '> SIL 3' ? 3 : res.silCode === 'SIL 2' ? 2 : 1;
+      Pesimist.Store.mutate((s) => {
+        if (!s.modules.sif) s.modules.sif = { loops: [] };
+        s.modules.sif.loops.unshift({
+          id: Pesimist.Schema.uid('sif'),
+          tag: `SIF-${active.code} (${active.ieInstrumentTag || 'Lazo'})`,
+          lopaRef: active.code,
+          targetSil,
+          testIntervalYears: 1,
+          beta: 0.05,
+          sensor:  { desc: `Transmisor dedicado (independiente de ${active.ieInstrumentTag || 'BPCS'})`, arch: targetSil >= 2 ? '1oo2' : '1oo1', lambdaDu: 5e-7 },
+          logic:   { desc: 'PLC de Seguridad SIS (SIL 3 cert.)', arch: '1oo1', lambdaDu: 1e-7 },
+          finalEl: { desc: 'Válvula de corte rápido XV + solenoide', arch: '1oo1', lambdaDu: 1.2e-6 }
+        });
+      });
+      Pesimist.UI.toast(`Lazo SIF creado desde ${active.code} con objetivo SIL ${targetSil}.`);
+      Pesimist.App.navigate('sifCalc');
+    });
+    container.querySelector('#lp-to-ce').addEventListener('click', () => {
+      Pesimist.Store.mutate((s) => {
+        if (!s.modules.causeEffect) s.modules.causeEffect = { causes: [], effects: [], grid: {} };
+        s.modules.causeEffect.causes.push({
+          id: Pesimist.Schema.uid('ce_c'),
+          tag: active.code,
+          desc: active.title,
+          type: `SIS (${res.silCode})`
+        });
+      });
+      Pesimist.UI.toast(`Causa "${active.code}" enviada a Matriz Causa–Efecto.`);
+      Pesimist.App.navigate('causeEffect');
+    });
     container.querySelector('#lp-help').addEventListener('click', () => Pesimist.Modules.Help.openContextualHelp('lopa'));
     container.querySelector('#lp-dup').addEventListener('click', () => {
       const newId = Pesimist.Schema.uid('lopa');
@@ -10102,6 +10185,7 @@ html, body {
                 <span class="risk-pill ${ev.ok ? 'risk-low' : 'risk-extreme'}" style="cursor:default;">
                   ${ev.ok ? `✓ CUMPLE SIL ${ev.targetSil} (Alcanza SIL ${ev.achievedSil})` : `⛔ NO CUMPLE SIL ${ev.targetSil} (Alcanza SIL ${ev.achievedSil})`}
                 </span>
+                <button type="button" class="btn btn-sm" data-sif-ce="${lp.id}" title="Agregar este lazo SIF a la Matriz Causa–Efecto">→ C&amp;E</button>
                 <button type="button" class="btn btn-sm btn-primary" data-sif-srs="${lp.id}">📄 Descargar SRS (.md)</button>
                 <button type="button" class="btn btn-sm btn-danger" data-sif-del="${lp.id}">✕</button>
               </div>
@@ -10184,6 +10268,24 @@ html, body {
       });
     });
 
+    container.querySelectorAll('[data-sif-ce]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const lp = loops.find((x) => x.id === btn.dataset.sifCe);
+        if (!lp) return;
+        Pesimist.Store.mutate((s) => {
+          if (!s.modules.causeEffect) s.modules.causeEffect = { causes: [], effects: [], grid: {} };
+          s.modules.causeEffect.causes.push({
+            id: Pesimist.Schema.uid('ce_c'),
+            tag: lp.tag,
+            desc: lp.sensor.desc,
+            type: `SIS (SIL ${lp.targetSil})`
+          });
+        });
+        Pesimist.UI.toast(`Lazo ${lp.tag} enviado a Matriz Causa–Efecto.`);
+        Pesimist.App.navigate('causeEffect');
+      });
+    });
+
     container.querySelectorAll('[data-sif-srs]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const lp = loops.find((x) => x.id === btn.dataset.sifSrs);
@@ -10201,6 +10303,211 @@ html, body {
   }
 
   Pesimist.Modules.SifCalc = { render, evaluateSif };
+})(window);
+
+</script>
+  <script data-source="modules/screening/screeningView.js">
+/* ==========================================================================
+   Pesimist — Engineering Screening Calculators (Chevron Overpressure, PST, BLEVE)
+   Fast, 100% offline phenomenological calculators for PHA / LOPA workshops
+   ========================================================================== */
+(function (global) {
+  'use strict';
+  const Pesimist = (global.Pesimist = global.Pesimist || {});
+  Pesimist.Modules = Pesimist.Modules || {};
+
+  // Persisted UI state during session
+  const calc = {
+    pMax: 110,
+    mawp: 19,
+    pstMode: 'liquid', // 'liquid' | 'gas'
+    pstVol: 6.5,       // m3
+    pstFlow: 30,       // m3/h (liquid) or Sm3/h (gas)
+    pstDeltaP: 5,      // bar (gas mode)
+    bleveMass: 5000    // kg
+  };
+
+  function evalOverpressure(pMax, mawp) {
+    const ratio = mawp > 0 ? (pMax / mawp) * 100 : 0;
+    if (ratio <= 110) {
+      return { ratio, cls: 'risk-low', badge: '≤ 110% MAWP (S1–S2)', lopa: 'No requerido', desc: 'Dentro del +10% de acumulación ASME VIII / criterio Chevron. LOPC improbable salvo corrosión severa.' };
+    }
+    if (ratio <= 133) {
+      return { ratio, cls: 'risk-medium', badge: '110–133% MAWP (S2–S3)', lopa: 'Opcional (evaluar fluido)', desc: 'Debajo de prueba hidrostática (1.3× MAWP). Fuga posible por bridas/juntas; ruptura catastrófica improbable.' };
+    }
+    if (ratio <= 150) {
+      return { ratio, cls: 'risk-high', badge: '133–150% MAWP (S3–S4)', lopa: 'Recomendado', desc: 'Supera prueba hidrostática; fluencia incipiente y fuga significativa creíble. Verificar PSV.' };
+    }
+    return { ratio, cls: 'risk-extreme', badge: '> 150% MAWP / SPEC BREAK (S4–S5)', lopa: 'OBLIGATORIO', desc: 'Ruptura catastrófica creíble (LOPC Mayor / VCE / Jet Fire). Exige PSV dimensionada + HIPPS / SIF SIL 2–3.' };
+  }
+
+  function evalPst(mode, vol, flow, deltaP) {
+    let minutes = 0;
+    if (flow > 0 && vol > 0) {
+      if (mode === 'liquid') {
+        minutes = (vol / flow) * 60;
+      } else {
+        // Isothermal approximation: V_std_needed ≈ V * ΔP(bar) / 1.01325
+        const vStd = vol * (Math.max(0.1, deltaP) / 1.01325);
+        minutes = (vStd / flow) * 60;
+      }
+    }
+    if (minutes >= 15) {
+      return { minutes, cls: 'risk-low', verdict: '✓ VÁLIDO para Alarma + Operador (≥ 15 min)', note: 'Cumple criterio CCPS de tiempo disponible para diagnóstico y acción humana independiente (PFD = 1E-1).' };
+    }
+    if (minutes >= 10) {
+      return { minutes, cls: 'risk-medium', verdict: '⚠ MARGEN AJUSTADO (10–15 min)', note: 'Solo acreditar alarma humana si la acción es simple en sala de control (sin salida a campo) y con procedimiento dedicado.' };
+    }
+    return { minutes, cls: 'risk-extreme', verdict: '⛔ NO ACREDITAR Alarma Humana (< 10 min)', note: 'Evento demasiado rápido para respuesta humana confiable (CCPS). Requiere protección automática (PSV o SIF/SIS).' };
+  }
+
+  function evalBleve(massKg) {
+    const m = Math.max(1, Number(massKg) || 1);
+    const cbrt = Math.cbrt(m);
+    const dMax = 5.8 * cbrt;      // meters (CCPS / TNO)
+    const tComb = 0.45 * cbrt;    // seconds
+    const hCenter = 0.75 * dMax;  // meters
+    // Screening thermal radiation distances (indicative CCPS / API 752 fireball ratios)
+    const r37 = 0.9 * dMax;       // ~37.5 kW/m2 (severe equipment/structural damage)
+    const r12 = 1.6 * dMax;       // ~12.5 kW/m2 (fatality / plastic melting / ignition)
+    const r47 = 2.6 * dMax;       // ~4.7 kW/m2 (2nd degree burns in ~20s — Facility Siting)
+    return { m, dMax, tComb, hCenter, r37, r12, r47 };
+  }
+
+  function render(container) {
+    const op = evalOverpressure(calc.pMax, calc.mawp);
+    const pst = evalPst(calc.pstMode, calc.pstVol, calc.pstFlow, calc.pstDeltaP);
+    const bl = evalBleve(calc.bleveMass);
+
+    container.innerHTML = `
+      <div class="page-header">
+        <div>
+          <h1>Screening de Consecuencias y Process Safety Time (PST)</h1>
+          <p>Calculadoras rápidas de ingeniería (Chevron/API 521, CCPS PST y BLEVE/API 752) para fundamentar Severidad e IPLs durante el taller.</p>
+        </div>
+        <div class="row">
+          <button type="button" class="btn" id="scr-help">📘 Ver Criterio Sobrepresión</button>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:18px;">
+        <!-- 1. Overpressure Screening -->
+        <div class="card" style="margin:0;">
+          <div class="card-header">
+            <h3>1. Criterio de Sobrepresión ($P_{\\max}$ vs MAWP — Chevron / API 521)</h3>
+            <span class="risk-pill ${op.cls}" style="cursor:default;">${op.ratio.toFixed(0)}% MAWP</span>
+          </div>
+          <div class="card-body" style="display:flex;flex-direction:column;gap:12px;">
+            <div class="grid-2">
+              <div class="field">
+                <label for="op-pmax">Presión Fuente Máxima $P_{\\max}$ (barg)</label>
+                <input id="op-pmax" type="number" step="any" class="input mono" value="${calc.pMax}" />
+              </div>
+              <div class="field">
+                <label for="op-mawp">MAWP Equipo Receptor (barg)</label>
+                <input id="op-mawp" type="number" step="any" class="input mono" value="${calc.mawp}" />
+              </div>
+            </div>
+            <div class="${op.cls}" style="padding:10px 12px;border-radius:var(--radius-md);border:1px solid var(--border-subtle);font-size:12.5px;">
+              <div><strong>Clasificación:</strong> ${op.badge} · <strong>LOPA:</strong> ${op.lopa}</div>
+              <div style="margin-top:4px;">${op.desc}</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Process Safety Time (PST) -->
+        <div class="card" style="margin:0;">
+          <div class="card-header">
+            <h3>2. Process Safety Time (PST) — ¿Es válida la Alarma + Operador?</h3>
+            <span class="risk-pill ${pst.cls}" style="cursor:default;">${pst.minutes.toFixed(1)} min</span>
+          </div>
+          <div class="card-body" style="display:flex;flex-direction:column;gap:12px;">
+            <div class="grid-3">
+              <div class="field">
+                <label for="pst-mode">Tipo de Proceso</label>
+                <select id="pst-mode" class="select">
+                  <option value="liquid" ${calc.pstMode === 'liquid' ? 'selected' : ''}>Líquido (Llenado / Vaciado)</option>
+                  <option value="gas" ${calc.pstMode === 'gas' ? 'selected' : ''}>Gas (Presurización)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="pst-vol">Volumen Disponible (m³)</label>
+                <input id="pst-vol" type="number" step="any" class="input mono" value="${calc.pstVol}" />
+              </div>
+              <div class="field">
+                <label for="pst-flow">${calc.pstMode === 'liquid' ? 'Caudal Neto (m³/h)' : 'Caudal Gas (Sm³/h)'}</label>
+                <input id="pst-flow" type="number" step="any" class="input mono" value="${calc.pstFlow}" />
+              </div>
+            </div>
+            ${calc.pstMode === 'gas' ? `
+              <div class="field">
+                <label for="pst-dp">Margen ΔP desde Alarma hasta MAWP (bar)</label>
+                <input id="pst-dp" type="number" step="any" class="input mono" value="${calc.pstDeltaP}" />
+              </div>
+            ` : ''}
+            <div class="${pst.cls}" style="padding:10px 12px;border-radius:var(--radius-md);border:1px solid var(--border-subtle);font-size:12.5px;">
+              <div><strong>${pst.verdict}</strong></div>
+              <div style="margin-top:4px;">${pst.note}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. BLEVE / Fireball Screening -->
+      <div class="card">
+        <div class="card-header">
+          <h3>3. Screening Rápido BLEVE / Bola de Fuego (CCPS — Facility Siting API 752/753)</h3>
+          <span class="badge mono">D_max = 5.8·M^(1/3) · t = 0.45·M^(1/3)</span>
+        </div>
+        <div class="card-body">
+          <div class="grid-4" style="margin-bottom:14px;">
+            <div class="field">
+              <label for="bl-mass">Masa de Hidrocarburo M (kg)</label>
+              <input id="bl-mass" type="number" step="any" class="input mono" value="${calc.bleveMass}" />
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Diámetro Bola de Fuego</span>
+              <span class="kpi-value" style="font-size:22px;color:var(--status-danger);">${bl.dMax.toFixed(1)} m</span>
+              <span class="kpi-sub">Altura centro: ${bl.hCenter.toFixed(1)} m</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Duración de Combustión</span>
+              <span class="kpi-value" style="font-size:22px;">${bl.tComb.toFixed(1)} s</span>
+              <span class="kpi-sub">Evento térmico intenso</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Radio Daño Severo (37.5 kW/m²)</span>
+              <span class="kpi-value" style="font-size:22px;color:var(--status-danger);">${bl.r37.toFixed(0)} m</span>
+              <span class="kpi-sub">12.5 kW/m²: ${bl.r12.toFixed(0)} m · 4.7 kW/m²: ${bl.r47.toFixed(0)} m</span>
+            </div>
+          </div>
+          <div class="muted" style="font-size:12px;">
+            <strong>Nota de ingeniería:</strong> Resultados de orden de magnitud para screening rápido en taller HAZOP / Facility Siting (API 752/753). Para diseño definitivo de edificios anti-explosión realizar modelado detallado (PHAST / EFFECTS / ALOHA).
+          </div>
+        </div>
+      </div>
+    `;
+
+    container.querySelector('#scr-help').addEventListener('click', () => Pesimist.Modules.Help.openContextualHelp('overpressure'));
+
+    const bindNum = (id, key) => {
+      const el = container.querySelector(id);
+      if (!el) return;
+      el.addEventListener('change', () => {
+        const v = Number(el.value);
+        if (!isNaN(v) && v >= 0) { calc[key] = v; render(container); }
+      });
+    };
+    bindNum('#op-pmax', 'pMax');
+    bindNum('#op-mawp', 'mawp');
+    bindNum('#pst-vol', 'pstVol');
+    bindNum('#pst-flow', 'pstFlow');
+    bindNum('#pst-dp', 'pstDeltaP');
+    bindNum('#bl-mass', 'bleveMass');
+    container.querySelector('#pst-mode').addEventListener('change', (e) => { calc.pstMode = e.target.value; render(container); });
+  }
+
+  Pesimist.Modules.Screening = { render, evalOverpressure, evalPst, evalBleve };
 })(window);
 
 </script>
@@ -10330,6 +10637,307 @@ html, body {
   }
 
   Pesimist.Modules.Fmea = { render };
+})(window);
+
+</script>
+  <script data-source="modules/library/libraryView.js">
+/* ==========================================================================
+   Pesimist — Corporate Master Library & CSV HAZOP Importer (Revalidation)
+   ========================================================================== */
+(function (global) {
+  'use strict';
+  const Pesimist = (global.Pesimist = global.Pesimist || {});
+  Pesimist.Modules = Pesimist.Modules || {};
+
+  let activeTab = 'library'; // 'library' | 'csv'
+  let parsedCsv = null; // { headers: [], rows: [[]] }
+  let colMap = { node: 0, deviation: 1, cause: 2, consequence: 3, safeguards: 4, recommendations: 5 };
+
+  function parseCsvText(text) {
+    const clean = String(text || '').replace(/^\uFEFF/, '');
+    const firstLine = clean.split(/\r?\n/)[0] || '';
+    const sep = (firstLine.split(';').length > firstLine.split(',').length) ? ';' : ',';
+    const rows = [];
+    let cur = [];
+    let field = '';
+    let inQuotes = false;
+
+    for (let i = 0; i < clean.length; i++) {
+      const ch = clean[i];
+      if (inQuotes) {
+        if (ch === '"' && clean[i + 1] === '"') { field += '"'; i++; }
+        else if (ch === '"') { inQuotes = false; }
+        else { field += ch; }
+      } else {
+        if (ch === '"') { inQuotes = true; }
+        else if (ch === sep) { cur.push(field.trim()); field = ''; }
+        else if (ch === '\n') { cur.push(field.trim()); if (cur.some(Boolean)) rows.push(cur); cur = []; field = ''; }
+        else if (ch !== '\r') { field += ch; }
+      }
+    }
+    if (field.length || cur.length) { cur.push(field.trim()); if (cur.some(Boolean)) rows.push(cur); }
+    if (!rows.length) return null;
+    return { headers: rows[0], rows: rows.slice(1) };
+  }
+
+  function render(container) {
+    const state = Pesimist.Store.getState();
+    const sgs = (state.libraries && state.libraries.safeguards) || [];
+    const { esc } = Pesimist.UI;
+
+    container.innerHTML = `
+      <div class="page-header">
+        <div>
+          <h1>Biblioteca Maestra Corporativa e Importador HAZOP (CSV)</h1>
+          <p>Administra tu catálogo propio de salvaguardas/IPLs reutilizables o importa planillas HAZOP existentes desde Excel/CSV para revalidación.</p>
+        </div>
+        <div class="row">
+          <button type="button" class="btn ${activeTab === 'library' ? 'btn-primary' : ''}" id="tab-lib">📚 Biblioteca Maestra (${sgs.length})</button>
+          <button type="button" class="btn ${activeTab === 'csv' ? 'btn-primary' : ''}" id="tab-csv">📥 Importar HAZOP desde CSV</button>
+        </div>
+      </div>
+
+      ${activeTab === 'library' ? `
+        <div class="card">
+          <div class="card-header" style="flex-wrap:wrap;gap:8px;">
+            <h3>Catálogo de Salvaguardas e IPLs (alimenta HAZOP y What-If)</h3>
+            <div class="row">
+              <button type="button" class="btn btn-sm btn-primary" id="lib-add">+ Nueva Salvaguarda</button>
+              <button type="button" class="btn btn-sm" id="lib-export">⬇ Exportar .library.json</button>
+              <button type="button" class="btn btn-sm" id="lib-import-btn">📂 Importar .library.json</button>
+              <input type="file" id="lib-import-file" accept=".json" style="display:none;" />
+            </div>
+          </div>
+          <div class="card-body" style="padding:0;overflow-x:auto;">
+            <table class="data-table" style="border:none;border-radius:0;">
+              <thead>
+                <tr>
+                  <th style="width:110px;">Categoría</th>
+                  <th style="min-width:280px;">Descripción Estándar de Salvaguarda / IPL</th>
+                  <th style="width:120px;">Tipo IPL</th>
+                  <th style="width:85px;">PFD</th>
+                  <th style="width:65px;text-align:center;">IPL</th>
+                  <th style="width:42px;"></th>
+                </tr>
+              </thead>
+              <tbody>
+                ${sgs.map((g) => `
+                  <tr>
+                    <td><input class="cell-input" data-lib-id="${g.id}" data-lib-f="category" value="${esc(g.category || '')}" /></td>
+                    <td><input class="cell-input" data-lib-id="${g.id}" data-lib-f="text" value="${esc(g.text)}" /></td>
+                    <td>
+                      <select class="cell-select" data-lib-id="${g.id}" data-lib-f="iplType">
+                        <option value="alarm" ${g.iplType === 'alarm' ? 'selected' : ''}>Alarma</option>
+                        <option value="relief" ${g.iplType === 'relief' ? 'selected' : ''}>Alivio PSV</option>
+                        <option value="sis" ${g.iplType === 'sis' ? 'selected' : ''}>SIS / SIF</option>
+                        <option value="bpcs" ${g.iplType === 'bpcs' ? 'selected' : ''}>BPCS</option>
+                        <option value="passive" ${g.iplType === 'passive' ? 'selected' : ''}>Pasiva</option>
+                        <option value="mitigation" ${g.iplType === 'mitigation' ? 'selected' : ''}>Mitigación</option>
+                        <option value="admin" ${g.iplType === 'admin' ? 'selected' : ''}>Admin</option>
+                      </select>
+                    </td>
+                    <td><input class="cell-input mono" data-lib-id="${g.id}" data-lib-f="pfd" value="${esc(g.pfd)}" /></td>
+                    <td style="text-align:center;"><input type="checkbox" data-lib-chk="${g.id}" ${g.isIpl ? 'checked' : ''} /></td>
+                    <td><button type="button" class="btn btn-ghost btn-icon" data-del-lib="${g.id}">✕</button></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      ` : `
+        <div class="card">
+          <div class="card-header">
+            <h3>Importar Planilla HAZOP existente desde Excel (guardar como CSV UTF-8)</h3>
+            <div class="row">
+              <button type="button" class="btn btn-sm btn-primary" id="csv-pick-btn">📂 Seleccionar archivo .csv</button>
+              <input type="file" id="csv-file-inp" accept=".csv,text/csv" style="display:none;" />
+            </div>
+          </div>
+          <div class="card-body" style="display:flex;flex-direction:column;gap:14px;">
+            ${parsedCsv ? `
+              <div class="muted">Archivo cargado: <strong>${parsedCsv.rows.length} filas</strong> detectadas y ${parsedCsv.headers.length} columnas. Mapea cada columna y pulsa Importar:</div>
+              <div class="grid-3">
+                ${[
+                  ['node', 'Columna Nodo'],
+                  ['deviation', 'Columna Desviación'],
+                  ['cause', 'Columna Causa'],
+                  ['consequence', 'Columna Consecuencia'],
+                  ['safeguards', 'Columna Salvaguardas'],
+                  ['recommendations', 'Columna Recomendaciones']
+                ].map(([k, lbl]) => `
+                  <div class="field">
+                    <label>${lbl}</label>
+                    <select class="select" data-csv-map="${k}">
+                      <option value="-1">— No importar —</option>
+                      ${parsedCsv.headers.map((h, i) => `<option value="${i}" ${colMap[k] === i ? 'selected' : ''}>[${i + 1}] ${esc(h)}</option>`).join('')}
+                    </select>
+                  </div>
+                `).join('')}
+              </div>
+              <div class="row-between">
+                <span class="muted">Vista previa (primeras 5 filas):</span>
+                <button type="button" class="btn btn-primary" id="csv-run-import">✓ Importar ${parsedCsv.rows.length} Escenarios a HAZOP</button>
+              </div>
+              <div style="overflow-x:auto;">
+                <table class="data-table" style="font-size:12px;">
+                  <thead><tr>${parsedCsv.headers.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead>
+                  <tbody>
+                    ${parsedCsv.rows.slice(0, 5).map((r) => `<tr>${parsedCsv.headers.map((_, i) => `<td>${esc((r[i] || '').slice(0, 70))}</td>`).join('')}</tr>`).join('')}
+                  </tbody>
+                </table>
+              </div>
+            ` : `
+              <div class="empty-state">
+                <h3>Sube tu planilla HAZOP en formato CSV</h3>
+                <p>En Excel, ve a <em>Archivo → Guardar como → CSV UTF-8 (.csv)</em> y súbelo aquí para migrar nodos y escenarios automáticamente.</p>
+              </div>
+            `}
+          </div>
+        </div>
+      `}
+    `;
+
+    container.querySelector('#tab-lib').addEventListener('click', () => { activeTab = 'library'; render(container); });
+    container.querySelector('#tab-csv').addEventListener('click', () => { activeTab = 'csv'; render(container); });
+
+    if (activeTab === 'library') {
+      container.querySelector('#lib-add').addEventListener('click', () => {
+        Pesimist.Store.mutate((s) => {
+          s.libraries.safeguards.unshift({ id: Pesimist.Schema.uid('sg'), category: 'Personalizada', text: 'Nueva salvaguarda estándar', isIpl: true, pfd: 0.1, iplType: 'alarm' });
+        });
+      });
+      container.querySelectorAll('[data-lib-id]').forEach((el) => {
+        el.addEventListener('change', () => {
+          Pesimist.Store.mutate((s) => {
+            const g = s.libraries.safeguards.find((x) => x.id === el.dataset.libId);
+            if (!g) return;
+            g[el.dataset.libF] = el.dataset.libF === 'pfd' ? (Number(el.value.replace(',', '.')) || 0.1) : el.value;
+          }, { reason: 'silent_cell' });
+        });
+      });
+      container.querySelectorAll('[data-lib-chk]').forEach((chk) => {
+        chk.addEventListener('change', () => {
+          Pesimist.Store.mutate((s) => {
+            const g = s.libraries.safeguards.find((x) => x.id === chk.dataset.libChk);
+            if (g) g.isIpl = chk.checked;
+          });
+        });
+      });
+      container.querySelectorAll('[data-del-lib]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          Pesimist.Store.mutate((s) => { s.libraries.safeguards = s.libraries.safeguards.filter((x) => x.id !== btn.dataset.delLib); });
+        });
+      });
+      container.querySelector('#lib-export').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state.libraries, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = 'Pesimist_Master.library.json';
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        Pesimist.UI.toast('Biblioteca exportada (.library.json).');
+      });
+      const libInp = container.querySelector('#lib-import-file');
+      container.querySelector('#lib-import-btn').addEventListener('click', () => libInp.click());
+      libInp.addEventListener('change', async () => {
+        if (!libInp.files || !libInp.files[0]) return;
+        try {
+          const json = await Pesimist.ExportJson.readJsonFile(libInp.files[0]);
+          if (!Array.isArray(json.safeguards)) throw new Error('Falta array safeguards.');
+          Pesimist.Store.mutate((s) => { s.libraries.safeguards = json.safeguards; });
+          Pesimist.UI.toast(`Biblioteca importada (${json.safeguards.length} ítems).`);
+        } catch (err) {
+          Pesimist.UI.toast(`Error: ${err.message}`);
+        }
+        libInp.value = '';
+      });
+    } else {
+      const csvInp = container.querySelector('#csv-file-inp');
+      container.querySelector('#csv-pick-btn').addEventListener('click', () => csvInp.click());
+      csvInp.addEventListener('change', () => {
+        if (!csvInp.files || !csvInp.files[0]) return;
+        const r = new FileReader();
+        r.onload = () => {
+          parsedCsv = parseCsvText(String(r.result || ''));
+          if (parsedCsv) {
+            const findCol = (re, fallback) => {
+              const i = parsedCsv.headers.findIndex((h) => re.test(h));
+              return i >= 0 ? i : Math.min(fallback, parsedCsv.headers.length - 1);
+            };
+            colMap = {
+              node: findCol(/nodo|node/i, 0),
+              deviation: findCol(/desv|dev/i, 1),
+              cause: findCol(/caus/i, 2),
+              consequence: findCol(/cons/i, 3),
+              safeguards: findCol(/salv|safe|barrer|ipl/i, 4),
+              recommendations: findCol(/rec|acci|action/i, 5)
+            };
+          }
+          render(container);
+        };
+        r.readAsText(csvInp.files[0]);
+        csvInp.value = '';
+      });
+
+      container.querySelectorAll('[data-csv-map]').forEach((sel) => {
+        sel.addEventListener('change', () => { colMap[sel.dataset.csvMap] = Number(sel.value); });
+      });
+
+      const runBtn = container.querySelector('#csv-run-import');
+      if (runBtn && parsedCsv) {
+        runBtn.addEventListener('click', () => {
+          let imported = 0;
+          Pesimist.Store.mutate((s) => {
+            parsedCsv.rows.forEach((row) => {
+              const get = (idx) => (idx >= 0 && idx < row.length ? row[idx].trim() : '');
+              const nodeName = get(colMap.node) || 'Nodo Importado CSV';
+              let node = s.modules.hazop.nodes.find((n) => n.code === nodeName || n.name === nodeName);
+              if (!node) {
+                node = {
+                  id: Pesimist.Schema.uid('node'),
+                  code: `N-${String(s.modules.hazop.nodes.length + 1).padStart(2, '0')}`,
+                  name: nodeName,
+                  designIntent: 'Importado desde planilla CSV (completar intención de diseño).',
+                  normalParams: '',
+                  pids: 'CSV',
+                  status: 'en_taller'
+                };
+                s.modules.hazop.nodes.push(node);
+              }
+              const sgRaw = get(colMap.safeguards);
+              const safeguards = sgRaw ? sgRaw.split(/[;\n]+/).map((t) => t.trim()).filter(Boolean).map((t) => ({
+                id: Pesimist.Schema.uid('sg'), text: t, isIpl: false, pfd: 1, iplType: 'other', instrumentTag: '', sharedInstrument: false
+              })) : [];
+              s.modules.hazop.scenarios.push({
+                id: Pesimist.Schema.uid('sc'),
+                nodeId: node.id,
+                parameter: 'Presión',
+                guideword: 'MÁS',
+                deviation: get(colMap.deviation) || 'DESVIACIÓN IMPORTADA',
+                cause: get(colMap.cause),
+                causeInstrumentTag: '',
+                causeInstrumentDetail: '',
+                consequence: get(colMap.consequence),
+                inherentRisk: { P: 0, A: 0, E: 0, R: 0, F: '' },
+                safeguards,
+                residualRisk: { P: 0, A: 0, E: 0, R: 0, F: '' },
+                requireLopa: false,
+                recommendations: get(colMap.recommendations),
+                notes: 'Importado desde CSV.'
+              });
+              imported++;
+            });
+          });
+          parsedCsv = null;
+          Pesimist.UI.toast(`Se importaron ${imported} escenarios HAZOP desde CSV.`);
+          Pesimist.App.navigate('hazop');
+        });
+      }
+    }
+  }
+
+  Pesimist.Modules.Library = { render, parseCsvText };
 })(window);
 
 </script>
@@ -10765,7 +11373,9 @@ html, body {
     pidMarkup:  { render: (el) => Pesimist.Modules.PidMarkup.render(el), fullBleed: false, helpTopic: 'pidmarkup' },
     causeEffect:{ render: (el) => Pesimist.Modules.CauseEffect.render(el), fullBleed: false, helpTopic: 'ce' },
     sifCalc:    { render: (el) => Pesimist.Modules.SifCalc.render(el), fullBleed: false, helpTopic: 'sif' },
+    screening:  { render: (el) => Pesimist.Modules.Screening.render(el), fullBleed: false, helpTopic: 'overpressure' },
     fmea:       { render: (el) => Pesimist.Modules.Fmea.render(el), fullBleed: false, helpTopic: 'fmea' },
+    library:    { render: (el) => Pesimist.Modules.Library.render(el), fullBleed: false, helpTopic: 'hazop' },
     moc:        { render: (el) => Pesimist.Modules.Moc.render(el), fullBleed: false, helpTopic: 'rbps' },
     kpi754:     { render: (el) => Pesimist.Modules.Kpi754.render(el), fullBleed: false, helpTopic: 'rbps' },
     help:       { render: (el) => Pesimist.Modules.Help.render(el), fullBleed: false, helpTopic: 'hazop' }

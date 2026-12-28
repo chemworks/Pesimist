@@ -85,6 +85,17 @@
               <input id="meta-standard" class="input" value="${esc(state.meta.standard)}" />
             </div>
           </div>
+          <div class="row-between" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border-subtle);flex-wrap:wrap;gap:10px;">
+            <div class="row">
+              ${state.meta.clientLogo ? `<img src="${state.meta.clientLogo}" alt="Logo Cliente" style="height:36px;max-width:140px;object-fit:contain;border:1px solid var(--border-subtle);border-radius:4px;padding:2px;background:#fff;" />` : `<span class="badge">Sin logo de cliente</span>`}
+              <span class="muted">Aparece en la portada del Dashboard y Reporte PDF.</span>
+            </div>
+            <div class="row">
+              <button type="button" class="btn btn-sm" id="btn-logo-upload">🖼 Cargar Logo Cliente</button>
+              <input type="file" id="inp-logo-file" accept="image/png,image/jpeg,image/webp,image/svg+xml" style="display:none;" />
+              ${state.meta.clientLogo ? `<button type="button" class="btn btn-sm btn-danger" id="btn-logo-clear">Quitar</button>` : ''}
+            </div>
+          </div>
         </div>
       </div>
 
@@ -258,6 +269,26 @@
         Pesimist.Store.mutate((s) => { s.meta[field] = el.value.trim(); }, { reason: 'meta' });
       });
     });
+
+    // Client Logo Upload
+    const logoInp = container.querySelector('#inp-logo-file');
+    container.querySelector('#btn-logo-upload').addEventListener('click', () => logoInp.click());
+    logoInp.addEventListener('change', () => {
+      if (!logoInp.files || !logoInp.files[0]) return;
+      const r = new FileReader();
+      r.onload = () => {
+        Pesimist.Store.mutate((s) => { s.meta.clientLogo = String(r.result || ''); });
+        Pesimist.UI.toast('Logo de cliente guardado para reportes.');
+      };
+      r.readAsDataURL(logoInp.files[0]);
+      logoInp.value = '';
+    });
+    const logoClr = container.querySelector('#btn-logo-clear');
+    if (logoClr) {
+      logoClr.addEventListener('click', () => {
+        Pesimist.Store.mutate((s) => { s.meta.clientLogo = ''; });
+      });
+    }
 
     // Demo / New Project buttons
     container.querySelector('#proj-btn-demo').addEventListener('click', () => {

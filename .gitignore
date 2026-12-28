@@ -12,3 +12,7 @@ __pycache__/
 # Local backups / temporary exports
 datos/backups/
 *.tmp
+
+# Tauri desktop build artifacts
+desktop-tauri/node_modules/
+desktop-tauri/src-tauri/target/

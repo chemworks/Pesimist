@@ -119,6 +119,7 @@
                 <span class="risk-pill ${ev.ok ? 'risk-low' : 'risk-extreme'}" style="cursor:default;">
                   ${ev.ok ? `✓ CUMPLE SIL ${ev.targetSil} (Alcanza SIL ${ev.achievedSil})` : `⛔ NO CUMPLE SIL ${ev.targetSil} (Alcanza SIL ${ev.achievedSil})`}
                 </span>
+                <button type="button" class="btn btn-sm" data-sif-ce="${lp.id}" title="Agregar este lazo SIF a la Matriz Causa–Efecto">→ C&amp;E</button>
                 <button type="button" class="btn btn-sm btn-primary" data-sif-srs="${lp.id}">📄 Descargar SRS (.md)</button>
                 <button type="button" class="btn btn-sm btn-danger" data-sif-del="${lp.id}">✕</button>
               </div>
@@ -198,6 +199,24 @@
           if (!sub) return;
           sub[el.dataset.f] = el.dataset.f === 'lambdaDu' ? Number(el.value.replace(',', '.')) : el.value;
         });
+      });
+    });
+
+    container.querySelectorAll('[data-sif-ce]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const lp = loops.find((x) => x.id === btn.dataset.sifCe);
+        if (!lp) return;
+        Pesimist.Store.mutate((s) => {
+          if (!s.modules.causeEffect) s.modules.causeEffect = { causes: [], effects: [], grid: {} };
+          s.modules.causeEffect.causes.push({
+            id: Pesimist.Schema.uid('ce_c'),
+            tag: lp.tag,
+            desc: lp.sensor.desc,
+            type: `SIS (SIL ${lp.targetSil})`
+          });
+        });
+        Pesimist.UI.toast(`Lazo ${lp.tag} enviado a Matriz Causa–Efecto.`);
+        Pesimist.App.navigate('causeEffect');
       });
     });
 

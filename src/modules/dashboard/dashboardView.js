@@ -94,9 +94,12 @@
 
     container.innerHTML = `
       <div class="page-header">
-        <div>
-          <h1>Dashboard Ejecutivo y Reportes PSM</h1>
-          <p>${esc(state.meta.name)} · ${esc(state.meta.facility || '')} · <strong class="mono">${esc(state.meta.revision)}</strong></p>
+        <div class="row" style="gap:14px;">
+          ${state.meta.clientLogo ? `<img src="${state.meta.clientLogo}" alt="Logo Cliente" style="height:46px;max-width:160px;object-fit:contain;border:1px solid var(--border-subtle);border-radius:6px;padding:4px;background:#fff;" />` : ''}
+          <div>
+            <h1>Dashboard Ejecutivo y Reportes PSM</h1>
+            <p>${esc(state.meta.name)} · ${esc(state.meta.facility || '')} · <strong class="mono">${esc(state.meta.revision)}</strong></p>
+          </div>
         </div>
         <div class="row no-print" style="flex-wrap:wrap;">
           <button type="button" class="btn btn-primary" id="rep-excel">📊 Exportar Excel (7 hojas)</button>
