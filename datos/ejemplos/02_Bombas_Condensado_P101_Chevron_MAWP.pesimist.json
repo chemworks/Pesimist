@@ -2,15 +2,15 @@
   "schemaVersion": "1.2.0",
   "app": "Pesimist",
   "meta": {
-    "id": "proj_my7uoteg_sr59w",
+    "id": "proj_my7ur5dt_lu4am",
     "name": "Ejemplo 02 — Bombas Condensado P-101A/B (Criterio Chevron ≤10% MAWP y Dead-Head)",
     "facility": "Planta Separación U-100",
     "unit": "Bombeo de Condensado (P-101A/B → E-101)",
     "client": "",
     "revision": "Rev. 0",
     "standard": "IEC 61882 / CCPS RBPS / IEC 61511 / API 521",
-    "createdAt": "2026-12-28T22:30:19.096Z",
-    "updatedAt": "2026-12-28T22:30:19.096Z"
+    "createdAt": "2026-12-28T22:32:07.936Z",
+    "updatedAt": "2026-12-28T22:32:07.936Z"
   },
   "psi": {
     "pids": [
@@ -483,23 +483,23 @@
   ],
   "snapshots": [
     {
-      "id": "snap_my7uoteg_614xt",
+      "id": "snap_my7ur5dt_y0czd",
       "name": "Caso Base — Rev. 0",
       "notes": "Instantánea inicial del ejemplo.",
-      "createdAt": "2026-12-28T22:30:19.096Z",
+      "createdAt": "2026-12-28T22:32:07.937Z",
       "data": {
         "schemaVersion": "1.2.0",
         "app": "Pesimist",
         "meta": {
-          "id": "proj_my7uoteg_sr59w",
+          "id": "proj_my7ur5dt_lu4am",
           "name": "Ejemplo 02 — Bombas Condensado P-101A/B (Criterio Chevron ≤10% MAWP y Dead-Head)",
           "facility": "Planta Separación U-100",
           "unit": "Bombeo de Condensado (P-101A/B → E-101)",
           "client": "",
           "revision": "Rev. 0",
           "standard": "IEC 61882 / CCPS RBPS / IEC 61511 / API 521",
-          "createdAt": "2026-12-28T22:30:19.096Z",
-          "updatedAt": "2026-12-28T22:30:19.096Z"
+          "createdAt": "2026-12-28T22:32:07.936Z",
+          "updatedAt": "2026-12-28T22:32:07.936Z"
         },
         "psi": {
           "pids": [

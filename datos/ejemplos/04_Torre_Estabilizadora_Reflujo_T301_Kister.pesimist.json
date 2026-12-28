@@ -2,20 +2,20 @@
   "schemaVersion": "1.2.0",
   "app": "Pesimist",
   "meta": {
-    "id": "proj_my7uotei_katck",
+    "id": "proj_my7ur5dv_o49gp",
     "name": "Ejemplo 04 (BIB-02) — Torre Estabilizadora / Destilación T-301 — Circuito de Tope y Reflujo",
     "facility": "Planta de Referencia Bibliográfica",
     "unit": "N-COL",
     "client": "",
     "revision": "Rev. 0",
     "standard": "CCPS Guidelines for Hazard Evaluation · Kister (Distillation Operation) · API RP 521",
-    "createdAt": "2026-12-28T22:30:19.098Z",
-    "updatedAt": "2026-12-28T22:30:19.098Z"
+    "createdAt": "2026-12-28T22:32:07.939Z",
+    "updatedAt": "2026-12-28T22:32:07.939Z"
   },
   "psi": {
     "pids": [
       {
-        "id": "pid_my7uotei_j2fgp",
+        "id": "pid_my7ur5dv_3gdey",
         "code": "PID-N-COL-001",
         "title": "Torre Estabilizadora / Destilación T-301 — Circuito de Tope y Reflujo",
         "rev": "Rev. 0"
@@ -23,7 +23,7 @@
     ],
     "equipment": [
       {
-        "id": "eq_my7uotei_92p3e",
+        "id": "eq_my7ur5dv_oo2q5",
         "tag": "N-COL",
         "name": "Torre Estabilizadora / Destilación T-301 — Circuito de Tope y Reflujo",
         "type": "Equipo Principal",
@@ -312,7 +312,7 @@
     "hazop": {
       "nodes": [
         {
-          "id": "node_my7uotei_l4gdn",
+          "id": "node_my7ur5dv_pi3cs",
           "code": "N-COL",
           "name": "Torre Estabilizadora / Destilación T-301 — Circuito de Tope y Reflujo",
           "nodeLimits": "Desde tope de columna T-301, condensador E-301, acumulador V-301, bombas de reflujo P-301A/B y válvula FV-301 hasta retorno a plato superior de T-301.",
@@ -325,8 +325,8 @@
       ],
       "scenarios": [
         {
-          "id": "sc_my7uotei_l5sgd",
-          "nodeId": "node_my7uotei_l4gdn",
+          "id": "sc_my7ur5dv_q52mp",
+          "nodeId": "node_my7ur5dv_pi3cs",
           "parameter": "Flujo",
           "guideword": "NO / NINGUNO",
           "deviation": "NO / NINGUNO FLUJO (Pérdida de Reflujo T-301)",
@@ -343,7 +343,7 @@
           },
           "safeguards": [
             {
-              "id": "sg_my7uotei_rd91i",
+              "id": "sg_my7ur5dv_j35my",
               "text": "FAL-301 alarma de bajo flujo de reflujo en sala de control",
               "instrumentTag": "FT-301",
               "sharedInstrument": false,
@@ -352,7 +352,7 @@
               "iplType": "alarm"
             },
             {
-              "id": "sg_my7uotei_c47gf",
+              "id": "sg_my7ur5dv_8nhv4",
               "text": "PSV-301A/B en tope de columna dimensionada para pérdida de reflujo (API 521)",
               "instrumentTag": "PSV-301",
               "sharedInstrument": false,
@@ -373,8 +373,8 @@
           "notes": "Fuente: CCPS Guidelines for Hazard Evaluation · Kister (Distillation Operation) · API RP 521"
         },
         {
-          "id": "sc_my7uotei_71tmd",
-          "nodeId": "node_my7uotei_l4gdn",
+          "id": "sc_my7ur5dv_bujw1",
+          "nodeId": "node_my7ur5dv_pi3cs",
           "parameter": "Temperatura",
           "guideword": "MÁS",
           "deviation": "MÁS TEMPERATURA (Falla de Condensador de Tope E-301)",
@@ -391,7 +391,7 @@
           },
           "safeguards": [
             {
-              "id": "sg_my7uotei_gqfal",
+              "id": "sg_my7ur5dv_4zfj0",
               "text": "PSV-301A/B dimensionada para falla total de condensación (API 521)",
               "instrumentTag": "PSV-301",
               "sharedInstrument": false,
@@ -420,10 +420,10 @@
     "lopa": {
       "studies": [
         {
-          "id": "lopa_my7uotei_18yrp",
+          "id": "lopa_my7ur5dv_9qn6u",
           "code": "LOPA-01",
           "sourceType": "HAZOP",
-          "sourceId": "sc_my7uotei_l5sgd",
+          "sourceId": "sc_my7ur5dv_q52mp",
           "title": "N-COL: NO / NINGUNO FLUJO (Pérdida de Reflujo T-301)",
           "consequence": "Aumento rápido de temperatura y presión en tope de columna por aporte continuo del reboiler; apertura de PSV a antorcha o sobrepresión si falla alivio (S4).",
           "severityLevel": 4,
@@ -434,14 +434,14 @@
           "ieConflict": "",
           "modifiers": [
             {
-              "id": "mod_my7uotei_8klrl",
+              "id": "mod_my7ur5dv_ao0zy",
               "label": "Probabilidad de ignición / exposición",
               "prob": 0.3
             }
           ],
           "ipls": [
             {
-              "id": "lipl_my7uotei_pmnj6",
+              "id": "lipl_my7ur5dv_1efmi",
               "text": "FAL-301 alarma de bajo flujo de reflujo en sala de control",
               "instrumentTag": "FT-301",
               "pfd": 0.1,
@@ -449,7 +449,7 @@
               "enabled": true
             },
             {
-              "id": "lipl_my7uotei_95ikm",
+              "id": "lipl_my7ur5dv_wrn69",
               "text": "PSV-301A/B en tope de columna dimensionada para pérdida de reflujo (API 521)",
               "instrumentTag": "PSV-301",
               "pfd": 0.01,
@@ -464,17 +464,17 @@
     "bowtie": {
       "diagrams": [
         {
-          "id": "bt_my7uotei_5ggcx",
+          "id": "bt_my7ur5dv_mkqz2",
           "code": "BT-04",
           "hazard": "N-COL: Torre Estabilizadora / Destilación T-301 — Circuito de Tope y Reflujo",
           "topEvent": "NO / NINGUNO FLUJO (Pérdida de Reflujo T-301)",
           "threats": [
             {
-              "id": "th_my7uotei_xt2o3",
+              "id": "th_my7ur5dv_ysu6h",
               "text": "Disparo de bomba de reflujo P-301A sin arranque de respaldo P-301B o cierre intempestivo de válvula FV-301.",
               "barriers": [
                 {
-                  "id": "br_my7uotei_zd15v",
+                  "id": "br_my7ur5dv_0g4ou",
                   "text": "FAL-301 alarma de bajo flujo de reflujo en sala de control",
                   "type": "IPL",
                   "pfd": "0.1",
@@ -483,7 +483,7 @@
                   "degradation": ""
                 },
                 {
-                  "id": "br_my7uotei_irx2p",
+                  "id": "br_my7ur5dv_egviw",
                   "text": "PSV-301A/B en tope de columna dimensionada para pérdida de reflujo (API 521)",
                   "type": "IPL",
                   "pfd": "0.01",
@@ -496,7 +496,7 @@
           ],
           "consequences": [
             {
-              "id": "co_my7uotei_fh9vs",
+              "id": "co_my7ur5dv_koohb",
               "text": "Aumento rápido de temperatura y presión en tope de columna por aporte continuo del reboiler; apertura de PSV a antorcha o sobrepresión si falla alivio (S4).",
               "severity": 5,
               "barriers": []
@@ -527,10 +527,10 @@
   },
   "actions": [
     {
-      "id": "act_my7uotei_p4n3y",
+      "id": "act_my7ur5dv_00edb",
       "code": "REC-001",
       "origin": "HAZOP",
-      "originId": "sc_my7uotei_l5sgd",
+      "originId": "sc_my7ur5dv_q52mp",
       "description": "Implementar enclavamiento SIS (PAHH-302 / FALL-302) que corte el suministro de calor al reboiler ante pérdida sostenida de reflujo (>2 min).",
       "owner": "Ing. Procesos / I&C",
       "discipline": "Procesos",
@@ -540,10 +540,10 @@
       "closureNotes": ""
     },
     {
-      "id": "act_my7uotei_psnjt",
+      "id": "act_my7ur5dv_pno4i",
       "code": "REC-002",
       "origin": "HAZOP",
-      "originId": "sc_my7uotei_71tmd",
+      "originId": "sc_my7ur5dv_bujw1",
       "description": "Verificar curva de falla de condensación en memoria de cálculo de PSV-301 y alarma de alta presión PAH-301.",
       "owner": "Ing. Procesos / I&C",
       "discipline": "Procesos",
@@ -555,28 +555,28 @@
   ],
   "snapshots": [
     {
-      "id": "snap_my7uotei_asu9i",
+      "id": "snap_my7ur5dw_t2dek",
       "name": "Caso Base — Rev. 0",
       "notes": "Instantánea inicial del ejemplo.",
-      "createdAt": "2026-12-28T22:30:19.098Z",
+      "createdAt": "2026-12-28T22:32:07.940Z",
       "data": {
         "schemaVersion": "1.2.0",
         "app": "Pesimist",
         "meta": {
-          "id": "proj_my7uotei_katck",
+          "id": "proj_my7ur5dv_o49gp",
           "name": "Ejemplo 04 (BIB-02) — Torre Estabilizadora / Destilación T-301 — Circuito de Tope y Reflujo",
           "facility": "Planta de Referencia Bibliográfica",
           "unit": "N-COL",
           "client": "",
           "revision": "Rev. 0",
           "standard": "CCPS Guidelines for Hazard Evaluation · Kister (Distillation Operation) · API RP 521",
-          "createdAt": "2026-12-28T22:30:19.098Z",
-          "updatedAt": "2026-12-28T22:30:19.098Z"
+          "createdAt": "2026-12-28T22:32:07.939Z",
+          "updatedAt": "2026-12-28T22:32:07.939Z"
         },
         "psi": {
           "pids": [
             {
-              "id": "pid_my7uotei_j2fgp",
+              "id": "pid_my7ur5dv_3gdey",
               "code": "PID-N-COL-001",
               "title": "Torre Estabilizadora / Destilación T-301 — Circuito de Tope y Reflujo",
               "rev": "Rev. 0"
@@ -584,7 +584,7 @@
           ],
           "equipment": [
             {
-              "id": "eq_my7uotei_92p3e",
+              "id": "eq_my7ur5dv_oo2q5",
               "tag": "N-COL",
               "name": "Torre Estabilizadora / Destilación T-301 — Circuito de Tope y Reflujo",
               "type": "Equipo Principal",
@@ -873,7 +873,7 @@
           "hazop": {
             "nodes": [
               {
-                "id": "node_my7uotei_l4gdn",
+                "id": "node_my7ur5dv_pi3cs",
                 "code": "N-COL",
                 "name": "Torre Estabilizadora / Destilación T-301 — Circuito de Tope y Reflujo",
                 "nodeLimits": "Desde tope de columna T-301, condensador E-301, acumulador V-301, bombas de reflujo P-301A/B y válvula FV-301 hasta retorno a plato superior de T-301.",
@@ -886,8 +886,8 @@
             ],
             "scenarios": [
               {
-                "id": "sc_my7uotei_l5sgd",
-                "nodeId": "node_my7uotei_l4gdn",
+                "id": "sc_my7ur5dv_q52mp",
+                "nodeId": "node_my7ur5dv_pi3cs",
                 "parameter": "Flujo",
                 "guideword": "NO / NINGUNO",
                 "deviation": "NO / NINGUNO FLUJO (Pérdida de Reflujo T-301)",
@@ -904,7 +904,7 @@
                 },
                 "safeguards": [
                   {
-                    "id": "sg_my7uotei_rd91i",
+                    "id": "sg_my7ur5dv_j35my",
                     "text": "FAL-301 alarma de bajo flujo de reflujo en sala de control",
                     "instrumentTag": "FT-301",
                     "sharedInstrument": false,
@@ -913,7 +913,7 @@
                     "iplType": "alarm"
                   },
                   {
-                    "id": "sg_my7uotei_c47gf",
+                    "id": "sg_my7ur5dv_8nhv4",
                     "text": "PSV-301A/B en tope de columna dimensionada para pérdida de reflujo (API 521)",
                     "instrumentTag": "PSV-301",
                     "sharedInstrument": false,
@@ -934,8 +934,8 @@
                 "notes": "Fuente: CCPS Guidelines for Hazard Evaluation · Kister (Distillation Operation) · API RP 521"
               },
               {
-                "id": "sc_my7uotei_71tmd",
-                "nodeId": "node_my7uotei_l4gdn",
+                "id": "sc_my7ur5dv_bujw1",
+                "nodeId": "node_my7ur5dv_pi3cs",
                 "parameter": "Temperatura",
                 "guideword": "MÁS",
                 "deviation": "MÁS TEMPERATURA (Falla de Condensador de Tope E-301)",
@@ -952,7 +952,7 @@
                 },
                 "safeguards": [
                   {
-                    "id": "sg_my7uotei_gqfal",
+                    "id": "sg_my7ur5dv_4zfj0",
                     "text": "PSV-301A/B dimensionada para falla total de condensación (API 521)",
                     "instrumentTag": "PSV-301",
                     "sharedInstrument": false,
@@ -981,10 +981,10 @@
           "lopa": {
             "studies": [
               {
-                "id": "lopa_my7uotei_18yrp",
+                "id": "lopa_my7ur5dv_9qn6u",
                 "code": "LOPA-01",
                 "sourceType": "HAZOP",
-                "sourceId": "sc_my7uotei_l5sgd",
+                "sourceId": "sc_my7ur5dv_q52mp",
                 "title": "N-COL: NO / NINGUNO FLUJO (Pérdida de Reflujo T-301)",
                 "consequence": "Aumento rápido de temperatura y presión en tope de columna por aporte continuo del reboiler; apertura de PSV a antorcha o sobrepresión si falla alivio (S4).",
                 "severityLevel": 4,
@@ -995,14 +995,14 @@
                 "ieConflict": "",
                 "modifiers": [
                   {
-                    "id": "mod_my7uotei_8klrl",
+                    "id": "mod_my7ur5dv_ao0zy",
                     "label": "Probabilidad de ignición / exposición",
                     "prob": 0.3
                   }
                 ],
                 "ipls": [
                   {
-                    "id": "lipl_my7uotei_pmnj6",
+                    "id": "lipl_my7ur5dv_1efmi",
                     "text": "FAL-301 alarma de bajo flujo de reflujo en sala de control",
                     "instrumentTag": "FT-301",
                     "pfd": 0.1,
@@ -1010,7 +1010,7 @@
                     "enabled": true
                   },
                   {
-                    "id": "lipl_my7uotei_95ikm",
+                    "id": "lipl_my7ur5dv_wrn69",
                     "text": "PSV-301A/B en tope de columna dimensionada para pérdida de reflujo (API 521)",
                     "instrumentTag": "PSV-301",
                     "pfd": 0.01,
@@ -1025,17 +1025,17 @@
           "bowtie": {
             "diagrams": [
               {
-                "id": "bt_my7uotei_5ggcx",
+                "id": "bt_my7ur5dv_mkqz2",
                 "code": "BT-04",
                 "hazard": "N-COL: Torre Estabilizadora / Destilación T-301 — Circuito de Tope y Reflujo",
                 "topEvent": "NO / NINGUNO FLUJO (Pérdida de Reflujo T-301)",
                 "threats": [
                   {
-                    "id": "th_my7uotei_xt2o3",
+                    "id": "th_my7ur5dv_ysu6h",
                     "text": "Disparo de bomba de reflujo P-301A sin arranque de respaldo P-301B o cierre intempestivo de válvula FV-301.",
                     "barriers": [
                       {
-                        "id": "br_my7uotei_zd15v",
+                        "id": "br_my7ur5dv_0g4ou",
                         "text": "FAL-301 alarma de bajo flujo de reflujo en sala de control",
                         "type": "IPL",
                         "pfd": "0.1",
@@ -1044,7 +1044,7 @@
                         "degradation": ""
                       },
                       {
-                        "id": "br_my7uotei_irx2p",
+                        "id": "br_my7ur5dv_egviw",
                         "text": "PSV-301A/B en tope de columna dimensionada para pérdida de reflujo (API 521)",
                         "type": "IPL",
                         "pfd": "0.01",
@@ -1057,7 +1057,7 @@
                 ],
                 "consequences": [
                   {
-                    "id": "co_my7uotei_fh9vs",
+                    "id": "co_my7ur5dv_koohb",
                     "text": "Aumento rápido de temperatura y presión en tope de columna por aporte continuo del reboiler; apertura de PSV a antorcha o sobrepresión si falla alivio (S4).",
                     "severity": 5,
                     "barriers": []
@@ -1088,10 +1088,10 @@
         },
         "actions": [
           {
-            "id": "act_my7uotei_p4n3y",
+            "id": "act_my7ur5dv_00edb",
             "code": "REC-001",
             "origin": "HAZOP",
-            "originId": "sc_my7uotei_l5sgd",
+            "originId": "sc_my7ur5dv_q52mp",
             "description": "Implementar enclavamiento SIS (PAHH-302 / FALL-302) que corte el suministro de calor al reboiler ante pérdida sostenida de reflujo (>2 min).",
             "owner": "Ing. Procesos / I&C",
             "discipline": "Procesos",
@@ -1101,10 +1101,10 @@
             "closureNotes": ""
           },
           {
-            "id": "act_my7uotei_psnjt",
+            "id": "act_my7ur5dv_pno4i",
             "code": "REC-002",
             "origin": "HAZOP",
-            "originId": "sc_my7uotei_71tmd",
+            "originId": "sc_my7ur5dv_bujw1",
             "description": "Verificar curva de falla de condensación en memoria de cálculo de PSV-301 y alarma de alta presión PAH-301.",
             "owner": "Ing. Procesos / I&C",
             "discipline": "Procesos",

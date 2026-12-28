@@ -79,7 +79,12 @@ const fileNames = {
   bib_reactor_runaway:'07_Reactor_Exotermico_Runaway_R501_CCPS.pesimist.json',
   bib_comp_reverse: '08_Compresor_Centrifugo_Flujo_Inverso_K601_API617.pesimist.json',
   bib_fired_heater: '09_Horno_Fuego_Directo_H701_API560.pesimist.json',
-  bib_teg_contactor:'10_Contactora_TEG_Gas_BlowBy_C801_GPSA.pesimist.json'
+  bib_teg_contactor:'10_Contactora_TEG_Gas_BlowBy_C801_GPSA.pesimist.json',
+  bib_flare_kod:    '11_Sistema_Antorcha_Flare_KOD_V901_API521.pesimist.json',
+  bib_amine_h2s:    '12_Endulzamiento_Aminas_Contactora_H2S_C1001_GPSA.pesimist.json',
+  bib_lpg_loading:  '13_Brazo_Carga_Camiones_GLP_BLEVE_API2510.pesimist.json',
+  bib_chem_skid:    '14_Skid_Inyeccion_Quimica_Contaminacion_S1201_CCPS.pesimist.json',
+  bib_steam_boiler: '15_Caldera_Vapor_Bajo_Nivel_B1301_ASME_I.pesimist.json'
 };
 
 (window.Pesimist.Libraries.bibliographyCases || []).forEach((c, idx) => {

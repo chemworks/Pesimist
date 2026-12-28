@@ -2,15 +2,15 @@
   "schemaVersion": "1.2.0",
   "app": "Pesimist",
   "meta": {
-    "id": "proj_my7uoteb_yfiu0",
+    "id": "proj_my7ur5dn_rcdgq",
     "name": "Ejemplo 01 — Spec Break 900# → 150# y Separador Trifásico V-101",
     "facility": "Planta Separación U-100",
     "unit": "Separación Trifásica (V-101)",
     "client": "",
     "revision": "Rev. 0",
     "standard": "IEC 61882 / CCPS RBPS / IEC 61511 / API 521",
-    "createdAt": "2026-12-28T22:30:19.091Z",
-    "updatedAt": "2026-12-28T22:30:19.091Z"
+    "createdAt": "2026-12-28T22:32:07.931Z",
+    "updatedAt": "2026-12-28T22:32:07.931Z"
   },
   "psi": {
     "pids": [
@@ -893,23 +893,23 @@
   ],
   "snapshots": [
     {
-      "id": "snap_my7uoteb_r3v63",
+      "id": "snap_my7ur5dn_x66jr",
       "name": "Caso Base — Rev. 0",
       "notes": "Instantánea inicial del ejemplo.",
-      "createdAt": "2026-12-28T22:30:19.091Z",
+      "createdAt": "2026-12-28T22:32:07.931Z",
       "data": {
         "schemaVersion": "1.2.0",
         "app": "Pesimist",
         "meta": {
-          "id": "proj_my7uoteb_yfiu0",
+          "id": "proj_my7ur5dn_rcdgq",
           "name": "Ejemplo 01 — Spec Break 900# → 150# y Separador Trifásico V-101",
           "facility": "Planta Separación U-100",
           "unit": "Separación Trifásica (V-101)",
           "client": "",
           "revision": "Rev. 0",
           "standard": "IEC 61882 / CCPS RBPS / IEC 61511 / API 521",
-          "createdAt": "2026-12-28T22:30:19.091Z",
-          "updatedAt": "2026-12-28T22:30:19.091Z"
+          "createdAt": "2026-12-28T22:32:07.931Z",
+          "updatedAt": "2026-12-28T22:32:07.931Z"
         },
         "psi": {
           "pids": [

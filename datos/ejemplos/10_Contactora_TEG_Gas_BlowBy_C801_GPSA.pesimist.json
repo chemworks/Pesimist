@@ -2,20 +2,20 @@
   "schemaVersion": "1.2.0",
   "app": "Pesimist",
   "meta": {
-    "id": "proj_my7uoten_vupf3",
+    "id": "proj_my7ur5e1_oiros",
     "name": "Ejemplo 10 (BIB-08) — Torre Contactora de Deshidratación TEG C-801 (Alta P 65 barg → Regenerador Atmosférico)",
     "facility": "Planta de Referencia Bibliográfica",
     "unit": "N-TEG",
     "client": "",
     "revision": "Rev. 0",
     "standard": "GPSA Engineering Data Book (Sec. 20) · Campbell Gas Conditioning · API RP 521",
-    "createdAt": "2026-12-28T22:30:19.103Z",
-    "updatedAt": "2026-12-28T22:30:19.103Z"
+    "createdAt": "2026-12-28T22:32:07.945Z",
+    "updatedAt": "2026-12-28T22:32:07.945Z"
   },
   "psi": {
     "pids": [
       {
-        "id": "pid_my7uoten_gn53l",
+        "id": "pid_my7ur5e1_9w2fm",
         "code": "PID-N-TEG-001",
         "title": "Torre Contactora de Deshidratación TEG C-801 (Alta P 65 barg → Regenerador Atmosférico)",
         "rev": "Rev. 0"
@@ -23,7 +23,7 @@
     ],
     "equipment": [
       {
-        "id": "eq_my7uoten_atmca",
+        "id": "eq_my7ur5e1_gl82p",
         "tag": "N-TEG",
         "name": "Torre Contactora de Deshidratación TEG C-801 (Alta P 65 barg → Regenerador Atmosférico)",
         "type": "Equipo Principal",
@@ -312,7 +312,7 @@
     "hazop": {
       "nodes": [
         {
-          "id": "node_my7uoten_4aalr",
+          "id": "node_my7ur5e1_cpdl1",
           "code": "N-TEG",
           "name": "Torre Contactora de Deshidratación TEG C-801 (Alta P 65 barg → Regenerador Atmosférico)",
           "nodeLimits": "Desde entrada de gas húmedo a Contactora C-801 (MAWP 75 barg) hasta salida de gas seco, válvula de nivel de glicol rico LV-801 hacia Flash Drum V-802 y PSV-801.",
@@ -325,8 +325,8 @@
       ],
       "scenarios": [
         {
-          "id": "sc_my7uoten_pl1mw",
-          "nodeId": "node_my7uoten_4aalr",
+          "id": "sc_my7ur5e1_p8f86",
+          "nodeId": "node_my7ur5e1_cpdl1",
           "parameter": "Nivel",
           "guideword": "MENOS",
           "deviation": "MENOS NIVEL EN CONTACTORA (Gas Blow-By 65 barg → Flash Drum 8 barg)",
@@ -343,7 +343,7 @@
           },
           "safeguards": [
             {
-              "id": "sg_my7uoten_8uem5",
+              "id": "sg_my7ur5e1_vke5i",
               "text": "LALL-801B cierre de XV-801 en salida de TEG rico (SIS SIL 2, transmisor independiente LT-801B)",
               "instrumentTag": "LT-801B",
               "sharedInstrument": false,
@@ -352,7 +352,7 @@
               "iplType": "sis"
             },
             {
-              "id": "sg_my7uoten_0hybq",
+              "id": "sg_my7ur5e1_kqqc2",
               "text": "PSV-802 en Flash Drum V-802 dimensionada para gas blow-by por LV-801 abierta (API 521)",
               "instrumentTag": "PSV-802",
               "sharedInstrument": false,
@@ -381,10 +381,10 @@
     "lopa": {
       "studies": [
         {
-          "id": "lopa_my7uoten_5guzp",
+          "id": "lopa_my7ur5e1_qhjfb",
           "code": "LOPA-01",
           "sourceType": "HAZOP",
-          "sourceId": "sc_my7uoten_pl1mw",
+          "sourceId": "sc_my7ur5e1_p8f86",
           "title": "N-TEG: MENOS NIVEL EN CONTACTORA (Gas Blow-By 65 barg → Flash Drum 8 barg)",
           "consequence": "Paso de gas natural a 65 barg hacia Flash Drum V-802 (MAWP 8 barg) y regenerador atmosférico; ruptura catastrófica e incendio de glicol caliente (S5).",
           "severityLevel": 5,
@@ -395,14 +395,14 @@
           "ieConflict": "",
           "modifiers": [
             {
-              "id": "mod_my7uoten_bv78f",
+              "id": "mod_my7ur5e1_ctc6o",
               "label": "Probabilidad de ignición / exposición",
               "prob": 0.3
             }
           ],
           "ipls": [
             {
-              "id": "lipl_my7uoten_isa8q",
+              "id": "lipl_my7ur5e1_jc5mv",
               "text": "LALL-801B cierre de XV-801 en salida de TEG rico (SIS SIL 2, transmisor independiente LT-801B)",
               "instrumentTag": "LT-801B",
               "pfd": 0.01,
@@ -410,7 +410,7 @@
               "enabled": true
             },
             {
-              "id": "lipl_my7uoten_h9zib",
+              "id": "lipl_my7ur5e1_xv3h7",
               "text": "PSV-802 en Flash Drum V-802 dimensionada para gas blow-by por LV-801 abierta (API 521)",
               "instrumentTag": "PSV-802",
               "pfd": 0.01,
@@ -425,17 +425,17 @@
     "bowtie": {
       "diagrams": [
         {
-          "id": "bt_my7uoten_fdsj7",
+          "id": "bt_my7ur5e1_o360i",
           "code": "BT-10",
           "hazard": "N-TEG: Torre Contactora de Deshidratación TEG C-801 (Alta P 65 barg → Regenerador Atmosférico)",
           "topEvent": "MENOS NIVEL EN CONTACTORA (Gas Blow-By 65 barg → Flash Drum 8 barg)",
           "threats": [
             {
-              "id": "th_my7uoten_p2r4i",
+              "id": "th_my7ur5e1_t5s20",
               "text": "Válvula de control de nivel de TEG rico LV-801 falla 100% abierta por falla de LIC-801 (transmisor LT-801A).",
               "barriers": [
                 {
-                  "id": "br_my7uoten_sei9n",
+                  "id": "br_my7ur5e1_zpzu3",
                   "text": "LALL-801B cierre de XV-801 en salida de TEG rico (SIS SIL 2, transmisor independiente LT-801B)",
                   "type": "IPL",
                   "pfd": "0.01",
@@ -444,7 +444,7 @@
                   "degradation": ""
                 },
                 {
-                  "id": "br_my7uoten_cyc4a",
+                  "id": "br_my7ur5e1_n7nh7",
                   "text": "PSV-802 en Flash Drum V-802 dimensionada para gas blow-by por LV-801 abierta (API 521)",
                   "type": "IPL",
                   "pfd": "0.01",
@@ -457,7 +457,7 @@
           ],
           "consequences": [
             {
-              "id": "co_my7uoten_6mb73",
+              "id": "co_my7ur5e1_jjkbz",
               "text": "Paso de gas natural a 65 barg hacia Flash Drum V-802 (MAWP 8 barg) y regenerador atmosférico; ruptura catastrófica e incendio de glicol caliente (S5).",
               "severity": 5,
               "barriers": []
@@ -488,10 +488,10 @@
   },
   "actions": [
     {
-      "id": "act_my7uoten_m58c2",
+      "id": "act_my7ur5e1_c7ker",
       "code": "REC-001",
       "origin": "HAZOP",
-      "originId": "sc_my7uoten_pl1mw",
+      "originId": "sc_my7ur5e1_p8f86",
       "description": "Confirmar orificio de PSV-802 para caso de gas blow-by completo de LV-801 y tiempo de cierre de XV-801 (<5 s).",
       "owner": "Ing. Procesos / I&C",
       "discipline": "Procesos",
@@ -503,28 +503,28 @@
   ],
   "snapshots": [
     {
-      "id": "snap_my7uoten_dbptn",
+      "id": "snap_my7ur5e1_cboou",
       "name": "Caso Base — Rev. 0",
       "notes": "Instantánea inicial del ejemplo.",
-      "createdAt": "2026-12-28T22:30:19.103Z",
+      "createdAt": "2026-12-28T22:32:07.945Z",
       "data": {
         "schemaVersion": "1.2.0",
         "app": "Pesimist",
         "meta": {
-          "id": "proj_my7uoten_vupf3",
+          "id": "proj_my7ur5e1_oiros",
           "name": "Ejemplo 10 (BIB-08) — Torre Contactora de Deshidratación TEG C-801 (Alta P 65 barg → Regenerador Atmosférico)",
           "facility": "Planta de Referencia Bibliográfica",
           "unit": "N-TEG",
           "client": "",
           "revision": "Rev. 0",
           "standard": "GPSA Engineering Data Book (Sec. 20) · Campbell Gas Conditioning · API RP 521",
-          "createdAt": "2026-12-28T22:30:19.103Z",
-          "updatedAt": "2026-12-28T22:30:19.103Z"
+          "createdAt": "2026-12-28T22:32:07.945Z",
+          "updatedAt": "2026-12-28T22:32:07.945Z"
         },
         "psi": {
           "pids": [
             {
-              "id": "pid_my7uoten_gn53l",
+              "id": "pid_my7ur5e1_9w2fm",
               "code": "PID-N-TEG-001",
               "title": "Torre Contactora de Deshidratación TEG C-801 (Alta P 65 barg → Regenerador Atmosférico)",
               "rev": "Rev. 0"
@@ -532,7 +532,7 @@
           ],
           "equipment": [
             {
-              "id": "eq_my7uoten_atmca",
+              "id": "eq_my7ur5e1_gl82p",
               "tag": "N-TEG",
               "name": "Torre Contactora de Deshidratación TEG C-801 (Alta P 65 barg → Regenerador Atmosférico)",
               "type": "Equipo Principal",
@@ -821,7 +821,7 @@
           "hazop": {
             "nodes": [
               {
-                "id": "node_my7uoten_4aalr",
+                "id": "node_my7ur5e1_cpdl1",
                 "code": "N-TEG",
                 "name": "Torre Contactora de Deshidratación TEG C-801 (Alta P 65 barg → Regenerador Atmosférico)",
                 "nodeLimits": "Desde entrada de gas húmedo a Contactora C-801 (MAWP 75 barg) hasta salida de gas seco, válvula de nivel de glicol rico LV-801 hacia Flash Drum V-802 y PSV-801.",
@@ -834,8 +834,8 @@
             ],
             "scenarios": [
               {
-                "id": "sc_my7uoten_pl1mw",
-                "nodeId": "node_my7uoten_4aalr",
+                "id": "sc_my7ur5e1_p8f86",
+                "nodeId": "node_my7ur5e1_cpdl1",
                 "parameter": "Nivel",
                 "guideword": "MENOS",
                 "deviation": "MENOS NIVEL EN CONTACTORA (Gas Blow-By 65 barg → Flash Drum 8 barg)",
@@ -852,7 +852,7 @@
                 },
                 "safeguards": [
                   {
-                    "id": "sg_my7uoten_8uem5",
+                    "id": "sg_my7ur5e1_vke5i",
                     "text": "LALL-801B cierre de XV-801 en salida de TEG rico (SIS SIL 2, transmisor independiente LT-801B)",
                     "instrumentTag": "LT-801B",
                     "sharedInstrument": false,
@@ -861,7 +861,7 @@
                     "iplType": "sis"
                   },
                   {
-                    "id": "sg_my7uoten_0hybq",
+                    "id": "sg_my7ur5e1_kqqc2",
                     "text": "PSV-802 en Flash Drum V-802 dimensionada para gas blow-by por LV-801 abierta (API 521)",
                     "instrumentTag": "PSV-802",
                     "sharedInstrument": false,
@@ -890,10 +890,10 @@
           "lopa": {
             "studies": [
               {
-                "id": "lopa_my7uoten_5guzp",
+                "id": "lopa_my7ur5e1_qhjfb",
                 "code": "LOPA-01",
                 "sourceType": "HAZOP",
-                "sourceId": "sc_my7uoten_pl1mw",
+                "sourceId": "sc_my7ur5e1_p8f86",
                 "title": "N-TEG: MENOS NIVEL EN CONTACTORA (Gas Blow-By 65 barg → Flash Drum 8 barg)",
                 "consequence": "Paso de gas natural a 65 barg hacia Flash Drum V-802 (MAWP 8 barg) y regenerador atmosférico; ruptura catastrófica e incendio de glicol caliente (S5).",
                 "severityLevel": 5,
@@ -904,14 +904,14 @@
                 "ieConflict": "",
                 "modifiers": [
                   {
-                    "id": "mod_my7uoten_bv78f",
+                    "id": "mod_my7ur5e1_ctc6o",
                     "label": "Probabilidad de ignición / exposición",
                     "prob": 0.3
                   }
                 ],
                 "ipls": [
                   {
-                    "id": "lipl_my7uoten_isa8q",
+                    "id": "lipl_my7ur5e1_jc5mv",
                     "text": "LALL-801B cierre de XV-801 en salida de TEG rico (SIS SIL 2, transmisor independiente LT-801B)",
                     "instrumentTag": "LT-801B",
                     "pfd": 0.01,
@@ -919,7 +919,7 @@
                     "enabled": true
                   },
                   {
-                    "id": "lipl_my7uoten_h9zib",
+                    "id": "lipl_my7ur5e1_xv3h7",
                     "text": "PSV-802 en Flash Drum V-802 dimensionada para gas blow-by por LV-801 abierta (API 521)",
                     "instrumentTag": "PSV-802",
                     "pfd": 0.01,
@@ -934,17 +934,17 @@
           "bowtie": {
             "diagrams": [
               {
-                "id": "bt_my7uoten_fdsj7",
+                "id": "bt_my7ur5e1_o360i",
                 "code": "BT-10",
                 "hazard": "N-TEG: Torre Contactora de Deshidratación TEG C-801 (Alta P 65 barg → Regenerador Atmosférico)",
                 "topEvent": "MENOS NIVEL EN CONTACTORA (Gas Blow-By 65 barg → Flash Drum 8 barg)",
                 "threats": [
                   {
-                    "id": "th_my7uoten_p2r4i",
+                    "id": "th_my7ur5e1_t5s20",
                     "text": "Válvula de control de nivel de TEG rico LV-801 falla 100% abierta por falla de LIC-801 (transmisor LT-801A).",
                     "barriers": [
                       {
-                        "id": "br_my7uoten_sei9n",
+                        "id": "br_my7ur5e1_zpzu3",
                         "text": "LALL-801B cierre de XV-801 en salida de TEG rico (SIS SIL 2, transmisor independiente LT-801B)",
                         "type": "IPL",
                         "pfd": "0.01",
@@ -953,7 +953,7 @@
                         "degradation": ""
                       },
                       {
-                        "id": "br_my7uoten_cyc4a",
+                        "id": "br_my7ur5e1_n7nh7",
                         "text": "PSV-802 en Flash Drum V-802 dimensionada para gas blow-by por LV-801 abierta (API 521)",
                         "type": "IPL",
                         "pfd": "0.01",
@@ -966,7 +966,7 @@
                 ],
                 "consequences": [
                   {
-                    "id": "co_my7uoten_6mb73",
+                    "id": "co_my7ur5e1_jjkbz",
                     "text": "Paso de gas natural a 65 barg hacia Flash Drum V-802 (MAWP 8 barg) y regenerador atmosférico; ruptura catastrófica e incendio de glicol caliente (S5).",
                     "severity": 5,
                     "barriers": []
@@ -997,10 +997,10 @@
         },
         "actions": [
           {
-            "id": "act_my7uoten_m58c2",
+            "id": "act_my7ur5e1_c7ker",
             "code": "REC-001",
             "origin": "HAZOP",
-            "originId": "sc_my7uoten_pl1mw",
+            "originId": "sc_my7ur5e1_p8f86",
             "description": "Confirmar orificio de PSV-802 para caso de gas blow-by completo de LV-801 y tiempo de cierre de XV-801 (<5 s).",
             "owner": "Ing. Procesos / I&C",
             "discipline": "Procesos",

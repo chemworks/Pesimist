@@ -2,20 +2,20 @@
   "schemaVersion": "1.2.0",
   "app": "Pesimist",
   "meta": {
-    "id": "proj_my7uoteh_q1n01",
+    "id": "proj_my7ur5dt_zkj1p",
     "name": "Ejemplo 03 (BIB-01) — Intercambiador Casco y Tubos E-201 — Lado Agua de Enfriamiento (Casco 150#)",
     "facility": "Planta de Referencia Bibliográfica",
     "unit": "N-HX",
     "client": "",
     "revision": "Rev. 0",
     "standard": "CCPS Guidelines for Hazard Evaluation Procedures (3rd Ed., Cap. 5) · API RP 521 (Sec. 4.4.14)",
-    "createdAt": "2026-12-28T22:30:19.097Z",
-    "updatedAt": "2026-12-28T22:30:19.097Z"
+    "createdAt": "2026-12-28T22:32:07.937Z",
+    "updatedAt": "2026-12-28T22:32:07.937Z"
   },
   "psi": {
     "pids": [
       {
-        "id": "pid_my7uoteh_ikw9d",
+        "id": "pid_my7ur5dt_oukid",
         "code": "PID-N-HX-001",
         "title": "Intercambiador Casco y Tubos E-201 — Lado Agua de Enfriamiento (Casco 150#)",
         "rev": "Rev. 0"
@@ -23,7 +23,7 @@
     ],
     "equipment": [
       {
-        "id": "eq_my7uoteh_33zkb",
+        "id": "eq_my7ur5dt_m6fm9",
         "tag": "N-HX",
         "name": "Intercambiador Casco y Tubos E-201 — Lado Agua de Enfriamiento (Casco 150#)",
         "type": "Equipo Principal",
@@ -312,7 +312,7 @@
     "hazop": {
       "nodes": [
         {
-          "id": "node_my7uoteh_2my5a",
+          "id": "node_my7ur5dt_574vy",
           "code": "N-HX",
           "name": "Intercambiador Casco y Tubos E-201 — Lado Agua de Enfriamiento (Casco 150#)",
           "nodeLimits": "Desde brida de entrada de agua de enfriamiento (CWS) a casco E-201 hasta válvula de bloqueo en retorno (CWR) hacia torre de enfriamiento (incluye PSV-201 y PT-201).",
@@ -325,8 +325,8 @@
       ],
       "scenarios": [
         {
-          "id": "sc_my7uoteh_lyhfl",
-          "nodeId": "node_my7uoteh_2my5a",
+          "id": "sc_my7ur5du_uz9t3",
+          "nodeId": "node_my7ur5dt_574vy",
           "parameter": "Presión",
           "guideword": "MÁS",
           "deviation": "MÁS PRESIÓN / CONTAMINACIÓN (Rotura de Tubo E-201)",
@@ -343,7 +343,7 @@
           },
           "safeguards": [
             {
-              "id": "sg_my7uoteh_qbgpd",
+              "id": "sg_my7ur5du_ubm2o",
               "text": "PSV-201 en lado casco dimensionada para rotura total de tubo (API 521)",
               "instrumentTag": "PSV-201",
               "sharedInstrument": false,
@@ -352,7 +352,7 @@
               "iplType": "relief"
             },
             {
-              "id": "sg_my7uoteh_5ztdh",
+              "id": "sg_my7ur5du_n6q2o",
               "text": "Alarma de alta presión PAH-201 en retorno de agua de enfriamiento",
               "instrumentTag": "PT-201",
               "sharedInstrument": false,
@@ -373,8 +373,8 @@
           "notes": "Fuente: CCPS Guidelines for Hazard Evaluation Procedures (3rd Ed., Cap. 5) · API RP 521 (Sec. 4.4.14)"
         },
         {
-          "id": "sc_my7uoteh_7l55d",
-          "nodeId": "node_my7uoteh_2my5a",
+          "id": "sc_my7ur5du_dar4q",
+          "nodeId": "node_my7ur5dt_574vy",
           "parameter": "Flujo",
           "guideword": "NO / NINGUNO",
           "deviation": "NO / NINGUNO FLUJO (Bloqueo de Agua de Enfriamiento)",
@@ -391,7 +391,7 @@
           },
           "safeguards": [
             {
-              "id": "sg_my7uoteh_0iprq",
+              "id": "sg_my7ur5du_f3amd",
               "text": "PSV-201 de alivio térmico/rotura instalada en lado casco E-201",
               "instrumentTag": "PSV-201",
               "sharedInstrument": false,
@@ -420,10 +420,10 @@
     "lopa": {
       "studies": [
         {
-          "id": "lopa_my7uoteh_1r7i6",
+          "id": "lopa_my7ur5du_nu39r",
           "code": "LOPA-01",
           "sourceType": "HAZOP",
-          "sourceId": "sc_my7uoteh_lyhfl",
+          "sourceId": "sc_my7ur5du_uz9t3",
           "title": "N-HX: MÁS PRESIÓN / CONTAMINACIÓN (Rotura de Tubo E-201)",
           "consequence": "Sobrepresión del casco y cabezal de retorno de agua de enfriamiento; fuga de gas inflamable en torre de enfriamiento con ignición/explosión (S5).",
           "severityLevel": 5,
@@ -434,14 +434,14 @@
           "ieConflict": "",
           "modifiers": [
             {
-              "id": "mod_my7uoteh_lf3j6",
+              "id": "mod_my7ur5du_hpx8d",
               "label": "Probabilidad de ignición / exposición",
               "prob": 0.3
             }
           ],
           "ipls": [
             {
-              "id": "lipl_my7uoteh_ebn24",
+              "id": "lipl_my7ur5du_w44ze",
               "text": "PSV-201 en lado casco dimensionada para rotura total de tubo (API 521)",
               "instrumentTag": "PSV-201",
               "pfd": 0.01,
@@ -449,7 +449,7 @@
               "enabled": true
             },
             {
-              "id": "lipl_my7uoteh_thlaz",
+              "id": "lipl_my7ur5du_5t2tr",
               "text": "Alarma de alta presión PAH-201 en retorno de agua de enfriamiento",
               "instrumentTag": "PT-201",
               "pfd": 0.1,
@@ -464,17 +464,17 @@
     "bowtie": {
       "diagrams": [
         {
-          "id": "bt_my7uoteh_eoiai",
+          "id": "bt_my7ur5du_0j34i",
           "code": "BT-03",
           "hazard": "N-HX: Intercambiador Casco y Tubos E-201 — Lado Agua de Enfriamiento (Casco 150#)",
           "topEvent": "MÁS PRESIÓN / CONTAMINACIÓN (Rotura de Tubo E-201)",
           "threats": [
             {
-              "id": "th_my7uoteh_47xso",
+              "id": "th_my7ur5du_5ba0n",
               "text": "Rotura completa (guillotina) de tubo por corrosión/fatiga térmica, comunicando gas a 60 barg hacia lado agua de enfriamiento (MAWP 12 barg).",
               "barriers": [
                 {
-                  "id": "br_my7uoteh_h6cva",
+                  "id": "br_my7ur5du_e6nqa",
                   "text": "PSV-201 en lado casco dimensionada para rotura total de tubo (API 521)",
                   "type": "IPL",
                   "pfd": "0.01",
@@ -483,7 +483,7 @@
                   "degradation": ""
                 },
                 {
-                  "id": "br_my7uoteh_7hjqv",
+                  "id": "br_my7ur5du_g0r6a",
                   "text": "Alarma de alta presión PAH-201 en retorno de agua de enfriamiento",
                   "type": "IPL",
                   "pfd": "0.1",
@@ -496,7 +496,7 @@
           ],
           "consequences": [
             {
-              "id": "co_my7uoteh_mykq0",
+              "id": "co_my7ur5du_epu06",
               "text": "Sobrepresión del casco y cabezal de retorno de agua de enfriamiento; fuga de gas inflamable en torre de enfriamiento con ignición/explosión (S5).",
               "severity": 5,
               "barriers": []
@@ -527,10 +527,10 @@
   },
   "actions": [
     {
-      "id": "act_my7uoteh_twlbq",
+      "id": "act_my7ur5du_cziu8",
       "code": "REC-001",
       "origin": "HAZOP",
-      "originId": "sc_my7uoteh_lyhfl",
+      "originId": "sc_my7ur5du_uz9t3",
       "description": "Verificar capacidad de PSV-201 para rotura total de tubo (flujo bifásico/gas) e instalar detector de gas/hidrocarburo en cabezal de retorno a torre.",
       "owner": "Ing. Procesos / I&C",
       "discipline": "Procesos",
@@ -540,10 +540,10 @@
       "closureNotes": ""
     },
     {
-      "id": "act_my7uoteh_li328",
+      "id": "act_my7ur5du_e1zq3",
       "code": "REC-002",
       "origin": "HAZOP",
-      "originId": "sc_my7uoteh_7l55d",
+      "originId": "sc_my7ur5du_dar4q",
       "description": "Verificar alarma de alta temperatura TAH-202 a la salida de gas de E-201.",
       "owner": "Ing. Procesos / I&C",
       "discipline": "Procesos",
@@ -555,28 +555,28 @@
   ],
   "snapshots": [
     {
-      "id": "snap_my7uoteh_qhqvy",
+      "id": "snap_my7ur5du_gcll2",
       "name": "Caso Base — Rev. 0",
       "notes": "Instantánea inicial del ejemplo.",
-      "createdAt": "2026-12-28T22:30:19.097Z",
+      "createdAt": "2026-12-28T22:32:07.938Z",
       "data": {
         "schemaVersion": "1.2.0",
         "app": "Pesimist",
         "meta": {
-          "id": "proj_my7uoteh_q1n01",
+          "id": "proj_my7ur5dt_zkj1p",
           "name": "Ejemplo 03 (BIB-01) — Intercambiador Casco y Tubos E-201 — Lado Agua de Enfriamiento (Casco 150#)",
           "facility": "Planta de Referencia Bibliográfica",
           "unit": "N-HX",
           "client": "",
           "revision": "Rev. 0",
           "standard": "CCPS Guidelines for Hazard Evaluation Procedures (3rd Ed., Cap. 5) · API RP 521 (Sec. 4.4.14)",
-          "createdAt": "2026-12-28T22:30:19.097Z",
-          "updatedAt": "2026-12-28T22:30:19.097Z"
+          "createdAt": "2026-12-28T22:32:07.937Z",
+          "updatedAt": "2026-12-28T22:32:07.937Z"
         },
         "psi": {
           "pids": [
             {
-              "id": "pid_my7uoteh_ikw9d",
+              "id": "pid_my7ur5dt_oukid",
               "code": "PID-N-HX-001",
               "title": "Intercambiador Casco y Tubos E-201 — Lado Agua de Enfriamiento (Casco 150#)",
               "rev": "Rev. 0"
@@ -584,7 +584,7 @@
           ],
           "equipment": [
             {
-              "id": "eq_my7uoteh_33zkb",
+              "id": "eq_my7ur5dt_m6fm9",
               "tag": "N-HX",
               "name": "Intercambiador Casco y Tubos E-201 — Lado Agua de Enfriamiento (Casco 150#)",
               "type": "Equipo Principal",
@@ -873,7 +873,7 @@
           "hazop": {
             "nodes": [
               {
-                "id": "node_my7uoteh_2my5a",
+                "id": "node_my7ur5dt_574vy",
                 "code": "N-HX",
                 "name": "Intercambiador Casco y Tubos E-201 — Lado Agua de Enfriamiento (Casco 150#)",
                 "nodeLimits": "Desde brida de entrada de agua de enfriamiento (CWS) a casco E-201 hasta válvula de bloqueo en retorno (CWR) hacia torre de enfriamiento (incluye PSV-201 y PT-201).",
@@ -886,8 +886,8 @@
             ],
             "scenarios": [
               {
-                "id": "sc_my7uoteh_lyhfl",
-                "nodeId": "node_my7uoteh_2my5a",
+                "id": "sc_my7ur5du_uz9t3",
+                "nodeId": "node_my7ur5dt_574vy",
                 "parameter": "Presión",
                 "guideword": "MÁS",
                 "deviation": "MÁS PRESIÓN / CONTAMINACIÓN (Rotura de Tubo E-201)",
@@ -904,7 +904,7 @@
                 },
                 "safeguards": [
                   {
-                    "id": "sg_my7uoteh_qbgpd",
+                    "id": "sg_my7ur5du_ubm2o",
                     "text": "PSV-201 en lado casco dimensionada para rotura total de tubo (API 521)",
                     "instrumentTag": "PSV-201",
                     "sharedInstrument": false,
@@ -913,7 +913,7 @@
                     "iplType": "relief"
                   },
                   {
-                    "id": "sg_my7uoteh_5ztdh",
+                    "id": "sg_my7ur5du_n6q2o",
                     "text": "Alarma de alta presión PAH-201 en retorno de agua de enfriamiento",
                     "instrumentTag": "PT-201",
                     "sharedInstrument": false,
@@ -934,8 +934,8 @@
                 "notes": "Fuente: CCPS Guidelines for Hazard Evaluation Procedures (3rd Ed., Cap. 5) · API RP 521 (Sec. 4.4.14)"
               },
               {
-                "id": "sc_my7uoteh_7l55d",
-                "nodeId": "node_my7uoteh_2my5a",
+                "id": "sc_my7ur5du_dar4q",
+                "nodeId": "node_my7ur5dt_574vy",
                 "parameter": "Flujo",
                 "guideword": "NO / NINGUNO",
                 "deviation": "NO / NINGUNO FLUJO (Bloqueo de Agua de Enfriamiento)",
@@ -952,7 +952,7 @@
                 },
                 "safeguards": [
                   {
-                    "id": "sg_my7uoteh_0iprq",
+                    "id": "sg_my7ur5du_f3amd",
                     "text": "PSV-201 de alivio térmico/rotura instalada en lado casco E-201",
                     "instrumentTag": "PSV-201",
                     "sharedInstrument": false,
@@ -981,10 +981,10 @@
           "lopa": {
             "studies": [
               {
-                "id": "lopa_my7uoteh_1r7i6",
+                "id": "lopa_my7ur5du_nu39r",
                 "code": "LOPA-01",
                 "sourceType": "HAZOP",
-                "sourceId": "sc_my7uoteh_lyhfl",
+                "sourceId": "sc_my7ur5du_uz9t3",
                 "title": "N-HX: MÁS PRESIÓN / CONTAMINACIÓN (Rotura de Tubo E-201)",
                 "consequence": "Sobrepresión del casco y cabezal de retorno de agua de enfriamiento; fuga de gas inflamable en torre de enfriamiento con ignición/explosión (S5).",
                 "severityLevel": 5,
@@ -995,14 +995,14 @@
                 "ieConflict": "",
                 "modifiers": [
                   {
-                    "id": "mod_my7uoteh_lf3j6",
+                    "id": "mod_my7ur5du_hpx8d",
                     "label": "Probabilidad de ignición / exposición",
                     "prob": 0.3
                   }
                 ],
                 "ipls": [
                   {
-                    "id": "lipl_my7uoteh_ebn24",
+                    "id": "lipl_my7ur5du_w44ze",
                     "text": "PSV-201 en lado casco dimensionada para rotura total de tubo (API 521)",
                     "instrumentTag": "PSV-201",
                     "pfd": 0.01,
@@ -1010,7 +1010,7 @@
                     "enabled": true
                   },
                   {
-                    "id": "lipl_my7uoteh_thlaz",
+                    "id": "lipl_my7ur5du_5t2tr",
                     "text": "Alarma de alta presión PAH-201 en retorno de agua de enfriamiento",
                     "instrumentTag": "PT-201",
                     "pfd": 0.1,
@@ -1025,17 +1025,17 @@
           "bowtie": {
             "diagrams": [
               {
-                "id": "bt_my7uoteh_eoiai",
+                "id": "bt_my7ur5du_0j34i",
                 "code": "BT-03",
                 "hazard": "N-HX: Intercambiador Casco y Tubos E-201 — Lado Agua de Enfriamiento (Casco 150#)",
                 "topEvent": "MÁS PRESIÓN / CONTAMINACIÓN (Rotura de Tubo E-201)",
                 "threats": [
                   {
-                    "id": "th_my7uoteh_47xso",
+                    "id": "th_my7ur5du_5ba0n",
                     "text": "Rotura completa (guillotina) de tubo por corrosión/fatiga térmica, comunicando gas a 60 barg hacia lado agua de enfriamiento (MAWP 12 barg).",
                     "barriers": [
                       {
-                        "id": "br_my7uoteh_h6cva",
+                        "id": "br_my7ur5du_e6nqa",
                         "text": "PSV-201 en lado casco dimensionada para rotura total de tubo (API 521)",
                         "type": "IPL",
                         "pfd": "0.01",
@@ -1044,7 +1044,7 @@
                         "degradation": ""
                       },
                       {
-                        "id": "br_my7uoteh_7hjqv",
+                        "id": "br_my7ur5du_g0r6a",
                         "text": "Alarma de alta presión PAH-201 en retorno de agua de enfriamiento",
                         "type": "IPL",
                         "pfd": "0.1",
@@ -1057,7 +1057,7 @@
                 ],
                 "consequences": [
                   {
-                    "id": "co_my7uoteh_mykq0",
+                    "id": "co_my7ur5du_epu06",
                     "text": "Sobrepresión del casco y cabezal de retorno de agua de enfriamiento; fuga de gas inflamable en torre de enfriamiento con ignición/explosión (S5).",
                     "severity": 5,
                     "barriers": []
@@ -1088,10 +1088,10 @@
         },
         "actions": [
           {
-            "id": "act_my7uoteh_twlbq",
+            "id": "act_my7ur5du_cziu8",
             "code": "REC-001",
             "origin": "HAZOP",
-            "originId": "sc_my7uoteh_lyhfl",
+            "originId": "sc_my7ur5du_uz9t3",
             "description": "Verificar capacidad de PSV-201 para rotura total de tubo (flujo bifásico/gas) e instalar detector de gas/hidrocarburo en cabezal de retorno a torre.",
             "owner": "Ing. Procesos / I&C",
             "discipline": "Procesos",
@@ -1101,10 +1101,10 @@
             "closureNotes": ""
           },
           {
-            "id": "act_my7uoteh_li328",
+            "id": "act_my7ur5du_e1zq3",
             "code": "REC-002",
             "origin": "HAZOP",
-            "originId": "sc_my7uoteh_7l55d",
+            "originId": "sc_my7ur5du_dar4q",
             "description": "Verificar alarma de alta temperatura TAH-202 a la salida de gas de E-201.",
             "owner": "Ing. Procesos / I&C",
             "discipline": "Procesos",

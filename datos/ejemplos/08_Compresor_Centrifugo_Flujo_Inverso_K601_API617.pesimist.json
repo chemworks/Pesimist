@@ -2,20 +2,20 @@
   "schemaVersion": "1.2.0",
   "app": "Pesimist",
   "meta": {
-    "id": "proj_my7uotel_7czdt",
+    "id": "proj_my7ur5dy_cvzr4",
     "name": "Ejemplo 08 (BIB-06) — Compresor Centrífugo de Gas K-601 (Succión 25 barg → Descarga 75 barg)",
     "facility": "Planta de Referencia Bibliográfica",
     "unit": "N-CMP",
     "client": "",
     "revision": "Rev. 0",
     "standard": "Crawley & Tyler (HAZOP: Guide to Best Practice, 3rd Ed.) · Kletz · API 617",
-    "createdAt": "2026-12-28T22:30:19.101Z",
-    "updatedAt": "2026-12-28T22:30:19.101Z"
+    "createdAt": "2026-12-28T22:32:07.942Z",
+    "updatedAt": "2026-12-28T22:32:07.942Z"
   },
   "psi": {
     "pids": [
       {
-        "id": "pid_my7uotel_1dgnk",
+        "id": "pid_my7ur5dy_e8gw3",
         "code": "PID-N-CMP-001",
         "title": "Compresor Centrífugo de Gas K-601 (Succión 25 barg → Descarga 75 barg)",
         "rev": "Rev. 0"
@@ -23,7 +23,7 @@
     ],
     "equipment": [
       {
-        "id": "eq_my7uotel_9htrk",
+        "id": "eq_my7ur5dy_28kjt",
         "tag": "N-CMP",
         "name": "Compresor Centrífugo de Gas K-601 (Succión 25 barg → Descarga 75 barg)",
         "type": "Equipo Principal",
@@ -312,7 +312,7 @@
     "hazop": {
       "nodes": [
         {
-          "id": "node_my7uotem_bvzru",
+          "id": "node_my7ur5dy_no0rr",
           "code": "N-CMP",
           "name": "Compresor Centrífugo de Gas K-601 (Succión 25 barg → Descarga 75 barg)",
           "nodeLimits": "Desde scrubber de succión V-600 (MAWP 25 barg), compresor K-601, válvula antirretorno CK-601 y válvula de corte rápido SDV-602 hasta cabezal de descarga (75 barg).",
@@ -325,8 +325,8 @@
       ],
       "scenarios": [
         {
-          "id": "sc_my7uotem_q6azj",
-          "nodeId": "node_my7uotem_bvzru",
+          "id": "sc_my7ur5dy_6445n",
+          "nodeId": "node_my7ur5dy_no0rr",
           "parameter": "Flujo",
           "guideword": "INVERSO",
           "deviation": "INVERSO FLUJO (Retroceso de Gas en Compresor K-601)",
@@ -343,7 +343,7 @@
           },
           "safeguards": [
             {
-              "id": "sg_my7uotem_jf4w0",
+              "id": "sg_my7ur5dy_3gjek",
               "text": "Válvula de corte rápido SDV-602 en descarga enclavada al disparo de K-601 (cierre < 2 s)",
               "instrumentTag": "SDV-602",
               "sharedInstrument": false,
@@ -352,7 +352,7 @@
               "iplType": "sis"
             },
             {
-              "id": "sg_my7uotem_ab7sw",
+              "id": "sg_my7ur5dy_qol20",
               "text": "PSV-600 en scrubber de succión calibrada a 24.5 barg hacia antorcha",
               "instrumentTag": "PSV-600",
               "sharedInstrument": false,
@@ -381,10 +381,10 @@
     "lopa": {
       "studies": [
         {
-          "id": "lopa_my7uotem_vpiip",
+          "id": "lopa_my7ur5dy_pxq4p",
           "code": "LOPA-01",
           "sourceType": "HAZOP",
-          "sourceId": "sc_my7uotem_q6azj",
+          "sourceId": "sc_my7ur5dy_6445n",
           "title": "N-CMP: INVERSO FLUJO (Retroceso de Gas en Compresor K-601)",
           "consequence": "Giro inverso del rotor a sobrevelocidad destructiva, falla de sellos secos, sobrepresión del scrubber de succión (25 barg) y fuga mayor de gas inflamable (S5).",
           "severityLevel": 5,
@@ -395,14 +395,14 @@
           "ieConflict": "",
           "modifiers": [
             {
-              "id": "mod_my7uotem_yrgvq",
+              "id": "mod_my7ur5dy_bygmc",
               "label": "Probabilidad de ignición / exposición",
               "prob": 0.3
             }
           ],
           "ipls": [
             {
-              "id": "lipl_my7uotem_6zzgd",
+              "id": "lipl_my7ur5dz_cwqr9",
               "text": "Válvula de corte rápido SDV-602 en descarga enclavada al disparo de K-601 (cierre < 2 s)",
               "instrumentTag": "SDV-602",
               "pfd": 0.01,
@@ -410,7 +410,7 @@
               "enabled": true
             },
             {
-              "id": "lipl_my7uotem_8kdzd",
+              "id": "lipl_my7ur5dz_bfh5j",
               "text": "PSV-600 en scrubber de succión calibrada a 24.5 barg hacia antorcha",
               "instrumentTag": "PSV-600",
               "pfd": 0.01,
@@ -425,17 +425,17 @@
     "bowtie": {
       "diagrams": [
         {
-          "id": "bt_my7uotem_cpnp8",
+          "id": "bt_my7ur5dz_uhp9w",
           "code": "BT-08",
           "hazard": "N-CMP: Compresor Centrífugo de Gas K-601 (Succión 25 barg → Descarga 75 barg)",
           "topEvent": "INVERSO FLUJO (Retroceso de Gas en Compresor K-601)",
           "threats": [
             {
-              "id": "th_my7uotem_jx8w0",
+              "id": "th_my7ur5dz_9modi",
               "text": "Parada súbita del compresor K-601 por falla eléctrica coincidente con traba abierta de válvula check de descarga CK-601.",
               "barriers": [
                 {
-                  "id": "br_my7uotem_uud4g",
+                  "id": "br_my7ur5dz_kof8k",
                   "text": "Válvula de corte rápido SDV-602 en descarga enclavada al disparo de K-601 (cierre < 2 s)",
                   "type": "IPL",
                   "pfd": "0.01",
@@ -444,7 +444,7 @@
                   "degradation": ""
                 },
                 {
-                  "id": "br_my7uotem_wu6vs",
+                  "id": "br_my7ur5dz_21qtk",
                   "text": "PSV-600 en scrubber de succión calibrada a 24.5 barg hacia antorcha",
                   "type": "IPL",
                   "pfd": "0.01",
@@ -457,7 +457,7 @@
           ],
           "consequences": [
             {
-              "id": "co_my7uotem_wf20v",
+              "id": "co_my7ur5dz_m1tbc",
               "text": "Giro inverso del rotor a sobrevelocidad destructiva, falla de sellos secos, sobrepresión del scrubber de succión (25 barg) y fuga mayor de gas inflamable (S5).",
               "severity": 5,
               "barriers": []
@@ -488,10 +488,10 @@
   },
   "actions": [
     {
-      "id": "act_my7uotem_73wb8",
+      "id": "act_my7ur5dy_9be18",
       "code": "REC-001",
       "origin": "HAZOP",
-      "originId": "sc_my7uotem_q6azj",
+      "originId": "sc_my7ur5dy_6445n",
       "description": "No depender únicamente de la check valve CK-601: verificar tiempo de cierre (<2 s) de SDV-602 y programa de inspección de internos de CK-601.",
       "owner": "Ing. Procesos / I&C",
       "discipline": "Procesos",
@@ -503,28 +503,28 @@
   ],
   "snapshots": [
     {
-      "id": "snap_my7uotem_3gfsi",
+      "id": "snap_my7ur5dz_t2oat",
       "name": "Caso Base — Rev. 0",
       "notes": "Instantánea inicial del ejemplo.",
-      "createdAt": "2026-12-28T22:30:19.102Z",
+      "createdAt": "2026-12-28T22:32:07.943Z",
       "data": {
         "schemaVersion": "1.2.0",
         "app": "Pesimist",
         "meta": {
-          "id": "proj_my7uotel_7czdt",
+          "id": "proj_my7ur5dy_cvzr4",
           "name": "Ejemplo 08 (BIB-06) — Compresor Centrífugo de Gas K-601 (Succión 25 barg → Descarga 75 barg)",
           "facility": "Planta de Referencia Bibliográfica",
           "unit": "N-CMP",
           "client": "",
           "revision": "Rev. 0",
           "standard": "Crawley & Tyler (HAZOP: Guide to Best Practice, 3rd Ed.) · Kletz · API 617",
-          "createdAt": "2026-12-28T22:30:19.101Z",
-          "updatedAt": "2026-12-28T22:30:19.101Z"
+          "createdAt": "2026-12-28T22:32:07.942Z",
+          "updatedAt": "2026-12-28T22:32:07.942Z"
         },
         "psi": {
           "pids": [
             {
-              "id": "pid_my7uotel_1dgnk",
+              "id": "pid_my7ur5dy_e8gw3",
               "code": "PID-N-CMP-001",
               "title": "Compresor Centrífugo de Gas K-601 (Succión 25 barg → Descarga 75 barg)",
               "rev": "Rev. 0"
@@ -532,7 +532,7 @@
           ],
           "equipment": [
             {
-              "id": "eq_my7uotel_9htrk",
+              "id": "eq_my7ur5dy_28kjt",
               "tag": "N-CMP",
               "name": "Compresor Centrífugo de Gas K-601 (Succión 25 barg → Descarga 75 barg)",
               "type": "Equipo Principal",
@@ -821,7 +821,7 @@
           "hazop": {
             "nodes": [
               {
-                "id": "node_my7uotem_bvzru",
+                "id": "node_my7ur5dy_no0rr",
                 "code": "N-CMP",
                 "name": "Compresor Centrífugo de Gas K-601 (Succión 25 barg → Descarga 75 barg)",
                 "nodeLimits": "Desde scrubber de succión V-600 (MAWP 25 barg), compresor K-601, válvula antirretorno CK-601 y válvula de corte rápido SDV-602 hasta cabezal de descarga (75 barg).",
@@ -834,8 +834,8 @@
             ],
             "scenarios": [
               {
-                "id": "sc_my7uotem_q6azj",
-                "nodeId": "node_my7uotem_bvzru",
+                "id": "sc_my7ur5dy_6445n",
+                "nodeId": "node_my7ur5dy_no0rr",
                 "parameter": "Flujo",
                 "guideword": "INVERSO",
                 "deviation": "INVERSO FLUJO (Retroceso de Gas en Compresor K-601)",
@@ -852,7 +852,7 @@
                 },
                 "safeguards": [
                   {
-                    "id": "sg_my7uotem_jf4w0",
+                    "id": "sg_my7ur5dy_3gjek",
                     "text": "Válvula de corte rápido SDV-602 en descarga enclavada al disparo de K-601 (cierre < 2 s)",
                     "instrumentTag": "SDV-602",
                     "sharedInstrument": false,
@@ -861,7 +861,7 @@
                     "iplType": "sis"
                   },
                   {
-                    "id": "sg_my7uotem_ab7sw",
+                    "id": "sg_my7ur5dy_qol20",
                     "text": "PSV-600 en scrubber de succión calibrada a 24.5 barg hacia antorcha",
                     "instrumentTag": "PSV-600",
                     "sharedInstrument": false,
@@ -890,10 +890,10 @@
           "lopa": {
             "studies": [
               {
-                "id": "lopa_my7uotem_vpiip",
+                "id": "lopa_my7ur5dy_pxq4p",
                 "code": "LOPA-01",
                 "sourceType": "HAZOP",
-                "sourceId": "sc_my7uotem_q6azj",
+                "sourceId": "sc_my7ur5dy_6445n",
                 "title": "N-CMP: INVERSO FLUJO (Retroceso de Gas en Compresor K-601)",
                 "consequence": "Giro inverso del rotor a sobrevelocidad destructiva, falla de sellos secos, sobrepresión del scrubber de succión (25 barg) y fuga mayor de gas inflamable (S5).",
                 "severityLevel": 5,
@@ -904,14 +904,14 @@
                 "ieConflict": "",
                 "modifiers": [
                   {
-                    "id": "mod_my7uotem_yrgvq",
+                    "id": "mod_my7ur5dy_bygmc",
                     "label": "Probabilidad de ignición / exposición",
                     "prob": 0.3
                   }
                 ],
                 "ipls": [
                   {
-                    "id": "lipl_my7uotem_6zzgd",
+                    "id": "lipl_my7ur5dz_cwqr9",
                     "text": "Válvula de corte rápido SDV-602 en descarga enclavada al disparo de K-601 (cierre < 2 s)",
                     "instrumentTag": "SDV-602",
                     "pfd": 0.01,
@@ -919,7 +919,7 @@
                     "enabled": true
                   },
                   {
-                    "id": "lipl_my7uotem_8kdzd",
+                    "id": "lipl_my7ur5dz_bfh5j",
                     "text": "PSV-600 en scrubber de succión calibrada a 24.5 barg hacia antorcha",
                     "instrumentTag": "PSV-600",
                     "pfd": 0.01,
@@ -934,17 +934,17 @@
           "bowtie": {
             "diagrams": [
               {
-                "id": "bt_my7uotem_cpnp8",
+                "id": "bt_my7ur5dz_uhp9w",
                 "code": "BT-08",
                 "hazard": "N-CMP: Compresor Centrífugo de Gas K-601 (Succión 25 barg → Descarga 75 barg)",
                 "topEvent": "INVERSO FLUJO (Retroceso de Gas en Compresor K-601)",
                 "threats": [
                   {
-                    "id": "th_my7uotem_jx8w0",
+                    "id": "th_my7ur5dz_9modi",
                     "text": "Parada súbita del compresor K-601 por falla eléctrica coincidente con traba abierta de válvula check de descarga CK-601.",
                     "barriers": [
                       {
-                        "id": "br_my7uotem_uud4g",
+                        "id": "br_my7ur5dz_kof8k",
                         "text": "Válvula de corte rápido SDV-602 en descarga enclavada al disparo de K-601 (cierre < 2 s)",
                         "type": "IPL",
                         "pfd": "0.01",
@@ -953,7 +953,7 @@
                         "degradation": ""
                       },
                       {
-                        "id": "br_my7uotem_wu6vs",
+                        "id": "br_my7ur5dz_21qtk",
                         "text": "PSV-600 en scrubber de succión calibrada a 24.5 barg hacia antorcha",
                         "type": "IPL",
                         "pfd": "0.01",
@@ -966,7 +966,7 @@
                 ],
                 "consequences": [
                   {
-                    "id": "co_my7uotem_wf20v",
+                    "id": "co_my7ur5dz_m1tbc",
                     "text": "Giro inverso del rotor a sobrevelocidad destructiva, falla de sellos secos, sobrepresión del scrubber de succión (25 barg) y fuga mayor de gas inflamable (S5).",
                     "severity": 5,
                     "barriers": []
@@ -997,10 +997,10 @@
         },
         "actions": [
           {
-            "id": "act_my7uotem_73wb8",
+            "id": "act_my7ur5dy_9be18",
             "code": "REC-001",
             "origin": "HAZOP",
-            "originId": "sc_my7uotem_q6azj",
+            "originId": "sc_my7ur5dy_6445n",
             "description": "No depender únicamente de la check valve CK-601: verificar tiempo de cierre (<2 s) de SDV-602 y programa de inspección de internos de CK-601.",
             "owner": "Ing. Procesos / I&C",
             "discipline": "Procesos",

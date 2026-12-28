@@ -2,15 +2,15 @@
   "schemaVersion": "1.2.0",
   "app": "Pesimist",
   "meta": {
-    "id": "proj_my7uiytz_vjvwh",
-    "name": "Suite Maestra Completa — 10 Nodos con Diagramas P&ID (CCPS / API / Kletz / CSB)",
+    "id": "proj_my7ur5et_lbib9",
+    "name": "Suite Maestra Completa — 15 Nodos con Diagramas P&ID (CCPS / API / Kletz / CSB / GPSA)",
     "facility": "Batería Central — Yacimiento Norte",
     "unit": "Planta Completa de Referencia (Separación, Intercambio, Destilación, Tanques, Reactor, Compresión, Horno y TEG)",
     "client": "Operaciones Upstream",
     "revision": "Rev. 1 (Master)",
     "standard": "IEC 61882 / CCPS RBPS / IEC 61511 / API 521",
-    "createdAt": "2026-12-28T22:25:46.199Z",
-    "updatedAt": "2026-12-28T22:25:46.199Z"
+    "createdAt": "2026-12-28T22:32:07.972Z",
+    "updatedAt": "2026-12-28T22:32:07.972Z"
   },
   "psi": {
     "pids": [
@@ -426,7 +426,7 @@
           "status": "en_taller"
         },
         {
-          "id": "node_my7uiyu0_4m9a9",
+          "id": "node_my7ur5et_fqd4i",
           "code": "N-HX",
           "name": "Intercambiador Casco y Tubos E-201 — Lado Agua de Enfriamiento (Casco 150#)",
           "nodeLimits": "Desde brida de entrada de agua de enfriamiento (CWS) a casco E-201 hasta válvula de bloqueo en retorno (CWR) hacia torre de enfriamiento (incluye PSV-201 y PT-201).",
@@ -437,7 +437,7 @@
           "status": "en_taller"
         },
         {
-          "id": "node_my7uiyu0_4r96i",
+          "id": "node_my7ur5eu_3dhui",
           "code": "N-COL",
           "name": "Torre Estabilizadora / Destilación T-301 — Circuito de Tope y Reflujo",
           "nodeLimits": "Desde tope de columna T-301, condensador E-301, acumulador V-301, bombas de reflujo P-301A/B y válvula FV-301 hasta retorno a plato superior de T-301.",
@@ -448,7 +448,7 @@
           "status": "en_taller"
         },
         {
-          "id": "node_my7uiyu0_1l0td",
+          "id": "node_my7ur5eu_pzzi0",
           "code": "N-TK1",
           "name": "Tanque Atmosférico de Almacenamiento TK-401 (Recepción y Dique — API 650)",
           "nodeLimits": "Desde válvula de corte de entrada XV-401 hasta tanque TK-401, venteos de techo, instrumentación de nivel (LT-401 / LSHH-402) y recinto/dique secundario.",
@@ -459,7 +459,7 @@
           "status": "en_taller"
         },
         {
-          "id": "node_my7uiyu0_xjde0",
+          "id": "node_my7ur5eu_cdu2b",
           "code": "N-TK2",
           "name": "Tanque Atmosférico TK-402 — Despacho y Venteo de Vacío",
           "nodeLimits": "Tanque TK-402, válvula de presión/vacío PVV-402, válvula de alivio de vacío VRV-402 y línea de succión de bomba de despacho P-402.",
@@ -470,7 +470,7 @@
           "status": "en_taller"
         },
         {
-          "id": "node_my7uiyu0_uff24",
+          "id": "node_my7ur5eu_7us7a",
           "code": "N-RX",
           "name": "Reactor Exotérmico CSTR R-501 con Chaqueta de Enfriamiento",
           "nodeLimits": "Reactor R-501, agitador AG-501, chaqueta de enfriamiento (válvula TV-501), termocuplas TT-501/502/503, disco de ruptura RD-501 y sistema quench.",
@@ -481,7 +481,7 @@
           "status": "en_taller"
         },
         {
-          "id": "node_my7uiyu0_sqvyu",
+          "id": "node_my7ur5eu_j6rqu",
           "code": "N-CMP",
           "name": "Compresor Centrífugo de Gas K-601 (Succión 25 barg → Descarga 75 barg)",
           "nodeLimits": "Desde scrubber de succión V-600 (MAWP 25 barg), compresor K-601, válvula antirretorno CK-601 y válvula de corte rápido SDV-602 hasta cabezal de descarga (75 barg).",
@@ -492,7 +492,7 @@
           "status": "en_taller"
         },
         {
-          "id": "node_my7uiyu0_9bqtm",
+          "id": "node_my7ur5eu_pzo1x",
           "code": "N-HTR",
           "name": "Horno / Calentador a Fuego Directo H-701 (Serpentín de Crudo y Gas Combustible)",
           "nodeLimits": "Desde ingreso de crudo con medidor FT-701 hasta salida de serpentín TT-701, tren de gas combustible (SDV-701A/B) y cámara de combustión H-701.",
@@ -503,7 +503,7 @@
           "status": "en_taller"
         },
         {
-          "id": "node_my7uiyu0_rvq8x",
+          "id": "node_my7ur5eu_8ce71",
           "code": "N-TEG",
           "name": "Torre Contactora de Deshidratación TEG C-801 (Alta P 65 barg → Regenerador Atmosférico)",
           "nodeLimits": "Desde entrada de gas húmedo a Contactora C-801 (MAWP 75 barg) hasta salida de gas seco, válvula de nivel de glicol rico LV-801 hacia Flash Drum V-802 y PSV-801.",
@@ -511,6 +511,61 @@
           "normalParams": "P_op = 65 barg (MAWP 75 barg) | T = 38 °C | Flash Drum V-802 MAWP = 8 barg (Spec Break 600#→150#)",
           "pids": "GPSA Engineering Data Book (Sec. 20) · Campbell Gas Conditioning · API RP 521",
           "diagramSvg": "<svg viewBox=\"0 0 560 175\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:560px;background:#0f172a;border-radius:6px;border:1px solid #334155;\">\n          <rect x=\"95\" y=\"14\" width=\"380\" height=\"148\" rx=\"8\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"6,4\"/>\n          <text x=\"108\" y=\"30\" fill=\"#fde047\" font-size=\"11\" font-family=\"monospace\" font-weight=\"bold\">NODO N-TEG (Contactora C-801 · 65 barg → Flash 4 barg)</text>\n          <rect x=\"175\" y=\"42\" width=\"56\" height=\"110\" rx=\"18\" fill=\"#1e293b\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/>\n          <text x=\"184\" y=\"100\" fill=\"#f8fafc\" font-size=\"11\" font-family=\"monospace\" font-weight=\"bold\">C-801</text>\n          <line x1=\"40\" y1=\"128\" x2=\"175\" y2=\"128\" stroke=\"#38bdf8\" stroke-width=\"3\"/>\n          <text x=\"42\" y=\"120\" fill=\"#94a3b8\" font-size=\"9\" font-family=\"monospace\">Gas Húmedo 65b →</text>\n          <line x1=\"203\" y1=\"42\" x2=\"203\" y2=\"24\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/><line x1=\"203\" y1=\"24\" x2=\"365\" y2=\"24\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/>\n          <text x=\"275\" y=\"20\" fill=\"#38bdf8\" font-size=\"9\" font-family=\"monospace\">Gas Seco →</text>\n          <line x1=\"231\" y1=\"138\" x2=\"430\" y2=\"138\" stroke=\"#22c55e\" stroke-width=\"3\"/>\n          <polygon points=\"296,131 312,138 296,145\" fill=\"#eab308\"/><polygon points=\"328,131 312,138 328,145\" fill=\"#eab308\"/>\n          <text x=\"292\" y=\"125\" fill=\"#fde047\" font-size=\"9\" font-family=\"monospace\">LV-801</text>\n          <polygon points=\"366,131 380,138 366,145\" fill=\"#ef4444\"/><polygon points=\"394,131 380,138 394,145\" fill=\"#ef4444\"/>\n          <text x=\"358\" y=\"125\" fill=\"#fca5a5\" font-size=\"9\" font-family=\"monospace\">XV-801</text>\n          <rect x=\"430\" y=\"108\" width=\"76\" height=\"44\" rx=\"14\" fill=\"#1e293b\" stroke=\"#22c55e\" stroke-width=\"2\"/>\n          <text x=\"448\" y=\"134\" fill=\"#86efac\" font-size=\"9.5\" font-family=\"monospace\">V-802</text>\n          <text x=\"434\" y=\"102\" fill=\"#fca5a5\" font-size=\"8.5\" font-family=\"monospace\">MAWP 8b</text>\n        </svg>",
+          "status": "en_taller"
+        },
+        {
+          "id": "node_my7ur5eu_nce6q",
+          "code": "N-FLR",
+          "name": "Sistema de Antorcha y Knock-Out Drum V-901 (Cabezal de Alivio y Sello de Purga)",
+          "nodeLimits": "Desde cabezal colector de antorcha hasta KOD V-901, bombas de drenaje P-901, inyección de gas de purga N₂/gas combustible y chimenea/punta de antorcha FL-901.",
+          "designIntent": "Separar gotas líquidas (>300 μm) en V-901 y quemar de forma segura los gases aliviados en FL-901 manteniendo presión positiva con gas de purga.",
+          "normalParams": "P_cabezal = 0.2 barg (MAWP 3.5 barg) | Purga continua > 0.03 m/s | Pilotos encendidos",
+          "pids": "API RP 521 · API STD 537 (Flare Details) · CCPS",
+          "diagramSvg": "<svg viewBox=\"0 0 560 175\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:560px;background:#0f172a;border-radius:6px;border:1px solid #334155;\">\n          <rect x=\"85\" y=\"14\" width=\"400\" height=\"148\" rx=\"8\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"6,4\"/>\n          <text x=\"98\" y=\"30\" fill=\"#fde047\" font-size=\"11\" font-family=\"monospace\" font-weight=\"bold\">NODO N-FLR (Antorcha FL-901 + KOD V-901 · API 521)</text>\n          <line x1=\"20\" y1=\"95\" x2=\"170\" y2=\"95\" stroke=\"#f97316\" stroke-width=\"3\"/>\n          <text x=\"22\" y=\"85\" fill=\"#fdba74\" font-size=\"9\" font-family=\"monospace\">Cabezal Alivio →</text>\n          <rect x=\"170\" y=\"66\" width=\"140\" height=\"58\" rx=\"22\" fill=\"#1e293b\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/>\n          <text x=\"220\" y=\"100\" fill=\"#f8fafc\" font-size=\"11.5\" font-family=\"monospace\" font-weight=\"bold\">V-901</text>\n          <text x=\"202\" y=\"114\" fill=\"#94a3b8\" font-size=\"8.5\" font-family=\"monospace\">KOD (LAH/LAHH)</text>\n          <line x1=\"310\" y1=\"84\" x2=\"430\" y2=\"84\" stroke=\"#f97316\" stroke-width=\"2.5\"/>\n          <line x1=\"430\" y1=\"145\" x2=\"430\" y2=\"44\" stroke=\"#cbd5e1\" stroke-width=\"6\"/>\n          <polygon points=\"421,44 439,44 430,22\" fill=\"#ef4444\"/>\n          <text x=\"444\" y=\"42\" fill=\"#fca5a5\" font-size=\"9.5\" font-family=\"monospace\">FL-901</text>\n          <line x1=\"365\" y1=\"132\" x2=\"365\" y2=\"84\" stroke=\"#22c55e\" stroke-width=\"2\" stroke-dasharray=\"3,2\"/>\n          <text x=\"330\" y=\"144\" fill=\"#86efac\" font-size=\"9\" font-family=\"monospace\">Gas Purga ↑</text>\n        </svg>",
+          "status": "en_taller"
+        },
+        {
+          "id": "node_my7ur5eu_guo2i",
+          "code": "N-AMN",
+          "name": "Torre Contactora de Aminas C-1001 (Endulzamiento de Gas Ácido con H₂S)",
+          "nodeLimits": "Desde entrada de gas ácido (2% H₂S, 60 barg) hasta Contactora C-1001, salida de gas dulce, amina rica LV-1001 hacia Flash Tank y detectores tóxicos H₂S.",
+          "designIntent": "Absorber H₂S y CO₂ con solución MDEA a 60 barg reduciendo H₂S a <4 ppmv sin fuga tóxica ni espumamiento.",
+          "normalParams": "P = 60 barg | Gas ácido: 2% H₂S (20.000 ppm, letal) | T = 45 °C",
+          "pids": "GPSA Engineering Data Book (Sec. 21) · API RP 945 · CCPS",
+          "diagramSvg": "<svg viewBox=\"0 0 560 175\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:560px;background:#0f172a;border-radius:6px;border:1px solid #334155;\">\n          <rect x=\"95\" y=\"14\" width=\"375\" height=\"148\" rx=\"8\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"6,4\"/>\n          <text x=\"108\" y=\"30\" fill=\"#fde047\" font-size=\"11\" font-family=\"monospace\" font-weight=\"bold\">NODO N-AMN (Contactora Aminas C-1001 · H₂S Tóxico)</text>\n          <rect x=\"215\" y=\"42\" width=\"58\" height=\"110\" rx=\"18\" fill=\"#1e293b\" stroke=\"#a855f7\" stroke-width=\"2.5\"/>\n          <text x=\"220\" y=\"100\" fill=\"#f8fafc\" font-size=\"10.5\" font-family=\"monospace\" font-weight=\"bold\">C-1001</text>\n          <line x1=\"35\" y1=\"128\" x2=\"215\" y2=\"128\" stroke=\"#ef4444\" stroke-width=\"3\"/>\n          <text x=\"38\" y=\"119\" fill=\"#fca5a5\" font-size=\"9\" font-family=\"monospace\">Gas Ácido (H₂S) →</text>\n          <line x1=\"244\" y1=\"42\" x2=\"244\" y2=\"24\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><line x1=\"244\" y1=\"24\" x2=\"430\" y2=\"24\" stroke=\"#22c55e\" stroke-width=\"2.5\"/>\n          <text x=\"315\" y=\"20\" fill=\"#86efac\" font-size=\"9\" font-family=\"monospace\">Gas Dulce (&lt;4 ppm H₂S) →</text>\n          <line x1=\"273\" y1=\"138\" x2=\"440\" y2=\"138\" stroke=\"#a855f7\" stroke-width=\"2.5\"/>\n          <text x=\"310\" y=\"130\" fill=\"#d8b4fe\" font-size=\"9\" font-family=\"monospace\">Amina Rica (LV-1001) → Flash</text>\n          <circle cx=\"150\" cy=\"64\" r=\"13\" fill=\"#450a0a\" stroke=\"#ef4444\" stroke-width=\"2\"/>\n          <text x=\"139\" y=\"68\" fill=\"#fca5a5\" font-size=\"8.5\" font-family=\"monospace\">H2S</text>\n          <text x=\"115\" y=\"90\" fill=\"#fca5a5\" font-size=\"8.5\" font-family=\"monospace\">AT-1001 (2oo3)</text>\n        </svg>",
+          "status": "en_taller"
+        },
+        {
+          "id": "node_my7ur5eu_j578u",
+          "code": "N-GLP",
+          "name": "Cargadero de Camiones Cisterna de GLP / Propano LA-1101",
+          "nodeLimits": "Desde bomba de carga de GLP, válvula ESD-1101, brazo/manguera de carga con acople breakaway BK-1101 hasta cisterna de camión.",
+          "designIntent": "Cargar GLP líquido presurizado (12 barg) en camión cisterna con puesta a tierra verificada, freno enclavado y control de peso/nivel al 85%.",
+          "normalParams": "P = 12 barg | Fluido: Propano/GLP (gas denso) | Capacidad cisterna: 20 ton",
+          "pids": "API STD 2510 · NFPA 58 · CCPS Guidelines for Hazard Evaluation",
+          "diagramSvg": "<svg viewBox=\"0 0 560 165\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:560px;background:#0f172a;border-radius:6px;border:1px solid #334155;\">\n          <rect x=\"85\" y=\"14\" width=\"405\" height=\"138\" rx=\"8\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"6,4\"/>\n          <text x=\"98\" y=\"30\" fill=\"#fde047\" font-size=\"11\" font-family=\"monospace\" font-weight=\"bold\">NODO N-GLP (Cargadero GLP LA-1101 · API 2510)</text>\n          <line x1=\"25\" y1=\"88\" x2=\"295\" y2=\"88\" stroke=\"#38bdf8\" stroke-width=\"3\"/>\n          <polygon points=\"122,81 136,88 122,95\" fill=\"#ef4444\"/><polygon points=\"150,81 136,88 150,95\" fill=\"#ef4444\"/>\n          <text x=\"108\" y=\"73\" fill=\"#fca5a5\" font-size=\"9\" font-family=\"monospace\">ESD-1101</text>\n          <rect x=\"210\" y=\"79\" width=\"38\" height=\"18\" rx=\"4\" fill=\"#22c55e\" stroke=\"#0f172a\" stroke-width=\"1.5\"/>\n          <text x=\"214\" y=\"91\" fill=\"#0f172a\" font-size=\"8.5\" font-family=\"monospace\" font-weight=\"bold\">BK-01</text>\n          <text x=\"195\" y=\"72\" fill=\"#86efac\" font-size=\"8.5\" font-family=\"monospace\">Breakaway</text>\n          <rect x=\"295\" y=\"60\" width=\"165\" height=\"54\" rx=\"22\" fill=\"#1e293b\" stroke=\"#f97316\" stroke-width=\"2.5\"/>\n          <text x=\"330\" y=\"91\" fill=\"#fdba74\" font-size=\"11\" font-family=\"monospace\" font-weight=\"bold\">Cisterna GLP</text>\n          <circle cx=\"330\" cy=\"124\" r=\"10\" fill=\"#475569\"/><circle cx=\"425\" cy=\"124\" r=\"10\" fill=\"#475569\"/>\n        </svg>",
+          "status": "en_taller"
+        },
+        {
+          "id": "node_my7ur5eu_g6k0t",
+          "code": "N-CHM",
+          "name": "Skid de Inyección Química de Metanol S-1201 (Hacia Línea de Gas 80 barg)",
+          "nodeLimits": "Tanque atmosférico de metanol TK-1201, bomba dosificadora P-1201, doble check valve CK-1201A/B y quill de inyección en gasoducto (80 barg).",
+          "designIntent": "Inyectar metanol inhibidor de hidratos a 85 barg en gasoducto de alta presión evitando retroceso de gas al tanque atmosférico.",
+          "normalParams": "P_tanque = atm | P_gasoducto = 80 barg | Fluido: Metanol (inflamable / tóxico)",
+          "pids": "CCPS Guidelines for Hazard Evaluation · API 598 (Check Valves)",
+          "diagramSvg": "<svg viewBox=\"0 0 560 165\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:560px;background:#0f172a;border-radius:6px;border:1px solid #334155;\">\n          <rect x=\"75\" y=\"14\" width=\"405\" height=\"138\" rx=\"8\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"6,4\"/>\n          <text x=\"88\" y=\"30\" fill=\"#fde047\" font-size=\"11\" font-family=\"monospace\" font-weight=\"bold\">NODO N-CHM (Skid Inyección Metanol S-1201 → 80 barg)</text>\n          <rect x=\"95\" y=\"60\" width=\"76\" height=\"68\" rx=\"6\" fill=\"#1e293b\" stroke=\"#38bdf8\" stroke-width=\"2.2\"/>\n          <text x=\"106\" y=\"98\" fill=\"#f8fafc\" font-size=\"10\" font-family=\"monospace\">TK-1201</text>\n          <line x1=\"171\" y1=\"95\" x2=\"465\" y2=\"95\" stroke=\"#22c55e\" stroke-width=\"2.5\"/>\n          <circle cx=\"225\" cy=\"95\" r=\"14\" fill=\"#1e293b\" stroke=\"#f97316\" stroke-width=\"2\"/>\n          <text x=\"206\" y=\"122\" fill=\"#fdba74\" font-size=\"9\" font-family=\"monospace\">P-1201</text>\n          <polygon points=\"290,88 304,95 290,102\" fill=\"#eab308\"/><line x1=\"304\" y1=\"88\" x2=\"304\" y2=\"102\" stroke=\"#eab308\" stroke-width=\"2.5\"/>\n          <polygon points=\"340,88 354,95 340,102\" fill=\"#eab308\"/><line x1=\"354\" y1=\"88\" x2=\"354\" y2=\"102\" stroke=\"#eab308\" stroke-width=\"2.5\"/>\n          <text x=\"285\" y=\"78\" fill=\"#fde047\" font-size=\"9\" font-family=\"monospace\">CK-1201A/B (x2)</text>\n          <line x1=\"465\" y1=\"45\" x2=\"465\" y2=\"145\" stroke=\"#ef4444\" stroke-width=\"5\"/>\n          <text x=\"475\" y=\"95\" fill=\"#fca5a5\" font-size=\"9.5\" font-family=\"monospace\">Gas 80b</text>\n        </svg>",
+          "status": "en_taller"
+        },
+        {
+          "id": "node_my7ur5eu_68tm8",
+          "code": "N-BLR",
+          "name": "Caldera Acuotubular de Vapor B-1301 (Domo de Vapor y Agua de Alimentación)",
+          "nodeLimits": "Desde ingreso de agua de alimentación BFW (FV-1301) hasta domo de vapor B-1301 (35 barg), PSV-1301A/B (ASME Sec. I) y enclavamientos de bajo nivel LALL-1301A/B.",
+          "designIntent": "Generar vapor saturado a 35 barg manteniendo nivel de agua seguro en el domo para refrigerar continuamente los tubos expuestos a la llama.",
+          "normalParams": "P_vapor = 35 barg | T = 244 °C | Doble LALL independiente (1oo2 SIL 2)",
+          "pids": "ASME BPVC Sec. I · NFPA 85 · CCPS Guidelines for Hazard Evaluation",
+          "diagramSvg": "<svg viewBox=\"0 0 560 165\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:560px;background:#0f172a;border-radius:6px;border:1px solid #334155;\">\n          <rect x=\"95\" y=\"14\" width=\"375\" height=\"138\" rx=\"8\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"6,4\"/>\n          <text x=\"108\" y=\"30\" fill=\"#fde047\" font-size=\"11\" font-family=\"monospace\" font-weight=\"bold\">NODO N-BLR (Caldera Vapor B-1301 · ASME Sec. I)</text>\n          <line x1=\"25\" y1=\"80\" x2=\"185\" y2=\"80\" stroke=\"#22c55e\" stroke-width=\"3\"/>\n          <text x=\"28\" y=\"72\" fill=\"#86efac\" font-size=\"9\" font-family=\"monospace\">BFW (FV-1301) →</text>\n          <rect x=\"185\" y=\"54\" width=\"175\" height=\"52\" rx=\"22\" fill=\"#1e293b\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/>\n          <rect x=\"190\" y=\"80\" width=\"165\" height=\"22\" rx=\"10\" fill=\"#0284c7\" opacity=\"0.4\"/>\n          <text x=\"242\" y=\"77\" fill=\"#f8fafc\" font-size=\"11\" font-family=\"monospace\" font-weight=\"bold\">Domo B-1301</text>\n          <polygon points=\"266,54 278,54 272,40\" fill=\"#ef4444\"/>\n          <text x=\"282\" y=\"48\" fill=\"#fca5a5\" font-size=\"9\" font-family=\"monospace\">PSV-1301A/B</text>\n          <line x1=\"360\" y1=\"70\" x2=\"520\" y2=\"70\" stroke=\"#e2e8f0\" stroke-width=\"3\"/>\n          <text x=\"422\" y=\"62\" fill=\"#e2e8f0\" font-size=\"9\" font-family=\"monospace\">Vapor 35b →</text>\n          <text x=\"195\" y=\"128\" fill=\"#fca5a5\" font-size=\"9.5\" font-family=\"monospace\">LALL-1301A/B (1oo2 SIL 2) → Corte Quemador</text>\n        </svg>",
           "status": "en_taller"
         }
       ],
@@ -733,8 +788,8 @@
           "notes": ""
         },
         {
-          "id": "sc_my7uiyu0_sno9m",
-          "nodeId": "node_my7uiyu0_4m9a9",
+          "id": "sc_my7ur5eu_ew3oj",
+          "nodeId": "node_my7ur5et_fqd4i",
           "parameter": "Presión",
           "guideword": "MÁS",
           "deviation": "MÁS PRESIÓN / CONTAMINACIÓN (Rotura de Tubo E-201)",
@@ -751,7 +806,7 @@
           },
           "safeguards": [
             {
-              "id": "sg_my7uiyu0_ez8wc",
+              "id": "sg_my7ur5eu_3ix0x",
               "text": "PSV-201 en lado casco dimensionada para rotura total de tubo (API 521)",
               "instrumentTag": "PSV-201",
               "sharedInstrument": false,
@@ -760,7 +815,7 @@
               "iplType": "relief"
             },
             {
-              "id": "sg_my7uiyu0_7zhgq",
+              "id": "sg_my7ur5eu_kwkru",
               "text": "Alarma de alta presión PAH-201 en retorno de agua de enfriamiento",
               "instrumentTag": "PT-201",
               "sharedInstrument": false,
@@ -781,8 +836,8 @@
           "notes": "Referencia: CCPS Guidelines for Hazard Evaluation Procedures (3rd Ed., Cap. 5) · API RP 521 (Sec. 4.4.14)"
         },
         {
-          "id": "sc_my7uiyu0_llp3u",
-          "nodeId": "node_my7uiyu0_4m9a9",
+          "id": "sc_my7ur5eu_zvxh5",
+          "nodeId": "node_my7ur5et_fqd4i",
           "parameter": "Flujo",
           "guideword": "NO / NINGUNO",
           "deviation": "NO / NINGUNO FLUJO (Bloqueo de Agua de Enfriamiento)",
@@ -799,7 +854,7 @@
           },
           "safeguards": [
             {
-              "id": "sg_my7uiyu0_c76r6",
+              "id": "sg_my7ur5eu_g74s9",
               "text": "PSV-201 de alivio térmico/rotura instalada en lado casco E-201",
               "instrumentTag": "PSV-201",
               "sharedInstrument": false,
@@ -820,8 +875,8 @@
           "notes": "Referencia: CCPS Guidelines for Hazard Evaluation Procedures (3rd Ed., Cap. 5) · API RP 521 (Sec. 4.4.14)"
         },
         {
-          "id": "sc_my7uiyu0_1eeys",
-          "nodeId": "node_my7uiyu0_4r96i",
+          "id": "sc_my7ur5eu_pu4td",
+          "nodeId": "node_my7ur5eu_3dhui",
           "parameter": "Flujo",
           "guideword": "NO / NINGUNO",
           "deviation": "NO / NINGUNO FLUJO (Pérdida de Reflujo T-301)",
@@ -838,7 +893,7 @@
           },
           "safeguards": [
             {
-              "id": "sg_my7uiyu0_g9giu",
+              "id": "sg_my7ur5eu_4j4qj",
               "text": "FAL-301 alarma de bajo flujo de reflujo en sala de control",
               "instrumentTag": "FT-301",
               "sharedInstrument": false,
@@ -847,7 +902,7 @@
               "iplType": "alarm"
             },
             {
-              "id": "sg_my7uiyu0_hv58p",
+              "id": "sg_my7ur5eu_ndvx8",
               "text": "PSV-301A/B en tope de columna dimensionada para pérdida de reflujo (API 521)",
               "instrumentTag": "PSV-301",
               "sharedInstrument": false,
@@ -868,8 +923,8 @@
           "notes": "Referencia: CCPS Guidelines for Hazard Evaluation · Kister (Distillation Operation) · API RP 521"
         },
         {
-          "id": "sc_my7uiyu0_omdoy",
-          "nodeId": "node_my7uiyu0_4r96i",
+          "id": "sc_my7ur5eu_ftjzn",
+          "nodeId": "node_my7ur5eu_3dhui",
           "parameter": "Temperatura",
           "guideword": "MÁS",
           "deviation": "MÁS TEMPERATURA (Falla de Condensador de Tope E-301)",
@@ -886,7 +941,7 @@
           },
           "safeguards": [
             {
-              "id": "sg_my7uiyu0_p26gz",
+              "id": "sg_my7ur5eu_i3kar",
               "text": "PSV-301A/B dimensionada para falla total de condensación (API 521)",
               "instrumentTag": "PSV-301",
               "sharedInstrument": false,
@@ -907,8 +962,8 @@
           "notes": "Referencia: CCPS Guidelines for Hazard Evaluation · Kister (Distillation Operation) · API RP 521"
         },
         {
-          "id": "sc_my7uiyu0_d1q0s",
-          "nodeId": "node_my7uiyu0_1l0td",
+          "id": "sc_my7ur5eu_y9ymv",
+          "nodeId": "node_my7ur5eu_pzzi0",
           "parameter": "Nivel",
           "guideword": "MÁS",
           "deviation": "MÁS NIVEL (Sobrellenado de Tanque — Caso Buncefield)",
@@ -925,7 +980,7 @@
           },
           "safeguards": [
             {
-              "id": "sg_my7uiyu0_tlee8",
+              "id": "sg_my7ur5eu_5yi07",
               "text": "Recinto / Dique de contención secundaria (110% volumen del tanque)",
               "instrumentTag": "DIQUE-401",
               "sharedInstrument": false,
@@ -934,7 +989,7 @@
               "iplType": "passive"
             },
             {
-              "id": "sg_my7uiyu0_j3sqz",
+              "id": "sg_my7ur5eu_payw2",
               "text": "Interruptor independiente de muy alto nivel LAHH-402 cerrando XV-401 (SIS SIL 2)",
               "instrumentTag": "LSHH-402",
               "sharedInstrument": false,
@@ -955,8 +1010,8 @@
           "notes": "Referencia: CSB / UK HSE Buncefield Report · CCPS · API RP 2350 (Overfill Protection)"
         },
         {
-          "id": "sc_my7uiyu0_dyggw",
-          "nodeId": "node_my7uiyu0_xjde0",
+          "id": "sc_my7ur5eu_x0ozm",
+          "nodeId": "node_my7ur5eu_cdu2b",
           "parameter": "Presión",
           "guideword": "MENOS",
           "deviation": "MENOS PRESIÓN (Colapso por Vacío — Caso Kletz)",
@@ -973,7 +1028,7 @@
           },
           "safeguards": [
             {
-              "id": "sg_my7uiyu0_39ykc",
+              "id": "sg_my7ur5eu_dzwkc",
               "text": "Válvula de alivio de vacío dedicada VRV-402 dimensionada según API 2000",
               "instrumentTag": "VRV-402",
               "sharedInstrument": false,
@@ -994,8 +1049,8 @@
           "notes": "Referencia: Trevor Kletz (HAZOP and HAZAN, 4th Ed.) · Crawley & Tyler · API 2000"
         },
         {
-          "id": "sc_my7uiyu0_lsb6w",
-          "nodeId": "node_my7uiyu0_uff24",
+          "id": "sc_my7ur5eu_5drfx",
+          "nodeId": "node_my7ur5eu_7us7a",
           "parameter": "Temperatura",
           "guideword": "MÁS",
           "deviation": "MÁS TEMPERATURA (Runaway Térmico — Aceleración Arrhenius)",
@@ -1012,7 +1067,7 @@
           },
           "safeguards": [
             {
-              "id": "sg_my7uiyu0_vvozx",
+              "id": "sg_my7ur5eu_hp66u",
               "text": "Alarma de alta temperatura TAH-502 (termocupla independiente TT-502)",
               "instrumentTag": "TT-502",
               "sharedInstrument": false,
@@ -1021,7 +1076,7 @@
               "iplType": "alarm"
             },
             {
-              "id": "sg_my7uiyu0_sao4c",
+              "id": "sg_my7ur5eu_khhe5",
               "text": "Disco de ruptura RD-501 dimensionado por DIERS descargando a tanque catch-pot",
               "instrumentTag": "RD-501",
               "sharedInstrument": false,
@@ -1030,7 +1085,7 @@
               "iplType": "relief"
             },
             {
-              "id": "sg_my7uiyu0_npnwx",
+              "id": "sg_my7ur5eu_8frts",
               "text": "Sistema de inyección de inhibidor (Shortstop / Quench) activado por TAHH-503 (SIL 2)",
               "instrumentTag": "TT-503",
               "sharedInstrument": false,
@@ -1051,8 +1106,8 @@
           "notes": "Referencia: CCPS Guidelines for Hazard Evaluation · Levenspiel · IEC 61882"
         },
         {
-          "id": "sc_my7uiyu0_hbtsy",
-          "nodeId": "node_my7uiyu0_sqvyu",
+          "id": "sc_my7ur5eu_wmzqh",
+          "nodeId": "node_my7ur5eu_j6rqu",
           "parameter": "Flujo",
           "guideword": "INVERSO",
           "deviation": "INVERSO FLUJO (Retroceso de Gas en Compresor K-601)",
@@ -1069,7 +1124,7 @@
           },
           "safeguards": [
             {
-              "id": "sg_my7uiyu0_o0uwe",
+              "id": "sg_my7ur5eu_fgcqn",
               "text": "Válvula de corte rápido SDV-602 en descarga enclavada al disparo de K-601 (cierre < 2 s)",
               "instrumentTag": "SDV-602",
               "sharedInstrument": false,
@@ -1078,7 +1133,7 @@
               "iplType": "sis"
             },
             {
-              "id": "sg_my7uiyu0_lfrmd",
+              "id": "sg_my7ur5eu_pfazk",
               "text": "PSV-600 en scrubber de succión calibrada a 24.5 barg hacia antorcha",
               "instrumentTag": "PSV-600",
               "sharedInstrument": false,
@@ -1099,8 +1154,8 @@
           "notes": "Referencia: Crawley & Tyler (HAZOP: Guide to Best Practice, 3rd Ed.) · Kletz · API 617"
         },
         {
-          "id": "sc_my7uiyu0_rh913",
-          "nodeId": "node_my7uiyu0_9bqtm",
+          "id": "sc_my7ur5eu_of8tk",
+          "nodeId": "node_my7ur5eu_pzo1x",
           "parameter": "Flujo",
           "guideword": "NO / NINGUNO",
           "deviation": "NO / NINGUNO FLUJO EN SERPENTÍN (Rotura de Tubo en Horno H-701)",
@@ -1117,7 +1172,7 @@
           },
           "safeguards": [
             {
-              "id": "sg_my7uiyu0_6ltp6",
+              "id": "sg_my7ur5eu_6xtiz",
               "text": "FALL-701 enclavamiento de muy bajo flujo en serpentín cerrando SDV-701A/B (BMS SIL 2)",
               "instrumentTag": "FT-701B",
               "sharedInstrument": false,
@@ -1126,7 +1181,7 @@
               "iplType": "sis"
             },
             {
-              "id": "sg_my7uiyu0_nm1je",
+              "id": "sg_my7ur5eu_ikva4",
               "text": "TAHH-701 corte por muy alta temperatura de salida de serpentín (TT-701)",
               "instrumentTag": "TT-701",
               "sharedInstrument": false,
@@ -1147,8 +1202,8 @@
           "notes": "Referencia: CCPS Guidelines for Hazard Evaluation · API STD 560 · NFPA 85 / API RP 556"
         },
         {
-          "id": "sc_my7uiyu0_ry3zl",
-          "nodeId": "node_my7uiyu0_9bqtm",
+          "id": "sc_my7ur5eu_mm7pl",
+          "nodeId": "node_my7ur5eu_pzo1x",
           "parameter": "Reacción",
           "guideword": "OTRO QUE",
           "deviation": "FALLA DE LLAMA / EXPLOSIÓN EN CÁMARA DE COMBUSTIÓN (Firebox)",
@@ -1165,7 +1220,7 @@
           },
           "safeguards": [
             {
-              "id": "sg_my7uiyu0_sz94e",
+              "id": "sg_my7ur5eu_4xpwz",
               "text": "Detectores de llama UV/IR redundantes (2oo3) + corte doble válvula SDV-701A/B (BMS SIL 2)",
               "instrumentTag": "BSL-701",
               "sharedInstrument": false,
@@ -1186,8 +1241,8 @@
           "notes": "Referencia: CCPS Guidelines for Hazard Evaluation · API STD 560 · NFPA 85 / API RP 556"
         },
         {
-          "id": "sc_my7uiyu0_rr53v",
-          "nodeId": "node_my7uiyu0_rvq8x",
+          "id": "sc_my7ur5eu_q6knu",
+          "nodeId": "node_my7ur5eu_8ce71",
           "parameter": "Nivel",
           "guideword": "MENOS",
           "deviation": "MENOS NIVEL EN CONTACTORA (Gas Blow-By 65 barg → Flash Drum 8 barg)",
@@ -1204,7 +1259,7 @@
           },
           "safeguards": [
             {
-              "id": "sg_my7uiyu0_jmq5c",
+              "id": "sg_my7ur5eu_jfmr4",
               "text": "LALL-801B cierre de XV-801 en salida de TEG rico (SIS SIL 2, transmisor independiente LT-801B)",
               "instrumentTag": "LT-801B",
               "sharedInstrument": false,
@@ -1213,7 +1268,7 @@
               "iplType": "sis"
             },
             {
-              "id": "sg_my7uiyu0_jleiv",
+              "id": "sg_my7ur5eu_uq9fu",
               "text": "PSV-802 en Flash Drum V-802 dimensionada para gas blow-by por LV-801 abierta (API 521)",
               "instrumentTag": "PSV-802",
               "sharedInstrument": false,
@@ -1232,6 +1287,303 @@
           "requireLopa": true,
           "recommendations": "Confirmar orificio de PSV-802 para caso de gas blow-by completo de LV-801 y tiempo de cierre de XV-801 (<5 s).",
           "notes": "Referencia: GPSA Engineering Data Book (Sec. 20) · Campbell Gas Conditioning · API RP 521"
+        },
+        {
+          "id": "sc_my7ur5eu_0sfzg",
+          "nodeId": "node_my7ur5eu_nce6q",
+          "parameter": "Nivel",
+          "guideword": "MÁS",
+          "deviation": "MÁS NIVEL EN KOD V-901 (Arrastre de Líquido / Lluvia de Fuego)",
+          "cause": "Falla de bombas de drenaje P-901 o alivio líquido masivo llenando V-901 por encima del nivel máximo.",
+          "causeInstrumentTag": "LT-901, P-901",
+          "causeInstrumentDetail": "Pérdida de capacidad de separación líquido-gas en KOD",
+          "consequence": "Arrastre de hidrocarburo líquido hacia la punta de antorcha FL-901 provocando lluvia de fuego (flaming rain) sobre la planta e incendio generalizado (S5).",
+          "inherentRisk": {
+            "P": 5,
+            "A": 4,
+            "E": 4,
+            "R": 5,
+            "F": "C"
+          },
+          "safeguards": [
+            {
+              "id": "sg_my7ur5eu_o5x4l",
+              "text": "LAH-901 alarma de alto nivel en sala de control + bomba de respaldo P-901B",
+              "instrumentTag": "LT-901A",
+              "sharedInstrument": false,
+              "isIpl": true,
+              "pfd": 0.1,
+              "iplType": "alarm"
+            },
+            {
+              "id": "sg_my7ur5eu_9j9yr",
+              "text": "LAHH-902 enclavamiento de parada de fuentes de alivio líquido (transmisor LT-901B)",
+              "instrumentTag": "LT-901B",
+              "sharedInstrument": false,
+              "isIpl": true,
+              "pfd": 0.01,
+              "iplType": "sis"
+            }
+          ],
+          "residualRisk": {
+            "P": 5,
+            "A": 4,
+            "E": 4,
+            "R": 5,
+            "F": "A"
+          },
+          "requireLopa": true,
+          "recommendations": "Verificar volumen de retención de V-901 para 20–30 min de descarga máxima según API RP 521 y autonomía de bombeo P-901A/B.",
+          "notes": "Referencia: API RP 521 · API STD 537 (Flare Details) · CCPS"
+        },
+        {
+          "id": "sc_my7ur5eu_g7gnl",
+          "nodeId": "node_my7ur5eu_nce6q",
+          "parameter": "Composición / Fase",
+          "guideword": "OTRO QUE",
+          "deviation": "INGRESO DE AIRE A CABEZAL DE ANTORCHA (Explosión / Flashback)",
+          "cause": "Pérdida de gas de purga continua seguida de enfriamiento de gases calientes generando succión de aire por la punta FL-901.",
+          "causeInstrumentTag": "FT-902",
+          "causeInstrumentDetail": "Pérdida de caudal mínimo de purga + entrada de O₂ (>5%) al cabezal",
+          "consequence": "Formación de mezcla explosiva aire-hidrocarburo dentro del cabezal, retroceso de llama desde pilotos y detonación del cabezal de antorcha (S5).",
+          "inherentRisk": {
+            "P": 5,
+            "A": 3,
+            "E": 5,
+            "R": 4,
+            "F": "C"
+          },
+          "safeguards": [
+            {
+              "id": "sg_my7ur5eu_00mz9",
+              "text": "Sello molecular / sello líquido en base de antorcha FL-901",
+              "instrumentTag": "SELLO-901",
+              "sharedInstrument": false,
+              "isIpl": true,
+              "pfd": 0.01,
+              "iplType": "passive"
+            },
+            {
+              "id": "sg_my7ur5eu_dp8i6",
+              "text": "Alarma de bajo flujo de gas de purga FAL-902 + respaldo automático de N₂",
+              "instrumentTag": "FT-902",
+              "sharedInstrument": false,
+              "isIpl": true,
+              "pfd": 0.1,
+              "iplType": "alarm"
+            }
+          ],
+          "residualRisk": {
+            "P": 5,
+            "A": 3,
+            "E": 5,
+            "R": 4,
+            "F": "A"
+          },
+          "requireLopa": true,
+          "recommendations": "Instalar analizador continuo de O₂ en cabezal de antorcha con alarma O2AH (<2% O₂) y verificar respaldo de purga con N₂.",
+          "notes": "Referencia: API RP 521 · API STD 537 (Flare Details) · CCPS"
+        },
+        {
+          "id": "sc_my7ur5eu_sr8u8",
+          "nodeId": "node_my7ur5eu_guo2i",
+          "parameter": "Contención / Integridad",
+          "guideword": "OTRO QUE",
+          "deviation": "FUGA DE GAS ÁCIDO CON H₂S (Corrosión / Falla de Brida — Nube Tóxica)",
+          "cause": "Fisuración inducida por aminas/sulfuros (SSC / API 945) o falla de junta en línea de gas ácido de entrada a C-1001.",
+          "causeInstrumentTag": "LINE-1001",
+          "causeInstrumentDetail": "Mecanismo de daño API 571 (SSC / Amine Cracking) en servicio ácido",
+          "consequence": "Liberación de gas a 60 barg con 20.000 ppm de H₂S; nube tóxica letal inmediata (>500 ppm) afectando operadores y edificios cercanos (S5).",
+          "inherentRisk": {
+            "P": 5,
+            "A": 3,
+            "E": 4,
+            "R": 5,
+            "F": "C"
+          },
+          "safeguards": [
+            {
+              "id": "sg_my7ur5eu_cj2vq",
+              "text": "Detectores de gas tóxico H₂S en campo (2oo3, AT-1001) activando ESD y despresurización a antorcha",
+              "instrumentTag": "AT-1001",
+              "sharedInstrument": false,
+              "isIpl": true,
+              "pfd": 0.01,
+              "iplType": "sis"
+            },
+            {
+              "id": "sg_my7ur5eu_85z5u",
+              "text": "Metalurgia NACE MR0175 / PWHT y programa RBI (API 580/945)",
+              "instrumentTag": "RBI-1001",
+              "sharedInstrument": false,
+              "isIpl": true,
+              "pfd": 0.01,
+              "iplType": "passive"
+            }
+          ],
+          "residualRisk": {
+            "P": 5,
+            "A": 3,
+            "E": 4,
+            "R": 5,
+            "F": "A"
+          },
+          "requireLopa": true,
+          "recommendations": "Verificar distancias de nube tóxica H₂S en estudio de Facility Siting (API 752) y exigir detectores personales + equipos autónomos SCBA en zona.",
+          "notes": "Referencia: GPSA Engineering Data Book (Sec. 21) · API RP 945 · CCPS"
+        },
+        {
+          "id": "sc_my7ur5eu_oaiot",
+          "nodeId": "node_my7ur5eu_j578u",
+          "parameter": "Flujo",
+          "guideword": "MÁS",
+          "deviation": "ROTURA DE MANGUERA / ARRANQUE DE CAMIÓN CONECTADO (Pull-Away — BLEVE)",
+          "cause": "Conductor arranca el camión cisterna antes de desconectar el brazo/manguera de carga de GLP.",
+          "causeInstrumentTag": "LA-1101",
+          "causeInstrumentDetail": "Error humano de desconexión / falla de bloqueo de barrera",
+          "consequence": "Arrancamiento de manguera con fuga masiva de GLP líquido presurizado, nube pesada inflamable, VCE y potencial BLEVE de cisterna de 20 ton (S5).",
+          "inherentRisk": {
+            "P": 5,
+            "A": 4,
+            "E": 5,
+            "R": 5,
+            "F": "C"
+          },
+          "safeguards": [
+            {
+              "id": "sg_my7ur5eu_wagsy",
+              "text": "Acople de desacople seco de emergencia (Dry-Break / Breakaway Coupling BK-1101)",
+              "instrumentTag": "BK-1101",
+              "sharedInstrument": false,
+              "isIpl": true,
+              "pfd": 0.01,
+              "iplType": "mechanical"
+            },
+            {
+              "id": "sg_my7ur5eu_eohu5",
+              "text": "Interlock mecánico de freno de camión + barrera física / puesta a tierra",
+              "instrumentTag": "ZSC-1101",
+              "sharedInstrument": false,
+              "isIpl": true,
+              "pfd": 0.1,
+              "iplType": "sis"
+            },
+            {
+              "id": "sg_my7ur5eu_5bkwd",
+              "text": "Válvula de corte de emergencia ESD-1101 + sistema de diluvio sobre isla de carga",
+              "instrumentTag": "ESD-1101",
+              "sharedInstrument": false,
+              "isIpl": true,
+              "pfd": 0.1,
+              "iplType": "mitigation"
+            }
+          ],
+          "residualRisk": {
+            "P": 5,
+            "A": 4,
+            "E": 5,
+            "R": 5,
+            "F": "A"
+          },
+          "requireLopa": true,
+          "recommendations": "Inspeccionar trimestralmente el acople breakaway BK-1101 y verificar funcionamiento de pulsadores ESD remotos en ruta de escape.",
+          "notes": "Referencia: API STD 2510 · NFPA 58 · CCPS Guidelines for Hazard Evaluation"
+        },
+        {
+          "id": "sc_my7ur5eu_t0hn4",
+          "nodeId": "node_my7ur5eu_g6k0t",
+          "parameter": "Flujo",
+          "guideword": "INVERSO",
+          "deviation": "INVERSO FLUJO (Gas 80 barg hacia Tanque Atmosférico de Metanol)",
+          "cause": "Parada de bomba dosificadora P-1201 con fuga/traba en válvula de retención permitiendo retroceso de gas a 80 barg.",
+          "causeInstrumentTag": "CK-1201A",
+          "causeInstrumentDetail": "Falla de retención en Spec Break 600# → atmosférico (API 598/521)",
+          "consequence": "Sobrepresión inmediata y ruptura explosiva del tanque atmosférico de metanol TK-1201, incendio de llama invisible y fatalidad (S4).",
+          "inherentRisk": {
+            "P": 4,
+            "A": 3,
+            "E": 3,
+            "R": 3,
+            "F": "C"
+          },
+          "safeguards": [
+            {
+              "id": "sg_my7ur5eu_odpak",
+              "text": "Doble válvula check en serie de diseño diverso (CK-1201A pistón + CK-1201B bola) + inspección anual",
+              "instrumentTag": "CK-1201A/B",
+              "sharedInstrument": false,
+              "isIpl": true,
+              "pfd": 0.01,
+              "iplType": "mechanical"
+            },
+            {
+              "id": "sg_my7ur5eu_kuyfa",
+              "text": "PSV térmica/alivio en descarga de bomba P-1201",
+              "instrumentTag": "PSV-1201",
+              "sharedInstrument": false,
+              "isIpl": true,
+              "pfd": 0.01,
+              "iplType": "relief"
+            }
+          ],
+          "residualRisk": {
+            "P": 4,
+            "A": 3,
+            "E": 3,
+            "R": 3,
+            "F": "A"
+          },
+          "requireLopa": false,
+          "recommendations": "Mantener estrictamente doble check diversa (API 598) y válvula manual de bloqueo cerrada cuando el skid esté fuera de servicio.",
+          "notes": "Referencia: CCPS Guidelines for Hazard Evaluation · API 598 (Check Valves)"
+        },
+        {
+          "id": "sc_my7ur5eu_15a32",
+          "nodeId": "node_my7ur5eu_68tm8",
+          "parameter": "Nivel",
+          "guideword": "MENOS",
+          "deviation": "MENOS NIVEL EN DOMO DE CALDERA (Tubos Secos / Explosión de Caldera)",
+          "cause": "Falla de bombas de agua de alimentación BFW o cierre de válvula FV-1301 por falla de lazo de control de 3 elementos.",
+          "causeInstrumentTag": "LT-1301, FV-1301",
+          "causeInstrumentDetail": "Pérdida de inventario de agua con quemador activo a plena carga",
+          "consequence": "Exposición de tubos al fuego sin enfriamiento, sobrecalentamiento y ruptura violenta de tubos/domo con explosión física de vapor (S5).",
+          "inherentRisk": {
+            "P": 5,
+            "A": 2,
+            "E": 5,
+            "R": 4,
+            "F": "C"
+          },
+          "safeguards": [
+            {
+              "id": "sg_my7ur5eu_qb8fb",
+              "text": "Doble enclavamiento independiente de muy bajo nivel LALL-1301A/B (1oo2 SIL 2) cortando gas combustible",
+              "instrumentTag": "LT-1301A/B",
+              "sharedInstrument": false,
+              "isIpl": true,
+              "pfd": 0.01,
+              "iplType": "sis"
+            },
+            {
+              "id": "sg_my7ur5eu_rl24v",
+              "text": "Alarma de bajo nivel LAL-1301 en DCS + arranque automático de bomba BFW de respaldo",
+              "instrumentTag": "LT-1301C",
+              "sharedInstrument": false,
+              "isIpl": true,
+              "pfd": 0.1,
+              "iplType": "alarm"
+            }
+          ],
+          "residualRisk": {
+            "P": 5,
+            "A": 2,
+            "E": 5,
+            "R": 4,
+            "F": "A"
+          },
+          "requireLopa": true,
+          "recommendations": "Realizar purga y prueba funcional semanal de columnas de nivel LALL-1301A/B según NFPA 85 y ASME Sec. I.",
+          "notes": "Referencia: ASME BPVC Sec. I · NFPA 85 · CCPS Guidelines for Hazard Evaluation"
         }
       ]
     },
@@ -1454,10 +1806,10 @@
           "notes": "Pesimist excluye matemáticamente PAH-101 (PT-101) → f_C real = 1.0E-3 /año > 1.0E-4 /año (RRF = 10, Brecha real!)."
         },
         {
-          "id": "lopa_my7uiyu0_s1cew",
+          "id": "lopa_my7ur5eu_5ynco",
           "code": "LOPA-05",
           "sourceType": "HAZOP",
-          "sourceId": "sc_my7uiyu0_sno9m",
+          "sourceId": "sc_my7ur5eu_ew3oj",
           "title": "N-HX: MÁS PRESIÓN / CONTAMINACIÓN (Rotura de Tubo E-201)",
           "consequence": "Sobrepresión del casco y cabezal de retorno de agua de enfriamiento; fuga de gas inflamable en torre de enfriamiento con ignición/explosión (S5).",
           "severityLevel": 5,
@@ -1468,14 +1820,14 @@
           "ieConflict": "",
           "modifiers": [
             {
-              "id": "mod_my7uiyu0_xllri",
+              "id": "mod_my7ur5eu_8crhq",
               "label": "Probabilidad de ignición / exposición (screening)",
               "prob": 0.3
             }
           ],
           "ipls": [
             {
-              "id": "lipl_my7uiyu0_4axzb",
+              "id": "lipl_my7ur5eu_ch21g",
               "text": "PSV-201 en lado casco dimensionada para rotura total de tubo (API 521)",
               "instrumentTag": "PSV-201",
               "pfd": 0.01,
@@ -1483,7 +1835,7 @@
               "enabled": true
             },
             {
-              "id": "lipl_my7uiyu0_sgc3j",
+              "id": "lipl_my7ur5eu_u7l5h",
               "text": "Alarma de alta presión PAH-201 en retorno de agua de enfriamiento",
               "instrumentTag": "PT-201",
               "pfd": 0.1,
@@ -1494,10 +1846,10 @@
           "notes": "Generado automáticamente desde BIB-01 (CCPS Guidelines for Hazard Evaluation Procedures (3rd Ed., Cap. 5) · API RP 521 (Sec. 4.4.14))."
         },
         {
-          "id": "lopa_my7uiyu0_vdh3j",
+          "id": "lopa_my7ur5eu_vdk5s",
           "code": "LOPA-06",
           "sourceType": "HAZOP",
-          "sourceId": "sc_my7uiyu0_1eeys",
+          "sourceId": "sc_my7ur5eu_pu4td",
           "title": "N-COL: NO / NINGUNO FLUJO (Pérdida de Reflujo T-301)",
           "consequence": "Aumento rápido de temperatura y presión en tope de columna por aporte continuo del reboiler; apertura de PSV a antorcha o sobrepresión si falla alivio (S4).",
           "severityLevel": 4,
@@ -1508,14 +1860,14 @@
           "ieConflict": "",
           "modifiers": [
             {
-              "id": "mod_my7uiyu0_zk5f3",
+              "id": "mod_my7ur5eu_xsdvx",
               "label": "Probabilidad de ignición / exposición (screening)",
               "prob": 0.3
             }
           ],
           "ipls": [
             {
-              "id": "lipl_my7uiyu0_gopwy",
+              "id": "lipl_my7ur5eu_ri7s0",
               "text": "FAL-301 alarma de bajo flujo de reflujo en sala de control",
               "instrumentTag": "FT-301",
               "pfd": 0.1,
@@ -1523,7 +1875,7 @@
               "enabled": true
             },
             {
-              "id": "lipl_my7uiyu0_chh7z",
+              "id": "lipl_my7ur5eu_58hxc",
               "text": "PSV-301A/B en tope de columna dimensionada para pérdida de reflujo (API 521)",
               "instrumentTag": "PSV-301",
               "pfd": 0.01,
@@ -1534,10 +1886,10 @@
           "notes": "Generado automáticamente desde BIB-02 (CCPS Guidelines for Hazard Evaluation · Kister (Distillation Operation) · API RP 521)."
         },
         {
-          "id": "lopa_my7uiyu0_ic63k",
+          "id": "lopa_my7ur5eu_3rlzq",
           "code": "LOPA-07",
           "sourceType": "HAZOP",
-          "sourceId": "sc_my7uiyu0_d1q0s",
+          "sourceId": "sc_my7ur5eu_y9ymv",
           "title": "N-TK1: MÁS NIVEL (Sobrellenado de Tanque — Caso Buncefield)",
           "consequence": "Rebalse de hidrocarburo volátil por venteos de techo, formación de nube de vapor masiva (VCE tipo Buncefield) e incendio generalizado en parque de tanques (S5).",
           "severityLevel": 5,
@@ -1548,14 +1900,14 @@
           "ieConflict": "",
           "modifiers": [
             {
-              "id": "mod_my7uiyu0_9oxwb",
+              "id": "mod_my7ur5eu_qzly8",
               "label": "Probabilidad de ignición / exposición (screening)",
               "prob": 0.3
             }
           ],
           "ipls": [
             {
-              "id": "lipl_my7uiyu0_xr8m6",
+              "id": "lipl_my7ur5eu_mqign",
               "text": "Recinto / Dique de contención secundaria (110% volumen del tanque)",
               "instrumentTag": "DIQUE-401",
               "pfd": 0.01,
@@ -1563,7 +1915,7 @@
               "enabled": true
             },
             {
-              "id": "lipl_my7uiyu0_sl7hx",
+              "id": "lipl_my7ur5eu_xba1l",
               "text": "Interruptor independiente de muy alto nivel LAHH-402 cerrando XV-401 (SIS SIL 2)",
               "instrumentTag": "LSHH-402",
               "pfd": 0.01,
@@ -1574,10 +1926,10 @@
           "notes": "Generado automáticamente desde BIB-03 (CSB / UK HSE Buncefield Report · CCPS · API RP 2350 (Overfill Protection))."
         },
         {
-          "id": "lopa_my7uiyu0_dxryn",
+          "id": "lopa_my7ur5eu_ogtr4",
           "code": "LOPA-08",
           "sourceType": "HAZOP",
-          "sourceId": "sc_my7uiyu0_lsb6w",
+          "sourceId": "sc_my7ur5eu_5drfx",
           "title": "N-RX: MÁS TEMPERATURA (Runaway Térmico — Aceleración Arrhenius)",
           "consequence": "Reacción desbocada (runaway térmico), generación súbita de gas y vaporización, sobrepresión violenta y ruptura del reactor (S5).",
           "severityLevel": 5,
@@ -1588,14 +1940,14 @@
           "ieConflict": "",
           "modifiers": [
             {
-              "id": "mod_my7uiyu0_x1fn2",
+              "id": "mod_my7ur5eu_atah0",
               "label": "Probabilidad de ignición / exposición (screening)",
               "prob": 0.3
             }
           ],
           "ipls": [
             {
-              "id": "lipl_my7uiyu0_rvvhu",
+              "id": "lipl_my7ur5eu_5z31r",
               "text": "Alarma de alta temperatura TAH-502 (termocupla independiente TT-502)",
               "instrumentTag": "TT-502",
               "pfd": 0.1,
@@ -1603,7 +1955,7 @@
               "enabled": true
             },
             {
-              "id": "lipl_my7uiyu0_p70w5",
+              "id": "lipl_my7ur5eu_n67i4",
               "text": "Disco de ruptura RD-501 dimensionado por DIERS descargando a tanque catch-pot",
               "instrumentTag": "RD-501",
               "pfd": 0.01,
@@ -1611,7 +1963,7 @@
               "enabled": true
             },
             {
-              "id": "lipl_my7uiyu0_up6q0",
+              "id": "lipl_my7ur5eu_ifbis",
               "text": "Sistema de inyección de inhibidor (Shortstop / Quench) activado por TAHH-503 (SIL 2)",
               "instrumentTag": "TT-503",
               "pfd": 0.01,
@@ -1622,10 +1974,10 @@
           "notes": "Generado automáticamente desde BIB-05 (CCPS Guidelines for Hazard Evaluation · Levenspiel · IEC 61882)."
         },
         {
-          "id": "lopa_my7uiyu0_dz402",
+          "id": "lopa_my7ur5eu_bcw1s",
           "code": "LOPA-09",
           "sourceType": "HAZOP",
-          "sourceId": "sc_my7uiyu0_hbtsy",
+          "sourceId": "sc_my7ur5eu_wmzqh",
           "title": "N-CMP: INVERSO FLUJO (Retroceso de Gas en Compresor K-601)",
           "consequence": "Giro inverso del rotor a sobrevelocidad destructiva, falla de sellos secos, sobrepresión del scrubber de succión (25 barg) y fuga mayor de gas inflamable (S5).",
           "severityLevel": 5,
@@ -1636,14 +1988,14 @@
           "ieConflict": "",
           "modifiers": [
             {
-              "id": "mod_my7uiyu0_m4luw",
+              "id": "mod_my7ur5eu_og4kd",
               "label": "Probabilidad de ignición / exposición (screening)",
               "prob": 0.3
             }
           ],
           "ipls": [
             {
-              "id": "lipl_my7uiyu0_wi3fd",
+              "id": "lipl_my7ur5eu_ckhsy",
               "text": "Válvula de corte rápido SDV-602 en descarga enclavada al disparo de K-601 (cierre < 2 s)",
               "instrumentTag": "SDV-602",
               "pfd": 0.01,
@@ -1651,7 +2003,7 @@
               "enabled": true
             },
             {
-              "id": "lipl_my7uiyu0_ys4hd",
+              "id": "lipl_my7ur5eu_ukthq",
               "text": "PSV-600 en scrubber de succión calibrada a 24.5 barg hacia antorcha",
               "instrumentTag": "PSV-600",
               "pfd": 0.01,
@@ -1662,10 +2014,10 @@
           "notes": "Generado automáticamente desde BIB-06 (Crawley & Tyler (HAZOP: Guide to Best Practice, 3rd Ed.) · Kletz · API 617)."
         },
         {
-          "id": "lopa_my7uiyu0_e7pjy",
+          "id": "lopa_my7ur5eu_7lf1r",
           "code": "LOPA-10",
           "sourceType": "HAZOP",
-          "sourceId": "sc_my7uiyu0_rh913",
+          "sourceId": "sc_my7ur5eu_of8tk",
           "title": "N-HTR: NO / NINGUNO FLUJO EN SERPENTÍN (Rotura de Tubo en Horno H-701)",
           "consequence": "Sobrecalentamiento de pared de tubos (>600 °C), coquización/fluencia lenta (creep), ruptura de tubo con descarga de hidrocarburo dentro de la cámara de fuego e incendio mayor (S5).",
           "severityLevel": 5,
@@ -1676,14 +2028,14 @@
           "ieConflict": "",
           "modifiers": [
             {
-              "id": "mod_my7uiyu0_hvwky",
+              "id": "mod_my7ur5eu_rrt7c",
               "label": "Probabilidad de ignición / exposición (screening)",
               "prob": 0.3
             }
           ],
           "ipls": [
             {
-              "id": "lipl_my7uiyu0_6mk0j",
+              "id": "lipl_my7ur5eu_4dcgd",
               "text": "FALL-701 enclavamiento de muy bajo flujo en serpentín cerrando SDV-701A/B (BMS SIL 2)",
               "instrumentTag": "FT-701B",
               "pfd": 0.01,
@@ -1691,7 +2043,7 @@
               "enabled": true
             },
             {
-              "id": "lipl_my7uiyu0_a17k7",
+              "id": "lipl_my7ur5eu_im3ls",
               "text": "TAHH-701 corte por muy alta temperatura de salida de serpentín (TT-701)",
               "instrumentTag": "TT-701",
               "pfd": 0.01,
@@ -1702,10 +2054,10 @@
           "notes": "Generado automáticamente desde BIB-07 (CCPS Guidelines for Hazard Evaluation · API STD 560 · NFPA 85 / API RP 556)."
         },
         {
-          "id": "lopa_my7uiyu0_8v6ce",
+          "id": "lopa_my7ur5eu_gt2if",
           "code": "LOPA-11",
           "sourceType": "HAZOP",
-          "sourceId": "sc_my7uiyu0_ry3zl",
+          "sourceId": "sc_my7ur5eu_mm7pl",
           "title": "N-HTR: FALLA DE LLAMA / EXPLOSIÓN EN CÁMARA DE COMBUSTIÓN (Firebox)",
           "consequence": "Explosión confinada dentro del firebox de H-701, proyección de refractario/estructura y fatalidades en área de quemadores (S5).",
           "severityLevel": 5,
@@ -1716,14 +2068,14 @@
           "ieConflict": "",
           "modifiers": [
             {
-              "id": "mod_my7uiyu0_irchv",
+              "id": "mod_my7ur5eu_xam8l",
               "label": "Probabilidad de ignición / exposición (screening)",
               "prob": 0.3
             }
           ],
           "ipls": [
             {
-              "id": "lipl_my7uiyu0_ie4eh",
+              "id": "lipl_my7ur5eu_4bcod",
               "text": "Detectores de llama UV/IR redundantes (2oo3) + corte doble válvula SDV-701A/B (BMS SIL 2)",
               "instrumentTag": "BSL-701",
               "pfd": 0.01,
@@ -1734,10 +2086,10 @@
           "notes": "Generado automáticamente desde BIB-07 (CCPS Guidelines for Hazard Evaluation · API STD 560 · NFPA 85 / API RP 556)."
         },
         {
-          "id": "lopa_my7uiyu0_9xbcc",
+          "id": "lopa_my7ur5eu_vg2q3",
           "code": "LOPA-12",
           "sourceType": "HAZOP",
-          "sourceId": "sc_my7uiyu0_rr53v",
+          "sourceId": "sc_my7ur5eu_q6knu",
           "title": "N-TEG: MENOS NIVEL EN CONTACTORA (Gas Blow-By 65 barg → Flash Drum 8 barg)",
           "consequence": "Paso de gas natural a 65 barg hacia Flash Drum V-802 (MAWP 8 barg) y regenerador atmosférico; ruptura catastrófica e incendio de glicol caliente (S5).",
           "severityLevel": 5,
@@ -1748,14 +2100,14 @@
           "ieConflict": "",
           "modifiers": [
             {
-              "id": "mod_my7uiyu0_u2rqj",
+              "id": "mod_my7ur5eu_xlqjh",
               "label": "Probabilidad de ignición / exposición (screening)",
               "prob": 0.3
             }
           ],
           "ipls": [
             {
-              "id": "lipl_my7uiyu0_akqbw",
+              "id": "lipl_my7ur5eu_v8v41",
               "text": "LALL-801B cierre de XV-801 en salida de TEG rico (SIS SIL 2, transmisor independiente LT-801B)",
               "instrumentTag": "LT-801B",
               "pfd": 0.01,
@@ -1763,7 +2115,7 @@
               "enabled": true
             },
             {
-              "id": "lipl_my7uiyu0_rm4xm",
+              "id": "lipl_my7ur5eu_zfsnf",
               "text": "PSV-802 en Flash Drum V-802 dimensionada para gas blow-by por LV-801 abierta (API 521)",
               "instrumentTag": "PSV-802",
               "pfd": 0.01,
@@ -1772,6 +2124,214 @@
             }
           ],
           "notes": "Generado automáticamente desde BIB-08 (GPSA Engineering Data Book (Sec. 20) · Campbell Gas Conditioning · API RP 521)."
+        },
+        {
+          "id": "lopa_my7ur5eu_fyevy",
+          "code": "LOPA-13",
+          "sourceType": "HAZOP",
+          "sourceId": "sc_my7ur5eu_0sfzg",
+          "title": "N-FLR: MÁS NIVEL EN KOD V-901 (Arrastre de Líquido / Lluvia de Fuego)",
+          "consequence": "Arrastre de hidrocarburo líquido hacia la punta de antorcha FL-901 provocando lluvia de fuego (flaming rain) sobre la planta e incendio generalizado (S5).",
+          "severityLevel": 5,
+          "targetFreq": 0.00001,
+          "initiatingEvent": "Falla de bombas de drenaje P-901 o alivio líquido masivo llenando V-901 por encima del nivel máximo.",
+          "initiatingFreq": 0.1,
+          "ieInstrumentTag": "LT-901",
+          "ieConflict": "",
+          "modifiers": [
+            {
+              "id": "mod_my7ur5eu_nnbt4",
+              "label": "Probabilidad de ignición / exposición (screening)",
+              "prob": 0.3
+            }
+          ],
+          "ipls": [
+            {
+              "id": "lipl_my7ur5eu_3ygrs",
+              "text": "LAH-901 alarma de alto nivel en sala de control + bomba de respaldo P-901B",
+              "instrumentTag": "LT-901A",
+              "pfd": 0.1,
+              "iplType": "alarm",
+              "enabled": true
+            },
+            {
+              "id": "lipl_my7ur5eu_ujyb4",
+              "text": "LAHH-902 enclavamiento de parada de fuentes de alivio líquido (transmisor LT-901B)",
+              "instrumentTag": "LT-901B",
+              "pfd": 0.01,
+              "iplType": "sis",
+              "enabled": true
+            }
+          ],
+          "notes": "Generado automáticamente desde BIB-09 (API RP 521 · API STD 537 (Flare Details) · CCPS)."
+        },
+        {
+          "id": "lopa_my7ur5eu_pgb35",
+          "code": "LOPA-14",
+          "sourceType": "HAZOP",
+          "sourceId": "sc_my7ur5eu_g7gnl",
+          "title": "N-FLR: INGRESO DE AIRE A CABEZAL DE ANTORCHA (Explosión / Flashback)",
+          "consequence": "Formación de mezcla explosiva aire-hidrocarburo dentro del cabezal, retroceso de llama desde pilotos y detonación del cabezal de antorcha (S5).",
+          "severityLevel": 5,
+          "targetFreq": 0.00001,
+          "initiatingEvent": "Pérdida de gas de purga continua seguida de enfriamiento de gases calientes generando succión de aire por la punta FL-901.",
+          "initiatingFreq": 0.1,
+          "ieInstrumentTag": "FT-902",
+          "ieConflict": "",
+          "modifiers": [
+            {
+              "id": "mod_my7ur5eu_p3c4b",
+              "label": "Probabilidad de ignición / exposición (screening)",
+              "prob": 0.3
+            }
+          ],
+          "ipls": [
+            {
+              "id": "lipl_my7ur5eu_jm3p1",
+              "text": "Sello molecular / sello líquido en base de antorcha FL-901",
+              "instrumentTag": "SELLO-901",
+              "pfd": 0.01,
+              "iplType": "passive",
+              "enabled": true
+            },
+            {
+              "id": "lipl_my7ur5eu_ac6gi",
+              "text": "Alarma de bajo flujo de gas de purga FAL-902 + respaldo automático de N₂",
+              "instrumentTag": "FT-902",
+              "pfd": 0.1,
+              "iplType": "alarm",
+              "enabled": true
+            }
+          ],
+          "notes": "Generado automáticamente desde BIB-09 (API RP 521 · API STD 537 (Flare Details) · CCPS)."
+        },
+        {
+          "id": "lopa_my7ur5eu_uj8tq",
+          "code": "LOPA-15",
+          "sourceType": "HAZOP",
+          "sourceId": "sc_my7ur5eu_sr8u8",
+          "title": "N-AMN: FUGA DE GAS ÁCIDO CON H₂S (Corrosión / Falla de Brida — Nube Tóxica)",
+          "consequence": "Liberación de gas a 60 barg con 20.000 ppm de H₂S; nube tóxica letal inmediata (>500 ppm) afectando operadores y edificios cercanos (S5).",
+          "severityLevel": 5,
+          "targetFreq": 0.00001,
+          "initiatingEvent": "Fisuración inducida por aminas/sulfuros (SSC / API 945) o falla de junta en línea de gas ácido de entrada a C-1001.",
+          "initiatingFreq": 0.1,
+          "ieInstrumentTag": "LINE-1001",
+          "ieConflict": "",
+          "modifiers": [
+            {
+              "id": "mod_my7ur5eu_0nwpq",
+              "label": "Probabilidad de ignición / exposición (screening)",
+              "prob": 0.3
+            }
+          ],
+          "ipls": [
+            {
+              "id": "lipl_my7ur5eu_8rm54",
+              "text": "Detectores de gas tóxico H₂S en campo (2oo3, AT-1001) activando ESD y despresurización a antorcha",
+              "instrumentTag": "AT-1001",
+              "pfd": 0.01,
+              "iplType": "sis",
+              "enabled": true
+            },
+            {
+              "id": "lipl_my7ur5eu_ok0mw",
+              "text": "Metalurgia NACE MR0175 / PWHT y programa RBI (API 580/945)",
+              "instrumentTag": "RBI-1001",
+              "pfd": 0.01,
+              "iplType": "passive",
+              "enabled": true
+            }
+          ],
+          "notes": "Generado automáticamente desde BIB-10 (GPSA Engineering Data Book (Sec. 21) · API RP 945 · CCPS)."
+        },
+        {
+          "id": "lopa_my7ur5eu_ulpfw",
+          "code": "LOPA-16",
+          "sourceType": "HAZOP",
+          "sourceId": "sc_my7ur5eu_oaiot",
+          "title": "N-GLP: ROTURA DE MANGUERA / ARRANQUE DE CAMIÓN CONECTADO (Pull-Away — BLEVE)",
+          "consequence": "Arrancamiento de manguera con fuga masiva de GLP líquido presurizado, nube pesada inflamable, VCE y potencial BLEVE de cisterna de 20 ton (S5).",
+          "severityLevel": 5,
+          "targetFreq": 0.00001,
+          "initiatingEvent": "Conductor arranca el camión cisterna antes de desconectar el brazo/manguera de carga de GLP.",
+          "initiatingFreq": 0.1,
+          "ieInstrumentTag": "LA-1101",
+          "ieConflict": "",
+          "modifiers": [
+            {
+              "id": "mod_my7ur5eu_6a3c8",
+              "label": "Probabilidad de ignición / exposición (screening)",
+              "prob": 0.3
+            }
+          ],
+          "ipls": [
+            {
+              "id": "lipl_my7ur5eu_v6s7u",
+              "text": "Acople de desacople seco de emergencia (Dry-Break / Breakaway Coupling BK-1101)",
+              "instrumentTag": "BK-1101",
+              "pfd": 0.01,
+              "iplType": "mechanical",
+              "enabled": true
+            },
+            {
+              "id": "lipl_my7ur5eu_d6nzk",
+              "text": "Interlock mecánico de freno de camión + barrera física / puesta a tierra",
+              "instrumentTag": "ZSC-1101",
+              "pfd": 0.1,
+              "iplType": "sis",
+              "enabled": true
+            },
+            {
+              "id": "lipl_my7ur5eu_gl10h",
+              "text": "Válvula de corte de emergencia ESD-1101 + sistema de diluvio sobre isla de carga",
+              "instrumentTag": "ESD-1101",
+              "pfd": 0.1,
+              "iplType": "mitigation",
+              "enabled": true
+            }
+          ],
+          "notes": "Generado automáticamente desde BIB-11 (API STD 2510 · NFPA 58 · CCPS Guidelines for Hazard Evaluation)."
+        },
+        {
+          "id": "lopa_my7ur5eu_4ymws",
+          "code": "LOPA-17",
+          "sourceType": "HAZOP",
+          "sourceId": "sc_my7ur5eu_15a32",
+          "title": "N-BLR: MENOS NIVEL EN DOMO DE CALDERA (Tubos Secos / Explosión de Caldera)",
+          "consequence": "Exposición de tubos al fuego sin enfriamiento, sobrecalentamiento y ruptura violenta de tubos/domo con explosión física de vapor (S5).",
+          "severityLevel": 5,
+          "targetFreq": 0.00001,
+          "initiatingEvent": "Falla de bombas de agua de alimentación BFW o cierre de válvula FV-1301 por falla de lazo de control de 3 elementos.",
+          "initiatingFreq": 0.1,
+          "ieInstrumentTag": "LT-1301",
+          "ieConflict": "",
+          "modifiers": [
+            {
+              "id": "mod_my7ur5eu_ek1si",
+              "label": "Probabilidad de ignición / exposición (screening)",
+              "prob": 0.3
+            }
+          ],
+          "ipls": [
+            {
+              "id": "lipl_my7ur5eu_x7uhx",
+              "text": "Doble enclavamiento independiente de muy bajo nivel LALL-1301A/B (1oo2 SIL 2) cortando gas combustible",
+              "instrumentTag": "LT-1301A/B",
+              "pfd": 0.01,
+              "iplType": "sis",
+              "enabled": true
+            },
+            {
+              "id": "lipl_my7ur5eu_k6uhu",
+              "text": "Alarma de bajo nivel LAL-1301 en DCS + arranque automático de bomba BFW de respaldo",
+              "instrumentTag": "LT-1301C",
+              "pfd": 0.1,
+              "iplType": "alarm",
+              "enabled": true
+            }
+          ],
+          "notes": "Generado automáticamente desde BIB-13 (ASME BPVC Sec. I · NFPA 85 · CCPS Guidelines for Hazard Evaluation)."
         }
       ]
     },
@@ -2162,20 +2722,20 @@
       "id": "snap_master_10",
       "name": "Caso Base Maestro — 10 Nodos con Diagramas P&ID",
       "notes": "Instantánea inicial con todos los casos de bibliografía cargados.",
-      "createdAt": "2026-12-28T22:25:46.202Z",
+      "createdAt": "2026-12-28T22:32:07.976Z",
       "data": {
         "schemaVersion": "1.2.0",
         "app": "Pesimist",
         "meta": {
-          "id": "proj_my7uiytz_vjvwh",
+          "id": "proj_my7ur5et_lbib9",
           "name": "Suite Maestra Completa — 10 Nodos con Diagramas P&ID (CCPS / API / Kletz / CSB)",
           "facility": "Batería Central — Yacimiento Norte",
           "unit": "Planta Completa de Referencia (Separación, Intercambio, Destilación, Tanques, Reactor, Compresión, Horno y TEG)",
           "client": "Operaciones Upstream",
           "revision": "Rev. 1 (Master)",
           "standard": "IEC 61882 / CCPS RBPS / IEC 61511 / API 521",
-          "createdAt": "2026-12-28T22:25:46.199Z",
-          "updatedAt": "2026-12-28T22:25:46.199Z"
+          "createdAt": "2026-12-28T22:32:07.972Z",
+          "updatedAt": "2026-12-28T22:32:07.972Z"
         },
         "psi": {
           "pids": [
@@ -2591,7 +3151,7 @@
                 "status": "en_taller"
               },
               {
-                "id": "node_my7uiyu0_4m9a9",
+                "id": "node_my7ur5et_fqd4i",
                 "code": "N-HX",
                 "name": "Intercambiador Casco y Tubos E-201 — Lado Agua de Enfriamiento (Casco 150#)",
                 "nodeLimits": "Desde brida de entrada de agua de enfriamiento (CWS) a casco E-201 hasta válvula de bloqueo en retorno (CWR) hacia torre de enfriamiento (incluye PSV-201 y PT-201).",
@@ -2602,7 +3162,7 @@
                 "status": "en_taller"
               },
               {
-                "id": "node_my7uiyu0_4r96i",
+                "id": "node_my7ur5eu_3dhui",
                 "code": "N-COL",
                 "name": "Torre Estabilizadora / Destilación T-301 — Circuito de Tope y Reflujo",
                 "nodeLimits": "Desde tope de columna T-301, condensador E-301, acumulador V-301, bombas de reflujo P-301A/B y válvula FV-301 hasta retorno a plato superior de T-301.",
@@ -2613,7 +3173,7 @@
                 "status": "en_taller"
               },
               {
-                "id": "node_my7uiyu0_1l0td",
+                "id": "node_my7ur5eu_pzzi0",
                 "code": "N-TK1",
                 "name": "Tanque Atmosférico de Almacenamiento TK-401 (Recepción y Dique — API 650)",
                 "nodeLimits": "Desde válvula de corte de entrada XV-401 hasta tanque TK-401, venteos de techo, instrumentación de nivel (LT-401 / LSHH-402) y recinto/dique secundario.",
@@ -2624,7 +3184,7 @@
                 "status": "en_taller"
               },
               {
-                "id": "node_my7uiyu0_xjde0",
+                "id": "node_my7ur5eu_cdu2b",
                 "code": "N-TK2",
                 "name": "Tanque Atmosférico TK-402 — Despacho y Venteo de Vacío",
                 "nodeLimits": "Tanque TK-402, válvula de presión/vacío PVV-402, válvula de alivio de vacío VRV-402 y línea de succión de bomba de despacho P-402.",
@@ -2635,7 +3195,7 @@
                 "status": "en_taller"
               },
               {
-                "id": "node_my7uiyu0_uff24",
+                "id": "node_my7ur5eu_7us7a",
                 "code": "N-RX",
                 "name": "Reactor Exotérmico CSTR R-501 con Chaqueta de Enfriamiento",
                 "nodeLimits": "Reactor R-501, agitador AG-501, chaqueta de enfriamiento (válvula TV-501), termocuplas TT-501/502/503, disco de ruptura RD-501 y sistema quench.",
@@ -2646,7 +3206,7 @@
                 "status": "en_taller"
               },
               {
-                "id": "node_my7uiyu0_sqvyu",
+                "id": "node_my7ur5eu_j6rqu",
                 "code": "N-CMP",
                 "name": "Compresor Centrífugo de Gas K-601 (Succión 25 barg → Descarga 75 barg)",
                 "nodeLimits": "Desde scrubber de succión V-600 (MAWP 25 barg), compresor K-601, válvula antirretorno CK-601 y válvula de corte rápido SDV-602 hasta cabezal de descarga (75 barg).",
@@ -2657,7 +3217,7 @@
                 "status": "en_taller"
               },
               {
-                "id": "node_my7uiyu0_9bqtm",
+                "id": "node_my7ur5eu_pzo1x",
                 "code": "N-HTR",
                 "name": "Horno / Calentador a Fuego Directo H-701 (Serpentín de Crudo y Gas Combustible)",
                 "nodeLimits": "Desde ingreso de crudo con medidor FT-701 hasta salida de serpentín TT-701, tren de gas combustible (SDV-701A/B) y cámara de combustión H-701.",
@@ -2668,7 +3228,7 @@
                 "status": "en_taller"
               },
               {
-                "id": "node_my7uiyu0_rvq8x",
+                "id": "node_my7ur5eu_8ce71",
                 "code": "N-TEG",
                 "name": "Torre Contactora de Deshidratación TEG C-801 (Alta P 65 barg → Regenerador Atmosférico)",
                 "nodeLimits": "Desde entrada de gas húmedo a Contactora C-801 (MAWP 75 barg) hasta salida de gas seco, válvula de nivel de glicol rico LV-801 hacia Flash Drum V-802 y PSV-801.",
@@ -2676,6 +3236,61 @@
                 "normalParams": "P_op = 65 barg (MAWP 75 barg) | T = 38 °C | Flash Drum V-802 MAWP = 8 barg (Spec Break 600#→150#)",
                 "pids": "GPSA Engineering Data Book (Sec. 20) · Campbell Gas Conditioning · API RP 521",
                 "diagramSvg": "<svg viewBox=\"0 0 560 175\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:560px;background:#0f172a;border-radius:6px;border:1px solid #334155;\">\n          <rect x=\"95\" y=\"14\" width=\"380\" height=\"148\" rx=\"8\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"6,4\"/>\n          <text x=\"108\" y=\"30\" fill=\"#fde047\" font-size=\"11\" font-family=\"monospace\" font-weight=\"bold\">NODO N-TEG (Contactora C-801 · 65 barg → Flash 4 barg)</text>\n          <rect x=\"175\" y=\"42\" width=\"56\" height=\"110\" rx=\"18\" fill=\"#1e293b\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/>\n          <text x=\"184\" y=\"100\" fill=\"#f8fafc\" font-size=\"11\" font-family=\"monospace\" font-weight=\"bold\">C-801</text>\n          <line x1=\"40\" y1=\"128\" x2=\"175\" y2=\"128\" stroke=\"#38bdf8\" stroke-width=\"3\"/>\n          <text x=\"42\" y=\"120\" fill=\"#94a3b8\" font-size=\"9\" font-family=\"monospace\">Gas Húmedo 65b →</text>\n          <line x1=\"203\" y1=\"42\" x2=\"203\" y2=\"24\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/><line x1=\"203\" y1=\"24\" x2=\"365\" y2=\"24\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/>\n          <text x=\"275\" y=\"20\" fill=\"#38bdf8\" font-size=\"9\" font-family=\"monospace\">Gas Seco →</text>\n          <line x1=\"231\" y1=\"138\" x2=\"430\" y2=\"138\" stroke=\"#22c55e\" stroke-width=\"3\"/>\n          <polygon points=\"296,131 312,138 296,145\" fill=\"#eab308\"/><polygon points=\"328,131 312,138 328,145\" fill=\"#eab308\"/>\n          <text x=\"292\" y=\"125\" fill=\"#fde047\" font-size=\"9\" font-family=\"monospace\">LV-801</text>\n          <polygon points=\"366,131 380,138 366,145\" fill=\"#ef4444\"/><polygon points=\"394,131 380,138 394,145\" fill=\"#ef4444\"/>\n          <text x=\"358\" y=\"125\" fill=\"#fca5a5\" font-size=\"9\" font-family=\"monospace\">XV-801</text>\n          <rect x=\"430\" y=\"108\" width=\"76\" height=\"44\" rx=\"14\" fill=\"#1e293b\" stroke=\"#22c55e\" stroke-width=\"2\"/>\n          <text x=\"448\" y=\"134\" fill=\"#86efac\" font-size=\"9.5\" font-family=\"monospace\">V-802</text>\n          <text x=\"434\" y=\"102\" fill=\"#fca5a5\" font-size=\"8.5\" font-family=\"monospace\">MAWP 8b</text>\n        </svg>",
+                "status": "en_taller"
+              },
+              {
+                "id": "node_my7ur5eu_nce6q",
+                "code": "N-FLR",
+                "name": "Sistema de Antorcha y Knock-Out Drum V-901 (Cabezal de Alivio y Sello de Purga)",
+                "nodeLimits": "Desde cabezal colector de antorcha hasta KOD V-901, bombas de drenaje P-901, inyección de gas de purga N₂/gas combustible y chimenea/punta de antorcha FL-901.",
+                "designIntent": "Separar gotas líquidas (>300 μm) en V-901 y quemar de forma segura los gases aliviados en FL-901 manteniendo presión positiva con gas de purga.",
+                "normalParams": "P_cabezal = 0.2 barg (MAWP 3.5 barg) | Purga continua > 0.03 m/s | Pilotos encendidos",
+                "pids": "API RP 521 · API STD 537 (Flare Details) · CCPS",
+                "diagramSvg": "<svg viewBox=\"0 0 560 175\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:560px;background:#0f172a;border-radius:6px;border:1px solid #334155;\">\n          <rect x=\"85\" y=\"14\" width=\"400\" height=\"148\" rx=\"8\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"6,4\"/>\n          <text x=\"98\" y=\"30\" fill=\"#fde047\" font-size=\"11\" font-family=\"monospace\" font-weight=\"bold\">NODO N-FLR (Antorcha FL-901 + KOD V-901 · API 521)</text>\n          <line x1=\"20\" y1=\"95\" x2=\"170\" y2=\"95\" stroke=\"#f97316\" stroke-width=\"3\"/>\n          <text x=\"22\" y=\"85\" fill=\"#fdba74\" font-size=\"9\" font-family=\"monospace\">Cabezal Alivio →</text>\n          <rect x=\"170\" y=\"66\" width=\"140\" height=\"58\" rx=\"22\" fill=\"#1e293b\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/>\n          <text x=\"220\" y=\"100\" fill=\"#f8fafc\" font-size=\"11.5\" font-family=\"monospace\" font-weight=\"bold\">V-901</text>\n          <text x=\"202\" y=\"114\" fill=\"#94a3b8\" font-size=\"8.5\" font-family=\"monospace\">KOD (LAH/LAHH)</text>\n          <line x1=\"310\" y1=\"84\" x2=\"430\" y2=\"84\" stroke=\"#f97316\" stroke-width=\"2.5\"/>\n          <line x1=\"430\" y1=\"145\" x2=\"430\" y2=\"44\" stroke=\"#cbd5e1\" stroke-width=\"6\"/>\n          <polygon points=\"421,44 439,44 430,22\" fill=\"#ef4444\"/>\n          <text x=\"444\" y=\"42\" fill=\"#fca5a5\" font-size=\"9.5\" font-family=\"monospace\">FL-901</text>\n          <line x1=\"365\" y1=\"132\" x2=\"365\" y2=\"84\" stroke=\"#22c55e\" stroke-width=\"2\" stroke-dasharray=\"3,2\"/>\n          <text x=\"330\" y=\"144\" fill=\"#86efac\" font-size=\"9\" font-family=\"monospace\">Gas Purga ↑</text>\n        </svg>",
+                "status": "en_taller"
+              },
+              {
+                "id": "node_my7ur5eu_guo2i",
+                "code": "N-AMN",
+                "name": "Torre Contactora de Aminas C-1001 (Endulzamiento de Gas Ácido con H₂S)",
+                "nodeLimits": "Desde entrada de gas ácido (2% H₂S, 60 barg) hasta Contactora C-1001, salida de gas dulce, amina rica LV-1001 hacia Flash Tank y detectores tóxicos H₂S.",
+                "designIntent": "Absorber H₂S y CO₂ con solución MDEA a 60 barg reduciendo H₂S a <4 ppmv sin fuga tóxica ni espumamiento.",
+                "normalParams": "P = 60 barg | Gas ácido: 2% H₂S (20.000 ppm, letal) | T = 45 °C",
+                "pids": "GPSA Engineering Data Book (Sec. 21) · API RP 945 · CCPS",
+                "diagramSvg": "<svg viewBox=\"0 0 560 175\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:560px;background:#0f172a;border-radius:6px;border:1px solid #334155;\">\n          <rect x=\"95\" y=\"14\" width=\"375\" height=\"148\" rx=\"8\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"6,4\"/>\n          <text x=\"108\" y=\"30\" fill=\"#fde047\" font-size=\"11\" font-family=\"monospace\" font-weight=\"bold\">NODO N-AMN (Contactora Aminas C-1001 · H₂S Tóxico)</text>\n          <rect x=\"215\" y=\"42\" width=\"58\" height=\"110\" rx=\"18\" fill=\"#1e293b\" stroke=\"#a855f7\" stroke-width=\"2.5\"/>\n          <text x=\"220\" y=\"100\" fill=\"#f8fafc\" font-size=\"10.5\" font-family=\"monospace\" font-weight=\"bold\">C-1001</text>\n          <line x1=\"35\" y1=\"128\" x2=\"215\" y2=\"128\" stroke=\"#ef4444\" stroke-width=\"3\"/>\n          <text x=\"38\" y=\"119\" fill=\"#fca5a5\" font-size=\"9\" font-family=\"monospace\">Gas Ácido (H₂S) →</text>\n          <line x1=\"244\" y1=\"42\" x2=\"244\" y2=\"24\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><line x1=\"244\" y1=\"24\" x2=\"430\" y2=\"24\" stroke=\"#22c55e\" stroke-width=\"2.5\"/>\n          <text x=\"315\" y=\"20\" fill=\"#86efac\" font-size=\"9\" font-family=\"monospace\">Gas Dulce (&lt;4 ppm H₂S) →</text>\n          <line x1=\"273\" y1=\"138\" x2=\"440\" y2=\"138\" stroke=\"#a855f7\" stroke-width=\"2.5\"/>\n          <text x=\"310\" y=\"130\" fill=\"#d8b4fe\" font-size=\"9\" font-family=\"monospace\">Amina Rica (LV-1001) → Flash</text>\n          <circle cx=\"150\" cy=\"64\" r=\"13\" fill=\"#450a0a\" stroke=\"#ef4444\" stroke-width=\"2\"/>\n          <text x=\"139\" y=\"68\" fill=\"#fca5a5\" font-size=\"8.5\" font-family=\"monospace\">H2S</text>\n          <text x=\"115\" y=\"90\" fill=\"#fca5a5\" font-size=\"8.5\" font-family=\"monospace\">AT-1001 (2oo3)</text>\n        </svg>",
+                "status": "en_taller"
+              },
+              {
+                "id": "node_my7ur5eu_j578u",
+                "code": "N-GLP",
+                "name": "Cargadero de Camiones Cisterna de GLP / Propano LA-1101",
+                "nodeLimits": "Desde bomba de carga de GLP, válvula ESD-1101, brazo/manguera de carga con acople breakaway BK-1101 hasta cisterna de camión.",
+                "designIntent": "Cargar GLP líquido presurizado (12 barg) en camión cisterna con puesta a tierra verificada, freno enclavado y control de peso/nivel al 85%.",
+                "normalParams": "P = 12 barg | Fluido: Propano/GLP (gas denso) | Capacidad cisterna: 20 ton",
+                "pids": "API STD 2510 · NFPA 58 · CCPS Guidelines for Hazard Evaluation",
+                "diagramSvg": "<svg viewBox=\"0 0 560 165\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:560px;background:#0f172a;border-radius:6px;border:1px solid #334155;\">\n          <rect x=\"85\" y=\"14\" width=\"405\" height=\"138\" rx=\"8\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"6,4\"/>\n          <text x=\"98\" y=\"30\" fill=\"#fde047\" font-size=\"11\" font-family=\"monospace\" font-weight=\"bold\">NODO N-GLP (Cargadero GLP LA-1101 · API 2510)</text>\n          <line x1=\"25\" y1=\"88\" x2=\"295\" y2=\"88\" stroke=\"#38bdf8\" stroke-width=\"3\"/>\n          <polygon points=\"122,81 136,88 122,95\" fill=\"#ef4444\"/><polygon points=\"150,81 136,88 150,95\" fill=\"#ef4444\"/>\n          <text x=\"108\" y=\"73\" fill=\"#fca5a5\" font-size=\"9\" font-family=\"monospace\">ESD-1101</text>\n          <rect x=\"210\" y=\"79\" width=\"38\" height=\"18\" rx=\"4\" fill=\"#22c55e\" stroke=\"#0f172a\" stroke-width=\"1.5\"/>\n          <text x=\"214\" y=\"91\" fill=\"#0f172a\" font-size=\"8.5\" font-family=\"monospace\" font-weight=\"bold\">BK-01</text>\n          <text x=\"195\" y=\"72\" fill=\"#86efac\" font-size=\"8.5\" font-family=\"monospace\">Breakaway</text>\n          <rect x=\"295\" y=\"60\" width=\"165\" height=\"54\" rx=\"22\" fill=\"#1e293b\" stroke=\"#f97316\" stroke-width=\"2.5\"/>\n          <text x=\"330\" y=\"91\" fill=\"#fdba74\" font-size=\"11\" font-family=\"monospace\" font-weight=\"bold\">Cisterna GLP</text>\n          <circle cx=\"330\" cy=\"124\" r=\"10\" fill=\"#475569\"/><circle cx=\"425\" cy=\"124\" r=\"10\" fill=\"#475569\"/>\n        </svg>",
+                "status": "en_taller"
+              },
+              {
+                "id": "node_my7ur5eu_g6k0t",
+                "code": "N-CHM",
+                "name": "Skid de Inyección Química de Metanol S-1201 (Hacia Línea de Gas 80 barg)",
+                "nodeLimits": "Tanque atmosférico de metanol TK-1201, bomba dosificadora P-1201, doble check valve CK-1201A/B y quill de inyección en gasoducto (80 barg).",
+                "designIntent": "Inyectar metanol inhibidor de hidratos a 85 barg en gasoducto de alta presión evitando retroceso de gas al tanque atmosférico.",
+                "normalParams": "P_tanque = atm | P_gasoducto = 80 barg | Fluido: Metanol (inflamable / tóxico)",
+                "pids": "CCPS Guidelines for Hazard Evaluation · API 598 (Check Valves)",
+                "diagramSvg": "<svg viewBox=\"0 0 560 165\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:560px;background:#0f172a;border-radius:6px;border:1px solid #334155;\">\n          <rect x=\"75\" y=\"14\" width=\"405\" height=\"138\" rx=\"8\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"6,4\"/>\n          <text x=\"88\" y=\"30\" fill=\"#fde047\" font-size=\"11\" font-family=\"monospace\" font-weight=\"bold\">NODO N-CHM (Skid Inyección Metanol S-1201 → 80 barg)</text>\n          <rect x=\"95\" y=\"60\" width=\"76\" height=\"68\" rx=\"6\" fill=\"#1e293b\" stroke=\"#38bdf8\" stroke-width=\"2.2\"/>\n          <text x=\"106\" y=\"98\" fill=\"#f8fafc\" font-size=\"10\" font-family=\"monospace\">TK-1201</text>\n          <line x1=\"171\" y1=\"95\" x2=\"465\" y2=\"95\" stroke=\"#22c55e\" stroke-width=\"2.5\"/>\n          <circle cx=\"225\" cy=\"95\" r=\"14\" fill=\"#1e293b\" stroke=\"#f97316\" stroke-width=\"2\"/>\n          <text x=\"206\" y=\"122\" fill=\"#fdba74\" font-size=\"9\" font-family=\"monospace\">P-1201</text>\n          <polygon points=\"290,88 304,95 290,102\" fill=\"#eab308\"/><line x1=\"304\" y1=\"88\" x2=\"304\" y2=\"102\" stroke=\"#eab308\" stroke-width=\"2.5\"/>\n          <polygon points=\"340,88 354,95 340,102\" fill=\"#eab308\"/><line x1=\"354\" y1=\"88\" x2=\"354\" y2=\"102\" stroke=\"#eab308\" stroke-width=\"2.5\"/>\n          <text x=\"285\" y=\"78\" fill=\"#fde047\" font-size=\"9\" font-family=\"monospace\">CK-1201A/B (x2)</text>\n          <line x1=\"465\" y1=\"45\" x2=\"465\" y2=\"145\" stroke=\"#ef4444\" stroke-width=\"5\"/>\n          <text x=\"475\" y=\"95\" fill=\"#fca5a5\" font-size=\"9.5\" font-family=\"monospace\">Gas 80b</text>\n        </svg>",
+                "status": "en_taller"
+              },
+              {
+                "id": "node_my7ur5eu_68tm8",
+                "code": "N-BLR",
+                "name": "Caldera Acuotubular de Vapor B-1301 (Domo de Vapor y Agua de Alimentación)",
+                "nodeLimits": "Desde ingreso de agua de alimentación BFW (FV-1301) hasta domo de vapor B-1301 (35 barg), PSV-1301A/B (ASME Sec. I) y enclavamientos de bajo nivel LALL-1301A/B.",
+                "designIntent": "Generar vapor saturado a 35 barg manteniendo nivel de agua seguro en el domo para refrigerar continuamente los tubos expuestos a la llama.",
+                "normalParams": "P_vapor = 35 barg | T = 244 °C | Doble LALL independiente (1oo2 SIL 2)",
+                "pids": "ASME BPVC Sec. I · NFPA 85 · CCPS Guidelines for Hazard Evaluation",
+                "diagramSvg": "<svg viewBox=\"0 0 560 165\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:560px;background:#0f172a;border-radius:6px;border:1px solid #334155;\">\n          <rect x=\"95\" y=\"14\" width=\"375\" height=\"138\" rx=\"8\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"6,4\"/>\n          <text x=\"108\" y=\"30\" fill=\"#fde047\" font-size=\"11\" font-family=\"monospace\" font-weight=\"bold\">NODO N-BLR (Caldera Vapor B-1301 · ASME Sec. I)</text>\n          <line x1=\"25\" y1=\"80\" x2=\"185\" y2=\"80\" stroke=\"#22c55e\" stroke-width=\"3\"/>\n          <text x=\"28\" y=\"72\" fill=\"#86efac\" font-size=\"9\" font-family=\"monospace\">BFW (FV-1301) →</text>\n          <rect x=\"185\" y=\"54\" width=\"175\" height=\"52\" rx=\"22\" fill=\"#1e293b\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/>\n          <rect x=\"190\" y=\"80\" width=\"165\" height=\"22\" rx=\"10\" fill=\"#0284c7\" opacity=\"0.4\"/>\n          <text x=\"242\" y=\"77\" fill=\"#f8fafc\" font-size=\"11\" font-family=\"monospace\" font-weight=\"bold\">Domo B-1301</text>\n          <polygon points=\"266,54 278,54 272,40\" fill=\"#ef4444\"/>\n          <text x=\"282\" y=\"48\" fill=\"#fca5a5\" font-size=\"9\" font-family=\"monospace\">PSV-1301A/B</text>\n          <line x1=\"360\" y1=\"70\" x2=\"520\" y2=\"70\" stroke=\"#e2e8f0\" stroke-width=\"3\"/>\n          <text x=\"422\" y=\"62\" fill=\"#e2e8f0\" font-size=\"9\" font-family=\"monospace\">Vapor 35b →</text>\n          <text x=\"195\" y=\"128\" fill=\"#fca5a5\" font-size=\"9.5\" font-family=\"monospace\">LALL-1301A/B (1oo2 SIL 2) → Corte Quemador</text>\n        </svg>",
                 "status": "en_taller"
               }
             ],
@@ -2898,8 +3513,8 @@
                 "notes": ""
               },
               {
-                "id": "sc_my7uiyu0_sno9m",
-                "nodeId": "node_my7uiyu0_4m9a9",
+                "id": "sc_my7ur5eu_ew3oj",
+                "nodeId": "node_my7ur5et_fqd4i",
                 "parameter": "Presión",
                 "guideword": "MÁS",
                 "deviation": "MÁS PRESIÓN / CONTAMINACIÓN (Rotura de Tubo E-201)",
@@ -2916,7 +3531,7 @@
                 },
                 "safeguards": [
                   {
-                    "id": "sg_my7uiyu0_ez8wc",
+                    "id": "sg_my7ur5eu_3ix0x",
                     "text": "PSV-201 en lado casco dimensionada para rotura total de tubo (API 521)",
                     "instrumentTag": "PSV-201",
                     "sharedInstrument": false,
@@ -2925,7 +3540,7 @@
                     "iplType": "relief"
                   },
                   {
-                    "id": "sg_my7uiyu0_7zhgq",
+                    "id": "sg_my7ur5eu_kwkru",
                     "text": "Alarma de alta presión PAH-201 en retorno de agua de enfriamiento",
                     "instrumentTag": "PT-201",
                     "sharedInstrument": false,
@@ -2946,8 +3561,8 @@
                 "notes": "Referencia: CCPS Guidelines for Hazard Evaluation Procedures (3rd Ed., Cap. 5) · API RP 521 (Sec. 4.4.14)"
               },
               {
-                "id": "sc_my7uiyu0_llp3u",
-                "nodeId": "node_my7uiyu0_4m9a9",
+                "id": "sc_my7ur5eu_zvxh5",
+                "nodeId": "node_my7ur5et_fqd4i",
                 "parameter": "Flujo",
                 "guideword": "NO / NINGUNO",
                 "deviation": "NO / NINGUNO FLUJO (Bloqueo de Agua de Enfriamiento)",
@@ -2964,7 +3579,7 @@
                 },
                 "safeguards": [
                   {
-                    "id": "sg_my7uiyu0_c76r6",
+                    "id": "sg_my7ur5eu_g74s9",
                     "text": "PSV-201 de alivio térmico/rotura instalada en lado casco E-201",
                     "instrumentTag": "PSV-201",
                     "sharedInstrument": false,
@@ -2985,8 +3600,8 @@
                 "notes": "Referencia: CCPS Guidelines for Hazard Evaluation Procedures (3rd Ed., Cap. 5) · API RP 521 (Sec. 4.4.14)"
               },
               {
-                "id": "sc_my7uiyu0_1eeys",
-                "nodeId": "node_my7uiyu0_4r96i",
+                "id": "sc_my7ur5eu_pu4td",
+                "nodeId": "node_my7ur5eu_3dhui",
                 "parameter": "Flujo",
                 "guideword": "NO / NINGUNO",
                 "deviation": "NO / NINGUNO FLUJO (Pérdida de Reflujo T-301)",
@@ -3003,7 +3618,7 @@
                 },
                 "safeguards": [
                   {
-                    "id": "sg_my7uiyu0_g9giu",
+                    "id": "sg_my7ur5eu_4j4qj",
                     "text": "FAL-301 alarma de bajo flujo de reflujo en sala de control",
                     "instrumentTag": "FT-301",
                     "sharedInstrument": false,
@@ -3012,7 +3627,7 @@
                     "iplType": "alarm"
                   },
                   {
-                    "id": "sg_my7uiyu0_hv58p",
+                    "id": "sg_my7ur5eu_ndvx8",
                     "text": "PSV-301A/B en tope de columna dimensionada para pérdida de reflujo (API 521)",
                     "instrumentTag": "PSV-301",
                     "sharedInstrument": false,
@@ -3033,8 +3648,8 @@
                 "notes": "Referencia: CCPS Guidelines for Hazard Evaluation · Kister (Distillation Operation) · API RP 521"
               },
               {
-                "id": "sc_my7uiyu0_omdoy",
-                "nodeId": "node_my7uiyu0_4r96i",
+                "id": "sc_my7ur5eu_ftjzn",
+                "nodeId": "node_my7ur5eu_3dhui",
                 "parameter": "Temperatura",
                 "guideword": "MÁS",
                 "deviation": "MÁS TEMPERATURA (Falla de Condensador de Tope E-301)",
@@ -3051,7 +3666,7 @@
                 },
                 "safeguards": [
                   {
-                    "id": "sg_my7uiyu0_p26gz",
+                    "id": "sg_my7ur5eu_i3kar",
                     "text": "PSV-301A/B dimensionada para falla total de condensación (API 521)",
                     "instrumentTag": "PSV-301",
                     "sharedInstrument": false,
@@ -3072,8 +3687,8 @@
                 "notes": "Referencia: CCPS Guidelines for Hazard Evaluation · Kister (Distillation Operation) · API RP 521"
               },
               {
-                "id": "sc_my7uiyu0_d1q0s",
-                "nodeId": "node_my7uiyu0_1l0td",
+                "id": "sc_my7ur5eu_y9ymv",
+                "nodeId": "node_my7ur5eu_pzzi0",
                 "parameter": "Nivel",
                 "guideword": "MÁS",
                 "deviation": "MÁS NIVEL (Sobrellenado de Tanque — Caso Buncefield)",
@@ -3090,7 +3705,7 @@
                 },
                 "safeguards": [
                   {
-                    "id": "sg_my7uiyu0_tlee8",
+                    "id": "sg_my7ur5eu_5yi07",
                     "text": "Recinto / Dique de contención secundaria (110% volumen del tanque)",
                     "instrumentTag": "DIQUE-401",
                     "sharedInstrument": false,
@@ -3099,7 +3714,7 @@
                     "iplType": "passive"
                   },
                   {
-                    "id": "sg_my7uiyu0_j3sqz",
+                    "id": "sg_my7ur5eu_payw2",
                     "text": "Interruptor independiente de muy alto nivel LAHH-402 cerrando XV-401 (SIS SIL 2)",
                     "instrumentTag": "LSHH-402",
                     "sharedInstrument": false,
@@ -3120,8 +3735,8 @@
                 "notes": "Referencia: CSB / UK HSE Buncefield Report · CCPS · API RP 2350 (Overfill Protection)"
               },
               {
-                "id": "sc_my7uiyu0_dyggw",
-                "nodeId": "node_my7uiyu0_xjde0",
+                "id": "sc_my7ur5eu_x0ozm",
+                "nodeId": "node_my7ur5eu_cdu2b",
                 "parameter": "Presión",
                 "guideword": "MENOS",
                 "deviation": "MENOS PRESIÓN (Colapso por Vacío — Caso Kletz)",
@@ -3138,7 +3753,7 @@
                 },
                 "safeguards": [
                   {
-                    "id": "sg_my7uiyu0_39ykc",
+                    "id": "sg_my7ur5eu_dzwkc",
                     "text": "Válvula de alivio de vacío dedicada VRV-402 dimensionada según API 2000",
                     "instrumentTag": "VRV-402",
                     "sharedInstrument": false,
@@ -3159,8 +3774,8 @@
                 "notes": "Referencia: Trevor Kletz (HAZOP and HAZAN, 4th Ed.) · Crawley & Tyler · API 2000"
               },
               {
-                "id": "sc_my7uiyu0_lsb6w",
-                "nodeId": "node_my7uiyu0_uff24",
+                "id": "sc_my7ur5eu_5drfx",
+                "nodeId": "node_my7ur5eu_7us7a",
                 "parameter": "Temperatura",
                 "guideword": "MÁS",
                 "deviation": "MÁS TEMPERATURA (Runaway Térmico — Aceleración Arrhenius)",
@@ -3177,7 +3792,7 @@
                 },
                 "safeguards": [
                   {
-                    "id": "sg_my7uiyu0_vvozx",
+                    "id": "sg_my7ur5eu_hp66u",
                     "text": "Alarma de alta temperatura TAH-502 (termocupla independiente TT-502)",
                     "instrumentTag": "TT-502",
                     "sharedInstrument": false,
@@ -3186,7 +3801,7 @@
                     "iplType": "alarm"
                   },
                   {
-                    "id": "sg_my7uiyu0_sao4c",
+                    "id": "sg_my7ur5eu_khhe5",
                     "text": "Disco de ruptura RD-501 dimensionado por DIERS descargando a tanque catch-pot",
                     "instrumentTag": "RD-501",
                     "sharedInstrument": false,
@@ -3195,7 +3810,7 @@
                     "iplType": "relief"
                   },
                   {
-                    "id": "sg_my7uiyu0_npnwx",
+                    "id": "sg_my7ur5eu_8frts",
                     "text": "Sistema de inyección de inhibidor (Shortstop / Quench) activado por TAHH-503 (SIL 2)",
                     "instrumentTag": "TT-503",
                     "sharedInstrument": false,
@@ -3216,8 +3831,8 @@
                 "notes": "Referencia: CCPS Guidelines for Hazard Evaluation · Levenspiel · IEC 61882"
               },
               {
-                "id": "sc_my7uiyu0_hbtsy",
-                "nodeId": "node_my7uiyu0_sqvyu",
+                "id": "sc_my7ur5eu_wmzqh",
+                "nodeId": "node_my7ur5eu_j6rqu",
                 "parameter": "Flujo",
                 "guideword": "INVERSO",
                 "deviation": "INVERSO FLUJO (Retroceso de Gas en Compresor K-601)",
@@ -3234,7 +3849,7 @@
                 },
                 "safeguards": [
                   {
-                    "id": "sg_my7uiyu0_o0uwe",
+                    "id": "sg_my7ur5eu_fgcqn",
                     "text": "Válvula de corte rápido SDV-602 en descarga enclavada al disparo de K-601 (cierre < 2 s)",
                     "instrumentTag": "SDV-602",
                     "sharedInstrument": false,
@@ -3243,7 +3858,7 @@
                     "iplType": "sis"
                   },
                   {
-                    "id": "sg_my7uiyu0_lfrmd",
+                    "id": "sg_my7ur5eu_pfazk",
                     "text": "PSV-600 en scrubber de succión calibrada a 24.5 barg hacia antorcha",
                     "instrumentTag": "PSV-600",
                     "sharedInstrument": false,
@@ -3264,8 +3879,8 @@
                 "notes": "Referencia: Crawley & Tyler (HAZOP: Guide to Best Practice, 3rd Ed.) · Kletz · API 617"
               },
               {
-                "id": "sc_my7uiyu0_rh913",
-                "nodeId": "node_my7uiyu0_9bqtm",
+                "id": "sc_my7ur5eu_of8tk",
+                "nodeId": "node_my7ur5eu_pzo1x",
                 "parameter": "Flujo",
                 "guideword": "NO / NINGUNO",
                 "deviation": "NO / NINGUNO FLUJO EN SERPENTÍN (Rotura de Tubo en Horno H-701)",
@@ -3282,7 +3897,7 @@
                 },
                 "safeguards": [
                   {
-                    "id": "sg_my7uiyu0_6ltp6",
+                    "id": "sg_my7ur5eu_6xtiz",
                     "text": "FALL-701 enclavamiento de muy bajo flujo en serpentín cerrando SDV-701A/B (BMS SIL 2)",
                     "instrumentTag": "FT-701B",
                     "sharedInstrument": false,
@@ -3291,7 +3906,7 @@
                     "iplType": "sis"
                   },
                   {
-                    "id": "sg_my7uiyu0_nm1je",
+                    "id": "sg_my7ur5eu_ikva4",
                     "text": "TAHH-701 corte por muy alta temperatura de salida de serpentín (TT-701)",
                     "instrumentTag": "TT-701",
                     "sharedInstrument": false,
@@ -3312,8 +3927,8 @@
                 "notes": "Referencia: CCPS Guidelines for Hazard Evaluation · API STD 560 · NFPA 85 / API RP 556"
               },
               {
-                "id": "sc_my7uiyu0_ry3zl",
-                "nodeId": "node_my7uiyu0_9bqtm",
+                "id": "sc_my7ur5eu_mm7pl",
+                "nodeId": "node_my7ur5eu_pzo1x",
                 "parameter": "Reacción",
                 "guideword": "OTRO QUE",
                 "deviation": "FALLA DE LLAMA / EXPLOSIÓN EN CÁMARA DE COMBUSTIÓN (Firebox)",
@@ -3330,7 +3945,7 @@
                 },
                 "safeguards": [
                   {
-                    "id": "sg_my7uiyu0_sz94e",
+                    "id": "sg_my7ur5eu_4xpwz",
                     "text": "Detectores de llama UV/IR redundantes (2oo3) + corte doble válvula SDV-701A/B (BMS SIL 2)",
                     "instrumentTag": "BSL-701",
                     "sharedInstrument": false,
@@ -3351,8 +3966,8 @@
                 "notes": "Referencia: CCPS Guidelines for Hazard Evaluation · API STD 560 · NFPA 85 / API RP 556"
               },
               {
-                "id": "sc_my7uiyu0_rr53v",
-                "nodeId": "node_my7uiyu0_rvq8x",
+                "id": "sc_my7ur5eu_q6knu",
+                "nodeId": "node_my7ur5eu_8ce71",
                 "parameter": "Nivel",
                 "guideword": "MENOS",
                 "deviation": "MENOS NIVEL EN CONTACTORA (Gas Blow-By 65 barg → Flash Drum 8 barg)",
@@ -3369,7 +3984,7 @@
                 },
                 "safeguards": [
                   {
-                    "id": "sg_my7uiyu0_jmq5c",
+                    "id": "sg_my7ur5eu_jfmr4",
                     "text": "LALL-801B cierre de XV-801 en salida de TEG rico (SIS SIL 2, transmisor independiente LT-801B)",
                     "instrumentTag": "LT-801B",
                     "sharedInstrument": false,
@@ -3378,7 +3993,7 @@
                     "iplType": "sis"
                   },
                   {
-                    "id": "sg_my7uiyu0_jleiv",
+                    "id": "sg_my7ur5eu_uq9fu",
                     "text": "PSV-802 en Flash Drum V-802 dimensionada para gas blow-by por LV-801 abierta (API 521)",
                     "instrumentTag": "PSV-802",
                     "sharedInstrument": false,
@@ -3397,6 +4012,303 @@
                 "requireLopa": true,
                 "recommendations": "Confirmar orificio de PSV-802 para caso de gas blow-by completo de LV-801 y tiempo de cierre de XV-801 (<5 s).",
                 "notes": "Referencia: GPSA Engineering Data Book (Sec. 20) · Campbell Gas Conditioning · API RP 521"
+              },
+              {
+                "id": "sc_my7ur5eu_0sfzg",
+                "nodeId": "node_my7ur5eu_nce6q",
+                "parameter": "Nivel",
+                "guideword": "MÁS",
+                "deviation": "MÁS NIVEL EN KOD V-901 (Arrastre de Líquido / Lluvia de Fuego)",
+                "cause": "Falla de bombas de drenaje P-901 o alivio líquido masivo llenando V-901 por encima del nivel máximo.",
+                "causeInstrumentTag": "LT-901, P-901",
+                "causeInstrumentDetail": "Pérdida de capacidad de separación líquido-gas en KOD",
+                "consequence": "Arrastre de hidrocarburo líquido hacia la punta de antorcha FL-901 provocando lluvia de fuego (flaming rain) sobre la planta e incendio generalizado (S5).",
+                "inherentRisk": {
+                  "P": 5,
+                  "A": 4,
+                  "E": 4,
+                  "R": 5,
+                  "F": "C"
+                },
+                "safeguards": [
+                  {
+                    "id": "sg_my7ur5eu_o5x4l",
+                    "text": "LAH-901 alarma de alto nivel en sala de control + bomba de respaldo P-901B",
+                    "instrumentTag": "LT-901A",
+                    "sharedInstrument": false,
+                    "isIpl": true,
+                    "pfd": 0.1,
+                    "iplType": "alarm"
+                  },
+                  {
+                    "id": "sg_my7ur5eu_9j9yr",
+                    "text": "LAHH-902 enclavamiento de parada de fuentes de alivio líquido (transmisor LT-901B)",
+                    "instrumentTag": "LT-901B",
+                    "sharedInstrument": false,
+                    "isIpl": true,
+                    "pfd": 0.01,
+                    "iplType": "sis"
+                  }
+                ],
+                "residualRisk": {
+                  "P": 5,
+                  "A": 4,
+                  "E": 4,
+                  "R": 5,
+                  "F": "A"
+                },
+                "requireLopa": true,
+                "recommendations": "Verificar volumen de retención de V-901 para 20–30 min de descarga máxima según API RP 521 y autonomía de bombeo P-901A/B.",
+                "notes": "Referencia: API RP 521 · API STD 537 (Flare Details) · CCPS"
+              },
+              {
+                "id": "sc_my7ur5eu_g7gnl",
+                "nodeId": "node_my7ur5eu_nce6q",
+                "parameter": "Composición / Fase",
+                "guideword": "OTRO QUE",
+                "deviation": "INGRESO DE AIRE A CABEZAL DE ANTORCHA (Explosión / Flashback)",
+                "cause": "Pérdida de gas de purga continua seguida de enfriamiento de gases calientes generando succión de aire por la punta FL-901.",
+                "causeInstrumentTag": "FT-902",
+                "causeInstrumentDetail": "Pérdida de caudal mínimo de purga + entrada de O₂ (>5%) al cabezal",
+                "consequence": "Formación de mezcla explosiva aire-hidrocarburo dentro del cabezal, retroceso de llama desde pilotos y detonación del cabezal de antorcha (S5).",
+                "inherentRisk": {
+                  "P": 5,
+                  "A": 3,
+                  "E": 5,
+                  "R": 4,
+                  "F": "C"
+                },
+                "safeguards": [
+                  {
+                    "id": "sg_my7ur5eu_00mz9",
+                    "text": "Sello molecular / sello líquido en base de antorcha FL-901",
+                    "instrumentTag": "SELLO-901",
+                    "sharedInstrument": false,
+                    "isIpl": true,
+                    "pfd": 0.01,
+                    "iplType": "passive"
+                  },
+                  {
+                    "id": "sg_my7ur5eu_dp8i6",
+                    "text": "Alarma de bajo flujo de gas de purga FAL-902 + respaldo automático de N₂",
+                    "instrumentTag": "FT-902",
+                    "sharedInstrument": false,
+                    "isIpl": true,
+                    "pfd": 0.1,
+                    "iplType": "alarm"
+                  }
+                ],
+                "residualRisk": {
+                  "P": 5,
+                  "A": 3,
+                  "E": 5,
+                  "R": 4,
+                  "F": "A"
+                },
+                "requireLopa": true,
+                "recommendations": "Instalar analizador continuo de O₂ en cabezal de antorcha con alarma O2AH (<2% O₂) y verificar respaldo de purga con N₂.",
+                "notes": "Referencia: API RP 521 · API STD 537 (Flare Details) · CCPS"
+              },
+              {
+                "id": "sc_my7ur5eu_sr8u8",
+                "nodeId": "node_my7ur5eu_guo2i",
+                "parameter": "Contención / Integridad",
+                "guideword": "OTRO QUE",
+                "deviation": "FUGA DE GAS ÁCIDO CON H₂S (Corrosión / Falla de Brida — Nube Tóxica)",
+                "cause": "Fisuración inducida por aminas/sulfuros (SSC / API 945) o falla de junta en línea de gas ácido de entrada a C-1001.",
+                "causeInstrumentTag": "LINE-1001",
+                "causeInstrumentDetail": "Mecanismo de daño API 571 (SSC / Amine Cracking) en servicio ácido",
+                "consequence": "Liberación de gas a 60 barg con 20.000 ppm de H₂S; nube tóxica letal inmediata (>500 ppm) afectando operadores y edificios cercanos (S5).",
+                "inherentRisk": {
+                  "P": 5,
+                  "A": 3,
+                  "E": 4,
+                  "R": 5,
+                  "F": "C"
+                },
+                "safeguards": [
+                  {
+                    "id": "sg_my7ur5eu_cj2vq",
+                    "text": "Detectores de gas tóxico H₂S en campo (2oo3, AT-1001) activando ESD y despresurización a antorcha",
+                    "instrumentTag": "AT-1001",
+                    "sharedInstrument": false,
+                    "isIpl": true,
+                    "pfd": 0.01,
+                    "iplType": "sis"
+                  },
+                  {
+                    "id": "sg_my7ur5eu_85z5u",
+                    "text": "Metalurgia NACE MR0175 / PWHT y programa RBI (API 580/945)",
+                    "instrumentTag": "RBI-1001",
+                    "sharedInstrument": false,
+                    "isIpl": true,
+                    "pfd": 0.01,
+                    "iplType": "passive"
+                  }
+                ],
+                "residualRisk": {
+                  "P": 5,
+                  "A": 3,
+                  "E": 4,
+                  "R": 5,
+                  "F": "A"
+                },
+                "requireLopa": true,
+                "recommendations": "Verificar distancias de nube tóxica H₂S en estudio de Facility Siting (API 752) y exigir detectores personales + equipos autónomos SCBA en zona.",
+                "notes": "Referencia: GPSA Engineering Data Book (Sec. 21) · API RP 945 · CCPS"
+              },
+              {
+                "id": "sc_my7ur5eu_oaiot",
+                "nodeId": "node_my7ur5eu_j578u",
+                "parameter": "Flujo",
+                "guideword": "MÁS",
+                "deviation": "ROTURA DE MANGUERA / ARRANQUE DE CAMIÓN CONECTADO (Pull-Away — BLEVE)",
+                "cause": "Conductor arranca el camión cisterna antes de desconectar el brazo/manguera de carga de GLP.",
+                "causeInstrumentTag": "LA-1101",
+                "causeInstrumentDetail": "Error humano de desconexión / falla de bloqueo de barrera",
+                "consequence": "Arrancamiento de manguera con fuga masiva de GLP líquido presurizado, nube pesada inflamable, VCE y potencial BLEVE de cisterna de 20 ton (S5).",
+                "inherentRisk": {
+                  "P": 5,
+                  "A": 4,
+                  "E": 5,
+                  "R": 5,
+                  "F": "C"
+                },
+                "safeguards": [
+                  {
+                    "id": "sg_my7ur5eu_wagsy",
+                    "text": "Acople de desacople seco de emergencia (Dry-Break / Breakaway Coupling BK-1101)",
+                    "instrumentTag": "BK-1101",
+                    "sharedInstrument": false,
+                    "isIpl": true,
+                    "pfd": 0.01,
+                    "iplType": "mechanical"
+                  },
+                  {
+                    "id": "sg_my7ur5eu_eohu5",
+                    "text": "Interlock mecánico de freno de camión + barrera física / puesta a tierra",
+                    "instrumentTag": "ZSC-1101",
+                    "sharedInstrument": false,
+                    "isIpl": true,
+                    "pfd": 0.1,
+                    "iplType": "sis"
+                  },
+                  {
+                    "id": "sg_my7ur5eu_5bkwd",
+                    "text": "Válvula de corte de emergencia ESD-1101 + sistema de diluvio sobre isla de carga",
+                    "instrumentTag": "ESD-1101",
+                    "sharedInstrument": false,
+                    "isIpl": true,
+                    "pfd": 0.1,
+                    "iplType": "mitigation"
+                  }
+                ],
+                "residualRisk": {
+                  "P": 5,
+                  "A": 4,
+                  "E": 5,
+                  "R": 5,
+                  "F": "A"
+                },
+                "requireLopa": true,
+                "recommendations": "Inspeccionar trimestralmente el acople breakaway BK-1101 y verificar funcionamiento de pulsadores ESD remotos en ruta de escape.",
+                "notes": "Referencia: API STD 2510 · NFPA 58 · CCPS Guidelines for Hazard Evaluation"
+              },
+              {
+                "id": "sc_my7ur5eu_t0hn4",
+                "nodeId": "node_my7ur5eu_g6k0t",
+                "parameter": "Flujo",
+                "guideword": "INVERSO",
+                "deviation": "INVERSO FLUJO (Gas 80 barg hacia Tanque Atmosférico de Metanol)",
+                "cause": "Parada de bomba dosificadora P-1201 con fuga/traba en válvula de retención permitiendo retroceso de gas a 80 barg.",
+                "causeInstrumentTag": "CK-1201A",
+                "causeInstrumentDetail": "Falla de retención en Spec Break 600# → atmosférico (API 598/521)",
+                "consequence": "Sobrepresión inmediata y ruptura explosiva del tanque atmosférico de metanol TK-1201, incendio de llama invisible y fatalidad (S4).",
+                "inherentRisk": {
+                  "P": 4,
+                  "A": 3,
+                  "E": 3,
+                  "R": 3,
+                  "F": "C"
+                },
+                "safeguards": [
+                  {
+                    "id": "sg_my7ur5eu_odpak",
+                    "text": "Doble válvula check en serie de diseño diverso (CK-1201A pistón + CK-1201B bola) + inspección anual",
+                    "instrumentTag": "CK-1201A/B",
+                    "sharedInstrument": false,
+                    "isIpl": true,
+                    "pfd": 0.01,
+                    "iplType": "mechanical"
+                  },
+                  {
+                    "id": "sg_my7ur5eu_kuyfa",
+                    "text": "PSV térmica/alivio en descarga de bomba P-1201",
+                    "instrumentTag": "PSV-1201",
+                    "sharedInstrument": false,
+                    "isIpl": true,
+                    "pfd": 0.01,
+                    "iplType": "relief"
+                  }
+                ],
+                "residualRisk": {
+                  "P": 4,
+                  "A": 3,
+                  "E": 3,
+                  "R": 3,
+                  "F": "A"
+                },
+                "requireLopa": false,
+                "recommendations": "Mantener estrictamente doble check diversa (API 598) y válvula manual de bloqueo cerrada cuando el skid esté fuera de servicio.",
+                "notes": "Referencia: CCPS Guidelines for Hazard Evaluation · API 598 (Check Valves)"
+              },
+              {
+                "id": "sc_my7ur5eu_15a32",
+                "nodeId": "node_my7ur5eu_68tm8",
+                "parameter": "Nivel",
+                "guideword": "MENOS",
+                "deviation": "MENOS NIVEL EN DOMO DE CALDERA (Tubos Secos / Explosión de Caldera)",
+                "cause": "Falla de bombas de agua de alimentación BFW o cierre de válvula FV-1301 por falla de lazo de control de 3 elementos.",
+                "causeInstrumentTag": "LT-1301, FV-1301",
+                "causeInstrumentDetail": "Pérdida de inventario de agua con quemador activo a plena carga",
+                "consequence": "Exposición de tubos al fuego sin enfriamiento, sobrecalentamiento y ruptura violenta de tubos/domo con explosión física de vapor (S5).",
+                "inherentRisk": {
+                  "P": 5,
+                  "A": 2,
+                  "E": 5,
+                  "R": 4,
+                  "F": "C"
+                },
+                "safeguards": [
+                  {
+                    "id": "sg_my7ur5eu_qb8fb",
+                    "text": "Doble enclavamiento independiente de muy bajo nivel LALL-1301A/B (1oo2 SIL 2) cortando gas combustible",
+                    "instrumentTag": "LT-1301A/B",
+                    "sharedInstrument": false,
+                    "isIpl": true,
+                    "pfd": 0.01,
+                    "iplType": "sis"
+                  },
+                  {
+                    "id": "sg_my7ur5eu_rl24v",
+                    "text": "Alarma de bajo nivel LAL-1301 en DCS + arranque automático de bomba BFW de respaldo",
+                    "instrumentTag": "LT-1301C",
+                    "sharedInstrument": false,
+                    "isIpl": true,
+                    "pfd": 0.1,
+                    "iplType": "alarm"
+                  }
+                ],
+                "residualRisk": {
+                  "P": 5,
+                  "A": 2,
+                  "E": 5,
+                  "R": 4,
+                  "F": "A"
+                },
+                "requireLopa": true,
+                "recommendations": "Realizar purga y prueba funcional semanal de columnas de nivel LALL-1301A/B según NFPA 85 y ASME Sec. I.",
+                "notes": "Referencia: ASME BPVC Sec. I · NFPA 85 · CCPS Guidelines for Hazard Evaluation"
               }
             ]
           },
@@ -3619,10 +4531,10 @@
                 "notes": "Pesimist excluye matemáticamente PAH-101 (PT-101) → f_C real = 1.0E-3 /año > 1.0E-4 /año (RRF = 10, Brecha real!)."
               },
               {
-                "id": "lopa_my7uiyu0_s1cew",
+                "id": "lopa_my7ur5eu_5ynco",
                 "code": "LOPA-05",
                 "sourceType": "HAZOP",
-                "sourceId": "sc_my7uiyu0_sno9m",
+                "sourceId": "sc_my7ur5eu_ew3oj",
                 "title": "N-HX: MÁS PRESIÓN / CONTAMINACIÓN (Rotura de Tubo E-201)",
                 "consequence": "Sobrepresión del casco y cabezal de retorno de agua de enfriamiento; fuga de gas inflamable en torre de enfriamiento con ignición/explosión (S5).",
                 "severityLevel": 5,
@@ -3633,14 +4545,14 @@
                 "ieConflict": "",
                 "modifiers": [
                   {
-                    "id": "mod_my7uiyu0_xllri",
+                    "id": "mod_my7ur5eu_8crhq",
                     "label": "Probabilidad de ignición / exposición (screening)",
                     "prob": 0.3
                   }
                 ],
                 "ipls": [
                   {
-                    "id": "lipl_my7uiyu0_4axzb",
+                    "id": "lipl_my7ur5eu_ch21g",
                     "text": "PSV-201 en lado casco dimensionada para rotura total de tubo (API 521)",
                     "instrumentTag": "PSV-201",
                     "pfd": 0.01,
@@ -3648,7 +4560,7 @@
                     "enabled": true
                   },
                   {
-                    "id": "lipl_my7uiyu0_sgc3j",
+                    "id": "lipl_my7ur5eu_u7l5h",
                     "text": "Alarma de alta presión PAH-201 en retorno de agua de enfriamiento",
                     "instrumentTag": "PT-201",
                     "pfd": 0.1,
@@ -3659,10 +4571,10 @@
                 "notes": "Generado automáticamente desde BIB-01 (CCPS Guidelines for Hazard Evaluation Procedures (3rd Ed., Cap. 5) · API RP 521 (Sec. 4.4.14))."
               },
               {
-                "id": "lopa_my7uiyu0_vdh3j",
+                "id": "lopa_my7ur5eu_vdk5s",
                 "code": "LOPA-06",
                 "sourceType": "HAZOP",
-                "sourceId": "sc_my7uiyu0_1eeys",
+                "sourceId": "sc_my7ur5eu_pu4td",
                 "title": "N-COL: NO / NINGUNO FLUJO (Pérdida de Reflujo T-301)",
                 "consequence": "Aumento rápido de temperatura y presión en tope de columna por aporte continuo del reboiler; apertura de PSV a antorcha o sobrepresión si falla alivio (S4).",
                 "severityLevel": 4,
@@ -3673,14 +4585,14 @@
                 "ieConflict": "",
                 "modifiers": [
                   {
-                    "id": "mod_my7uiyu0_zk5f3",
+                    "id": "mod_my7ur5eu_xsdvx",
                     "label": "Probabilidad de ignición / exposición (screening)",
                     "prob": 0.3
                   }
                 ],
                 "ipls": [
                   {
-                    "id": "lipl_my7uiyu0_gopwy",
+                    "id": "lipl_my7ur5eu_ri7s0",
                     "text": "FAL-301 alarma de bajo flujo de reflujo en sala de control",
                     "instrumentTag": "FT-301",
                     "pfd": 0.1,
@@ -3688,7 +4600,7 @@
                     "enabled": true
                   },
                   {
-                    "id": "lipl_my7uiyu0_chh7z",
+                    "id": "lipl_my7ur5eu_58hxc",
                     "text": "PSV-301A/B en tope de columna dimensionada para pérdida de reflujo (API 521)",
                     "instrumentTag": "PSV-301",
                     "pfd": 0.01,
@@ -3699,10 +4611,10 @@
                 "notes": "Generado automáticamente desde BIB-02 (CCPS Guidelines for Hazard Evaluation · Kister (Distillation Operation) · API RP 521)."
               },
               {
-                "id": "lopa_my7uiyu0_ic63k",
+                "id": "lopa_my7ur5eu_3rlzq",
                 "code": "LOPA-07",
                 "sourceType": "HAZOP",
-                "sourceId": "sc_my7uiyu0_d1q0s",
+                "sourceId": "sc_my7ur5eu_y9ymv",
                 "title": "N-TK1: MÁS NIVEL (Sobrellenado de Tanque — Caso Buncefield)",
                 "consequence": "Rebalse de hidrocarburo volátil por venteos de techo, formación de nube de vapor masiva (VCE tipo Buncefield) e incendio generalizado en parque de tanques (S5).",
                 "severityLevel": 5,
@@ -3713,14 +4625,14 @@
                 "ieConflict": "",
                 "modifiers": [
                   {
-                    "id": "mod_my7uiyu0_9oxwb",
+                    "id": "mod_my7ur5eu_qzly8",
                     "label": "Probabilidad de ignición / exposición (screening)",
                     "prob": 0.3
                   }
                 ],
                 "ipls": [
                   {
-                    "id": "lipl_my7uiyu0_xr8m6",
+                    "id": "lipl_my7ur5eu_mqign",
                     "text": "Recinto / Dique de contención secundaria (110% volumen del tanque)",
                     "instrumentTag": "DIQUE-401",
                     "pfd": 0.01,
@@ -3728,7 +4640,7 @@
                     "enabled": true
                   },
                   {
-                    "id": "lipl_my7uiyu0_sl7hx",
+                    "id": "lipl_my7ur5eu_xba1l",
                     "text": "Interruptor independiente de muy alto nivel LAHH-402 cerrando XV-401 (SIS SIL 2)",
                     "instrumentTag": "LSHH-402",
                     "pfd": 0.01,
@@ -3739,10 +4651,10 @@
                 "notes": "Generado automáticamente desde BIB-03 (CSB / UK HSE Buncefield Report · CCPS · API RP 2350 (Overfill Protection))."
               },
               {
-                "id": "lopa_my7uiyu0_dxryn",
+                "id": "lopa_my7ur5eu_ogtr4",
                 "code": "LOPA-08",
                 "sourceType": "HAZOP",
-                "sourceId": "sc_my7uiyu0_lsb6w",
+                "sourceId": "sc_my7ur5eu_5drfx",
                 "title": "N-RX: MÁS TEMPERATURA (Runaway Térmico — Aceleración Arrhenius)",
                 "consequence": "Reacción desbocada (runaway térmico), generación súbita de gas y vaporización, sobrepresión violenta y ruptura del reactor (S5).",
                 "severityLevel": 5,
@@ -3753,14 +4665,14 @@
                 "ieConflict": "",
                 "modifiers": [
                   {
-                    "id": "mod_my7uiyu0_x1fn2",
+                    "id": "mod_my7ur5eu_atah0",
                     "label": "Probabilidad de ignición / exposición (screening)",
                     "prob": 0.3
                   }
                 ],
                 "ipls": [
                   {
-                    "id": "lipl_my7uiyu0_rvvhu",
+                    "id": "lipl_my7ur5eu_5z31r",
                     "text": "Alarma de alta temperatura TAH-502 (termocupla independiente TT-502)",
                     "instrumentTag": "TT-502",
                     "pfd": 0.1,
@@ -3768,7 +4680,7 @@
                     "enabled": true
                   },
                   {
-                    "id": "lipl_my7uiyu0_p70w5",
+                    "id": "lipl_my7ur5eu_n67i4",
                     "text": "Disco de ruptura RD-501 dimensionado por DIERS descargando a tanque catch-pot",
                     "instrumentTag": "RD-501",
                     "pfd": 0.01,
@@ -3776,7 +4688,7 @@
                     "enabled": true
                   },
                   {
-                    "id": "lipl_my7uiyu0_up6q0",
+                    "id": "lipl_my7ur5eu_ifbis",
                     "text": "Sistema de inyección de inhibidor (Shortstop / Quench) activado por TAHH-503 (SIL 2)",
                     "instrumentTag": "TT-503",
                     "pfd": 0.01,
@@ -3787,10 +4699,10 @@
                 "notes": "Generado automáticamente desde BIB-05 (CCPS Guidelines for Hazard Evaluation · Levenspiel · IEC 61882)."
               },
               {
-                "id": "lopa_my7uiyu0_dz402",
+                "id": "lopa_my7ur5eu_bcw1s",
                 "code": "LOPA-09",
                 "sourceType": "HAZOP",
-                "sourceId": "sc_my7uiyu0_hbtsy",
+                "sourceId": "sc_my7ur5eu_wmzqh",
                 "title": "N-CMP: INVERSO FLUJO (Retroceso de Gas en Compresor K-601)",
                 "consequence": "Giro inverso del rotor a sobrevelocidad destructiva, falla de sellos secos, sobrepresión del scrubber de succión (25 barg) y fuga mayor de gas inflamable (S5).",
                 "severityLevel": 5,
@@ -3801,14 +4713,14 @@
                 "ieConflict": "",
                 "modifiers": [
                   {
-                    "id": "mod_my7uiyu0_m4luw",
+                    "id": "mod_my7ur5eu_og4kd",
                     "label": "Probabilidad de ignición / exposición (screening)",
                     "prob": 0.3
                   }
                 ],
                 "ipls": [
                   {
-                    "id": "lipl_my7uiyu0_wi3fd",
+                    "id": "lipl_my7ur5eu_ckhsy",
                     "text": "Válvula de corte rápido SDV-602 en descarga enclavada al disparo de K-601 (cierre < 2 s)",
                     "instrumentTag": "SDV-602",
                     "pfd": 0.01,
@@ -3816,7 +4728,7 @@
                     "enabled": true
                   },
                   {
-                    "id": "lipl_my7uiyu0_ys4hd",
+                    "id": "lipl_my7ur5eu_ukthq",
                     "text": "PSV-600 en scrubber de succión calibrada a 24.5 barg hacia antorcha",
                     "instrumentTag": "PSV-600",
                     "pfd": 0.01,
@@ -3827,10 +4739,10 @@
                 "notes": "Generado automáticamente desde BIB-06 (Crawley & Tyler (HAZOP: Guide to Best Practice, 3rd Ed.) · Kletz · API 617)."
               },
               {
-                "id": "lopa_my7uiyu0_e7pjy",
+                "id": "lopa_my7ur5eu_7lf1r",
                 "code": "LOPA-10",
                 "sourceType": "HAZOP",
-                "sourceId": "sc_my7uiyu0_rh913",
+                "sourceId": "sc_my7ur5eu_of8tk",
                 "title": "N-HTR: NO / NINGUNO FLUJO EN SERPENTÍN (Rotura de Tubo en Horno H-701)",
                 "consequence": "Sobrecalentamiento de pared de tubos (>600 °C), coquización/fluencia lenta (creep), ruptura de tubo con descarga de hidrocarburo dentro de la cámara de fuego e incendio mayor (S5).",
                 "severityLevel": 5,
@@ -3841,14 +4753,14 @@
                 "ieConflict": "",
                 "modifiers": [
                   {
-                    "id": "mod_my7uiyu0_hvwky",
+                    "id": "mod_my7ur5eu_rrt7c",
                     "label": "Probabilidad de ignición / exposición (screening)",
                     "prob": 0.3
                   }
                 ],
                 "ipls": [
                   {
-                    "id": "lipl_my7uiyu0_6mk0j",
+                    "id": "lipl_my7ur5eu_4dcgd",
                     "text": "FALL-701 enclavamiento de muy bajo flujo en serpentín cerrando SDV-701A/B (BMS SIL 2)",
                     "instrumentTag": "FT-701B",
                     "pfd": 0.01,
@@ -3856,7 +4768,7 @@
                     "enabled": true
                   },
                   {
-                    "id": "lipl_my7uiyu0_a17k7",
+                    "id": "lipl_my7ur5eu_im3ls",
                     "text": "TAHH-701 corte por muy alta temperatura de salida de serpentín (TT-701)",
                     "instrumentTag": "TT-701",
                     "pfd": 0.01,
@@ -3867,10 +4779,10 @@
                 "notes": "Generado automáticamente desde BIB-07 (CCPS Guidelines for Hazard Evaluation · API STD 560 · NFPA 85 / API RP 556)."
               },
               {
-                "id": "lopa_my7uiyu0_8v6ce",
+                "id": "lopa_my7ur5eu_gt2if",
                 "code": "LOPA-11",
                 "sourceType": "HAZOP",
-                "sourceId": "sc_my7uiyu0_ry3zl",
+                "sourceId": "sc_my7ur5eu_mm7pl",
                 "title": "N-HTR: FALLA DE LLAMA / EXPLOSIÓN EN CÁMARA DE COMBUSTIÓN (Firebox)",
                 "consequence": "Explosión confinada dentro del firebox de H-701, proyección de refractario/estructura y fatalidades en área de quemadores (S5).",
                 "severityLevel": 5,
@@ -3881,14 +4793,14 @@
                 "ieConflict": "",
                 "modifiers": [
                   {
-                    "id": "mod_my7uiyu0_irchv",
+                    "id": "mod_my7ur5eu_xam8l",
                     "label": "Probabilidad de ignición / exposición (screening)",
                     "prob": 0.3
                   }
                 ],
                 "ipls": [
                   {
-                    "id": "lipl_my7uiyu0_ie4eh",
+                    "id": "lipl_my7ur5eu_4bcod",
                     "text": "Detectores de llama UV/IR redundantes (2oo3) + corte doble válvula SDV-701A/B (BMS SIL 2)",
                     "instrumentTag": "BSL-701",
                     "pfd": 0.01,
@@ -3899,10 +4811,10 @@
                 "notes": "Generado automáticamente desde BIB-07 (CCPS Guidelines for Hazard Evaluation · API STD 560 · NFPA 85 / API RP 556)."
               },
               {
-                "id": "lopa_my7uiyu0_9xbcc",
+                "id": "lopa_my7ur5eu_vg2q3",
                 "code": "LOPA-12",
                 "sourceType": "HAZOP",
-                "sourceId": "sc_my7uiyu0_rr53v",
+                "sourceId": "sc_my7ur5eu_q6knu",
                 "title": "N-TEG: MENOS NIVEL EN CONTACTORA (Gas Blow-By 65 barg → Flash Drum 8 barg)",
                 "consequence": "Paso de gas natural a 65 barg hacia Flash Drum V-802 (MAWP 8 barg) y regenerador atmosférico; ruptura catastrófica e incendio de glicol caliente (S5).",
                 "severityLevel": 5,
@@ -3913,14 +4825,14 @@
                 "ieConflict": "",
                 "modifiers": [
                   {
-                    "id": "mod_my7uiyu0_u2rqj",
+                    "id": "mod_my7ur5eu_xlqjh",
                     "label": "Probabilidad de ignición / exposición (screening)",
                     "prob": 0.3
                   }
                 ],
                 "ipls": [
                   {
-                    "id": "lipl_my7uiyu0_akqbw",
+                    "id": "lipl_my7ur5eu_v8v41",
                     "text": "LALL-801B cierre de XV-801 en salida de TEG rico (SIS SIL 2, transmisor independiente LT-801B)",
                     "instrumentTag": "LT-801B",
                     "pfd": 0.01,
@@ -3928,7 +4840,7 @@
                     "enabled": true
                   },
                   {
-                    "id": "lipl_my7uiyu0_rm4xm",
+                    "id": "lipl_my7ur5eu_zfsnf",
                     "text": "PSV-802 en Flash Drum V-802 dimensionada para gas blow-by por LV-801 abierta (API 521)",
                     "instrumentTag": "PSV-802",
                     "pfd": 0.01,
@@ -3937,6 +4849,214 @@
                   }
                 ],
                 "notes": "Generado automáticamente desde BIB-08 (GPSA Engineering Data Book (Sec. 20) · Campbell Gas Conditioning · API RP 521)."
+              },
+              {
+                "id": "lopa_my7ur5eu_fyevy",
+                "code": "LOPA-13",
+                "sourceType": "HAZOP",
+                "sourceId": "sc_my7ur5eu_0sfzg",
+                "title": "N-FLR: MÁS NIVEL EN KOD V-901 (Arrastre de Líquido / Lluvia de Fuego)",
+                "consequence": "Arrastre de hidrocarburo líquido hacia la punta de antorcha FL-901 provocando lluvia de fuego (flaming rain) sobre la planta e incendio generalizado (S5).",
+                "severityLevel": 5,
+                "targetFreq": 0.00001,
+                "initiatingEvent": "Falla de bombas de drenaje P-901 o alivio líquido masivo llenando V-901 por encima del nivel máximo.",
+                "initiatingFreq": 0.1,
+                "ieInstrumentTag": "LT-901",
+                "ieConflict": "",
+                "modifiers": [
+                  {
+                    "id": "mod_my7ur5eu_nnbt4",
+                    "label": "Probabilidad de ignición / exposición (screening)",
+                    "prob": 0.3
+                  }
+                ],
+                "ipls": [
+                  {
+                    "id": "lipl_my7ur5eu_3ygrs",
+                    "text": "LAH-901 alarma de alto nivel en sala de control + bomba de respaldo P-901B",
+                    "instrumentTag": "LT-901A",
+                    "pfd": 0.1,
+                    "iplType": "alarm",
+                    "enabled": true
+                  },
+                  {
+                    "id": "lipl_my7ur5eu_ujyb4",
+                    "text": "LAHH-902 enclavamiento de parada de fuentes de alivio líquido (transmisor LT-901B)",
+                    "instrumentTag": "LT-901B",
+                    "pfd": 0.01,
+                    "iplType": "sis",
+                    "enabled": true
+                  }
+                ],
+                "notes": "Generado automáticamente desde BIB-09 (API RP 521 · API STD 537 (Flare Details) · CCPS)."
+              },
+              {
+                "id": "lopa_my7ur5eu_pgb35",
+                "code": "LOPA-14",
+                "sourceType": "HAZOP",
+                "sourceId": "sc_my7ur5eu_g7gnl",
+                "title": "N-FLR: INGRESO DE AIRE A CABEZAL DE ANTORCHA (Explosión / Flashback)",
+                "consequence": "Formación de mezcla explosiva aire-hidrocarburo dentro del cabezal, retroceso de llama desde pilotos y detonación del cabezal de antorcha (S5).",
+                "severityLevel": 5,
+                "targetFreq": 0.00001,
+                "initiatingEvent": "Pérdida de gas de purga continua seguida de enfriamiento de gases calientes generando succión de aire por la punta FL-901.",
+                "initiatingFreq": 0.1,
+                "ieInstrumentTag": "FT-902",
+                "ieConflict": "",
+                "modifiers": [
+                  {
+                    "id": "mod_my7ur5eu_p3c4b",
+                    "label": "Probabilidad de ignición / exposición (screening)",
+                    "prob": 0.3
+                  }
+                ],
+                "ipls": [
+                  {
+                    "id": "lipl_my7ur5eu_jm3p1",
+                    "text": "Sello molecular / sello líquido en base de antorcha FL-901",
+                    "instrumentTag": "SELLO-901",
+                    "pfd": 0.01,
+                    "iplType": "passive",
+                    "enabled": true
+                  },
+                  {
+                    "id": "lipl_my7ur5eu_ac6gi",
+                    "text": "Alarma de bajo flujo de gas de purga FAL-902 + respaldo automático de N₂",
+                    "instrumentTag": "FT-902",
+                    "pfd": 0.1,
+                    "iplType": "alarm",
+                    "enabled": true
+                  }
+                ],
+                "notes": "Generado automáticamente desde BIB-09 (API RP 521 · API STD 537 (Flare Details) · CCPS)."
+              },
+              {
+                "id": "lopa_my7ur5eu_uj8tq",
+                "code": "LOPA-15",
+                "sourceType": "HAZOP",
+                "sourceId": "sc_my7ur5eu_sr8u8",
+                "title": "N-AMN: FUGA DE GAS ÁCIDO CON H₂S (Corrosión / Falla de Brida — Nube Tóxica)",
+                "consequence": "Liberación de gas a 60 barg con 20.000 ppm de H₂S; nube tóxica letal inmediata (>500 ppm) afectando operadores y edificios cercanos (S5).",
+                "severityLevel": 5,
+                "targetFreq": 0.00001,
+                "initiatingEvent": "Fisuración inducida por aminas/sulfuros (SSC / API 945) o falla de junta en línea de gas ácido de entrada a C-1001.",
+                "initiatingFreq": 0.1,
+                "ieInstrumentTag": "LINE-1001",
+                "ieConflict": "",
+                "modifiers": [
+                  {
+                    "id": "mod_my7ur5eu_0nwpq",
+                    "label": "Probabilidad de ignición / exposición (screening)",
+                    "prob": 0.3
+                  }
+                ],
+                "ipls": [
+                  {
+                    "id": "lipl_my7ur5eu_8rm54",
+                    "text": "Detectores de gas tóxico H₂S en campo (2oo3, AT-1001) activando ESD y despresurización a antorcha",
+                    "instrumentTag": "AT-1001",
+                    "pfd": 0.01,
+                    "iplType": "sis",
+                    "enabled": true
+                  },
+                  {
+                    "id": "lipl_my7ur5eu_ok0mw",
+                    "text": "Metalurgia NACE MR0175 / PWHT y programa RBI (API 580/945)",
+                    "instrumentTag": "RBI-1001",
+                    "pfd": 0.01,
+                    "iplType": "passive",
+                    "enabled": true
+                  }
+                ],
+                "notes": "Generado automáticamente desde BIB-10 (GPSA Engineering Data Book (Sec. 21) · API RP 945 · CCPS)."
+              },
+              {
+                "id": "lopa_my7ur5eu_ulpfw",
+                "code": "LOPA-16",
+                "sourceType": "HAZOP",
+                "sourceId": "sc_my7ur5eu_oaiot",
+                "title": "N-GLP: ROTURA DE MANGUERA / ARRANQUE DE CAMIÓN CONECTADO (Pull-Away — BLEVE)",
+                "consequence": "Arrancamiento de manguera con fuga masiva de GLP líquido presurizado, nube pesada inflamable, VCE y potencial BLEVE de cisterna de 20 ton (S5).",
+                "severityLevel": 5,
+                "targetFreq": 0.00001,
+                "initiatingEvent": "Conductor arranca el camión cisterna antes de desconectar el brazo/manguera de carga de GLP.",
+                "initiatingFreq": 0.1,
+                "ieInstrumentTag": "LA-1101",
+                "ieConflict": "",
+                "modifiers": [
+                  {
+                    "id": "mod_my7ur5eu_6a3c8",
+                    "label": "Probabilidad de ignición / exposición (screening)",
+                    "prob": 0.3
+                  }
+                ],
+                "ipls": [
+                  {
+                    "id": "lipl_my7ur5eu_v6s7u",
+                    "text": "Acople de desacople seco de emergencia (Dry-Break / Breakaway Coupling BK-1101)",
+                    "instrumentTag": "BK-1101",
+                    "pfd": 0.01,
+                    "iplType": "mechanical",
+                    "enabled": true
+                  },
+                  {
+                    "id": "lipl_my7ur5eu_d6nzk",
+                    "text": "Interlock mecánico de freno de camión + barrera física / puesta a tierra",
+                    "instrumentTag": "ZSC-1101",
+                    "pfd": 0.1,
+                    "iplType": "sis",
+                    "enabled": true
+                  },
+                  {
+                    "id": "lipl_my7ur5eu_gl10h",
+                    "text": "Válvula de corte de emergencia ESD-1101 + sistema de diluvio sobre isla de carga",
+                    "instrumentTag": "ESD-1101",
+                    "pfd": 0.1,
+                    "iplType": "mitigation",
+                    "enabled": true
+                  }
+                ],
+                "notes": "Generado automáticamente desde BIB-11 (API STD 2510 · NFPA 58 · CCPS Guidelines for Hazard Evaluation)."
+              },
+              {
+                "id": "lopa_my7ur5eu_4ymws",
+                "code": "LOPA-17",
+                "sourceType": "HAZOP",
+                "sourceId": "sc_my7ur5eu_15a32",
+                "title": "N-BLR: MENOS NIVEL EN DOMO DE CALDERA (Tubos Secos / Explosión de Caldera)",
+                "consequence": "Exposición de tubos al fuego sin enfriamiento, sobrecalentamiento y ruptura violenta de tubos/domo con explosión física de vapor (S5).",
+                "severityLevel": 5,
+                "targetFreq": 0.00001,
+                "initiatingEvent": "Falla de bombas de agua de alimentación BFW o cierre de válvula FV-1301 por falla de lazo de control de 3 elementos.",
+                "initiatingFreq": 0.1,
+                "ieInstrumentTag": "LT-1301",
+                "ieConflict": "",
+                "modifiers": [
+                  {
+                    "id": "mod_my7ur5eu_ek1si",
+                    "label": "Probabilidad de ignición / exposición (screening)",
+                    "prob": 0.3
+                  }
+                ],
+                "ipls": [
+                  {
+                    "id": "lipl_my7ur5eu_x7uhx",
+                    "text": "Doble enclavamiento independiente de muy bajo nivel LALL-1301A/B (1oo2 SIL 2) cortando gas combustible",
+                    "instrumentTag": "LT-1301A/B",
+                    "pfd": 0.01,
+                    "iplType": "sis",
+                    "enabled": true
+                  },
+                  {
+                    "id": "lipl_my7ur5eu_k6uhu",
+                    "text": "Alarma de bajo nivel LAL-1301 en DCS + arranque automático de bomba BFW de respaldo",
+                    "instrumentTag": "LT-1301C",
+                    "pfd": 0.1,
+                    "iplType": "alarm",
+                    "enabled": true
+                  }
+                ],
+                "notes": "Generado automáticamente desde BIB-13 (ASME BPVC Sec. I · NFPA 85 · CCPS Guidelines for Hazard Evaluation)."
               }
             ]
           },

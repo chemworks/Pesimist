@@ -25,7 +25,7 @@
           <p>Información de Seguridad de Procesos (PSI) compartida por todos los módulos de Pesimist.</p>
         </div>
         <div class="row" style="flex-wrap:wrap;">
-          <button type="button" class="btn btn-primary" id="proj-btn-full">📦 Cargar Suite Completa (10 Nodos + Diagramas)</button>
+          <button type="button" class="btn btn-primary" id="proj-btn-full">📦 Cargar Suite Completa (15 Nodos + Diagramas)</button>
           <button type="button" class="btn" id="proj-btn-demo">Cargar Demo Básico (2 Nodos)</button>
           <button type="button" class="btn btn-danger" id="proj-btn-new">Nuevo en Blanco</button>
         </div>

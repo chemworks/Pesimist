@@ -97,7 +97,7 @@
         </div>
         <div class="row" style="flex-wrap:wrap;">
           <button type="button" class="btn btn-primary" id="hm-go-hazop">⚡ Ir al Taller HAZOP</button>
-          <button type="button" class="btn" id="hm-load-full">📦 Cargar 10 Nodos con Diagramas</button>
+          <button type="button" class="btn" id="hm-load-full">📦 Cargar 15 Nodos con Diagramas</button>
           <button type="button" class="btn" id="hm-go-dash">◔ Dashboard &amp; Reportes</button>
           <button type="button" class="btn" id="hm-go-bib">📚 Casos de Bibliografía</button>
         </div>

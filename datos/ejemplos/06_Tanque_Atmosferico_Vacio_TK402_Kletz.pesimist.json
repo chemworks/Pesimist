@@ -2,20 +2,20 @@
   "schemaVersion": "1.2.0",
   "app": "Pesimist",
   "meta": {
-    "id": "proj_my7uotek_ud8gm",
+    "id": "proj_my7ur5dx_gxz6d",
     "name": "Ejemplo 06 (BIB-04) — Tanque Atmosférico TK-402 — Despacho y Venteo de Vacío",
     "facility": "Planta de Referencia Bibliográfica",
     "unit": "N-TK2",
     "client": "",
     "revision": "Rev. 0",
     "standard": "Trevor Kletz (HAZOP and HAZAN, 4th Ed.) · Crawley & Tyler · API 2000",
-    "createdAt": "2026-12-28T22:30:19.100Z",
-    "updatedAt": "2026-12-28T22:30:19.100Z"
+    "createdAt": "2026-12-28T22:32:07.941Z",
+    "updatedAt": "2026-12-28T22:32:07.941Z"
   },
   "psi": {
     "pids": [
       {
-        "id": "pid_my7uotek_4uy92",
+        "id": "pid_my7ur5dx_cdhvw",
         "code": "PID-N-TK2-001",
         "title": "Tanque Atmosférico TK-402 — Despacho y Venteo de Vacío",
         "rev": "Rev. 0"
@@ -23,7 +23,7 @@
     ],
     "equipment": [
       {
-        "id": "eq_my7uotek_duz9w",
+        "id": "eq_my7ur5dx_9ivuw",
         "tag": "N-TK2",
         "name": "Tanque Atmosférico TK-402 — Despacho y Venteo de Vacío",
         "type": "Equipo Principal",
@@ -312,7 +312,7 @@
     "hazop": {
       "nodes": [
         {
-          "id": "node_my7uotek_22duz",
+          "id": "node_my7ur5dx_8cev5",
           "code": "N-TK2",
           "name": "Tanque Atmosférico TK-402 — Despacho y Venteo de Vacío",
           "nodeLimits": "Tanque TK-402, válvula de presión/vacío PVV-402, válvula de alivio de vacío VRV-402 y línea de succión de bomba de despacho P-402.",
@@ -325,8 +325,8 @@
       ],
       "scenarios": [
         {
-          "id": "sc_my7uotek_f7pal",
-          "nodeId": "node_my7uotek_22duz",
+          "id": "sc_my7ur5dx_vgfm8",
+          "nodeId": "node_my7ur5dx_8cev5",
           "parameter": "Presión",
           "guideword": "MENOS",
           "deviation": "MENOS PRESIÓN (Colapso por Vacío — Caso Kletz)",
@@ -343,7 +343,7 @@
           },
           "safeguards": [
             {
-              "id": "sg_my7uotek_5rath",
+              "id": "sg_my7ur5dx_3oudd",
               "text": "Válvula de alivio de vacío dedicada VRV-402 dimensionada según API 2000",
               "instrumentTag": "VRV-402",
               "sharedInstrument": false,
@@ -375,17 +375,17 @@
     "bowtie": {
       "diagrams": [
         {
-          "id": "bt_my7uotek_ozmqn",
+          "id": "bt_my7ur5dx_ayy5n",
           "code": "BT-06",
           "hazard": "N-TK2: Tanque Atmosférico TK-402 — Despacho y Venteo de Vacío",
           "topEvent": "MENOS PRESIÓN (Colapso por Vacío — Caso Kletz)",
           "threats": [
             {
-              "id": "th_my7uotek_2bai6",
+              "id": "th_my7ur5dx_ggtm4",
               "text": "Bombeo de vaciado rápido con P-402 (o enfriamiento brusco tras vaporizado) con arrestallamas/venteo PVV-402 obstruido por hielo, corrosión o brida ciega olvidada.",
               "barriers": [
                 {
-                  "id": "br_my7uotek_gk2o9",
+                  "id": "br_my7ur5dx_tt3zz",
                   "text": "Válvula de alivio de vacío dedicada VRV-402 dimensionada según API 2000",
                   "type": "IPL",
                   "pfd": "0.01",
@@ -398,7 +398,7 @@
           ],
           "consequences": [
             {
-              "id": "co_my7uotek_ga28h",
+              "id": "co_my7ur5dx_bhohv",
               "text": "Vacío interno supera resistencia de diseño (−2.5 mbar g), colapso estructural súbito del techo y envolvente del tanque con pérdida de contención (S4).",
               "severity": 5,
               "barriers": []
@@ -429,10 +429,10 @@
   },
   "actions": [
     {
-      "id": "act_my7uotek_px27h",
+      "id": "act_my7ur5dx_x7ajt",
       "code": "REC-001",
       "origin": "HAZOP",
-      "originId": "sc_my7uotek_f7pal",
+      "originId": "sc_my7ur5dx_vgfm8",
       "description": "Incorporar inspección semestral de malla/arrestallamas de PVV-402 y exigir apertura de boca de hombre antes de vaporizado/enfriamiento en SOP.",
       "owner": "Ing. Procesos / I&C",
       "discipline": "Procesos",
@@ -444,28 +444,28 @@
   ],
   "snapshots": [
     {
-      "id": "snap_my7uotek_bas12",
+      "id": "snap_my7ur5dx_lvtt7",
       "name": "Caso Base — Rev. 0",
       "notes": "Instantánea inicial del ejemplo.",
-      "createdAt": "2026-12-28T22:30:19.100Z",
+      "createdAt": "2026-12-28T22:32:07.941Z",
       "data": {
         "schemaVersion": "1.2.0",
         "app": "Pesimist",
         "meta": {
-          "id": "proj_my7uotek_ud8gm",
+          "id": "proj_my7ur5dx_gxz6d",
           "name": "Ejemplo 06 (BIB-04) — Tanque Atmosférico TK-402 — Despacho y Venteo de Vacío",
           "facility": "Planta de Referencia Bibliográfica",
           "unit": "N-TK2",
           "client": "",
           "revision": "Rev. 0",
           "standard": "Trevor Kletz (HAZOP and HAZAN, 4th Ed.) · Crawley & Tyler · API 2000",
-          "createdAt": "2026-12-28T22:30:19.100Z",
-          "updatedAt": "2026-12-28T22:30:19.100Z"
+          "createdAt": "2026-12-28T22:32:07.941Z",
+          "updatedAt": "2026-12-28T22:32:07.941Z"
         },
         "psi": {
           "pids": [
             {
-              "id": "pid_my7uotek_4uy92",
+              "id": "pid_my7ur5dx_cdhvw",
               "code": "PID-N-TK2-001",
               "title": "Tanque Atmosférico TK-402 — Despacho y Venteo de Vacío",
               "rev": "Rev. 0"
@@ -473,7 +473,7 @@
           ],
           "equipment": [
             {
-              "id": "eq_my7uotek_duz9w",
+              "id": "eq_my7ur5dx_9ivuw",
               "tag": "N-TK2",
               "name": "Tanque Atmosférico TK-402 — Despacho y Venteo de Vacío",
               "type": "Equipo Principal",
@@ -762,7 +762,7 @@
           "hazop": {
             "nodes": [
               {
-                "id": "node_my7uotek_22duz",
+                "id": "node_my7ur5dx_8cev5",
                 "code": "N-TK2",
                 "name": "Tanque Atmosférico TK-402 — Despacho y Venteo de Vacío",
                 "nodeLimits": "Tanque TK-402, válvula de presión/vacío PVV-402, válvula de alivio de vacío VRV-402 y línea de succión de bomba de despacho P-402.",
@@ -775,8 +775,8 @@
             ],
             "scenarios": [
               {
-                "id": "sc_my7uotek_f7pal",
-                "nodeId": "node_my7uotek_22duz",
+                "id": "sc_my7ur5dx_vgfm8",
+                "nodeId": "node_my7ur5dx_8cev5",
                 "parameter": "Presión",
                 "guideword": "MENOS",
                 "deviation": "MENOS PRESIÓN (Colapso por Vacío — Caso Kletz)",
@@ -793,7 +793,7 @@
                 },
                 "safeguards": [
                   {
-                    "id": "sg_my7uotek_5rath",
+                    "id": "sg_my7ur5dx_3oudd",
                     "text": "Válvula de alivio de vacío dedicada VRV-402 dimensionada según API 2000",
                     "instrumentTag": "VRV-402",
                     "sharedInstrument": false,
@@ -825,17 +825,17 @@
           "bowtie": {
             "diagrams": [
               {
-                "id": "bt_my7uotek_ozmqn",
+                "id": "bt_my7ur5dx_ayy5n",
                 "code": "BT-06",
                 "hazard": "N-TK2: Tanque Atmosférico TK-402 — Despacho y Venteo de Vacío",
                 "topEvent": "MENOS PRESIÓN (Colapso por Vacío — Caso Kletz)",
                 "threats": [
                   {
-                    "id": "th_my7uotek_2bai6",
+                    "id": "th_my7ur5dx_ggtm4",
                     "text": "Bombeo de vaciado rápido con P-402 (o enfriamiento brusco tras vaporizado) con arrestallamas/venteo PVV-402 obstruido por hielo, corrosión o brida ciega olvidada.",
                     "barriers": [
                       {
-                        "id": "br_my7uotek_gk2o9",
+                        "id": "br_my7ur5dx_tt3zz",
                         "text": "Válvula de alivio de vacío dedicada VRV-402 dimensionada según API 2000",
                         "type": "IPL",
                         "pfd": "0.01",
@@ -848,7 +848,7 @@
                 ],
                 "consequences": [
                   {
-                    "id": "co_my7uotek_ga28h",
+                    "id": "co_my7ur5dx_bhohv",
                     "text": "Vacío interno supera resistencia de diseño (−2.5 mbar g), colapso estructural súbito del techo y envolvente del tanque con pérdida de contención (S4).",
                     "severity": 5,
                     "barriers": []
@@ -879,10 +879,10 @@
         },
         "actions": [
           {
-            "id": "act_my7uotek_px27h",
+            "id": "act_my7ur5dx_x7ajt",
             "code": "REC-001",
             "origin": "HAZOP",
-            "originId": "sc_my7uotek_f7pal",
+            "originId": "sc_my7ur5dx_vgfm8",
             "description": "Incorporar inspección semestral de malla/arrestallamas de PVV-402 y exigir apertura de boca de hombre antes de vaporizado/enfriamiento en SOP.",
             "owner": "Ing. Procesos / I&C",
             "discipline": "Procesos",

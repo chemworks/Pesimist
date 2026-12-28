@@ -2,20 +2,20 @@
   "schemaVersion": "1.2.0",
   "app": "Pesimist",
   "meta": {
-    "id": "proj_my7uotek_gnr7c",
+    "id": "proj_my7ur5dw_o28fz",
     "name": "Ejemplo 05 (BIB-03) — Tanque Atmosférico de Almacenamiento TK-401 (Recepción y Dique — API 650)",
     "facility": "Planta de Referencia Bibliográfica",
     "unit": "N-TK1",
     "client": "",
     "revision": "Rev. 0",
     "standard": "CSB / UK HSE Buncefield Report · CCPS · API RP 2350 (Overfill Protection)",
-    "createdAt": "2026-12-28T22:30:19.100Z",
-    "updatedAt": "2026-12-28T22:30:19.100Z"
+    "createdAt": "2026-12-28T22:32:07.940Z",
+    "updatedAt": "2026-12-28T22:32:07.940Z"
   },
   "psi": {
     "pids": [
       {
-        "id": "pid_my7uotek_x1lxu",
+        "id": "pid_my7ur5dw_mkvyk",
         "code": "PID-N-TK1-001",
         "title": "Tanque Atmosférico de Almacenamiento TK-401 (Recepción y Dique — API 650)",
         "rev": "Rev. 0"
@@ -23,7 +23,7 @@
     ],
     "equipment": [
       {
-        "id": "eq_my7uotek_1ui6x",
+        "id": "eq_my7ur5dw_yk92k",
         "tag": "N-TK1",
         "name": "Tanque Atmosférico de Almacenamiento TK-401 (Recepción y Dique — API 650)",
         "type": "Equipo Principal",
@@ -312,7 +312,7 @@
     "hazop": {
       "nodes": [
         {
-          "id": "node_my7uotek_k2nbz",
+          "id": "node_my7ur5dw_2wb2p",
           "code": "N-TK1",
           "name": "Tanque Atmosférico de Almacenamiento TK-401 (Recepción y Dique — API 650)",
           "nodeLimits": "Desde válvula de corte de entrada XV-401 hasta tanque TK-401, venteos de techo, instrumentación de nivel (LT-401 / LSHH-402) y recinto/dique secundario.",
@@ -325,8 +325,8 @@
       ],
       "scenarios": [
         {
-          "id": "sc_my7uotek_62y5r",
-          "nodeId": "node_my7uotek_k2nbz",
+          "id": "sc_my7ur5dw_fv7x2",
+          "nodeId": "node_my7ur5dw_2wb2p",
           "parameter": "Nivel",
           "guideword": "MÁS",
           "deviation": "MÁS NIVEL (Sobrellenado de Tanque — Caso Buncefield)",
@@ -343,7 +343,7 @@
           },
           "safeguards": [
             {
-              "id": "sg_my7uotek_ta11s",
+              "id": "sg_my7ur5dw_uqaru",
               "text": "Recinto / Dique de contención secundaria (110% volumen del tanque)",
               "instrumentTag": "DIQUE-401",
               "sharedInstrument": false,
@@ -352,7 +352,7 @@
               "iplType": "passive"
             },
             {
-              "id": "sg_my7uotek_cf3yv",
+              "id": "sg_my7ur5dw_keba7",
               "text": "Interruptor independiente de muy alto nivel LAHH-402 cerrando XV-401 (SIS SIL 2)",
               "instrumentTag": "LSHH-402",
               "sharedInstrument": false,
@@ -381,10 +381,10 @@
     "lopa": {
       "studies": [
         {
-          "id": "lopa_my7uotek_prbmb",
+          "id": "lopa_my7ur5dw_225z8",
           "code": "LOPA-01",
           "sourceType": "HAZOP",
-          "sourceId": "sc_my7uotek_62y5r",
+          "sourceId": "sc_my7ur5dw_fv7x2",
           "title": "N-TK1: MÁS NIVEL (Sobrellenado de Tanque — Caso Buncefield)",
           "consequence": "Rebalse de hidrocarburo volátil por venteos de techo, formación de nube de vapor masiva (VCE tipo Buncefield) e incendio generalizado en parque de tanques (S5).",
           "severityLevel": 5,
@@ -395,14 +395,14 @@
           "ieConflict": "",
           "modifiers": [
             {
-              "id": "mod_my7uotek_b0u24",
+              "id": "mod_my7ur5dw_rp679",
               "label": "Probabilidad de ignición / exposición",
               "prob": 0.3
             }
           ],
           "ipls": [
             {
-              "id": "lipl_my7uotek_7wkdi",
+              "id": "lipl_my7ur5dw_mozi3",
               "text": "Recinto / Dique de contención secundaria (110% volumen del tanque)",
               "instrumentTag": "DIQUE-401",
               "pfd": 0.01,
@@ -410,7 +410,7 @@
               "enabled": true
             },
             {
-              "id": "lipl_my7uotek_siqly",
+              "id": "lipl_my7ur5dw_35xat",
               "text": "Interruptor independiente de muy alto nivel LAHH-402 cerrando XV-401 (SIS SIL 2)",
               "instrumentTag": "LSHH-402",
               "pfd": 0.01,
@@ -425,17 +425,17 @@
     "bowtie": {
       "diagrams": [
         {
-          "id": "bt_my7uotek_prh9k",
+          "id": "bt_my7ur5dx_b6x9y",
           "code": "BT-05",
           "hazard": "N-TK1: Tanque Atmosférico de Almacenamiento TK-401 (Recepción y Dique — API 650)",
           "topEvent": "MÁS NIVEL (Sobrellenado de Tanque — Caso Buncefield)",
           "threats": [
             {
-              "id": "th_my7uotek_6gdbi",
+              "id": "th_my7ur5dx_wke32",
               "text": "Transmisor de nivel radar LT-401 queda congelado en lectura fija (stuck) durante recepción continua desde ducto.",
               "barriers": [
                 {
-                  "id": "br_my7uotek_84mk2",
+                  "id": "br_my7ur5dx_wmhxu",
                   "text": "Interruptor independiente de muy alto nivel LAHH-402 cerrando XV-401 (SIS SIL 2)",
                   "type": "IPL",
                   "pfd": "0.01",
@@ -448,12 +448,12 @@
           ],
           "consequences": [
             {
-              "id": "co_my7uotek_nssry",
+              "id": "co_my7ur5dx_z2skg",
               "text": "Rebalse de hidrocarburo volátil por venteos de techo, formación de nube de vapor masiva (VCE tipo Buncefield) e incendio generalizado en parque de tanques (S5).",
               "severity": 5,
               "barriers": [
                 {
-                  "id": "br_my7uotek_o62rg",
+                  "id": "br_my7ur5dx_khv1n",
                   "text": "Recinto / Dique de contención secundaria (110% volumen del tanque)",
                   "type": "Mitigación",
                   "pfd": "0.01",
@@ -489,10 +489,10 @@
   },
   "actions": [
     {
-      "id": "act_my7uotek_rkmme",
+      "id": "act_my7ur5dw_iunus",
       "code": "REC-001",
       "origin": "HAZOP",
-      "originId": "sc_my7uotek_62y5r",
+      "originId": "sc_my7ur5dw_fv7x2",
       "description": "Asegurar cumplimiento API 2350 Categoría 3: sensor LAHH-402 totalmente independiente de LT-401 con prueba funcional anual y cierre remoto de XV-401.",
       "owner": "Ing. Procesos / I&C",
       "discipline": "Procesos",
@@ -504,28 +504,28 @@
   ],
   "snapshots": [
     {
-      "id": "snap_my7uotek_9upon",
+      "id": "snap_my7ur5dx_qghj6",
       "name": "Caso Base — Rev. 0",
       "notes": "Instantánea inicial del ejemplo.",
-      "createdAt": "2026-12-28T22:30:19.100Z",
+      "createdAt": "2026-12-28T22:32:07.941Z",
       "data": {
         "schemaVersion": "1.2.0",
         "app": "Pesimist",
         "meta": {
-          "id": "proj_my7uotek_gnr7c",
+          "id": "proj_my7ur5dw_o28fz",
           "name": "Ejemplo 05 (BIB-03) — Tanque Atmosférico de Almacenamiento TK-401 (Recepción y Dique — API 650)",
           "facility": "Planta de Referencia Bibliográfica",
           "unit": "N-TK1",
           "client": "",
           "revision": "Rev. 0",
           "standard": "CSB / UK HSE Buncefield Report · CCPS · API RP 2350 (Overfill Protection)",
-          "createdAt": "2026-12-28T22:30:19.100Z",
-          "updatedAt": "2026-12-28T22:30:19.100Z"
+          "createdAt": "2026-12-28T22:32:07.940Z",
+          "updatedAt": "2026-12-28T22:32:07.940Z"
         },
         "psi": {
           "pids": [
             {
-              "id": "pid_my7uotek_x1lxu",
+              "id": "pid_my7ur5dw_mkvyk",
               "code": "PID-N-TK1-001",
               "title": "Tanque Atmosférico de Almacenamiento TK-401 (Recepción y Dique — API 650)",
               "rev": "Rev. 0"
@@ -533,7 +533,7 @@
           ],
           "equipment": [
             {
-              "id": "eq_my7uotek_1ui6x",
+              "id": "eq_my7ur5dw_yk92k",
               "tag": "N-TK1",
               "name": "Tanque Atmosférico de Almacenamiento TK-401 (Recepción y Dique — API 650)",
               "type": "Equipo Principal",
@@ -822,7 +822,7 @@
           "hazop": {
             "nodes": [
               {
-                "id": "node_my7uotek_k2nbz",
+                "id": "node_my7ur5dw_2wb2p",
                 "code": "N-TK1",
                 "name": "Tanque Atmosférico de Almacenamiento TK-401 (Recepción y Dique — API 650)",
                 "nodeLimits": "Desde válvula de corte de entrada XV-401 hasta tanque TK-401, venteos de techo, instrumentación de nivel (LT-401 / LSHH-402) y recinto/dique secundario.",
@@ -835,8 +835,8 @@
             ],
             "scenarios": [
               {
-                "id": "sc_my7uotek_62y5r",
-                "nodeId": "node_my7uotek_k2nbz",
+                "id": "sc_my7ur5dw_fv7x2",
+                "nodeId": "node_my7ur5dw_2wb2p",
                 "parameter": "Nivel",
                 "guideword": "MÁS",
                 "deviation": "MÁS NIVEL (Sobrellenado de Tanque — Caso Buncefield)",
@@ -853,7 +853,7 @@
                 },
                 "safeguards": [
                   {
-                    "id": "sg_my7uotek_ta11s",
+                    "id": "sg_my7ur5dw_uqaru",
                     "text": "Recinto / Dique de contención secundaria (110% volumen del tanque)",
                     "instrumentTag": "DIQUE-401",
                     "sharedInstrument": false,
@@ -862,7 +862,7 @@
                     "iplType": "passive"
                   },
                   {
-                    "id": "sg_my7uotek_cf3yv",
+                    "id": "sg_my7ur5dw_keba7",
                     "text": "Interruptor independiente de muy alto nivel LAHH-402 cerrando XV-401 (SIS SIL 2)",
                     "instrumentTag": "LSHH-402",
                     "sharedInstrument": false,
@@ -891,10 +891,10 @@
           "lopa": {
             "studies": [
               {
-                "id": "lopa_my7uotek_prbmb",
+                "id": "lopa_my7ur5dw_225z8",
                 "code": "LOPA-01",
                 "sourceType": "HAZOP",
-                "sourceId": "sc_my7uotek_62y5r",
+                "sourceId": "sc_my7ur5dw_fv7x2",
                 "title": "N-TK1: MÁS NIVEL (Sobrellenado de Tanque — Caso Buncefield)",
                 "consequence": "Rebalse de hidrocarburo volátil por venteos de techo, formación de nube de vapor masiva (VCE tipo Buncefield) e incendio generalizado en parque de tanques (S5).",
                 "severityLevel": 5,
@@ -905,14 +905,14 @@
                 "ieConflict": "",
                 "modifiers": [
                   {
-                    "id": "mod_my7uotek_b0u24",
+                    "id": "mod_my7ur5dw_rp679",
                     "label": "Probabilidad de ignición / exposición",
                     "prob": 0.3
                   }
                 ],
                 "ipls": [
                   {
-                    "id": "lipl_my7uotek_7wkdi",
+                    "id": "lipl_my7ur5dw_mozi3",
                     "text": "Recinto / Dique de contención secundaria (110% volumen del tanque)",
                     "instrumentTag": "DIQUE-401",
                     "pfd": 0.01,
@@ -920,7 +920,7 @@
                     "enabled": true
                   },
                   {
-                    "id": "lipl_my7uotek_siqly",
+                    "id": "lipl_my7ur5dw_35xat",
                     "text": "Interruptor independiente de muy alto nivel LAHH-402 cerrando XV-401 (SIS SIL 2)",
                     "instrumentTag": "LSHH-402",
                     "pfd": 0.01,
@@ -935,17 +935,17 @@
           "bowtie": {
             "diagrams": [
               {
-                "id": "bt_my7uotek_prh9k",
+                "id": "bt_my7ur5dx_b6x9y",
                 "code": "BT-05",
                 "hazard": "N-TK1: Tanque Atmosférico de Almacenamiento TK-401 (Recepción y Dique — API 650)",
                 "topEvent": "MÁS NIVEL (Sobrellenado de Tanque — Caso Buncefield)",
                 "threats": [
                   {
-                    "id": "th_my7uotek_6gdbi",
+                    "id": "th_my7ur5dx_wke32",
                     "text": "Transmisor de nivel radar LT-401 queda congelado en lectura fija (stuck) durante recepción continua desde ducto.",
                     "barriers": [
                       {
-                        "id": "br_my7uotek_84mk2",
+                        "id": "br_my7ur5dx_wmhxu",
                         "text": "Interruptor independiente de muy alto nivel LAHH-402 cerrando XV-401 (SIS SIL 2)",
                         "type": "IPL",
                         "pfd": "0.01",
@@ -958,12 +958,12 @@
                 ],
                 "consequences": [
                   {
-                    "id": "co_my7uotek_nssry",
+                    "id": "co_my7ur5dx_z2skg",
                     "text": "Rebalse de hidrocarburo volátil por venteos de techo, formación de nube de vapor masiva (VCE tipo Buncefield) e incendio generalizado en parque de tanques (S5).",
                     "severity": 5,
                     "barriers": [
                       {
-                        "id": "br_my7uotek_o62rg",
+                        "id": "br_my7ur5dx_khv1n",
                         "text": "Recinto / Dique de contención secundaria (110% volumen del tanque)",
                         "type": "Mitigación",
                         "pfd": "0.01",
@@ -999,10 +999,10 @@
         },
         "actions": [
           {
-            "id": "act_my7uotek_rkmme",
+            "id": "act_my7ur5dw_iunus",
             "code": "REC-001",
             "origin": "HAZOP",
-            "originId": "sc_my7uotek_62y5r",
+            "originId": "sc_my7ur5dw_fv7x2",
             "description": "Asegurar cumplimiento API 2350 Categoría 3: sensor LAHH-402 totalmente independiente de LT-401 con prueba funcional anual y cierre remoto de XV-401.",
             "owner": "Ing. Procesos / I&C",
             "discipline": "Procesos",

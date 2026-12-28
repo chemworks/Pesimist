@@ -9,7 +9,7 @@
   const TOPICS = [
     {
       id: 'biblio',
-      title: '📚 Casos de Bibliografía (8)',
+      title: '📚 Casos de Bibliografía (13)',
       badge: 'Completos',
       html: '' // rendered dynamically with 1-click Import buttons
     },
@@ -569,7 +569,7 @@
           <h3>Casos Completos de Bibliografía HAZOP (Nodos + Diagramas P&amp;ID + Múltiples Desviaciones)</h3>
           <div class="row">
             <span class="badge mono">${cases.length} nodos canónicos</span>
-            <button type="button" class="btn btn-sm btn-primary" id="btn-load-all-bib">📦 Cargar TODOS como Estudio Completo (10 Nodos + LOPA + BowTie)</button>
+            <button type="button" class="btn btn-sm btn-primary" id="btn-load-all-bib">📦 Cargar TODOS como Estudio Completo (15 Nodos + LOPA + BowTie)</button>
           </div>
         </div>
         <div class="card-body" style="display:flex;flex-direction:column;gap:14px;">

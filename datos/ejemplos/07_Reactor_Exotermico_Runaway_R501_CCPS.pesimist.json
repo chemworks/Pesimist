@@ -2,20 +2,20 @@
   "schemaVersion": "1.2.0",
   "app": "Pesimist",
   "meta": {
-    "id": "proj_my7uotel_1zkf8",
+    "id": "proj_my7ur5dy_p66iv",
     "name": "Ejemplo 07 (BIB-05) — Reactor Exotérmico CSTR R-501 con Chaqueta de Enfriamiento",
     "facility": "Planta de Referencia Bibliográfica",
     "unit": "N-RX",
     "client": "",
     "revision": "Rev. 0",
     "standard": "CCPS Guidelines for Hazard Evaluation · Levenspiel · IEC 61882",
-    "createdAt": "2026-12-28T22:30:19.101Z",
-    "updatedAt": "2026-12-28T22:30:19.101Z"
+    "createdAt": "2026-12-28T22:32:07.942Z",
+    "updatedAt": "2026-12-28T22:32:07.942Z"
   },
   "psi": {
     "pids": [
       {
-        "id": "pid_my7uotel_4mlg7",
+        "id": "pid_my7ur5dy_q0uwy",
         "code": "PID-N-RX-001",
         "title": "Reactor Exotérmico CSTR R-501 con Chaqueta de Enfriamiento",
         "rev": "Rev. 0"
@@ -23,7 +23,7 @@
     ],
     "equipment": [
       {
-        "id": "eq_my7uotel_rpfor",
+        "id": "eq_my7ur5dy_z0px7",
         "tag": "N-RX",
         "name": "Reactor Exotérmico CSTR R-501 con Chaqueta de Enfriamiento",
         "type": "Equipo Principal",
@@ -312,7 +312,7 @@
     "hazop": {
       "nodes": [
         {
-          "id": "node_my7uotel_nk6so",
+          "id": "node_my7ur5dy_y7qj7",
           "code": "N-RX",
           "name": "Reactor Exotérmico CSTR R-501 con Chaqueta de Enfriamiento",
           "nodeLimits": "Reactor R-501, agitador AG-501, chaqueta de enfriamiento (válvula TV-501), termocuplas TT-501/502/503, disco de ruptura RD-501 y sistema quench.",
@@ -325,8 +325,8 @@
       ],
       "scenarios": [
         {
-          "id": "sc_my7uotel_aexqa",
-          "nodeId": "node_my7uotel_nk6so",
+          "id": "sc_my7ur5dy_4kl50",
+          "nodeId": "node_my7ur5dy_y7qj7",
           "parameter": "Temperatura",
           "guideword": "MÁS",
           "deviation": "MÁS TEMPERATURA (Runaway Térmico — Aceleración Arrhenius)",
@@ -343,7 +343,7 @@
           },
           "safeguards": [
             {
-              "id": "sg_my7uotel_nmtyc",
+              "id": "sg_my7ur5dy_h896r",
               "text": "Alarma de alta temperatura TAH-502 (termocupla independiente TT-502)",
               "instrumentTag": "TT-502",
               "sharedInstrument": false,
@@ -352,7 +352,7 @@
               "iplType": "alarm"
             },
             {
-              "id": "sg_my7uotel_7lsks",
+              "id": "sg_my7ur5dy_5ul0b",
               "text": "Disco de ruptura RD-501 dimensionado por DIERS descargando a tanque catch-pot",
               "instrumentTag": "RD-501",
               "sharedInstrument": false,
@@ -361,7 +361,7 @@
               "iplType": "relief"
             },
             {
-              "id": "sg_my7uotel_pa8dc",
+              "id": "sg_my7ur5dy_lt8s6",
               "text": "Sistema de inyección de inhibidor (Shortstop / Quench) activado por TAHH-503 (SIL 2)",
               "instrumentTag": "TT-503",
               "sharedInstrument": false,
@@ -390,10 +390,10 @@
     "lopa": {
       "studies": [
         {
-          "id": "lopa_my7uotel_nwpjn",
+          "id": "lopa_my7ur5dy_15v5r",
           "code": "LOPA-01",
           "sourceType": "HAZOP",
-          "sourceId": "sc_my7uotel_aexqa",
+          "sourceId": "sc_my7ur5dy_4kl50",
           "title": "N-RX: MÁS TEMPERATURA (Runaway Térmico — Aceleración Arrhenius)",
           "consequence": "Reacción desbocada (runaway térmico), generación súbita de gas y vaporización, sobrepresión violenta y ruptura del reactor (S5).",
           "severityLevel": 5,
@@ -404,14 +404,14 @@
           "ieConflict": "",
           "modifiers": [
             {
-              "id": "mod_my7uotel_wl71a",
+              "id": "mod_my7ur5dy_g12cc",
               "label": "Probabilidad de ignición / exposición",
               "prob": 0.3
             }
           ],
           "ipls": [
             {
-              "id": "lipl_my7uotel_8bn8o",
+              "id": "lipl_my7ur5dy_wtfcm",
               "text": "Alarma de alta temperatura TAH-502 (termocupla independiente TT-502)",
               "instrumentTag": "TT-502",
               "pfd": 0.1,
@@ -419,7 +419,7 @@
               "enabled": true
             },
             {
-              "id": "lipl_my7uotel_1skmj",
+              "id": "lipl_my7ur5dy_7macv",
               "text": "Disco de ruptura RD-501 dimensionado por DIERS descargando a tanque catch-pot",
               "instrumentTag": "RD-501",
               "pfd": 0.01,
@@ -427,7 +427,7 @@
               "enabled": true
             },
             {
-              "id": "lipl_my7uotel_ktxh4",
+              "id": "lipl_my7ur5dy_c3c6g",
               "text": "Sistema de inyección de inhibidor (Shortstop / Quench) activado por TAHH-503 (SIL 2)",
               "instrumentTag": "TT-503",
               "pfd": 0.01,
@@ -442,17 +442,17 @@
     "bowtie": {
       "diagrams": [
         {
-          "id": "bt_my7uotel_60nlf",
+          "id": "bt_my7ur5dy_04jhi",
           "code": "BT-07",
           "hazard": "N-RX: Reactor Exotérmico CSTR R-501 con Chaqueta de Enfriamiento",
           "topEvent": "MÁS TEMPERATURA (Runaway Térmico — Aceleración Arrhenius)",
           "threats": [
             {
-              "id": "th_my7uotel_9et71",
+              "id": "th_my7ur5dy_p5kag",
               "text": "Cierre de válvula de agua de enfriamiento TV-501 o pérdida de agitación (AG-501) seguida de acumulación de reactivo no convertido.",
               "barriers": [
                 {
-                  "id": "br_my7uotel_6fofi",
+                  "id": "br_my7ur5dy_kahl7",
                   "text": "Alarma de alta temperatura TAH-502 (termocupla independiente TT-502)",
                   "type": "IPL",
                   "pfd": "0.1",
@@ -461,7 +461,7 @@
                   "degradation": ""
                 },
                 {
-                  "id": "br_my7uotel_o0jgv",
+                  "id": "br_my7ur5dy_4h17m",
                   "text": "Disco de ruptura RD-501 dimensionado por DIERS descargando a tanque catch-pot",
                   "type": "IPL",
                   "pfd": "0.01",
@@ -470,7 +470,7 @@
                   "degradation": ""
                 },
                 {
-                  "id": "br_my7uotel_cs4kc",
+                  "id": "br_my7ur5dy_bmg98",
                   "text": "Sistema de inyección de inhibidor (Shortstop / Quench) activado por TAHH-503 (SIL 2)",
                   "type": "IPL",
                   "pfd": "0.01",
@@ -483,7 +483,7 @@
           ],
           "consequences": [
             {
-              "id": "co_my7uotel_0g0he",
+              "id": "co_my7ur5dy_2gq6d",
               "text": "Reacción desbocada (runaway térmico), generación súbita de gas y vaporización, sobrepresión violenta y ruptura del reactor (S5).",
               "severity": 5,
               "barriers": []
@@ -514,10 +514,10 @@
   },
   "actions": [
     {
-      "id": "act_my7uotel_q10ap",
+      "id": "act_my7ur5dy_chfcq",
       "code": "REC-001",
       "origin": "HAZOP",
-      "originId": "sc_my7uotel_aexqa",
+      "originId": "sc_my7ur5dy_4kl50",
       "description": "Validar dimensionamiento bifásico DIERS del disco de ruptura RD-501 y realizar prueba anual del disparo de inhibidor TAHH-503.",
       "owner": "Ing. Procesos / I&C",
       "discipline": "Procesos",
@@ -529,28 +529,28 @@
   ],
   "snapshots": [
     {
-      "id": "snap_my7uotel_cyi5i",
+      "id": "snap_my7ur5dy_8ajlh",
       "name": "Caso Base — Rev. 0",
       "notes": "Instantánea inicial del ejemplo.",
-      "createdAt": "2026-12-28T22:30:19.101Z",
+      "createdAt": "2026-12-28T22:32:07.942Z",
       "data": {
         "schemaVersion": "1.2.0",
         "app": "Pesimist",
         "meta": {
-          "id": "proj_my7uotel_1zkf8",
+          "id": "proj_my7ur5dy_p66iv",
           "name": "Ejemplo 07 (BIB-05) — Reactor Exotérmico CSTR R-501 con Chaqueta de Enfriamiento",
           "facility": "Planta de Referencia Bibliográfica",
           "unit": "N-RX",
           "client": "",
           "revision": "Rev. 0",
           "standard": "CCPS Guidelines for Hazard Evaluation · Levenspiel · IEC 61882",
-          "createdAt": "2026-12-28T22:30:19.101Z",
-          "updatedAt": "2026-12-28T22:30:19.101Z"
+          "createdAt": "2026-12-28T22:32:07.942Z",
+          "updatedAt": "2026-12-28T22:32:07.942Z"
         },
         "psi": {
           "pids": [
             {
-              "id": "pid_my7uotel_4mlg7",
+              "id": "pid_my7ur5dy_q0uwy",
               "code": "PID-N-RX-001",
               "title": "Reactor Exotérmico CSTR R-501 con Chaqueta de Enfriamiento",
               "rev": "Rev. 0"
@@ -558,7 +558,7 @@
           ],
           "equipment": [
             {
-              "id": "eq_my7uotel_rpfor",
+              "id": "eq_my7ur5dy_z0px7",
               "tag": "N-RX",
               "name": "Reactor Exotérmico CSTR R-501 con Chaqueta de Enfriamiento",
               "type": "Equipo Principal",
@@ -847,7 +847,7 @@
           "hazop": {
             "nodes": [
               {
-                "id": "node_my7uotel_nk6so",
+                "id": "node_my7ur5dy_y7qj7",
                 "code": "N-RX",
                 "name": "Reactor Exotérmico CSTR R-501 con Chaqueta de Enfriamiento",
                 "nodeLimits": "Reactor R-501, agitador AG-501, chaqueta de enfriamiento (válvula TV-501), termocuplas TT-501/502/503, disco de ruptura RD-501 y sistema quench.",
@@ -860,8 +860,8 @@
             ],
             "scenarios": [
               {
-                "id": "sc_my7uotel_aexqa",
-                "nodeId": "node_my7uotel_nk6so",
+                "id": "sc_my7ur5dy_4kl50",
+                "nodeId": "node_my7ur5dy_y7qj7",
                 "parameter": "Temperatura",
                 "guideword": "MÁS",
                 "deviation": "MÁS TEMPERATURA (Runaway Térmico — Aceleración Arrhenius)",
@@ -878,7 +878,7 @@
                 },
                 "safeguards": [
                   {
-                    "id": "sg_my7uotel_nmtyc",
+                    "id": "sg_my7ur5dy_h896r",
                     "text": "Alarma de alta temperatura TAH-502 (termocupla independiente TT-502)",
                     "instrumentTag": "TT-502",
                     "sharedInstrument": false,
@@ -887,7 +887,7 @@
                     "iplType": "alarm"
                   },
                   {
-                    "id": "sg_my7uotel_7lsks",
+                    "id": "sg_my7ur5dy_5ul0b",
                     "text": "Disco de ruptura RD-501 dimensionado por DIERS descargando a tanque catch-pot",
                     "instrumentTag": "RD-501",
                     "sharedInstrument": false,
@@ -896,7 +896,7 @@
                     "iplType": "relief"
                   },
                   {
-                    "id": "sg_my7uotel_pa8dc",
+                    "id": "sg_my7ur5dy_lt8s6",
                     "text": "Sistema de inyección de inhibidor (Shortstop / Quench) activado por TAHH-503 (SIL 2)",
                     "instrumentTag": "TT-503",
                     "sharedInstrument": false,
@@ -925,10 +925,10 @@
           "lopa": {
             "studies": [
               {
-                "id": "lopa_my7uotel_nwpjn",
+                "id": "lopa_my7ur5dy_15v5r",
                 "code": "LOPA-01",
                 "sourceType": "HAZOP",
-                "sourceId": "sc_my7uotel_aexqa",
+                "sourceId": "sc_my7ur5dy_4kl50",
                 "title": "N-RX: MÁS TEMPERATURA (Runaway Térmico — Aceleración Arrhenius)",
                 "consequence": "Reacción desbocada (runaway térmico), generación súbita de gas y vaporización, sobrepresión violenta y ruptura del reactor (S5).",
                 "severityLevel": 5,
@@ -939,14 +939,14 @@
                 "ieConflict": "",
                 "modifiers": [
                   {
-                    "id": "mod_my7uotel_wl71a",
+                    "id": "mod_my7ur5dy_g12cc",
                     "label": "Probabilidad de ignición / exposición",
                     "prob": 0.3
                   }
                 ],
                 "ipls": [
                   {
-                    "id": "lipl_my7uotel_8bn8o",
+                    "id": "lipl_my7ur5dy_wtfcm",
                     "text": "Alarma de alta temperatura TAH-502 (termocupla independiente TT-502)",
                     "instrumentTag": "TT-502",
                     "pfd": 0.1,
@@ -954,7 +954,7 @@
                     "enabled": true
                   },
                   {
-                    "id": "lipl_my7uotel_1skmj",
+                    "id": "lipl_my7ur5dy_7macv",
                     "text": "Disco de ruptura RD-501 dimensionado por DIERS descargando a tanque catch-pot",
                     "instrumentTag": "RD-501",
                     "pfd": 0.01,
@@ -962,7 +962,7 @@
                     "enabled": true
                   },
                   {
-                    "id": "lipl_my7uotel_ktxh4",
+                    "id": "lipl_my7ur5dy_c3c6g",
                     "text": "Sistema de inyección de inhibidor (Shortstop / Quench) activado por TAHH-503 (SIL 2)",
                     "instrumentTag": "TT-503",
                     "pfd": 0.01,
@@ -977,17 +977,17 @@
           "bowtie": {
             "diagrams": [
               {
-                "id": "bt_my7uotel_60nlf",
+                "id": "bt_my7ur5dy_04jhi",
                 "code": "BT-07",
                 "hazard": "N-RX: Reactor Exotérmico CSTR R-501 con Chaqueta de Enfriamiento",
                 "topEvent": "MÁS TEMPERATURA (Runaway Térmico — Aceleración Arrhenius)",
                 "threats": [
                   {
-                    "id": "th_my7uotel_9et71",
+                    "id": "th_my7ur5dy_p5kag",
                     "text": "Cierre de válvula de agua de enfriamiento TV-501 o pérdida de agitación (AG-501) seguida de acumulación de reactivo no convertido.",
                     "barriers": [
                       {
-                        "id": "br_my7uotel_6fofi",
+                        "id": "br_my7ur5dy_kahl7",
                         "text": "Alarma de alta temperatura TAH-502 (termocupla independiente TT-502)",
                         "type": "IPL",
                         "pfd": "0.1",
@@ -996,7 +996,7 @@
                         "degradation": ""
                       },
                       {
-                        "id": "br_my7uotel_o0jgv",
+                        "id": "br_my7ur5dy_4h17m",
                         "text": "Disco de ruptura RD-501 dimensionado por DIERS descargando a tanque catch-pot",
                         "type": "IPL",
                         "pfd": "0.01",
@@ -1005,7 +1005,7 @@
                         "degradation": ""
                       },
                       {
-                        "id": "br_my7uotel_cs4kc",
+                        "id": "br_my7ur5dy_bmg98",
                         "text": "Sistema de inyección de inhibidor (Shortstop / Quench) activado por TAHH-503 (SIL 2)",
                         "type": "IPL",
                         "pfd": "0.01",
@@ -1018,7 +1018,7 @@
                 ],
                 "consequences": [
                   {
-                    "id": "co_my7uotel_0g0he",
+                    "id": "co_my7ur5dy_2gq6d",
                     "text": "Reacción desbocada (runaway térmico), generación súbita de gas y vaporización, sobrepresión violenta y ruptura del reactor (S5).",
                     "severity": 5,
                     "barriers": []
@@ -1049,10 +1049,10 @@
         },
         "actions": [
           {
-            "id": "act_my7uotel_q10ap",
+            "id": "act_my7ur5dy_chfcq",
             "code": "REC-001",
             "origin": "HAZOP",
-            "originId": "sc_my7uotel_aexqa",
+            "originId": "sc_my7ur5dy_4kl50",
             "description": "Validar dimensionamiento bifásico DIERS del disco de ruptura RD-501 y realizar prueba anual del disparo de inhibidor TAHH-503.",
             "owner": "Ing. Procesos / I&C",
             "discipline": "Procesos",
