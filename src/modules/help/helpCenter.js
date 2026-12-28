@@ -344,6 +344,119 @@
       `
     },
     {
+      id: 'sif',
+      title: '🧮 Manual SIF / SIL (IEC 61511)',
+      badge: 'Desde Cero',
+      html: `
+        <div class="card">
+          <div class="card-header"><h3>Manual Desde Cero: Qué es SIF, SIL, PFDavg, Votación (1oo2/2oo3) y SRS</h3></div>
+          <div class="card-body" style="display:flex;flex-direction:column;gap:14px;">
+            <p style="margin:0;">Cuando en <strong>LOPA</strong> descubres que las protecciones normales (control BPCS, alarmas, PSV) no alcanzan para bajar el riesgo a un nivel tolerable, necesitas un <strong>Sistema Instrumentado de Seguridad (SIS)</strong> que ejecute una <strong>SIF</strong>.</p>
+            <div class="grid-2">
+              <div style="background:var(--bg-surface-alt);padding:12px;border-radius:var(--radius-md);border-left:4px solid var(--accent-primary);">
+                <strong>¿Qué es una SIF (Función Instrumentada de Seguridad)?</strong>
+                <p class="muted" style="margin:6px 0 0;">Es un <strong>lazo automático dedicado de emergencia</strong> formado siempre por 3 partes independientes del control normal:<br>
+                1. <strong>Sensor</strong> (ej. transmisor de presión <code>PT-103</code>).<br>
+                2. <strong>Logic Solver</strong> (PLC de seguridad certificado SIS).<br>
+                3. <strong>Elemento Final</strong> (válvula de corte <code>XV-201</code> o corte de motor).</p>
+              </div>
+              <div style="background:var(--bg-surface-alt);padding:12px;border-radius:var(--radius-md);border-left:4px solid #f97316;">
+                <strong>¿Qué es el SIL (Nivel de Integridad de Seguridad)?</strong>
+                <p class="muted" style="margin:6px 0 0;">Es la <strong>nota de confiabilidad</strong> que exige LOPA para esa SIF:<br>
+                • <strong>SIL 1:</strong> falla menos de 1 vez cada 10 emergencias (<code>PFD &lt; 0.1</code>).<br>
+                • <strong>SIL 2:</strong> falla menos de 1 vez cada 100 emergencias (<code>PFD &lt; 0.01</code>).<br>
+                • <strong>SIL 3:</strong> falla menos de 1 vez cada 1.000 emergencias (<code>PFD &lt; 0.001</code>).</p>
+              </div>
+            </div>
+            <table class="data-table">
+              <thead><tr><th style="width:170px;">Parámetro en Pantalla</th><th>Qué significa en palabras simples</th><th>Valores típicos en Oil &amp; Gas</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Votación (<code>1oo1</code>, <code>1oo2</code>, <code>2oo3</code>)</strong></td><td>Cuántos equipos deben coincidir para disparar el paro:<br>• <code>1oo1</code>: 1 solo equipo (económico, menor seguridad).<br>• <code>1oo2</code>: 2 equipos, basta que 1 detecte peligro (muy seguro, riesgo de falso paro).<br>• <code>2oo3</code>: 3 equipos, disparan si 2 coinciden (alta seguridad + sin falsos paros).</td><td class="mono">SIL 1: 1oo1<br>SIL 2: 1oo2 / 2oo3<br>SIL 3: 2oo3 + 1oo2 válvulas</td></tr>
+                <tr><td><strong>λ_DU (Fallas peligrosas no detectadas / hora)</strong></td><td>Con qué frecuencia el instrumento o válvula se queda "trabado" en falla peligrosa sin que el PLC se dé cuenta. Viene en el certificado SIL del fabricante.</td><td class="mono">Transmisor: 5E-7 /h<br>PLC SIS: 1E-7 /h<br>Válvula XV: 1.2E-6 /h</td></tr>
+                <tr><td><strong>T_I (Intervalo de Prueba Funcional)</strong></td><td>Cada cuántos años haces una prueba real en campo para verificar que el sensor lee y la válvula cierra. A menor T_I, más confiable es la SIF.</td><td class="mono">1 a 2 años (8.760–17.520 h)</td></tr>
+                <tr><td><strong>Factor β (Causa Común)</strong></td><td>Porcentaje de fallas que afectan a los dos equipos redundantes a la vez (ej. misma calibración errónea, corrosión, temperatura).</td><td class="mono">0.05 (5%) a 0.10 (10%)</td></tr>
+                <tr><td><strong>SRS (Especificación)</strong></td><td>Documento oficial (<em>Safety Requirements Specification</em>) que le entregas a Instrumentación para comprar, programar y probar la SIF.</td><td>Botón <strong>📄 Descargar SRS</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `
+    },
+    {
+      id: 'ce',
+      title: '⊞ Manual Causa–Efecto (C&E)',
+      badge: 'Desde Cero',
+      html: `
+        <div class="card">
+          <div class="card-header"><h3>Manual Desde Cero: Cómo Leer y Armar una Matriz Causa–Efecto (C&amp;E)</h3></div>
+          <div class="card-body" style="display:flex;flex-direction:column;gap:12px;">
+            <p style="margin:0;">La <strong>Matriz Causa–Efecto (C&amp;E)</strong> es el plano lógico de seguridad de la planta: le dice al PLC de seguridad (SIS/ESD) y a Operaciones exactamente <strong>qué equipos deben detenerse o cerrarse automáticamente cuando ocurre una condición peligrosa</strong>.</p>
+            <div class="grid-3">
+              <div style="background:var(--bg-surface-alt);padding:10px 12px;border-radius:var(--radius-md);border:1px solid var(--border-subtle);">
+                <strong>Filas = CAUSAS (Iniciadores)</strong>
+                <p class="muted" style="margin:4px 0 0;">Condiciones de disparo con su Tag y Setpoint: ej. <code>PAHH-103</code> (18 barg), <code>LALL-101C</code> (15%), <code>ESD-100</code> (pulsador), <code>FG-101</code> (gas ≥40% LEL).</p>
+              </div>
+              <div style="background:var(--bg-surface-alt);padding:10px 12px;border-radius:var(--radius-md);border:1px solid var(--border-subtle);">
+                <strong>Columnas = EFECTOS (Acciones)</strong>
+                <p class="muted" style="margin:4px 0 0;">Elementos finales que actúan para llevar la planta a estado seguro: cerrar <code>XV-201</code>, parar bombas <code>P-101A/B</code>, abrir blowdown <code>BDV-101</code>.</p>
+              </div>
+              <div style="background:var(--bg-surface-alt);padding:10px 12px;border-radius:var(--radius-md);border:1px solid var(--border-subtle);">
+                <strong>Intersección = ACCIÓN</strong>
+                <p class="muted" style="margin:4px 0 0;"><strong>X</strong> = Disparo inmediato.<br><strong>D</strong> = Con retardo (<em>Delay</em>, ej. 5 s).<br><strong>L</strong> = Enclavado (<em>Latch</em>: requiere reset manual del operador).</p>
+              </div>
+            </div>
+            <div style="background:var(--bg-surface-alt);padding:10px 14px;border-radius:var(--radius-md);border-left:4px solid var(--accent-primary);font-size:12.5px;">
+              <strong>Relación con HAZOP y LOPA:</strong> Cada vez que en un HAZOP o LOPA acreditas un enclavamiento automático (ej. <em>"LALL-101C cierra XV-102"</em>), debes verificar que esa <strong>X</strong> exista en la Matriz Causa–Efecto. Si no está en la C&amp;E, ¡en la planta real no va a actuar!
+            </div>
+          </div>
+        </div>
+      `
+    },
+    {
+      id: 'fmea',
+      title: '⚙ Manual FMEA / FMECA',
+      badge: 'Desde Cero',
+      html: `
+        <div class="card">
+          <div class="card-header"><h3>Manual Desde Cero: FMEA / FMECA y Cálculo de RPN (Equipos Rotativos y Packages)</h3></div>
+          <div class="card-body" style="display:flex;flex-direction:column;gap:12px;">
+            <p style="margin:0;">Mientras <strong>HAZOP</strong> analiza desviaciones de flujo/presión en cañerías y recipientes, <strong>FMEA (Análisis de Modos de Falla y Efectos)</strong> desarma una máquina o equipo complejo <strong>componente por componente</strong> (ej. sello mecánico, rodamiento, acople, bomba de lubricación de un compresor o bomba API 610).</p>
+            <div style="background:var(--bg-surface-alt);padding:10px 14px;border-radius:var(--radius-md);border-left:4px solid var(--accent-primary);">
+              <strong class="mono">RPN (Número de Prioridad de Riesgo) = Severidad (S) × Ocurrencia (O) × Detección (D)</strong>
+              <div class="muted" style="margin-top:3px;">Escala de 1 a 10 en cada factor (RPN mínimo = 1, máximo = 1.000). <strong>&lt;40 Bajo</strong> · <strong>40–79 Medio</strong> · <strong>80–149 Alto</strong> · <strong>≥150 Crítico (acción prioritaria)</strong>.</div>
+            </div>
+            <table class="data-table">
+              <thead><tr><th style="width:90px;">Puntaje</th><th>Severidad (S) — Gravedad del efecto</th><th>Ocurrencia (O) — Frecuencia de falla</th><th>Detección (D) — Facilidad de detectar ANTES</th></tr></thead>
+              <tbody>
+                <tr><td class="mono"><strong>1 – 2</strong></td><td>Sin efecto o molestia mínima operativa.</td><td>Casi imposible (&lt; 1 vez en 20 años).</td><td>Detección automática inmediata en DCS (alarma + paro).</td></tr>
+                <tr><td class="mono"><strong>3 – 5</strong></td><td>Parada menor de equipo / reparación local sin fuga peligrosa.</td><td>Ocasional (1 vez cada 3–10 años).</td><td>Detectable por ruta de inspección / vibraciones / manómetro.</td></tr>
+                <tr><td class="mono"><strong>6 – 8</strong></td><td>Fuga de hidrocarburo / daño severo de máquina / lesión posible.</td><td>Frecuente (1 vez al año o por campaña).</td><td>Difícil de detectar; solo visible cuando la falla ya está avanzada.</td></tr>
+                <tr><td class="mono"><strong>9 – 10</strong></td><td>Catastrófico (incendio, explosión, fatalidad, LOPC mayor).</td><td>Muy frecuente (varias veces al año).</td><td><strong>Sin control de detección:</strong> falla súbita sin aviso previo.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `
+    },
+    {
+      id: 'pidmarkup',
+      title: '🖍 Manual Marcador P&ID',
+      badge: 'Guía Uso',
+      html: `
+        <div class="card">
+          <div class="card-header"><h3>Manual Rápido: Cómo Marcar Nodos en tu P&amp;ID (Node Coloring)</h3></div>
+          <div class="card-body" style="display:flex;flex-direction:column;gap:10px;font-size:13px;">
+            <ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;">
+              <li>Selecciona el <strong>Nodo</strong> arriba y pulsa <strong>📂 Cargar P&amp;ID</strong> para subir una captura <code>PNG/JPG/SVG</code> de tu plano real (o usa el diagrama SVG precargado).</li>
+              <li>Elige <strong>🖍 Resaltador Nodo</strong> y un color distinto por nodo (ej. Amarillo = N-01, Cian = N-02, Rojo = Spec Break / PSV) y pinta encima de la cañería y equipos que pertenecen a ese nodo.</li>
+              <li>Cambia a <strong>📍 Colocar Pin</strong> para marcar puntos críticos con texto (ej. <em>"Spec Break 900#→150#"</em> o <em>"Causa común PT-101"</em>).</li>
+              <li>Pulsa <strong>⬇ Descargar P&amp;ID Marcado (.png)</strong> para adjuntar el plano coloreado como anexo oficial del informe HAZOP.</li>
+            </ol>
+          </div>
+        </div>
+      `
+    },
+    {
       id: 'rbps',
       title: 'CCPS RBPS (20 Elementos) & API',
       badge: 'Estándares',

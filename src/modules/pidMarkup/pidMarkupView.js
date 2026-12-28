@@ -43,6 +43,7 @@
           <p>Carga un plano P&amp;ID real (PNG/JPG/SVG) o usa el diagrama del nodo para pintar límites de nodos, marcar Spec Breaks y colocar pines de escenarios.</p>
         </div>
         <div class="row" style="flex-wrap:wrap;">
+          <button type="button" class="btn" id="pm-manual">📘 Manual Marcador P&amp;ID</button>
           <button type="button" class="btn btn-primary" id="pm-load-img" ${activeNode ? '' : 'disabled'}>📂 Cargar P&amp;ID (PNG/JPG/SVG)</button>
           <input type="file" id="pm-file-inp" accept="image/png,image/jpeg,image/webp,image/svg+xml" style="display:none;" />
           <button type="button" class="btn" id="pm-export-png" ${activeNode ? '' : 'disabled'}>⬇ Descargar P&amp;ID Marcado (.png)</button>
@@ -84,6 +85,7 @@
       ` : `<div class="empty-state"><h3>Sin nodos creados</h3><p>Crea un nodo en HAZOP primero para marcar su P&amp;ID.</p></div>`}
     `;
 
+    container.querySelector('#pm-manual').addEventListener('click', () => Pesimist.Modules.Help.openContextualHelp('pidmarkup'));
     if (!activeNode) return;
 
     const canvas = container.querySelector('#pm-canvas');

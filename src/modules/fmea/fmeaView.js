@@ -25,6 +25,7 @@
           <p>Evaluación de Modos de Falla y Efectos (<strong>RPN = Severidad × Ocurrencia × Detección</strong>, escala 1–10) para compresores, bombas, turbinas y skids.</p>
         </div>
         <div class="row">
+          <button type="button" class="btn" id="fm-manual">📘 Manual FMEA / RPN</button>
           <button type="button" class="btn btn-primary" id="fm-add">+ Agregar Modo de Falla</button>
         </div>
       </div>
@@ -84,6 +85,7 @@
       </div>
     `;
 
+    container.querySelector('#fm-manual').addEventListener('click', () => Pesimist.Modules.Help.openContextualHelp('fmea'));
     container.querySelector('#fm-add').addEventListener('click', () => {
       Pesimist.Store.mutate((s) => {
         if (!s.modules.fmea) s.modules.fmea = { rows: [] };

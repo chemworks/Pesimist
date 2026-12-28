@@ -86,6 +86,7 @@
           <p>Calcula $\\text{PFD}_{avg}$ real de Sensor + Logic Solver + Elemento Final (<code>1oo1</code>, <code>1oo2</code>, <code>2oo3</code>) y emite la especificación SRS.</p>
         </div>
         <div class="row">
+          <button type="button" class="btn" id="sif-manual">📘 Manual SIF / SIL</button>
           <button type="button" class="btn btn-primary" id="sif-add">+ Nuevo Lazo SIF</button>
         </div>
       </div>
@@ -159,6 +160,7 @@
       }).join('') : `<div class="empty-state"><h3>Sin lazos SIF</h3><p>Crea un lazo SIF para verificar su arquitectura hardware según IEC 61511.</p></div>`}
     `;
 
+    container.querySelector('#sif-manual').addEventListener('click', () => Pesimist.Modules.Help.openContextualHelp('sif'));
     container.querySelector('#sif-add').addEventListener('click', () => {
       Pesimist.Store.mutate((s) => {
         if (!s.modules.sif) s.modules.sif = { loops: [] };

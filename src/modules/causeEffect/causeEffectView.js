@@ -29,6 +29,7 @@
           <p>Haz clic en cada intersección para rotar: <strong>X</strong> (Disparo inmediato) → <strong>D</strong> (Con retardo) → <strong>L</strong> (Enclavado / Latch).</p>
         </div>
         <div class="row" style="flex-wrap:wrap;">
+          <button type="button" class="btn" id="ce-manual">📘 Manual Causa–Efecto</button>
           <button type="button" class="btn btn-primary" id="ce-add-c">+ Causa / Iniciador</button>
           <button type="button" class="btn" id="ce-add-e">+ Efecto / Elemento Final</button>
           <button type="button" class="btn" id="ce-export-csv">⬇ Exportar C&amp;E (.csv)</button>
@@ -89,6 +90,7 @@
       </div>
     `;
 
+    container.querySelector('#ce-manual').addEventListener('click', () => Pesimist.Modules.Help.openContextualHelp('ce'));
     container.querySelector('#ce-add-c').addEventListener('click', () => {
       Pesimist.Store.mutate((s) => {
         if (!s.modules.causeEffect) s.modules.causeEffect = { causes: [], effects: [], grid: {} };
