@@ -24,9 +24,10 @@
           <h1>Proyecto, PSI y Equipo de Estudio</h1>
           <p>Información de Seguridad de Procesos (PSI) compartida por todos los módulos de Pesimist.</p>
         </div>
-        <div class="row">
-          <button type="button" class="btn" id="proj-btn-demo">Cargar Proyecto Demo</button>
-          <button type="button" class="btn btn-danger" id="proj-btn-new">Nuevo Proyecto en Blanco</button>
+        <div class="row" style="flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" id="proj-btn-full">📦 Cargar Suite Completa (10 Nodos + Diagramas)</button>
+          <button type="button" class="btn" id="proj-btn-demo">Cargar Demo Básico (2 Nodos)</button>
+          <button type="button" class="btn btn-danger" id="proj-btn-new">Nuevo en Blanco</button>
         </div>
       </div>
 
@@ -290,7 +291,13 @@
       });
     }
 
-    // Demo / New Project buttons
+    // Full Master / Demo / New Project buttons
+    container.querySelector('#proj-btn-full').addEventListener('click', () => {
+      if (confirm('¿Cargar la Suite Maestra Completa con los 10 Nodos con Diagramas P&ID + LOPA + BowTie + C&E + SIF?')) {
+        Pesimist.Store.replaceProject(Pesimist.Schema.createFullBibliographyProject(), 'full_bib');
+        Pesimist.UI.toast('Suite Maestra Completa (10 Nodos con Diagramas P&ID) cargada.');
+      }
+    });
     container.querySelector('#proj-btn-demo').addEventListener('click', () => {
       if (confirm('¿Reemplazar el proyecto actual con el Proyecto Demo de Pesimist? (Exporta tu JSON antes si deseas conservar cambios)')) {
         Pesimist.Store.replaceProject(Pesimist.Schema.createDemoProject(), 'demo');

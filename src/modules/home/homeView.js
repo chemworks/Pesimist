@@ -97,6 +97,7 @@
         </div>
         <div class="row" style="flex-wrap:wrap;">
           <button type="button" class="btn btn-primary" id="hm-go-hazop">⚡ Ir al Taller HAZOP</button>
+          <button type="button" class="btn" id="hm-load-full">📦 Cargar 10 Nodos con Diagramas</button>
           <button type="button" class="btn" id="hm-go-dash">◔ Dashboard &amp; Reportes</button>
           <button type="button" class="btn" id="hm-go-bib">📚 Casos de Bibliografía</button>
         </div>
@@ -189,6 +190,12 @@
     `;
 
     container.querySelector('#hm-go-hazop').addEventListener('click', () => Pesimist.App.navigate('hazop'));
+    container.querySelector('#hm-load-full').addEventListener('click', () => {
+      if (confirm('¿Cargar la Suite Maestra Completa con los 10 Nodos con Diagramas P&ID + LOPA + BowTie + C&E + SIF?')) {
+        Pesimist.Store.replaceProject(Pesimist.Schema.createFullBibliographyProject(), 'full_bib');
+        Pesimist.UI.toast('Suite Maestra Completa (10 Nodos con Diagramas P&ID) cargada.');
+      }
+    });
     container.querySelector('#hm-new-hazop').addEventListener('click', () => Pesimist.App.navigate('hazop'));
     container.querySelector('#hm-go-dash').addEventListener('click', () => Pesimist.App.navigate('dashboard'));
     container.querySelector('#hm-go-bib').addEventListener('click', () => Pesimist.Modules.Help.openContextualHelp('biblio'));

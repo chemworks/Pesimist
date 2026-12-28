@@ -544,10 +544,115 @@
     return { ok: true, data };
   }
 
+  /**
+   * Builds a 100% Complete Master Study containing ALL 10 diagrammed HAZOP nodes
+   * (2 demo nodes + all 8 canonical bibliography cases with SVG P&IDs),
+   * full PSI, linked LOPA studies, BowTies, Actions, C&E, SIF, FMEA, MOC/PSSR & API 754.
+   */
+  function createFullBibliographyProject() {
+    const proj = createDemoProject();
+    proj.meta.name = 'Suite Maestra Completa — 10 Nodos con Diagramas P&ID (CCPS / API / Kletz / CSB)';
+    proj.meta.unit = 'Planta Completa de Referencia (Separación, Intercambio, Destilación, Tanques, Reactor, Compresión, Horno y TEG)';
+    proj.meta.revision = 'Rev. 1 (Master)';
+
+    const cases = Pesimist.Libraries.bibliographyCases || [];
+    cases.forEach((c) => {
+      const nodeId = uid('node');
+      proj.modules.hazop.nodes.push({
+        id: nodeId,
+        code: c.nodeCode,
+        name: c.nodeName,
+        nodeLimits: c.nodeLimits || '',
+        designIntent: c.designIntent,
+        normalParams: c.normalParams,
+        pids: c.source,
+        diagramSvg: c.diagramSvg || '',
+        status: 'en_taller'
+      });
+
+      const scList = Array.isArray(c.scenarios) ? c.scenarios : [c];
+      scList.forEach((sc) => {
+        const scId = uid('sc');
+        const safeguards = (sc.safeguards || []).map((g) => ({
+          id: uid('sg'),
+          text: g.text,
+          instrumentTag: g.instrumentTag || '',
+          sharedInstrument: false,
+          isIpl: Boolean(g.isIpl),
+          pfd: g.pfd,
+          iplType: g.iplType || 'other'
+        }));
+        proj.modules.hazop.scenarios.push({
+          id: scId,
+          nodeId,
+          parameter: sc.parameter,
+          guideword: sc.guideword,
+          deviation: sc.deviation,
+          cause: sc.cause,
+          causeInstrumentTag: sc.causeInstrumentTag || '',
+          causeInstrumentDetail: sc.causeInstrumentDetail || '',
+          consequence: sc.consequence,
+          inherentRisk: { ...sc.inherentRisk },
+          safeguards,
+          residualRisk: { ...sc.residualRisk },
+          requireLopa: Boolean(sc.requireLopa),
+          recommendations: sc.recommendations,
+          notes: `Referencia: ${c.source}`
+        });
+
+        // Auto-link LOPA study for scenarios requiring LOPA
+        if (sc.requireLopa) {
+          const maxS = Math.max(sc.inherentRisk.P || 0, sc.inherentRisk.A || 0, sc.inherentRisk.E || 0, sc.inherentRisk.R || 0) || 5;
+          const sevObj = proj.riskMatrix.severities.find((x) => x.level === maxS) || proj.riskMatrix.severities[4];
+          proj.modules.lopa.studies.push({
+            id: uid('lopa'),
+            code: `LOPA-${String(proj.modules.lopa.studies.length + 1).padStart(2, '0')}`,
+            sourceType: 'HAZOP',
+            sourceId: scId,
+            title: `${c.nodeCode}: ${sc.deviation}`,
+            consequence: sc.consequence,
+            severityLevel: maxS,
+            targetFreq: sevObj ? sevObj.targetFreq : 1e-5,
+            initiatingEvent: sc.cause,
+            initiatingFreq: 1e-1,
+            ieInstrumentTag: (sc.causeInstrumentTag || '').split(',')[0].trim(),
+            ieConflict: '',
+            modifiers: [{ id: uid('mod'), label: 'Probabilidad de ignición / exposición (screening)', prob: 0.3 }],
+            ipls: safeguards.filter((g) => g.isIpl).map((g) => ({
+              id: uid('lipl'),
+              text: g.text,
+              instrumentTag: g.instrumentTag,
+              pfd: g.pfd,
+              iplType: g.iplType,
+              enabled: true
+            })),
+            notes: `Generado automáticamente desde ${c.code} (${c.source}).`
+          });
+        }
+      });
+    });
+
+    // Update baseline snapshot to reflect the full 10-node study
+    const snapCopy = JSON.parse(JSON.stringify(proj));
+    snapCopy.snapshots = [];
+    proj.snapshots = [
+      {
+        id: 'snap_master_10',
+        name: 'Caso Base Maestro — 10 Nodos con Diagramas P&ID',
+        notes: 'Instantánea inicial con todos los casos de bibliografía cargados.',
+        createdAt: new Date().toISOString(),
+        data: snapCopy
+      }
+    ];
+
+    return proj;
+  }
+
   Pesimist.Schema = {
     uid,
     createEmptyProject,
     createDemoProject,
+    createFullBibliographyProject,
     validateProject
   };
 })(window);

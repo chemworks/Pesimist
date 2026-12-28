@@ -9,8 +9,8 @@
   const TOPICS = [
     {
       id: 'biblio',
-      title: '📚 Casos de Bibliografía (6)',
-      badge: 'Ejemplos',
+      title: '📚 Casos de Bibliografía (8)',
+      badge: 'Completos',
       html: '' // rendered dynamically with 1-click Import buttons
     },
     {
@@ -565,9 +565,12 @@
     const { esc } = Pesimist.UI;
     return `
       <div class="card">
-        <div class="card-header">
+        <div class="card-header" style="flex-wrap:wrap;gap:8px;">
           <h3>Casos Completos de Bibliografía HAZOP (Nodos + Diagramas P&amp;ID + Múltiples Desviaciones)</h3>
-          <span class="badge mono">${cases.length} nodos canónicos</span>
+          <div class="row">
+            <span class="badge mono">${cases.length} nodos canónicos</span>
+            <button type="button" class="btn btn-sm btn-primary" id="btn-load-all-bib">📦 Cargar TODOS como Estudio Completo (10 Nodos + LOPA + BowTie)</button>
+          </div>
         </div>
         <div class="card-body" style="display:flex;flex-direction:column;gap:14px;">
           <p class="muted" style="margin:0;">Cada ejemplo incluye la <strong>referencia exacta del libro/norma</strong>, los <strong>límites físicos del Nodo</strong> marcados en su <strong>diagrama P&amp;ID vectorial</strong>, la intención de diseño y sus desviaciones completas. Pulsa <strong>📥 Importar Nodo + P&amp;ID</strong> para cargarlo en tu estudio.</p>
@@ -637,6 +640,17 @@
     targetEl.querySelectorAll('[data-import-bib]').forEach((btn) => {
       btn.addEventListener('click', () => importBibliographyCase(btn.dataset.importBib));
     });
+    const loadAllBtn = targetEl.querySelector('#btn-load-all-bib');
+    if (loadAllBtn) {
+      loadAllBtn.addEventListener('click', () => {
+        if (confirm('¿Cargar el Estudio Maestro Completo con los 10 Nodos + Diagramas P&ID + LOPA + BowTie + C&E + SIF? (Exporta tu JSON antes si tienes trabajo propio)')) {
+          Pesimist.Store.replaceProject(Pesimist.Schema.createFullBibliographyProject(), 'full_bib');
+          Pesimist.UI.closeModal();
+          Pesimist.UI.toast('Estudio Maestro Completo (10 Nodos con Diagramas P&ID) cargado.');
+          Pesimist.App.navigate('hazop');
+        }
+      });
+    }
   }
 
   function render(container) {

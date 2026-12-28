@@ -456,6 +456,112 @@
             recommendations: 'No depender únicamente de la check valve CK-601: verificar tiempo de cierre (<2 s) de SDV-602 y programa de inspección de internos de CK-601.'
           }
         ]
+      },
+      {
+        id: 'bib_fired_heater',
+        code: 'BIB-07',
+        source: 'CCPS Guidelines for Hazard Evaluation · API STD 560 · NFPA 85 / API RP 556',
+        nodeCode: 'N-HTR',
+        nodeName: 'Horno / Calentador a Fuego Directo H-701 (Serpentín de Crudo y Gas Combustible)',
+        nodeLimits: 'Desde ingreso de crudo con medidor FT-701 hasta salida de serpentín TT-701, tren de gas combustible (SDV-701A/B) y cámara de combustión H-701.',
+        designIntent: 'Calentar crudo/aceite térmico de 120 °C a 260 °C mediante quemadores a gas combustible con control de relación aire/combustible y BMS.',
+        normalParams: 'T_out = 260 °C | P_tubos = 18 barg | Gas comb. 2.5 barg | BMS certificado SIL 2',
+        diagramSvg: `<svg viewBox="0 0 560 175" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:560px;background:#0f172a;border-radius:6px;border:1px solid #334155;">
+          <rect x="115" y="14" width="335" height="148" rx="8" fill="none" stroke="#eab308" stroke-width="2" stroke-dasharray="6,4"/>
+          <text x="128" y="30" fill="#fde047" font-size="11" font-family="monospace" font-weight="bold">NODO N-HTR (Horno Fuego Directo H-701 · API 560)</text>
+          <path d="M225 142 V64 L265 40 H295 L335 64 V142 Z" fill="#1e293b" stroke="#f97316" stroke-width="2.5"/>
+          <text x="260" y="128" fill="#fdba74" font-size="11" font-family="monospace" font-weight="bold">H-701</text>
+          <path d="M50 92 H242 V74 H318 V92 H510" fill="none" stroke="#38bdf8" stroke-width="3"/>
+          <text x="52" y="83" fill="#94a3b8" font-size="9" font-family="monospace">Crudo (FT-701) →</text>
+          <text x="412" y="83" fill="#38bdf8" font-size="9" font-family="monospace">260°C (TT-701) →</text>
+          <line x1="150" y1="146" x2="280" y2="146" stroke="#ef4444" stroke-width="2.5"/>
+          <line x1="280" y1="146" x2="280" y2="136" stroke="#ef4444" stroke-width="2.5"/>
+          <polygon points="182,140 196,146 182,152" fill="#ef4444"/><polygon points="210,140 196,146 210,152" fill="#ef4444"/>
+          <text x="148" y="136" fill="#fca5a5" font-size="9" font-family="monospace">Gas Comb. SDV-701A/B</text>
+          <polygon points="274,114 286,114 280,100" fill="#f97316"/>
+        </svg>`,
+        scenarios: [
+          {
+            parameter: 'Flujo',
+            guideword: 'NO / NINGUNO',
+            deviation: 'NO / NINGUNO FLUJO EN SERPENTÍN (Rotura de Tubo en Horno H-701)',
+            cause: 'Parada de bomba de carga o cierre de válvula aguas arriba manteniendo quemadores encendidos a plena carga.',
+            causeInstrumentTag: 'FT-701',
+            causeInstrumentDetail: 'Pérdida de caudal en tubos radiantes con fuego activo',
+            consequence: 'Sobrecalentamiento de pared de tubos (>600 °C), coquización/fluencia lenta (creep), ruptura de tubo con descarga de hidrocarburo dentro de la cámara de fuego e incendio mayor (S5).',
+            inherentRisk: { P: 5, A: 4, E: 5, R: 4, F: 'C' },
+            safeguards: [
+              { text: 'FALL-701 enclavamiento de muy bajo flujo en serpentín cerrando SDV-701A/B (BMS SIL 2)', instrumentTag: 'FT-701B', isIpl: true, pfd: 1e-2, iplType: 'sis' },
+              { text: 'TAHH-701 corte por muy alta temperatura de salida de serpentín (TT-701)', instrumentTag: 'TT-701', isIpl: true, pfd: 1e-2, iplType: 'sis' }
+            ],
+            residualRisk: { P: 5, A: 4, E: 5, R: 4, F: 'A' },
+            requireLopa: true,
+            recommendations: 'Verificar independencia de transmisores FT-701B y TT-701 respecto al control BPCS y prueba anual del BMS (doble bloqueo y venteo SDV-701A/B).'
+          },
+          {
+            parameter: 'Reacción',
+            guideword: 'OTRO QUE',
+            deviation: 'FALLA DE LLAMA / EXPLOSIÓN EN CÁMARA DE COMBUSTIÓN (Firebox)',
+            cause: 'Apagado de llama por fluctuación de gas combustible seguido de acumulación de gas sin quemar y re-encendido en refractario caliente.',
+            causeInstrumentTag: 'BSL-701',
+            causeInstrumentDetail: 'Pérdida de llama sin corte inmediato de gas combustible',
+            consequence: 'Explosión confinada dentro del firebox de H-701, proyección de refractario/estructura y fatalidades en área de quemadores (S5).',
+            inherentRisk: { P: 5, A: 3, E: 5, R: 4, F: 'C' },
+            safeguards: [
+              { text: 'Detectores de llama UV/IR redundantes (2oo3) + corte doble válvula SDV-701A/B (BMS SIL 2)', instrumentTag: 'BSL-701', isIpl: true, pfd: 1e-2, iplType: 'sis' }
+            ],
+            residualRisk: { P: 5, A: 3, E: 5, R: 4, F: 'A' },
+            requireLopa: true,
+            recommendations: 'Verificar secuencia automática de purga de aire (≥4 cambios de volumen) obligatoria en BMS antes de cada encendido.'
+          }
+        ]
+      },
+      {
+        id: 'bib_teg_contactor',
+        code: 'BIB-08',
+        source: 'GPSA Engineering Data Book (Sec. 20) · Campbell Gas Conditioning · API RP 521',
+        nodeCode: 'N-TEG',
+        nodeName: 'Torre Contactora de Deshidratación TEG C-801 (Alta P 65 barg → Regenerador Atmosférico)',
+        nodeLimits: 'Desde entrada de gas húmedo a Contactora C-801 (MAWP 75 barg) hasta salida de gas seco, válvula de nivel de glicol rico LV-801 hacia Flash Drum V-802 y PSV-801.',
+        designIntent: 'Deshidratar gas natural a 65 barg con TEG pobre (99.2% p/p) hasta punto de rocío de agua < −10 °C y descargar TEG rico a flash drum de baja presión (4 barg).',
+        normalParams: 'P_op = 65 barg (MAWP 75 barg) | T = 38 °C | Flash Drum V-802 MAWP = 8 barg (Spec Break 600#→150#)',
+        diagramSvg: `<svg viewBox="0 0 560 175" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:560px;background:#0f172a;border-radius:6px;border:1px solid #334155;">
+          <rect x="95" y="14" width="380" height="148" rx="8" fill="none" stroke="#eab308" stroke-width="2" stroke-dasharray="6,4"/>
+          <text x="108" y="30" fill="#fde047" font-size="11" font-family="monospace" font-weight="bold">NODO N-TEG (Contactora C-801 · 65 barg → Flash 4 barg)</text>
+          <rect x="175" y="42" width="56" height="110" rx="18" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
+          <text x="184" y="100" fill="#f8fafc" font-size="11" font-family="monospace" font-weight="bold">C-801</text>
+          <line x1="40" y1="128" x2="175" y2="128" stroke="#38bdf8" stroke-width="3"/>
+          <text x="42" y="120" fill="#94a3b8" font-size="9" font-family="monospace">Gas Húmedo 65b →</text>
+          <line x1="203" y1="42" x2="203" y2="24" stroke="#38bdf8" stroke-width="2.5"/><line x1="203" y1="24" x2="365" y2="24" stroke="#38bdf8" stroke-width="2.5"/>
+          <text x="275" y="20" fill="#38bdf8" font-size="9" font-family="monospace">Gas Seco →</text>
+          <line x1="231" y1="138" x2="430" y2="138" stroke="#22c55e" stroke-width="3"/>
+          <polygon points="296,131 312,138 296,145" fill="#eab308"/><polygon points="328,131 312,138 328,145" fill="#eab308"/>
+          <text x="292" y="125" fill="#fde047" font-size="9" font-family="monospace">LV-801</text>
+          <polygon points="366,131 380,138 366,145" fill="#ef4444"/><polygon points="394,131 380,138 394,145" fill="#ef4444"/>
+          <text x="358" y="125" fill="#fca5a5" font-size="9" font-family="monospace">XV-801</text>
+          <rect x="430" y="108" width="76" height="44" rx="14" fill="#1e293b" stroke="#22c55e" stroke-width="2"/>
+          <text x="448" y="134" fill="#86efac" font-size="9.5" font-family="monospace">V-802</text>
+          <text x="434" y="102" fill="#fca5a5" font-size="8.5" font-family="monospace">MAWP 8b</text>
+        </svg>`,
+        scenarios: [
+          {
+            parameter: 'Nivel',
+            guideword: 'MENOS',
+            deviation: 'MENOS NIVEL EN CONTACTORA (Gas Blow-By 65 barg → Flash Drum 8 barg)',
+            cause: 'Válvula de control de nivel de TEG rico LV-801 falla 100% abierta por falla de LIC-801 (transmisor LT-801A).',
+            causeInstrumentTag: 'LT-801A, LV-801',
+            causeInstrumentDetail: 'Pérdida de sello líquido en fondo de C-801 (Spec Break 600# → 150#)',
+            consequence: 'Paso de gas natural a 65 barg hacia Flash Drum V-802 (MAWP 8 barg) y regenerador atmosférico; ruptura catastrófica e incendio de glicol caliente (S5).',
+            inherentRisk: { P: 5, A: 4, E: 5, R: 4, F: 'D' },
+            safeguards: [
+              { text: 'LALL-801B cierre de XV-801 en salida de TEG rico (SIS SIL 2, transmisor independiente LT-801B)', instrumentTag: 'LT-801B', isIpl: true, pfd: 1e-2, iplType: 'sis' },
+              { text: 'PSV-802 en Flash Drum V-802 dimensionada para gas blow-by por LV-801 abierta (API 521)', instrumentTag: 'PSV-802', isIpl: true, pfd: 1e-2, iplType: 'relief' }
+            ],
+            residualRisk: { P: 5, A: 4, E: 5, R: 4, F: 'A' },
+            requireLopa: true,
+            recommendations: 'Confirmar orificio de PSV-802 para caso de gas blow-by completo de LV-801 y tiempo de cierre de XV-801 (<5 s).'
+          }
+        ]
       }
     ]
   };
