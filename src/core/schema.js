@@ -96,6 +96,53 @@
       { id: 'moc_1', mocCode: 'MOC-2025-014', title: 'Cambio de trim en válvula reguladora PV-201 (mayor Cv)', date: '2025-06-12', impactOnPha: 'Aumenta caudal de falla abierta 900#→150#; re-verificar PSV-101.', reviewed: true }
     ];
 
+    // Demo BowTie (CCPS / Energy Institute Layout — Multi-Threat & Multi-Consequence)
+    proj.modules.bowtie.diagrams = [
+      {
+        id: 'bt_1',
+        code: 'BT-01',
+        hazard: 'Gas y Condensado HC a Alta Presión (110 barg) en U-100',
+        topEvent: 'Pérdida de Contención Primaria (LOPC) en Separador V-101',
+        threats: [
+          {
+            id: 'th_1',
+            text: 'Spec Break 900#→150#: PV-201 falla 100% abierta',
+            barriers: [
+              { id: 'br_1', text: 'SIF PAHH-103 corte XV-201 (HIPPS SIL 2)', type: 'SIS', pfd: '1E-2', tag: 'PT-103', status: 'Efectiva', degradation: 'Bypass en mantenimiento' },
+              { id: 'br_2', text: 'PSV-101 calibrada a 18.5 barg a antorcha', type: 'Alivio', pfd: '1E-2', tag: 'PSV-101', status: 'Efectiva', degradation: 'Bloqueo cerrado sin LO' }
+            ]
+          },
+          {
+            id: 'th_2',
+            text: 'Deriva baja de PT-101 cerrando PV-101 (salida bloqueada)',
+            barriers: [
+              { id: 'br_3', text: 'Alarma PAH-101 en el MISMO PT-101', type: 'Alarma', pfd: '1.0', tag: 'PT-101', status: 'Fallida / Causa Común', degradation: 'Causa común PT-101' },
+              { id: 'br_4', text: 'PSV-101 calibrada a 18.5 barg a antorcha', type: 'Alivio', pfd: '1E-2', tag: 'PSV-101', status: 'Efectiva', degradation: '' }
+            ]
+          }
+        ],
+        consequences: [
+          {
+            id: 'co_1',
+            text: 'Explosión de Nube de Vapor (VCE) / Jet Fire — Múltiples fatalidades',
+            severity: 5,
+            barriers: [
+              { id: 'br_5', text: 'Detección F&G + Corte ESD y Blowdown', type: 'Mitigación', pfd: '1E-1', tag: 'ESD-100', status: 'Efectiva', degradation: '' },
+              { id: 'br_6', text: 'Control de fuentes de ignición (Área Clase I Div 1)', type: 'Pasiva', pfd: '0.3', tag: 'HAC', status: 'Degradada', degradation: 'Trabajo en caliente' }
+            ]
+          },
+          {
+            id: 'co_2',
+            text: 'Derrame mayor de condensado HC fuera de límites de planta',
+            severity: 4,
+            barriers: [
+              { id: 'br_7', text: 'Recinto / Batea de contención secundaria + Drenaje cerrado', type: 'Pasiva', pfd: '1E-2', tag: 'DIQUE-101', status: 'Efectiva', degradation: 'Válvula drenaje abierta' }
+            ]
+          }
+        ]
+      }
+    ];
+
     // Demo MOC & PSSR (Fase 4)
     proj.modules.moc.items = [
       { id: 'm_1', code: 'MOC-2026-001', title: 'Instalación de SIF PAHH-103 (HIPPS SIL 2) en entrada V-101', type: 'Equipo / SIS', requester: 'Ing. Instrumentación', date: '2026-12-20', phaImpact: 'Cierra brecha LOPA-01A (Spec Break 900#→150#).', status: 'En Revisión' },

@@ -2,15 +2,15 @@
   "schemaVersion": "1.2.0",
   "app": "Pesimist",
   "meta": {
-    "id": "proj_my6lrirm_jija4",
+    "id": "proj_my7424n4_bioso",
     "name": "Suite 5 Casos PSM — Planta Separación y Estabilización U-100",
     "facility": "Batería Central — Yacimiento Norte",
     "unit": "Unidad de Separación, Compresión y Estabilización (U-100)",
     "client": "Operaciones Upstream",
     "revision": "Rev. 0",
     "standard": "IEC 61882 / CCPS RBPS / IEC 61511 / API 521",
-    "createdAt": "2026-12-28T01:32:42.562Z",
-    "updatedAt": "2026-12-28T01:32:42.562Z"
+    "createdAt": "2026-12-28T10:04:50.559Z",
+    "updatedAt": "2026-12-28T10:04:50.559Z"
   },
   "psi": {
     "pids": [
@@ -867,7 +867,107 @@
       ]
     },
     "bowtie": {
-      "diagrams": []
+      "diagrams": [
+        {
+          "id": "bt_1",
+          "code": "BT-01",
+          "hazard": "Gas y Condensado HC a Alta Presión (110 barg) en U-100",
+          "topEvent": "Pérdida de Contención Primaria (LOPC) en Separador V-101",
+          "threats": [
+            {
+              "id": "th_1",
+              "text": "Spec Break 900#→150#: PV-201 falla 100% abierta",
+              "barriers": [
+                {
+                  "id": "br_1",
+                  "text": "SIF PAHH-103 corte XV-201 (HIPPS SIL 2)",
+                  "type": "SIS",
+                  "pfd": "1E-2",
+                  "tag": "PT-103",
+                  "status": "Efectiva",
+                  "degradation": "Bypass en mantenimiento"
+                },
+                {
+                  "id": "br_2",
+                  "text": "PSV-101 calibrada a 18.5 barg a antorcha",
+                  "type": "Alivio",
+                  "pfd": "1E-2",
+                  "tag": "PSV-101",
+                  "status": "Efectiva",
+                  "degradation": "Bloqueo cerrado sin LO"
+                }
+              ]
+            },
+            {
+              "id": "th_2",
+              "text": "Deriva baja de PT-101 cerrando PV-101 (salida bloqueada)",
+              "barriers": [
+                {
+                  "id": "br_3",
+                  "text": "Alarma PAH-101 en el MISMO PT-101",
+                  "type": "Alarma",
+                  "pfd": "1.0",
+                  "tag": "PT-101",
+                  "status": "Fallida / Causa Común",
+                  "degradation": "Causa común PT-101"
+                },
+                {
+                  "id": "br_4",
+                  "text": "PSV-101 calibrada a 18.5 barg a antorcha",
+                  "type": "Alivio",
+                  "pfd": "1E-2",
+                  "tag": "PSV-101",
+                  "status": "Efectiva",
+                  "degradation": ""
+                }
+              ]
+            }
+          ],
+          "consequences": [
+            {
+              "id": "co_1",
+              "text": "Explosión de Nube de Vapor (VCE) / Jet Fire — Múltiples fatalidades",
+              "severity": 5,
+              "barriers": [
+                {
+                  "id": "br_5",
+                  "text": "Detección F&G + Corte ESD y Blowdown",
+                  "type": "Mitigación",
+                  "pfd": "1E-1",
+                  "tag": "ESD-100",
+                  "status": "Efectiva",
+                  "degradation": ""
+                },
+                {
+                  "id": "br_6",
+                  "text": "Control de fuentes de ignición (Área Clase I Div 1)",
+                  "type": "Pasiva",
+                  "pfd": "0.3",
+                  "tag": "HAC",
+                  "status": "Degradada",
+                  "degradation": "Trabajo en caliente"
+                }
+              ]
+            },
+            {
+              "id": "co_2",
+              "text": "Derrame mayor de condensado HC fuera de límites de planta",
+              "severity": 4,
+              "barriers": [
+                {
+                  "id": "br_7",
+                  "text": "Recinto / Batea de contención secundaria + Drenaje cerrado",
+                  "type": "Pasiva",
+                  "pfd": "1E-2",
+                  "tag": "DIQUE-101",
+                  "status": "Efectiva",
+                  "degradation": "Válvula drenaje abierta"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     "moc": {
       "items": [
@@ -1027,20 +1127,20 @@
       "id": "snap_base_0",
       "name": "Caso Base — Rev. 0 (5 Ejemplos Iniciales)",
       "notes": "Instantánea inicial antes de implementar recomendaciones REC-001 a REC-004.",
-      "createdAt": "2026-12-28T01:32:42.563Z",
+      "createdAt": "2026-12-28T10:04:50.560Z",
       "data": {
         "schemaVersion": "1.2.0",
         "app": "Pesimist",
         "meta": {
-          "id": "proj_my6lrirm_jija4",
+          "id": "proj_my7424n4_bioso",
           "name": "Suite 5 Casos PSM — Planta Separación y Estabilización U-100",
           "facility": "Batería Central — Yacimiento Norte",
           "unit": "Unidad de Separación, Compresión y Estabilización (U-100)",
           "client": "Operaciones Upstream",
           "revision": "Rev. 0",
           "standard": "IEC 61882 / CCPS RBPS / IEC 61511 / API 521",
-          "createdAt": "2026-12-28T01:32:42.562Z",
-          "updatedAt": "2026-12-28T01:32:42.562Z"
+          "createdAt": "2026-12-28T10:04:50.559Z",
+          "updatedAt": "2026-12-28T10:04:50.559Z"
         },
         "psi": {
           "pids": [
@@ -1897,7 +1997,107 @@
             ]
           },
           "bowtie": {
-            "diagrams": []
+            "diagrams": [
+              {
+                "id": "bt_1",
+                "code": "BT-01",
+                "hazard": "Gas y Condensado HC a Alta Presión (110 barg) en U-100",
+                "topEvent": "Pérdida de Contención Primaria (LOPC) en Separador V-101",
+                "threats": [
+                  {
+                    "id": "th_1",
+                    "text": "Spec Break 900#→150#: PV-201 falla 100% abierta",
+                    "barriers": [
+                      {
+                        "id": "br_1",
+                        "text": "SIF PAHH-103 corte XV-201 (HIPPS SIL 2)",
+                        "type": "SIS",
+                        "pfd": "1E-2",
+                        "tag": "PT-103",
+                        "status": "Efectiva",
+                        "degradation": "Bypass en mantenimiento"
+                      },
+                      {
+                        "id": "br_2",
+                        "text": "PSV-101 calibrada a 18.5 barg a antorcha",
+                        "type": "Alivio",
+                        "pfd": "1E-2",
+                        "tag": "PSV-101",
+                        "status": "Efectiva",
+                        "degradation": "Bloqueo cerrado sin LO"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "th_2",
+                    "text": "Deriva baja de PT-101 cerrando PV-101 (salida bloqueada)",
+                    "barriers": [
+                      {
+                        "id": "br_3",
+                        "text": "Alarma PAH-101 en el MISMO PT-101",
+                        "type": "Alarma",
+                        "pfd": "1.0",
+                        "tag": "PT-101",
+                        "status": "Fallida / Causa Común",
+                        "degradation": "Causa común PT-101"
+                      },
+                      {
+                        "id": "br_4",
+                        "text": "PSV-101 calibrada a 18.5 barg a antorcha",
+                        "type": "Alivio",
+                        "pfd": "1E-2",
+                        "tag": "PSV-101",
+                        "status": "Efectiva",
+                        "degradation": ""
+                      }
+                    ]
+                  }
+                ],
+                "consequences": [
+                  {
+                    "id": "co_1",
+                    "text": "Explosión de Nube de Vapor (VCE) / Jet Fire — Múltiples fatalidades",
+                    "severity": 5,
+                    "barriers": [
+                      {
+                        "id": "br_5",
+                        "text": "Detección F&G + Corte ESD y Blowdown",
+                        "type": "Mitigación",
+                        "pfd": "1E-1",
+                        "tag": "ESD-100",
+                        "status": "Efectiva",
+                        "degradation": ""
+                      },
+                      {
+                        "id": "br_6",
+                        "text": "Control de fuentes de ignición (Área Clase I Div 1)",
+                        "type": "Pasiva",
+                        "pfd": "0.3",
+                        "tag": "HAC",
+                        "status": "Degradada",
+                        "degradation": "Trabajo en caliente"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "co_2",
+                    "text": "Derrame mayor de condensado HC fuera de límites de planta",
+                    "severity": 4,
+                    "barriers": [
+                      {
+                        "id": "br_7",
+                        "text": "Recinto / Batea de contención secundaria + Drenaje cerrado",
+                        "type": "Pasiva",
+                        "pfd": "1E-2",
+                        "tag": "DIQUE-101",
+                        "status": "Efectiva",
+                        "degradation": "Válvula drenaje abierta"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
           },
           "moc": {
             "items": [

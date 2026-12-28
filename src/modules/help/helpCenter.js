@@ -224,6 +224,54 @@
       `
     },
     {
+      id: 'bowtie',
+      title: '⧖ Manual BowTie (CCPS)',
+      badge: 'Paso a Paso',
+      html: `
+        <div class="card">
+          <div class="card-header"><h3>Manual Práctico de BowTie — Cómo Armarlo Paso a Paso (CCPS / Energy Institute)</h3></div>
+          <div class="card-body" style="display:flex;flex-direction:column;gap:14px;">
+            <p style="margin:0;">Basado en el libro canónico <strong>CCPS &amp; Energy Institute — <em>Bow Ties in Risk Management: A Concept Book for Process Safety</em></strong>. Un BowTie visualiza en un solo mapa cómo se controla un riesgo mayor antes (<strong>Prevención</strong>) y después (<strong>Mitigación</strong>) de perder el control.</p>
+
+            <div class="grid-2">
+              <div style="background:var(--bg-surface-alt);padding:12px;border-radius:var(--radius-md);border-left:4px solid #eab308;">
+                <strong>Paso 1 · Peligro (Hazard)</strong>
+                <p class="muted" style="margin:4px 0 0;">Es la <em>fuente de energía o sustancia necesaria para operar</em> que tiene potencial de daño. Debe redactarse en estado normal/controlado.<br><em>✓ Bien:</em> "Gas hidrocarburo a 110 barg en Unidad U-100".<br><em>✕ Mal:</em> "Explosión" o "Fuga de gas" (eso es Evento Tope o Consecuencia).</p>
+              </div>
+              <div style="background:var(--bg-surface-alt);padding:12px;border-radius:var(--radius-md);border-left:4px solid #dc2626;">
+                <strong>Paso 2 · Evento Tope (Top Event)</strong>
+                <p class="muted" style="margin:4px 0 0;">El <strong>instante exacto en que se pierde el control del Peligro</strong> (típicamente Pérdida de Contención Primaria — LOPC). Es el nudo central.<br><em>✓ Bien:</em> "Pérdida de contención primaria en separador V-101".<br><em>✕ Mal:</em> "Válvula falla abierta" (muy temprano) o "Fatalidad" (muy tarde).</p>
+              </div>
+              <div style="background:var(--bg-surface-alt);padding:12px;border-radius:var(--radius-md);border-left:4px solid #38bdf8;">
+                <strong>Paso 3 · Amenazas (Threats — Izquierda)</strong>
+                <p class="muted" style="margin:4px 0 0;">Causas iniciadoras creíbles y específicas capaces por sí solas de llevar al Evento Tope (vienen directo de tu HAZOP).<br><em>✓ Bien:</em> "PV-201 falla abierta (Spec Break 900#→150#)".<br><em>✕ Mal:</em> "Falla de alarma" (eso es falla de barrera, no amenaza).</p>
+              </div>
+              <div style="background:var(--bg-surface-alt);padding:12px;border-radius:var(--radius-md);border-left:4px solid #ef4444;">
+                <strong>Paso 4 · Consecuencias (Derecha)</strong>
+                <p class="muted" style="margin:4px 0 0;">Efectos finales indeseados que ocurren si el Evento Tope escala sin mitigación.<br><em>✓ Bien:</em> "Explosión de nube de vapor (VCE) con múltiples fatalidades", "Jet Fire en sala de bombas", "Derrame mayor fuera de límites".</p>
+              </div>
+            </div>
+
+            <div>
+              <strong>Paso 5 · Barreras Preventivas (Izquierda) y Mitigadoras (Derecha):</strong>
+              <p class="muted" style="margin:4px 0 8px;">Según CCPS, toda barrera en un BowTie debe ser <strong>Eficaz</strong> (frena el escenario por sí sola), <strong>Independiente</strong> (sin causa común) y <strong>Auditable</strong> (se puede probar/inspeccionar):</p>
+              <table class="data-table">
+                <thead><tr><th>Lado del BowTie</th><th>Objetivo</th><th>Ejemplos Válidos</th><th>Lo que NO es una Barrera</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Izquierda (Preventivas)</strong></td><td>Evitar que la Amenaza cause el Evento Tope (LOPC).</td><td>PSV dimensionada, SIF PAHH/LALL (SIS), Lazo BPCS independiente, Alarma con operador (&gt;10 min), Diseño mecánico.</td><td>EPP, carteles, "tener cuidado", capacitación genérica, procedimientos sin verificación.</td></tr>
+                  <tr><td><strong>Derecha (Mitigadoras)</strong></td><td>Frenar el escalamiento tras ocurrir la LOPC o reducir daño.</td><td>Dique de contención 110%, Detección F&amp;G + ESD/Blowdown, Diluvio/rociadores, Muro cortafuego, Clasificación de áreas eléctricas.</td><td>Seguro contra incendios, investigación post-incidente.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div style="background:var(--bg-surface-alt);padding:12px;border-radius:var(--radius-md);border:1px solid var(--border-subtle);font-size:12.5px;">
+              <strong>Paso 6 · Factores de Degradación (Degradation Factors):</strong> Condiciones que debilitan o anulan una barrera sin causar el accidente por sí solas (ej.: <em>válvula de bloqueo bajo PSV cerrada</em>, <em>corrosión en disco</em>, <em>mismo transmisor PT-101 compartido = Causa Común</em>, <em>SIF en bypass</em>). En el editor de Pesimist puedes anotar el Factor de Degradación en cada barrera y marcar su estado (<strong>✓ Efectiva</strong>, <strong>⚠ Degradada</strong> o <strong>⛔ Fallida / Causa Común</strong>).
+            </div>
+          </div>
+        </div>
+      `
+    },
+    {
       id: 'rbps',
       title: 'CCPS RBPS (20 Elementos) & API',
       badge: 'Estándares',
