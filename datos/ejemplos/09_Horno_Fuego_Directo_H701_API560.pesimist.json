@@ -1,0 +1,1185 @@
+{
+  "schemaVersion": "1.2.0",
+  "app": "Pesimist",
+  "meta": {
+    "id": "proj_my7uotem_gidob",
+    "name": "Ejemplo 09 (BIB-07) — Horno / Calentador a Fuego Directo H-701 (Serpentín de Crudo y Gas Combustible)",
+    "facility": "Planta de Referencia Bibliográfica",
+    "unit": "N-HTR",
+    "client": "",
+    "revision": "Rev. 0",
+    "standard": "CCPS Guidelines for Hazard Evaluation · API STD 560 · NFPA 85 / API RP 556",
+    "createdAt": "2026-12-28T22:30:19.102Z",
+    "updatedAt": "2026-12-28T22:30:19.102Z"
+  },
+  "psi": {
+    "pids": [
+      {
+        "id": "pid_my7uotem_1pfag",
+        "code": "PID-N-HTR-001",
+        "title": "Horno / Calentador a Fuego Directo H-701 (Serpentín de Crudo y Gas Combustible)",
+        "rev": "Rev. 0"
+      }
+    ],
+    "equipment": [
+      {
+        "id": "eq_my7uotem_1yitz",
+        "tag": "N-HTR",
+        "name": "Horno / Calentador a Fuego Directo H-701 (Serpentín de Crudo y Gas Combustible)",
+        "type": "Equipo Principal",
+        "pDesign": "T_out = 260 °C | P_tubos = 18 barg | Gas comb. 2.5 barg | BMS certificado SIL 2",
+        "tDesign": "",
+        "fluid": "Proceso"
+      }
+    ],
+    "notes": ""
+  },
+  "team": [
+    {
+      "id": "tm_1",
+      "name": "Ing. Facilitador PSM",
+      "role": "Facilitador",
+      "discipline": "Seguridad de Procesos",
+      "company": "Ingeniería"
+    },
+    {
+      "id": "tm_2",
+      "name": "Ing. Procesos Sr.",
+      "role": "Especialista",
+      "discipline": "Procesos",
+      "company": "Ingeniería"
+    },
+    {
+      "id": "tm_3",
+      "name": "Ing. Instrumentación y Control",
+      "role": "Especialista I&C",
+      "discipline": "Instrumentación",
+      "company": "Ingeniería"
+    },
+    {
+      "id": "tm_4",
+      "name": "Jefe de Operaciones",
+      "role": "Operaciones",
+      "discipline": "Producción",
+      "company": "Planta"
+    }
+  ],
+  "sessions": [],
+  "previousIncidents": [],
+  "parkingLot": [],
+  "revalidationMocs": [],
+  "riskMatrix": {
+    "name": "Matriz Oil & Gas 5x5 (Estándar Pesimist)",
+    "severities": [
+      {
+        "level": 1,
+        "label": "Insignificante",
+        "targetFreq": 0.1,
+        "P": "Sin lesión o primeros auxilios menores",
+        "A": "Sin impacto ambiental o derrame < 0.1 bbl contenido",
+        "E": "Daño < USD 10k / Sin pérdida de producción",
+        "R": "Sin impacto mediático"
+      },
+      {
+        "level": 2,
+        "label": "Menor",
+        "targetFreq": 0.01,
+        "P": "Lesión con tratamiento médico (MTC)",
+        "A": "Derrame menor (0.1–1 bbl) contenido en planta",
+        "E": "Daño USD 10k–100k / Parada < 1 día",
+        "R": "Queja local puntual"
+      },
+      {
+        "level": 3,
+        "label": "Moderado",
+        "targetFreq": 0.001,
+        "P": "Lesión con tiempo perdido (LTI)",
+        "A": "Derrame moderado (1–10 bbl), remediación localizada",
+        "E": "Daño USD 100k–1M / Parada 1–7 días",
+        "R": "Atención de prensa local / autoridad"
+      },
+      {
+        "level": 4,
+        "label": "Mayor",
+        "targetFreq": 0.0001,
+        "P": "Incapacidad permanente o 1 fatalidad",
+        "A": "Derrame significativo (>10 bbl) fuera de límites",
+        "E": "Daño USD 1M–10M / Parada prolongada",
+        "R": "Cobertura regional / sanción regulatoria"
+      },
+      {
+        "level": 5,
+        "label": "Catastrófico",
+        "targetFreq": 0.00001,
+        "P": "Múltiples fatalidades",
+        "A": "Daño ambiental masivo / irreversible",
+        "E": "Daño > USD 10M / Pérdida total de unidad",
+        "R": "Impacto nacional/internacional severo"
+      }
+    ],
+    "frequencies": [
+      {
+        "code": "A",
+        "label": "Remoto",
+        "desc": "< 10⁻⁵ / año (Casi imposible en la industria)"
+      },
+      {
+        "code": "B",
+        "label": "Improbable",
+        "desc": "10⁻⁵ a 10⁻⁴ / año (Ha ocurrido en la industria)"
+      },
+      {
+        "code": "C",
+        "label": "Posible",
+        "desc": "10⁻⁴ a 10⁻³ / año (Ha ocurrido en la compañía)"
+      },
+      {
+        "code": "D",
+        "label": "Probable",
+        "desc": "10⁻³ a 10⁻² / año (Ocurre 1 vez en vida útil)"
+      },
+      {
+        "code": "E",
+        "label": "Frecuente",
+        "desc": "> 10⁻² / año (Ocurre varias veces en planta)"
+      }
+    ],
+    "grid": [
+      [
+        "low",
+        "low",
+        "low",
+        "medium",
+        "medium"
+      ],
+      [
+        "low",
+        "low",
+        "medium",
+        "medium",
+        "high"
+      ],
+      [
+        "low",
+        "medium",
+        "medium",
+        "high",
+        "high"
+      ],
+      [
+        "medium",
+        "medium",
+        "high",
+        "extreme",
+        "extreme"
+      ],
+      [
+        "medium",
+        "high",
+        "extreme",
+        "extreme",
+        "extreme"
+      ]
+    ],
+    "levels": {
+      "low": {
+        "label": "BAJO",
+        "short": "B",
+        "rank": 1,
+        "action": "Tolerable — Mantener controles rutinarios"
+      },
+      "medium": {
+        "label": "MEDIO",
+        "short": "M",
+        "rank": 2,
+        "action": "ALARP — Evaluar mejoras costo-efectivas"
+      },
+      "high": {
+        "label": "ALTO",
+        "short": "A",
+        "rank": 3,
+        "action": "No deseable — Requiere mitigación / evaluar LOPA"
+      },
+      "extreme": {
+        "label": "EXTREMO",
+        "short": "E",
+        "rank": 4,
+        "action": "Intolerable — Acción inmediata / LOPA obligatorio"
+      }
+    }
+  },
+  "libraries": {
+    "safeguards": [
+      {
+        "id": "sg-psv",
+        "text": "Válvula de Seguridad y Alivio (PSV) calibrada a MAWP",
+        "isIpl": true,
+        "pfd": 0.01,
+        "category": "Alivio",
+        "iplType": "relief"
+      },
+      {
+        "id": "sg-bpcs",
+        "text": "Lazo de control básico de proceso (BPCS independiente)",
+        "isIpl": true,
+        "pfd": 0.1,
+        "category": "Control",
+        "iplType": "bpcs"
+      },
+      {
+        "id": "sg-alarm",
+        "text": "Alarma en sala de control (PAH/LAH/TAH) con respuesta de operador (>10 min)",
+        "isIpl": true,
+        "pfd": 0.1,
+        "category": "Alarma",
+        "iplType": "alarm"
+      },
+      {
+        "id": "sg-sis1",
+        "text": "Función Instrumentada de Seguridad (SIF — SIL 1)",
+        "isIpl": true,
+        "pfd": 0.1,
+        "category": "SIS",
+        "iplType": "sis"
+      },
+      {
+        "id": "sg-sis2",
+        "text": "Función Instrumentada de Seguridad (SIF — SIL 2)",
+        "isIpl": true,
+        "pfd": 0.01,
+        "category": "SIS",
+        "iplType": "sis"
+      },
+      {
+        "id": "sg-sis3",
+        "text": "Función Instrumentada de Seguridad (SIF — SIL 3)",
+        "isIpl": true,
+        "pfd": 0.001,
+        "category": "SIS",
+        "iplType": "sis"
+      },
+      {
+        "id": "sg-dike",
+        "text": "Recinto de contención secundaria / Dique",
+        "isIpl": true,
+        "pfd": 0.01,
+        "category": "Mitigación",
+        "iplType": "passive"
+      },
+      {
+        "id": "sg-check",
+        "text": "Válvula de retención (Check Valve) en descarga",
+        "isIpl": false,
+        "pfd": 0.1,
+        "category": "Mecánica",
+        "iplType": "mechanical"
+      },
+      {
+        "id": "sg-rd",
+        "text": "Disco de ruptura (Rupture Disk)",
+        "isIpl": true,
+        "pfd": 0.01,
+        "category": "Alivio",
+        "iplType": "relief"
+      },
+      {
+        "id": "sg-design",
+        "text": "Diseño mecánico para presión máxima de cierre de bomba (Shut-off)",
+        "isIpl": true,
+        "pfd": 0.01,
+        "category": "Diseño",
+        "iplType": "passive"
+      },
+      {
+        "id": "sg-fg",
+        "text": "Sistema de detección de fuego y gas (F&G) + ESD",
+        "isIpl": false,
+        "pfd": 0.1,
+        "category": "Mitigación",
+        "iplType": "mitigation"
+      },
+      {
+        "id": "sg-proc",
+        "text": "Procedimiento operativo estándar (SOP) y permiso de trabajo",
+        "isIpl": false,
+        "pfd": 1,
+        "category": "Administrativa",
+        "iplType": "admin"
+      }
+    ]
+  },
+  "modules": {
+    "hazop": {
+      "nodes": [
+        {
+          "id": "node_my7uotem_lpdo3",
+          "code": "N-HTR",
+          "name": "Horno / Calentador a Fuego Directo H-701 (Serpentín de Crudo y Gas Combustible)",
+          "nodeLimits": "Desde ingreso de crudo con medidor FT-701 hasta salida de serpentín TT-701, tren de gas combustible (SDV-701A/B) y cámara de combustión H-701.",
+          "designIntent": "Calentar crudo/aceite térmico de 120 °C a 260 °C mediante quemadores a gas combustible con control de relación aire/combustible y BMS.",
+          "normalParams": "T_out = 260 °C | P_tubos = 18 barg | Gas comb. 2.5 barg | BMS certificado SIL 2",
+          "pids": "CCPS Guidelines for Hazard Evaluation · API STD 560 · NFPA 85 / API RP 556",
+          "diagramSvg": "<svg viewBox=\"0 0 560 175\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:560px;background:#0f172a;border-radius:6px;border:1px solid #334155;\">\n          <rect x=\"115\" y=\"14\" width=\"335\" height=\"148\" rx=\"8\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"6,4\"/>\n          <text x=\"128\" y=\"30\" fill=\"#fde047\" font-size=\"11\" font-family=\"monospace\" font-weight=\"bold\">NODO N-HTR (Horno Fuego Directo H-701 · API 560)</text>\n          <path d=\"M225 142 V64 L265 40 H295 L335 64 V142 Z\" fill=\"#1e293b\" stroke=\"#f97316\" stroke-width=\"2.5\"/>\n          <text x=\"260\" y=\"128\" fill=\"#fdba74\" font-size=\"11\" font-family=\"monospace\" font-weight=\"bold\">H-701</text>\n          <path d=\"M50 92 H242 V74 H318 V92 H510\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"3\"/>\n          <text x=\"52\" y=\"83\" fill=\"#94a3b8\" font-size=\"9\" font-family=\"monospace\">Crudo (FT-701) →</text>\n          <text x=\"412\" y=\"83\" fill=\"#38bdf8\" font-size=\"9\" font-family=\"monospace\">260°C (TT-701) →</text>\n          <line x1=\"150\" y1=\"146\" x2=\"280\" y2=\"146\" stroke=\"#ef4444\" stroke-width=\"2.5\"/>\n          <line x1=\"280\" y1=\"146\" x2=\"280\" y2=\"136\" stroke=\"#ef4444\" stroke-width=\"2.5\"/>\n          <polygon points=\"182,140 196,146 182,152\" fill=\"#ef4444\"/><polygon points=\"210,140 196,146 210,152\" fill=\"#ef4444\"/>\n          <text x=\"148\" y=\"136\" fill=\"#fca5a5\" font-size=\"9\" font-family=\"monospace\">Gas Comb. SDV-701A/B</text>\n          <polygon points=\"274,114 286,114 280,100\" fill=\"#f97316\"/>\n        </svg>",
+          "status": "en_taller"
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "sc_my7uotem_gqdbo",
+          "nodeId": "node_my7uotem_lpdo3",
+          "parameter": "Flujo",
+          "guideword": "NO / NINGUNO",
+          "deviation": "NO / NINGUNO FLUJO EN SERPENTÍN (Rotura de Tubo en Horno H-701)",
+          "cause": "Parada de bomba de carga o cierre de válvula aguas arriba manteniendo quemadores encendidos a plena carga.",
+          "causeInstrumentTag": "FT-701",
+          "causeInstrumentDetail": "Pérdida de caudal en tubos radiantes con fuego activo",
+          "consequence": "Sobrecalentamiento de pared de tubos (>600 °C), coquización/fluencia lenta (creep), ruptura de tubo con descarga de hidrocarburo dentro de la cámara de fuego e incendio mayor (S5).",
+          "inherentRisk": {
+            "P": 5,
+            "A": 4,
+            "E": 5,
+            "R": 4,
+            "F": "C"
+          },
+          "safeguards": [
+            {
+              "id": "sg_my7uotem_inz4b",
+              "text": "FALL-701 enclavamiento de muy bajo flujo en serpentín cerrando SDV-701A/B (BMS SIL 2)",
+              "instrumentTag": "FT-701B",
+              "sharedInstrument": false,
+              "isIpl": true,
+              "pfd": 0.01,
+              "iplType": "sis"
+            },
+            {
+              "id": "sg_my7uotem_1jewz",
+              "text": "TAHH-701 corte por muy alta temperatura de salida de serpentín (TT-701)",
+              "instrumentTag": "TT-701",
+              "sharedInstrument": false,
+              "isIpl": true,
+              "pfd": 0.01,
+              "iplType": "sis"
+            }
+          ],
+          "residualRisk": {
+            "P": 5,
+            "A": 4,
+            "E": 5,
+            "R": 4,
+            "F": "A"
+          },
+          "requireLopa": true,
+          "recommendations": "Verificar independencia de transmisores FT-701B y TT-701 respecto al control BPCS y prueba anual del BMS (doble bloqueo y venteo SDV-701A/B).",
+          "notes": "Fuente: CCPS Guidelines for Hazard Evaluation · API STD 560 · NFPA 85 / API RP 556"
+        },
+        {
+          "id": "sc_my7uotem_9ljrb",
+          "nodeId": "node_my7uotem_lpdo3",
+          "parameter": "Reacción",
+          "guideword": "OTRO QUE",
+          "deviation": "FALLA DE LLAMA / EXPLOSIÓN EN CÁMARA DE COMBUSTIÓN (Firebox)",
+          "cause": "Apagado de llama por fluctuación de gas combustible seguido de acumulación de gas sin quemar y re-encendido en refractario caliente.",
+          "causeInstrumentTag": "BSL-701",
+          "causeInstrumentDetail": "Pérdida de llama sin corte inmediato de gas combustible",
+          "consequence": "Explosión confinada dentro del firebox de H-701, proyección de refractario/estructura y fatalidades en área de quemadores (S5).",
+          "inherentRisk": {
+            "P": 5,
+            "A": 3,
+            "E": 5,
+            "R": 4,
+            "F": "C"
+          },
+          "safeguards": [
+            {
+              "id": "sg_my7uotem_zq3wv",
+              "text": "Detectores de llama UV/IR redundantes (2oo3) + corte doble válvula SDV-701A/B (BMS SIL 2)",
+              "instrumentTag": "BSL-701",
+              "sharedInstrument": false,
+              "isIpl": true,
+              "pfd": 0.01,
+              "iplType": "sis"
+            }
+          ],
+          "residualRisk": {
+            "P": 5,
+            "A": 3,
+            "E": 5,
+            "R": 4,
+            "F": "A"
+          },
+          "requireLopa": true,
+          "recommendations": "Verificar secuencia automática de purga de aire (≥4 cambios de volumen) obligatoria en BMS antes de cada encendido.",
+          "notes": "Fuente: CCPS Guidelines for Hazard Evaluation · API STD 560 · NFPA 85 / API RP 556"
+        }
+      ]
+    },
+    "whatif": {
+      "sections": [],
+      "scenarios": []
+    },
+    "lopa": {
+      "studies": [
+        {
+          "id": "lopa_my7uotem_alei6",
+          "code": "LOPA-01",
+          "sourceType": "HAZOP",
+          "sourceId": "sc_my7uotem_gqdbo",
+          "title": "N-HTR: NO / NINGUNO FLUJO EN SERPENTÍN (Rotura de Tubo en Horno H-701)",
+          "consequence": "Sobrecalentamiento de pared de tubos (>600 °C), coquización/fluencia lenta (creep), ruptura de tubo con descarga de hidrocarburo dentro de la cámara de fuego e incendio mayor (S5).",
+          "severityLevel": 5,
+          "targetFreq": 0.00001,
+          "initiatingEvent": "Parada de bomba de carga o cierre de válvula aguas arriba manteniendo quemadores encendidos a plena carga.",
+          "initiatingFreq": 0.1,
+          "ieInstrumentTag": "FT-701",
+          "ieConflict": "",
+          "modifiers": [
+            {
+              "id": "mod_my7uotem_cptlu",
+              "label": "Probabilidad de ignición / exposición",
+              "prob": 0.3
+            }
+          ],
+          "ipls": [
+            {
+              "id": "lipl_my7uotem_63dnx",
+              "text": "FALL-701 enclavamiento de muy bajo flujo en serpentín cerrando SDV-701A/B (BMS SIL 2)",
+              "instrumentTag": "FT-701B",
+              "pfd": 0.01,
+              "iplType": "sis",
+              "enabled": true
+            },
+            {
+              "id": "lipl_my7uotem_4flr6",
+              "text": "TAHH-701 corte por muy alta temperatura de salida de serpentín (TT-701)",
+              "instrumentTag": "TT-701",
+              "pfd": 0.01,
+              "iplType": "sis",
+              "enabled": true
+            }
+          ],
+          "notes": "Generado desde BIB-07 (CCPS Guidelines for Hazard Evaluation · API STD 560 · NFPA 85 / API RP 556)."
+        },
+        {
+          "id": "lopa_my7uotem_w7qah",
+          "code": "LOPA-02",
+          "sourceType": "HAZOP",
+          "sourceId": "sc_my7uotem_9ljrb",
+          "title": "N-HTR: FALLA DE LLAMA / EXPLOSIÓN EN CÁMARA DE COMBUSTIÓN (Firebox)",
+          "consequence": "Explosión confinada dentro del firebox de H-701, proyección de refractario/estructura y fatalidades en área de quemadores (S5).",
+          "severityLevel": 5,
+          "targetFreq": 0.00001,
+          "initiatingEvent": "Apagado de llama por fluctuación de gas combustible seguido de acumulación de gas sin quemar y re-encendido en refractario caliente.",
+          "initiatingFreq": 0.1,
+          "ieInstrumentTag": "BSL-701",
+          "ieConflict": "",
+          "modifiers": [
+            {
+              "id": "mod_my7uotem_b0vup",
+              "label": "Probabilidad de ignición / exposición",
+              "prob": 0.3
+            }
+          ],
+          "ipls": [
+            {
+              "id": "lipl_my7uotem_5tu91",
+              "text": "Detectores de llama UV/IR redundantes (2oo3) + corte doble válvula SDV-701A/B (BMS SIL 2)",
+              "instrumentTag": "BSL-701",
+              "pfd": 0.01,
+              "iplType": "sis",
+              "enabled": true
+            }
+          ],
+          "notes": "Generado desde BIB-07 (CCPS Guidelines for Hazard Evaluation · API STD 560 · NFPA 85 / API RP 556)."
+        }
+      ]
+    },
+    "bowtie": {
+      "diagrams": [
+        {
+          "id": "bt_my7uotem_pnjkx",
+          "code": "BT-09",
+          "hazard": "N-HTR: Horno / Calentador a Fuego Directo H-701 (Serpentín de Crudo y Gas Combustible)",
+          "topEvent": "NO / NINGUNO FLUJO EN SERPENTÍN (Rotura de Tubo en Horno H-701)",
+          "threats": [
+            {
+              "id": "th_my7uotem_tsics",
+              "text": "Parada de bomba de carga o cierre de válvula aguas arriba manteniendo quemadores encendidos a plena carga.",
+              "barriers": [
+                {
+                  "id": "br_my7uotem_lwror",
+                  "text": "FALL-701 enclavamiento de muy bajo flujo en serpentín cerrando SDV-701A/B (BMS SIL 2)",
+                  "type": "IPL",
+                  "pfd": "0.01",
+                  "tag": "FT-701B",
+                  "status": "Efectiva",
+                  "degradation": ""
+                },
+                {
+                  "id": "br_my7uotem_c1fps",
+                  "text": "TAHH-701 corte por muy alta temperatura de salida de serpentín (TT-701)",
+                  "type": "IPL",
+                  "pfd": "0.01",
+                  "tag": "TT-701",
+                  "status": "Efectiva",
+                  "degradation": ""
+                }
+              ]
+            }
+          ],
+          "consequences": [
+            {
+              "id": "co_my7uotem_tjx4s",
+              "text": "Sobrecalentamiento de pared de tubos (>600 °C), coquización/fluencia lenta (creep), ruptura de tubo con descarga de hidrocarburo dentro de la cámara de fuego e incendio mayor (S5).",
+              "severity": 5,
+              "barriers": []
+            }
+          ]
+        }
+      ]
+    },
+    "moc": {
+      "items": [],
+      "pssr": []
+    },
+    "api754": {
+      "manHours": 200000,
+      "events": []
+    },
+    "causeEffect": {
+      "causes": [],
+      "effects": [],
+      "grid": {}
+    },
+    "sif": {
+      "loops": []
+    },
+    "fmea": {
+      "rows": []
+    }
+  },
+  "actions": [
+    {
+      "id": "act_my7uotem_5z7a3",
+      "code": "REC-001",
+      "origin": "HAZOP",
+      "originId": "sc_my7uotem_gqdbo",
+      "description": "Verificar independencia de transmisores FT-701B y TT-701 respecto al control BPCS y prueba anual del BMS (doble bloqueo y venteo SDV-701A/B).",
+      "owner": "Ing. Procesos / I&C",
+      "discipline": "Procesos",
+      "priority": "Alta",
+      "dueDate": "2027-03-01",
+      "status": "Abierta",
+      "closureNotes": ""
+    },
+    {
+      "id": "act_my7uotem_agzs1",
+      "code": "REC-002",
+      "origin": "HAZOP",
+      "originId": "sc_my7uotem_9ljrb",
+      "description": "Verificar secuencia automática de purga de aire (≥4 cambios de volumen) obligatoria en BMS antes de cada encendido.",
+      "owner": "Ing. Procesos / I&C",
+      "discipline": "Procesos",
+      "priority": "Alta",
+      "dueDate": "2027-03-01",
+      "status": "Abierta",
+      "closureNotes": ""
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "snap_my7uotem_mgk33",
+      "name": "Caso Base — Rev. 0",
+      "notes": "Instantánea inicial del ejemplo.",
+      "createdAt": "2026-12-28T22:30:19.102Z",
+      "data": {
+        "schemaVersion": "1.2.0",
+        "app": "Pesimist",
+        "meta": {
+          "id": "proj_my7uotem_gidob",
+          "name": "Ejemplo 09 (BIB-07) — Horno / Calentador a Fuego Directo H-701 (Serpentín de Crudo y Gas Combustible)",
+          "facility": "Planta de Referencia Bibliográfica",
+          "unit": "N-HTR",
+          "client": "",
+          "revision": "Rev. 0",
+          "standard": "CCPS Guidelines for Hazard Evaluation · API STD 560 · NFPA 85 / API RP 556",
+          "createdAt": "2026-12-28T22:30:19.102Z",
+          "updatedAt": "2026-12-28T22:30:19.102Z"
+        },
+        "psi": {
+          "pids": [
+            {
+              "id": "pid_my7uotem_1pfag",
+              "code": "PID-N-HTR-001",
+              "title": "Horno / Calentador a Fuego Directo H-701 (Serpentín de Crudo y Gas Combustible)",
+              "rev": "Rev. 0"
+            }
+          ],
+          "equipment": [
+            {
+              "id": "eq_my7uotem_1yitz",
+              "tag": "N-HTR",
+              "name": "Horno / Calentador a Fuego Directo H-701 (Serpentín de Crudo y Gas Combustible)",
+              "type": "Equipo Principal",
+              "pDesign": "T_out = 260 °C | P_tubos = 18 barg | Gas comb. 2.5 barg | BMS certificado SIL 2",
+              "tDesign": "",
+              "fluid": "Proceso"
+            }
+          ],
+          "notes": ""
+        },
+        "team": [
+          {
+            "id": "tm_1",
+            "name": "Ing. Facilitador PSM",
+            "role": "Facilitador",
+            "discipline": "Seguridad de Procesos",
+            "company": "Ingeniería"
+          },
+          {
+            "id": "tm_2",
+            "name": "Ing. Procesos Sr.",
+            "role": "Especialista",
+            "discipline": "Procesos",
+            "company": "Ingeniería"
+          },
+          {
+            "id": "tm_3",
+            "name": "Ing. Instrumentación y Control",
+            "role": "Especialista I&C",
+            "discipline": "Instrumentación",
+            "company": "Ingeniería"
+          },
+          {
+            "id": "tm_4",
+            "name": "Jefe de Operaciones",
+            "role": "Operaciones",
+            "discipline": "Producción",
+            "company": "Planta"
+          }
+        ],
+        "sessions": [],
+        "previousIncidents": [],
+        "parkingLot": [],
+        "revalidationMocs": [],
+        "riskMatrix": {
+          "name": "Matriz Oil & Gas 5x5 (Estándar Pesimist)",
+          "severities": [
+            {
+              "level": 1,
+              "label": "Insignificante",
+              "targetFreq": 0.1,
+              "P": "Sin lesión o primeros auxilios menores",
+              "A": "Sin impacto ambiental o derrame < 0.1 bbl contenido",
+              "E": "Daño < USD 10k / Sin pérdida de producción",
+              "R": "Sin impacto mediático"
+            },
+            {
+              "level": 2,
+              "label": "Menor",
+              "targetFreq": 0.01,
+              "P": "Lesión con tratamiento médico (MTC)",
+              "A": "Derrame menor (0.1–1 bbl) contenido en planta",
+              "E": "Daño USD 10k–100k / Parada < 1 día",
+              "R": "Queja local puntual"
+            },
+            {
+              "level": 3,
+              "label": "Moderado",
+              "targetFreq": 0.001,
+              "P": "Lesión con tiempo perdido (LTI)",
+              "A": "Derrame moderado (1–10 bbl), remediación localizada",
+              "E": "Daño USD 100k–1M / Parada 1–7 días",
+              "R": "Atención de prensa local / autoridad"
+            },
+            {
+              "level": 4,
+              "label": "Mayor",
+              "targetFreq": 0.0001,
+              "P": "Incapacidad permanente o 1 fatalidad",
+              "A": "Derrame significativo (>10 bbl) fuera de límites",
+              "E": "Daño USD 1M–10M / Parada prolongada",
+              "R": "Cobertura regional / sanción regulatoria"
+            },
+            {
+              "level": 5,
+              "label": "Catastrófico",
+              "targetFreq": 0.00001,
+              "P": "Múltiples fatalidades",
+              "A": "Daño ambiental masivo / irreversible",
+              "E": "Daño > USD 10M / Pérdida total de unidad",
+              "R": "Impacto nacional/internacional severo"
+            }
+          ],
+          "frequencies": [
+            {
+              "code": "A",
+              "label": "Remoto",
+              "desc": "< 10⁻⁵ / año (Casi imposible en la industria)"
+            },
+            {
+              "code": "B",
+              "label": "Improbable",
+              "desc": "10⁻⁵ a 10⁻⁴ / año (Ha ocurrido en la industria)"
+            },
+            {
+              "code": "C",
+              "label": "Posible",
+              "desc": "10⁻⁴ a 10⁻³ / año (Ha ocurrido en la compañía)"
+            },
+            {
+              "code": "D",
+              "label": "Probable",
+              "desc": "10⁻³ a 10⁻² / año (Ocurre 1 vez en vida útil)"
+            },
+            {
+              "code": "E",
+              "label": "Frecuente",
+              "desc": "> 10⁻² / año (Ocurre varias veces en planta)"
+            }
+          ],
+          "grid": [
+            [
+              "low",
+              "low",
+              "low",
+              "medium",
+              "medium"
+            ],
+            [
+              "low",
+              "low",
+              "medium",
+              "medium",
+              "high"
+            ],
+            [
+              "low",
+              "medium",
+              "medium",
+              "high",
+              "high"
+            ],
+            [
+              "medium",
+              "medium",
+              "high",
+              "extreme",
+              "extreme"
+            ],
+            [
+              "medium",
+              "high",
+              "extreme",
+              "extreme",
+              "extreme"
+            ]
+          ],
+          "levels": {
+            "low": {
+              "label": "BAJO",
+              "short": "B",
+              "rank": 1,
+              "action": "Tolerable — Mantener controles rutinarios"
+            },
+            "medium": {
+              "label": "MEDIO",
+              "short": "M",
+              "rank": 2,
+              "action": "ALARP — Evaluar mejoras costo-efectivas"
+            },
+            "high": {
+              "label": "ALTO",
+              "short": "A",
+              "rank": 3,
+              "action": "No deseable — Requiere mitigación / evaluar LOPA"
+            },
+            "extreme": {
+              "label": "EXTREMO",
+              "short": "E",
+              "rank": 4,
+              "action": "Intolerable — Acción inmediata / LOPA obligatorio"
+            }
+          }
+        },
+        "libraries": {
+          "safeguards": [
+            {
+              "id": "sg-psv",
+              "text": "Válvula de Seguridad y Alivio (PSV) calibrada a MAWP",
+              "isIpl": true,
+              "pfd": 0.01,
+              "category": "Alivio",
+              "iplType": "relief"
+            },
+            {
+              "id": "sg-bpcs",
+              "text": "Lazo de control básico de proceso (BPCS independiente)",
+              "isIpl": true,
+              "pfd": 0.1,
+              "category": "Control",
+              "iplType": "bpcs"
+            },
+            {
+              "id": "sg-alarm",
+              "text": "Alarma en sala de control (PAH/LAH/TAH) con respuesta de operador (>10 min)",
+              "isIpl": true,
+              "pfd": 0.1,
+              "category": "Alarma",
+              "iplType": "alarm"
+            },
+            {
+              "id": "sg-sis1",
+              "text": "Función Instrumentada de Seguridad (SIF — SIL 1)",
+              "isIpl": true,
+              "pfd": 0.1,
+              "category": "SIS",
+              "iplType": "sis"
+            },
+            {
+              "id": "sg-sis2",
+              "text": "Función Instrumentada de Seguridad (SIF — SIL 2)",
+              "isIpl": true,
+              "pfd": 0.01,
+              "category": "SIS",
+              "iplType": "sis"
+            },
+            {
+              "id": "sg-sis3",
+              "text": "Función Instrumentada de Seguridad (SIF — SIL 3)",
+              "isIpl": true,
+              "pfd": 0.001,
+              "category": "SIS",
+              "iplType": "sis"
+            },
+            {
+              "id": "sg-dike",
+              "text": "Recinto de contención secundaria / Dique",
+              "isIpl": true,
+              "pfd": 0.01,
+              "category": "Mitigación",
+              "iplType": "passive"
+            },
+            {
+              "id": "sg-check",
+              "text": "Válvula de retención (Check Valve) en descarga",
+              "isIpl": false,
+              "pfd": 0.1,
+              "category": "Mecánica",
+              "iplType": "mechanical"
+            },
+            {
+              "id": "sg-rd",
+              "text": "Disco de ruptura (Rupture Disk)",
+              "isIpl": true,
+              "pfd": 0.01,
+              "category": "Alivio",
+              "iplType": "relief"
+            },
+            {
+              "id": "sg-design",
+              "text": "Diseño mecánico para presión máxima de cierre de bomba (Shut-off)",
+              "isIpl": true,
+              "pfd": 0.01,
+              "category": "Diseño",
+              "iplType": "passive"
+            },
+            {
+              "id": "sg-fg",
+              "text": "Sistema de detección de fuego y gas (F&G) + ESD",
+              "isIpl": false,
+              "pfd": 0.1,
+              "category": "Mitigación",
+              "iplType": "mitigation"
+            },
+            {
+              "id": "sg-proc",
+              "text": "Procedimiento operativo estándar (SOP) y permiso de trabajo",
+              "isIpl": false,
+              "pfd": 1,
+              "category": "Administrativa",
+              "iplType": "admin"
+            }
+          ]
+        },
+        "modules": {
+          "hazop": {
+            "nodes": [
+              {
+                "id": "node_my7uotem_lpdo3",
+                "code": "N-HTR",
+                "name": "Horno / Calentador a Fuego Directo H-701 (Serpentín de Crudo y Gas Combustible)",
+                "nodeLimits": "Desde ingreso de crudo con medidor FT-701 hasta salida de serpentín TT-701, tren de gas combustible (SDV-701A/B) y cámara de combustión H-701.",
+                "designIntent": "Calentar crudo/aceite térmico de 120 °C a 260 °C mediante quemadores a gas combustible con control de relación aire/combustible y BMS.",
+                "normalParams": "T_out = 260 °C | P_tubos = 18 barg | Gas comb. 2.5 barg | BMS certificado SIL 2",
+                "pids": "CCPS Guidelines for Hazard Evaluation · API STD 560 · NFPA 85 / API RP 556",
+                "diagramSvg": "<svg viewBox=\"0 0 560 175\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:560px;background:#0f172a;border-radius:6px;border:1px solid #334155;\">\n          <rect x=\"115\" y=\"14\" width=\"335\" height=\"148\" rx=\"8\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"6,4\"/>\n          <text x=\"128\" y=\"30\" fill=\"#fde047\" font-size=\"11\" font-family=\"monospace\" font-weight=\"bold\">NODO N-HTR (Horno Fuego Directo H-701 · API 560)</text>\n          <path d=\"M225 142 V64 L265 40 H295 L335 64 V142 Z\" fill=\"#1e293b\" stroke=\"#f97316\" stroke-width=\"2.5\"/>\n          <text x=\"260\" y=\"128\" fill=\"#fdba74\" font-size=\"11\" font-family=\"monospace\" font-weight=\"bold\">H-701</text>\n          <path d=\"M50 92 H242 V74 H318 V92 H510\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"3\"/>\n          <text x=\"52\" y=\"83\" fill=\"#94a3b8\" font-size=\"9\" font-family=\"monospace\">Crudo (FT-701) →</text>\n          <text x=\"412\" y=\"83\" fill=\"#38bdf8\" font-size=\"9\" font-family=\"monospace\">260°C (TT-701) →</text>\n          <line x1=\"150\" y1=\"146\" x2=\"280\" y2=\"146\" stroke=\"#ef4444\" stroke-width=\"2.5\"/>\n          <line x1=\"280\" y1=\"146\" x2=\"280\" y2=\"136\" stroke=\"#ef4444\" stroke-width=\"2.5\"/>\n          <polygon points=\"182,140 196,146 182,152\" fill=\"#ef4444\"/><polygon points=\"210,140 196,146 210,152\" fill=\"#ef4444\"/>\n          <text x=\"148\" y=\"136\" fill=\"#fca5a5\" font-size=\"9\" font-family=\"monospace\">Gas Comb. SDV-701A/B</text>\n          <polygon points=\"274,114 286,114 280,100\" fill=\"#f97316\"/>\n        </svg>",
+                "status": "en_taller"
+              }
+            ],
+            "scenarios": [
+              {
+                "id": "sc_my7uotem_gqdbo",
+                "nodeId": "node_my7uotem_lpdo3",
+                "parameter": "Flujo",
+                "guideword": "NO / NINGUNO",
+                "deviation": "NO / NINGUNO FLUJO EN SERPENTÍN (Rotura de Tubo en Horno H-701)",
+                "cause": "Parada de bomba de carga o cierre de válvula aguas arriba manteniendo quemadores encendidos a plena carga.",
+                "causeInstrumentTag": "FT-701",
+                "causeInstrumentDetail": "Pérdida de caudal en tubos radiantes con fuego activo",
+                "consequence": "Sobrecalentamiento de pared de tubos (>600 °C), coquización/fluencia lenta (creep), ruptura de tubo con descarga de hidrocarburo dentro de la cámara de fuego e incendio mayor (S5).",
+                "inherentRisk": {
+                  "P": 5,
+                  "A": 4,
+                  "E": 5,
+                  "R": 4,
+                  "F": "C"
+                },
+                "safeguards": [
+                  {
+                    "id": "sg_my7uotem_inz4b",
+                    "text": "FALL-701 enclavamiento de muy bajo flujo en serpentín cerrando SDV-701A/B (BMS SIL 2)",
+                    "instrumentTag": "FT-701B",
+                    "sharedInstrument": false,
+                    "isIpl": true,
+                    "pfd": 0.01,
+                    "iplType": "sis"
+                  },
+                  {
+                    "id": "sg_my7uotem_1jewz",
+                    "text": "TAHH-701 corte por muy alta temperatura de salida de serpentín (TT-701)",
+                    "instrumentTag": "TT-701",
+                    "sharedInstrument": false,
+                    "isIpl": true,
+                    "pfd": 0.01,
+                    "iplType": "sis"
+                  }
+                ],
+                "residualRisk": {
+                  "P": 5,
+                  "A": 4,
+                  "E": 5,
+                  "R": 4,
+                  "F": "A"
+                },
+                "requireLopa": true,
+                "recommendations": "Verificar independencia de transmisores FT-701B y TT-701 respecto al control BPCS y prueba anual del BMS (doble bloqueo y venteo SDV-701A/B).",
+                "notes": "Fuente: CCPS Guidelines for Hazard Evaluation · API STD 560 · NFPA 85 / API RP 556"
+              },
+              {
+                "id": "sc_my7uotem_9ljrb",
+                "nodeId": "node_my7uotem_lpdo3",
+                "parameter": "Reacción",
+                "guideword": "OTRO QUE",
+                "deviation": "FALLA DE LLAMA / EXPLOSIÓN EN CÁMARA DE COMBUSTIÓN (Firebox)",
+                "cause": "Apagado de llama por fluctuación de gas combustible seguido de acumulación de gas sin quemar y re-encendido en refractario caliente.",
+                "causeInstrumentTag": "BSL-701",
+                "causeInstrumentDetail": "Pérdida de llama sin corte inmediato de gas combustible",
+                "consequence": "Explosión confinada dentro del firebox de H-701, proyección de refractario/estructura y fatalidades en área de quemadores (S5).",
+                "inherentRisk": {
+                  "P": 5,
+                  "A": 3,
+                  "E": 5,
+                  "R": 4,
+                  "F": "C"
+                },
+                "safeguards": [
+                  {
+                    "id": "sg_my7uotem_zq3wv",
+                    "text": "Detectores de llama UV/IR redundantes (2oo3) + corte doble válvula SDV-701A/B (BMS SIL 2)",
+                    "instrumentTag": "BSL-701",
+                    "sharedInstrument": false,
+                    "isIpl": true,
+                    "pfd": 0.01,
+                    "iplType": "sis"
+                  }
+                ],
+                "residualRisk": {
+                  "P": 5,
+                  "A": 3,
+                  "E": 5,
+                  "R": 4,
+                  "F": "A"
+                },
+                "requireLopa": true,
+                "recommendations": "Verificar secuencia automática de purga de aire (≥4 cambios de volumen) obligatoria en BMS antes de cada encendido.",
+                "notes": "Fuente: CCPS Guidelines for Hazard Evaluation · API STD 560 · NFPA 85 / API RP 556"
+              }
+            ]
+          },
+          "whatif": {
+            "sections": [],
+            "scenarios": []
+          },
+          "lopa": {
+            "studies": [
+              {
+                "id": "lopa_my7uotem_alei6",
+                "code": "LOPA-01",
+                "sourceType": "HAZOP",
+                "sourceId": "sc_my7uotem_gqdbo",
+                "title": "N-HTR: NO / NINGUNO FLUJO EN SERPENTÍN (Rotura de Tubo en Horno H-701)",
+                "consequence": "Sobrecalentamiento de pared de tubos (>600 °C), coquización/fluencia lenta (creep), ruptura de tubo con descarga de hidrocarburo dentro de la cámara de fuego e incendio mayor (S5).",
+                "severityLevel": 5,
+                "targetFreq": 0.00001,
+                "initiatingEvent": "Parada de bomba de carga o cierre de válvula aguas arriba manteniendo quemadores encendidos a plena carga.",
+                "initiatingFreq": 0.1,
+                "ieInstrumentTag": "FT-701",
+                "ieConflict": "",
+                "modifiers": [
+                  {
+                    "id": "mod_my7uotem_cptlu",
+                    "label": "Probabilidad de ignición / exposición",
+                    "prob": 0.3
+                  }
+                ],
+                "ipls": [
+                  {
+                    "id": "lipl_my7uotem_63dnx",
+                    "text": "FALL-701 enclavamiento de muy bajo flujo en serpentín cerrando SDV-701A/B (BMS SIL 2)",
+                    "instrumentTag": "FT-701B",
+                    "pfd": 0.01,
+                    "iplType": "sis",
+                    "enabled": true
+                  },
+                  {
+                    "id": "lipl_my7uotem_4flr6",
+                    "text": "TAHH-701 corte por muy alta temperatura de salida de serpentín (TT-701)",
+                    "instrumentTag": "TT-701",
+                    "pfd": 0.01,
+                    "iplType": "sis",
+                    "enabled": true
+                  }
+                ],
+                "notes": "Generado desde BIB-07 (CCPS Guidelines for Hazard Evaluation · API STD 560 · NFPA 85 / API RP 556)."
+              },
+              {
+                "id": "lopa_my7uotem_w7qah",
+                "code": "LOPA-02",
+                "sourceType": "HAZOP",
+                "sourceId": "sc_my7uotem_9ljrb",
+                "title": "N-HTR: FALLA DE LLAMA / EXPLOSIÓN EN CÁMARA DE COMBUSTIÓN (Firebox)",
+                "consequence": "Explosión confinada dentro del firebox de H-701, proyección de refractario/estructura y fatalidades en área de quemadores (S5).",
+                "severityLevel": 5,
+                "targetFreq": 0.00001,
+                "initiatingEvent": "Apagado de llama por fluctuación de gas combustible seguido de acumulación de gas sin quemar y re-encendido en refractario caliente.",
+                "initiatingFreq": 0.1,
+                "ieInstrumentTag": "BSL-701",
+                "ieConflict": "",
+                "modifiers": [
+                  {
+                    "id": "mod_my7uotem_b0vup",
+                    "label": "Probabilidad de ignición / exposición",
+                    "prob": 0.3
+                  }
+                ],
+                "ipls": [
+                  {
+                    "id": "lipl_my7uotem_5tu91",
+                    "text": "Detectores de llama UV/IR redundantes (2oo3) + corte doble válvula SDV-701A/B (BMS SIL 2)",
+                    "instrumentTag": "BSL-701",
+                    "pfd": 0.01,
+                    "iplType": "sis",
+                    "enabled": true
+                  }
+                ],
+                "notes": "Generado desde BIB-07 (CCPS Guidelines for Hazard Evaluation · API STD 560 · NFPA 85 / API RP 556)."
+              }
+            ]
+          },
+          "bowtie": {
+            "diagrams": [
+              {
+                "id": "bt_my7uotem_pnjkx",
+                "code": "BT-09",
+                "hazard": "N-HTR: Horno / Calentador a Fuego Directo H-701 (Serpentín de Crudo y Gas Combustible)",
+                "topEvent": "NO / NINGUNO FLUJO EN SERPENTÍN (Rotura de Tubo en Horno H-701)",
+                "threats": [
+                  {
+                    "id": "th_my7uotem_tsics",
+                    "text": "Parada de bomba de carga o cierre de válvula aguas arriba manteniendo quemadores encendidos a plena carga.",
+                    "barriers": [
+                      {
+                        "id": "br_my7uotem_lwror",
+                        "text": "FALL-701 enclavamiento de muy bajo flujo en serpentín cerrando SDV-701A/B (BMS SIL 2)",
+                        "type": "IPL",
+                        "pfd": "0.01",
+                        "tag": "FT-701B",
+                        "status": "Efectiva",
+                        "degradation": ""
+                      },
+                      {
+                        "id": "br_my7uotem_c1fps",
+                        "text": "TAHH-701 corte por muy alta temperatura de salida de serpentín (TT-701)",
+                        "type": "IPL",
+                        "pfd": "0.01",
+                        "tag": "TT-701",
+                        "status": "Efectiva",
+                        "degradation": ""
+                      }
+                    ]
+                  }
+                ],
+                "consequences": [
+                  {
+                    "id": "co_my7uotem_tjx4s",
+                    "text": "Sobrecalentamiento de pared de tubos (>600 °C), coquización/fluencia lenta (creep), ruptura de tubo con descarga de hidrocarburo dentro de la cámara de fuego e incendio mayor (S5).",
+                    "severity": 5,
+                    "barriers": []
+                  }
+                ]
+              }
+            ]
+          },
+          "moc": {
+            "items": [],
+            "pssr": []
+          },
+          "api754": {
+            "manHours": 200000,
+            "events": []
+          },
+          "causeEffect": {
+            "causes": [],
+            "effects": [],
+            "grid": {}
+          },
+          "sif": {
+            "loops": []
+          },
+          "fmea": {
+            "rows": []
+          }
+        },
+        "actions": [
+          {
+            "id": "act_my7uotem_5z7a3",
+            "code": "REC-001",
+            "origin": "HAZOP",
+            "originId": "sc_my7uotem_gqdbo",
+            "description": "Verificar independencia de transmisores FT-701B y TT-701 respecto al control BPCS y prueba anual del BMS (doble bloqueo y venteo SDV-701A/B).",
+            "owner": "Ing. Procesos / I&C",
+            "discipline": "Procesos",
+            "priority": "Alta",
+            "dueDate": "2027-03-01",
+            "status": "Abierta",
+            "closureNotes": ""
+          },
+          {
+            "id": "act_my7uotem_agzs1",
+            "code": "REC-002",
+            "origin": "HAZOP",
+            "originId": "sc_my7uotem_9ljrb",
+            "description": "Verificar secuencia automática de purga de aire (≥4 cambios de volumen) obligatoria en BMS antes de cada encendido.",
+            "owner": "Ing. Procesos / I&C",
+            "discipline": "Procesos",
+            "priority": "Alta",
+            "dueDate": "2027-03-01",
+            "status": "Abierta",
+            "closureNotes": ""
+          }
+        ],
+        "snapshots": []
+      }
+    }
+  ]
+}

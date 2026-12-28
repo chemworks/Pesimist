@@ -1,0 +1,899 @@
+{
+  "schemaVersion": "1.2.0",
+  "app": "Pesimist",
+  "meta": {
+    "id": "proj_my7uotek_ud8gm",
+    "name": "Ejemplo 06 (BIB-04) — Tanque Atmosférico TK-402 — Despacho y Venteo de Vacío",
+    "facility": "Planta de Referencia Bibliográfica",
+    "unit": "N-TK2",
+    "client": "",
+    "revision": "Rev. 0",
+    "standard": "Trevor Kletz (HAZOP and HAZAN, 4th Ed.) · Crawley & Tyler · API 2000",
+    "createdAt": "2026-12-28T22:30:19.100Z",
+    "updatedAt": "2026-12-28T22:30:19.100Z"
+  },
+  "psi": {
+    "pids": [
+      {
+        "id": "pid_my7uotek_4uy92",
+        "code": "PID-N-TK2-001",
+        "title": "Tanque Atmosférico TK-402 — Despacho y Venteo de Vacío",
+        "rev": "Rev. 0"
+      }
+    ],
+    "equipment": [
+      {
+        "id": "eq_my7uotek_duz9w",
+        "tag": "N-TK2",
+        "name": "Tanque Atmosférico TK-402 — Despacho y Venteo de Vacío",
+        "type": "Equipo Principal",
+        "pDesign": "P_dis vacío = -2.5 mbar g | Venteo PVV-402 + VRV-402 (API 2000)",
+        "tDesign": "",
+        "fluid": "Proceso"
+      }
+    ],
+    "notes": ""
+  },
+  "team": [
+    {
+      "id": "tm_1",
+      "name": "Ing. Facilitador PSM",
+      "role": "Facilitador",
+      "discipline": "Seguridad de Procesos",
+      "company": "Ingeniería"
+    },
+    {
+      "id": "tm_2",
+      "name": "Ing. Procesos Sr.",
+      "role": "Especialista",
+      "discipline": "Procesos",
+      "company": "Ingeniería"
+    },
+    {
+      "id": "tm_3",
+      "name": "Ing. Instrumentación y Control",
+      "role": "Especialista I&C",
+      "discipline": "Instrumentación",
+      "company": "Ingeniería"
+    },
+    {
+      "id": "tm_4",
+      "name": "Jefe de Operaciones",
+      "role": "Operaciones",
+      "discipline": "Producción",
+      "company": "Planta"
+    }
+  ],
+  "sessions": [],
+  "previousIncidents": [],
+  "parkingLot": [],
+  "revalidationMocs": [],
+  "riskMatrix": {
+    "name": "Matriz Oil & Gas 5x5 (Estándar Pesimist)",
+    "severities": [
+      {
+        "level": 1,
+        "label": "Insignificante",
+        "targetFreq": 0.1,
+        "P": "Sin lesión o primeros auxilios menores",
+        "A": "Sin impacto ambiental o derrame < 0.1 bbl contenido",
+        "E": "Daño < USD 10k / Sin pérdida de producción",
+        "R": "Sin impacto mediático"
+      },
+      {
+        "level": 2,
+        "label": "Menor",
+        "targetFreq": 0.01,
+        "P": "Lesión con tratamiento médico (MTC)",
+        "A": "Derrame menor (0.1–1 bbl) contenido en planta",
+        "E": "Daño USD 10k–100k / Parada < 1 día",
+        "R": "Queja local puntual"
+      },
+      {
+        "level": 3,
+        "label": "Moderado",
+        "targetFreq": 0.001,
+        "P": "Lesión con tiempo perdido (LTI)",
+        "A": "Derrame moderado (1–10 bbl), remediación localizada",
+        "E": "Daño USD 100k–1M / Parada 1–7 días",
+        "R": "Atención de prensa local / autoridad"
+      },
+      {
+        "level": 4,
+        "label": "Mayor",
+        "targetFreq": 0.0001,
+        "P": "Incapacidad permanente o 1 fatalidad",
+        "A": "Derrame significativo (>10 bbl) fuera de límites",
+        "E": "Daño USD 1M–10M / Parada prolongada",
+        "R": "Cobertura regional / sanción regulatoria"
+      },
+      {
+        "level": 5,
+        "label": "Catastrófico",
+        "targetFreq": 0.00001,
+        "P": "Múltiples fatalidades",
+        "A": "Daño ambiental masivo / irreversible",
+        "E": "Daño > USD 10M / Pérdida total de unidad",
+        "R": "Impacto nacional/internacional severo"
+      }
+    ],
+    "frequencies": [
+      {
+        "code": "A",
+        "label": "Remoto",
+        "desc": "< 10⁻⁵ / año (Casi imposible en la industria)"
+      },
+      {
+        "code": "B",
+        "label": "Improbable",
+        "desc": "10⁻⁵ a 10⁻⁴ / año (Ha ocurrido en la industria)"
+      },
+      {
+        "code": "C",
+        "label": "Posible",
+        "desc": "10⁻⁴ a 10⁻³ / año (Ha ocurrido en la compañía)"
+      },
+      {
+        "code": "D",
+        "label": "Probable",
+        "desc": "10⁻³ a 10⁻² / año (Ocurre 1 vez en vida útil)"
+      },
+      {
+        "code": "E",
+        "label": "Frecuente",
+        "desc": "> 10⁻² / año (Ocurre varias veces en planta)"
+      }
+    ],
+    "grid": [
+      [
+        "low",
+        "low",
+        "low",
+        "medium",
+        "medium"
+      ],
+      [
+        "low",
+        "low",
+        "medium",
+        "medium",
+        "high"
+      ],
+      [
+        "low",
+        "medium",
+        "medium",
+        "high",
+        "high"
+      ],
+      [
+        "medium",
+        "medium",
+        "high",
+        "extreme",
+        "extreme"
+      ],
+      [
+        "medium",
+        "high",
+        "extreme",
+        "extreme",
+        "extreme"
+      ]
+    ],
+    "levels": {
+      "low": {
+        "label": "BAJO",
+        "short": "B",
+        "rank": 1,
+        "action": "Tolerable — Mantener controles rutinarios"
+      },
+      "medium": {
+        "label": "MEDIO",
+        "short": "M",
+        "rank": 2,
+        "action": "ALARP — Evaluar mejoras costo-efectivas"
+      },
+      "high": {
+        "label": "ALTO",
+        "short": "A",
+        "rank": 3,
+        "action": "No deseable — Requiere mitigación / evaluar LOPA"
+      },
+      "extreme": {
+        "label": "EXTREMO",
+        "short": "E",
+        "rank": 4,
+        "action": "Intolerable — Acción inmediata / LOPA obligatorio"
+      }
+    }
+  },
+  "libraries": {
+    "safeguards": [
+      {
+        "id": "sg-psv",
+        "text": "Válvula de Seguridad y Alivio (PSV) calibrada a MAWP",
+        "isIpl": true,
+        "pfd": 0.01,
+        "category": "Alivio",
+        "iplType": "relief"
+      },
+      {
+        "id": "sg-bpcs",
+        "text": "Lazo de control básico de proceso (BPCS independiente)",
+        "isIpl": true,
+        "pfd": 0.1,
+        "category": "Control",
+        "iplType": "bpcs"
+      },
+      {
+        "id": "sg-alarm",
+        "text": "Alarma en sala de control (PAH/LAH/TAH) con respuesta de operador (>10 min)",
+        "isIpl": true,
+        "pfd": 0.1,
+        "category": "Alarma",
+        "iplType": "alarm"
+      },
+      {
+        "id": "sg-sis1",
+        "text": "Función Instrumentada de Seguridad (SIF — SIL 1)",
+        "isIpl": true,
+        "pfd": 0.1,
+        "category": "SIS",
+        "iplType": "sis"
+      },
+      {
+        "id": "sg-sis2",
+        "text": "Función Instrumentada de Seguridad (SIF — SIL 2)",
+        "isIpl": true,
+        "pfd": 0.01,
+        "category": "SIS",
+        "iplType": "sis"
+      },
+      {
+        "id": "sg-sis3",
+        "text": "Función Instrumentada de Seguridad (SIF — SIL 3)",
+        "isIpl": true,
+        "pfd": 0.001,
+        "category": "SIS",
+        "iplType": "sis"
+      },
+      {
+        "id": "sg-dike",
+        "text": "Recinto de contención secundaria / Dique",
+        "isIpl": true,
+        "pfd": 0.01,
+        "category": "Mitigación",
+        "iplType": "passive"
+      },
+      {
+        "id": "sg-check",
+        "text": "Válvula de retención (Check Valve) en descarga",
+        "isIpl": false,
+        "pfd": 0.1,
+        "category": "Mecánica",
+        "iplType": "mechanical"
+      },
+      {
+        "id": "sg-rd",
+        "text": "Disco de ruptura (Rupture Disk)",
+        "isIpl": true,
+        "pfd": 0.01,
+        "category": "Alivio",
+        "iplType": "relief"
+      },
+      {
+        "id": "sg-design",
+        "text": "Diseño mecánico para presión máxima de cierre de bomba (Shut-off)",
+        "isIpl": true,
+        "pfd": 0.01,
+        "category": "Diseño",
+        "iplType": "passive"
+      },
+      {
+        "id": "sg-fg",
+        "text": "Sistema de detección de fuego y gas (F&G) + ESD",
+        "isIpl": false,
+        "pfd": 0.1,
+        "category": "Mitigación",
+        "iplType": "mitigation"
+      },
+      {
+        "id": "sg-proc",
+        "text": "Procedimiento operativo estándar (SOP) y permiso de trabajo",
+        "isIpl": false,
+        "pfd": 1,
+        "category": "Administrativa",
+        "iplType": "admin"
+      }
+    ]
+  },
+  "modules": {
+    "hazop": {
+      "nodes": [
+        {
+          "id": "node_my7uotek_22duz",
+          "code": "N-TK2",
+          "name": "Tanque Atmosférico TK-402 — Despacho y Venteo de Vacío",
+          "nodeLimits": "Tanque TK-402, válvula de presión/vacío PVV-402, válvula de alivio de vacío VRV-402 y línea de succión de bomba de despacho P-402.",
+          "designIntent": "Despachar producto con bomba P-402 manteniendo presión interna atmosférica dentro de límites mecánicos (−2.5 a +20 mbar g).",
+          "normalParams": "P_dis vacío = -2.5 mbar g | Venteo PVV-402 + VRV-402 (API 2000)",
+          "pids": "Trevor Kletz (HAZOP and HAZAN, 4th Ed.) · Crawley & Tyler · API 2000",
+          "diagramSvg": "<svg viewBox=\"0 0 560 165\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:560px;background:#0f172a;border-radius:6px;border:1px solid #334155;\">\n          <rect x=\"135\" y=\"14\" width=\"315\" height=\"138\" rx=\"8\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"6,4\"/>\n          <text x=\"148\" y=\"30\" fill=\"#fde047\" font-size=\"11\" font-family=\"monospace\" font-weight=\"bold\">NODO N-TK2 (Vacío y Despacho TK-402)</text>\n          <path d=\"M180 58 L245 40 L310 58 V132 H180 Z\" fill=\"#1e293b\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/>\n          <text x=\"223\" y=\"102\" fill=\"#f8fafc\" font-size=\"12\" font-family=\"monospace\" font-weight=\"bold\">TK-402</text>\n          <rect x=\"212\" y=\"32\" width=\"16\" height=\"12\" fill=\"#eab308\"/>\n          <text x=\"165\" y=\"42\" fill=\"#fde047\" font-size=\"9\" font-family=\"monospace\">PVV-402</text>\n          <rect x=\"275\" y=\"32\" width=\"16\" height=\"12\" fill=\"#22c55e\"/>\n          <text x=\"296\" y=\"42\" fill=\"#86efac\" font-size=\"9\" font-family=\"monospace\">VRV-402 (API 2000)</text>\n          <line x1=\"310\" y1=\"118\" x2=\"490\" y2=\"118\" stroke=\"#38bdf8\" stroke-width=\"3\"/>\n          <circle cx=\"395\" cy=\"118\" r=\"14\" fill=\"#1e293b\" stroke=\"#f97316\" stroke-width=\"2.2\"/>\n          <text x=\"378\" y=\"145\" fill=\"#fdba74\" font-size=\"9.5\" font-family=\"monospace\">P-402 →</text>\n        </svg>",
+          "status": "en_taller"
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "sc_my7uotek_f7pal",
+          "nodeId": "node_my7uotek_22duz",
+          "parameter": "Presión",
+          "guideword": "MENOS",
+          "deviation": "MENOS PRESIÓN (Colapso por Vacío — Caso Kletz)",
+          "cause": "Bombeo de vaciado rápido con P-402 (o enfriamiento brusco tras vaporizado) con arrestallamas/venteo PVV-402 obstruido por hielo, corrosión o brida ciega olvidada.",
+          "causeInstrumentTag": "PVV-402",
+          "causeInstrumentDetail": "Obstrucción física de venteo de vacío o condensación súbita de vapor",
+          "consequence": "Vacío interno supera resistencia de diseño (−2.5 mbar g), colapso estructural súbito del techo y envolvente del tanque con pérdida de contención (S4).",
+          "inherentRisk": {
+            "P": 3,
+            "A": 4,
+            "E": 4,
+            "R": 3,
+            "F": "C"
+          },
+          "safeguards": [
+            {
+              "id": "sg_my7uotek_5rath",
+              "text": "Válvula de alivio de vacío dedicada VRV-402 dimensionada según API 2000",
+              "instrumentTag": "VRV-402",
+              "sharedInstrument": false,
+              "isIpl": true,
+              "pfd": 0.01,
+              "iplType": "relief"
+            }
+          ],
+          "residualRisk": {
+            "P": 3,
+            "A": 4,
+            "E": 4,
+            "R": 3,
+            "F": "A"
+          },
+          "requireLopa": false,
+          "recommendations": "Incorporar inspección semestral de malla/arrestallamas de PVV-402 y exigir apertura de boca de hombre antes de vaporizado/enfriamiento en SOP.",
+          "notes": "Fuente: Trevor Kletz (HAZOP and HAZAN, 4th Ed.) · Crawley & Tyler · API 2000"
+        }
+      ]
+    },
+    "whatif": {
+      "sections": [],
+      "scenarios": []
+    },
+    "lopa": {
+      "studies": []
+    },
+    "bowtie": {
+      "diagrams": [
+        {
+          "id": "bt_my7uotek_ozmqn",
+          "code": "BT-06",
+          "hazard": "N-TK2: Tanque Atmosférico TK-402 — Despacho y Venteo de Vacío",
+          "topEvent": "MENOS PRESIÓN (Colapso por Vacío — Caso Kletz)",
+          "threats": [
+            {
+              "id": "th_my7uotek_2bai6",
+              "text": "Bombeo de vaciado rápido con P-402 (o enfriamiento brusco tras vaporizado) con arrestallamas/venteo PVV-402 obstruido por hielo, corrosión o brida ciega olvidada.",
+              "barriers": [
+                {
+                  "id": "br_my7uotek_gk2o9",
+                  "text": "Válvula de alivio de vacío dedicada VRV-402 dimensionada según API 2000",
+                  "type": "IPL",
+                  "pfd": "0.01",
+                  "tag": "VRV-402",
+                  "status": "Efectiva",
+                  "degradation": ""
+                }
+              ]
+            }
+          ],
+          "consequences": [
+            {
+              "id": "co_my7uotek_ga28h",
+              "text": "Vacío interno supera resistencia de diseño (−2.5 mbar g), colapso estructural súbito del techo y envolvente del tanque con pérdida de contención (S4).",
+              "severity": 5,
+              "barriers": []
+            }
+          ]
+        }
+      ]
+    },
+    "moc": {
+      "items": [],
+      "pssr": []
+    },
+    "api754": {
+      "manHours": 200000,
+      "events": []
+    },
+    "causeEffect": {
+      "causes": [],
+      "effects": [],
+      "grid": {}
+    },
+    "sif": {
+      "loops": []
+    },
+    "fmea": {
+      "rows": []
+    }
+  },
+  "actions": [
+    {
+      "id": "act_my7uotek_px27h",
+      "code": "REC-001",
+      "origin": "HAZOP",
+      "originId": "sc_my7uotek_f7pal",
+      "description": "Incorporar inspección semestral de malla/arrestallamas de PVV-402 y exigir apertura de boca de hombre antes de vaporizado/enfriamiento en SOP.",
+      "owner": "Ing. Procesos / I&C",
+      "discipline": "Procesos",
+      "priority": "Alta",
+      "dueDate": "2027-03-01",
+      "status": "Abierta",
+      "closureNotes": ""
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "snap_my7uotek_bas12",
+      "name": "Caso Base — Rev. 0",
+      "notes": "Instantánea inicial del ejemplo.",
+      "createdAt": "2026-12-28T22:30:19.100Z",
+      "data": {
+        "schemaVersion": "1.2.0",
+        "app": "Pesimist",
+        "meta": {
+          "id": "proj_my7uotek_ud8gm",
+          "name": "Ejemplo 06 (BIB-04) — Tanque Atmosférico TK-402 — Despacho y Venteo de Vacío",
+          "facility": "Planta de Referencia Bibliográfica",
+          "unit": "N-TK2",
+          "client": "",
+          "revision": "Rev. 0",
+          "standard": "Trevor Kletz (HAZOP and HAZAN, 4th Ed.) · Crawley & Tyler · API 2000",
+          "createdAt": "2026-12-28T22:30:19.100Z",
+          "updatedAt": "2026-12-28T22:30:19.100Z"
+        },
+        "psi": {
+          "pids": [
+            {
+              "id": "pid_my7uotek_4uy92",
+              "code": "PID-N-TK2-001",
+              "title": "Tanque Atmosférico TK-402 — Despacho y Venteo de Vacío",
+              "rev": "Rev. 0"
+            }
+          ],
+          "equipment": [
+            {
+              "id": "eq_my7uotek_duz9w",
+              "tag": "N-TK2",
+              "name": "Tanque Atmosférico TK-402 — Despacho y Venteo de Vacío",
+              "type": "Equipo Principal",
+              "pDesign": "P_dis vacío = -2.5 mbar g | Venteo PVV-402 + VRV-402 (API 2000)",
+              "tDesign": "",
+              "fluid": "Proceso"
+            }
+          ],
+          "notes": ""
+        },
+        "team": [
+          {
+            "id": "tm_1",
+            "name": "Ing. Facilitador PSM",
+            "role": "Facilitador",
+            "discipline": "Seguridad de Procesos",
+            "company": "Ingeniería"
+          },
+          {
+            "id": "tm_2",
+            "name": "Ing. Procesos Sr.",
+            "role": "Especialista",
+            "discipline": "Procesos",
+            "company": "Ingeniería"
+          },
+          {
+            "id": "tm_3",
+            "name": "Ing. Instrumentación y Control",
+            "role": "Especialista I&C",
+            "discipline": "Instrumentación",
+            "company": "Ingeniería"
+          },
+          {
+            "id": "tm_4",
+            "name": "Jefe de Operaciones",
+            "role": "Operaciones",
+            "discipline": "Producción",
+            "company": "Planta"
+          }
+        ],
+        "sessions": [],
+        "previousIncidents": [],
+        "parkingLot": [],
+        "revalidationMocs": [],
+        "riskMatrix": {
+          "name": "Matriz Oil & Gas 5x5 (Estándar Pesimist)",
+          "severities": [
+            {
+              "level": 1,
+              "label": "Insignificante",
+              "targetFreq": 0.1,
+              "P": "Sin lesión o primeros auxilios menores",
+              "A": "Sin impacto ambiental o derrame < 0.1 bbl contenido",
+              "E": "Daño < USD 10k / Sin pérdida de producción",
+              "R": "Sin impacto mediático"
+            },
+            {
+              "level": 2,
+              "label": "Menor",
+              "targetFreq": 0.01,
+              "P": "Lesión con tratamiento médico (MTC)",
+              "A": "Derrame menor (0.1–1 bbl) contenido en planta",
+              "E": "Daño USD 10k–100k / Parada < 1 día",
+              "R": "Queja local puntual"
+            },
+            {
+              "level": 3,
+              "label": "Moderado",
+              "targetFreq": 0.001,
+              "P": "Lesión con tiempo perdido (LTI)",
+              "A": "Derrame moderado (1–10 bbl), remediación localizada",
+              "E": "Daño USD 100k–1M / Parada 1–7 días",
+              "R": "Atención de prensa local / autoridad"
+            },
+            {
+              "level": 4,
+              "label": "Mayor",
+              "targetFreq": 0.0001,
+              "P": "Incapacidad permanente o 1 fatalidad",
+              "A": "Derrame significativo (>10 bbl) fuera de límites",
+              "E": "Daño USD 1M–10M / Parada prolongada",
+              "R": "Cobertura regional / sanción regulatoria"
+            },
+            {
+              "level": 5,
+              "label": "Catastrófico",
+              "targetFreq": 0.00001,
+              "P": "Múltiples fatalidades",
+              "A": "Daño ambiental masivo / irreversible",
+              "E": "Daño > USD 10M / Pérdida total de unidad",
+              "R": "Impacto nacional/internacional severo"
+            }
+          ],
+          "frequencies": [
+            {
+              "code": "A",
+              "label": "Remoto",
+              "desc": "< 10⁻⁵ / año (Casi imposible en la industria)"
+            },
+            {
+              "code": "B",
+              "label": "Improbable",
+              "desc": "10⁻⁵ a 10⁻⁴ / año (Ha ocurrido en la industria)"
+            },
+            {
+              "code": "C",
+              "label": "Posible",
+              "desc": "10⁻⁴ a 10⁻³ / año (Ha ocurrido en la compañía)"
+            },
+            {
+              "code": "D",
+              "label": "Probable",
+              "desc": "10⁻³ a 10⁻² / año (Ocurre 1 vez en vida útil)"
+            },
+            {
+              "code": "E",
+              "label": "Frecuente",
+              "desc": "> 10⁻² / año (Ocurre varias veces en planta)"
+            }
+          ],
+          "grid": [
+            [
+              "low",
+              "low",
+              "low",
+              "medium",
+              "medium"
+            ],
+            [
+              "low",
+              "low",
+              "medium",
+              "medium",
+              "high"
+            ],
+            [
+              "low",
+              "medium",
+              "medium",
+              "high",
+              "high"
+            ],
+            [
+              "medium",
+              "medium",
+              "high",
+              "extreme",
+              "extreme"
+            ],
+            [
+              "medium",
+              "high",
+              "extreme",
+              "extreme",
+              "extreme"
+            ]
+          ],
+          "levels": {
+            "low": {
+              "label": "BAJO",
+              "short": "B",
+              "rank": 1,
+              "action": "Tolerable — Mantener controles rutinarios"
+            },
+            "medium": {
+              "label": "MEDIO",
+              "short": "M",
+              "rank": 2,
+              "action": "ALARP — Evaluar mejoras costo-efectivas"
+            },
+            "high": {
+              "label": "ALTO",
+              "short": "A",
+              "rank": 3,
+              "action": "No deseable — Requiere mitigación / evaluar LOPA"
+            },
+            "extreme": {
+              "label": "EXTREMO",
+              "short": "E",
+              "rank": 4,
+              "action": "Intolerable — Acción inmediata / LOPA obligatorio"
+            }
+          }
+        },
+        "libraries": {
+          "safeguards": [
+            {
+              "id": "sg-psv",
+              "text": "Válvula de Seguridad y Alivio (PSV) calibrada a MAWP",
+              "isIpl": true,
+              "pfd": 0.01,
+              "category": "Alivio",
+              "iplType": "relief"
+            },
+            {
+              "id": "sg-bpcs",
+              "text": "Lazo de control básico de proceso (BPCS independiente)",
+              "isIpl": true,
+              "pfd": 0.1,
+              "category": "Control",
+              "iplType": "bpcs"
+            },
+            {
+              "id": "sg-alarm",
+              "text": "Alarma en sala de control (PAH/LAH/TAH) con respuesta de operador (>10 min)",
+              "isIpl": true,
+              "pfd": 0.1,
+              "category": "Alarma",
+              "iplType": "alarm"
+            },
+            {
+              "id": "sg-sis1",
+              "text": "Función Instrumentada de Seguridad (SIF — SIL 1)",
+              "isIpl": true,
+              "pfd": 0.1,
+              "category": "SIS",
+              "iplType": "sis"
+            },
+            {
+              "id": "sg-sis2",
+              "text": "Función Instrumentada de Seguridad (SIF — SIL 2)",
+              "isIpl": true,
+              "pfd": 0.01,
+              "category": "SIS",
+              "iplType": "sis"
+            },
+            {
+              "id": "sg-sis3",
+              "text": "Función Instrumentada de Seguridad (SIF — SIL 3)",
+              "isIpl": true,
+              "pfd": 0.001,
+              "category": "SIS",
+              "iplType": "sis"
+            },
+            {
+              "id": "sg-dike",
+              "text": "Recinto de contención secundaria / Dique",
+              "isIpl": true,
+              "pfd": 0.01,
+              "category": "Mitigación",
+              "iplType": "passive"
+            },
+            {
+              "id": "sg-check",
+              "text": "Válvula de retención (Check Valve) en descarga",
+              "isIpl": false,
+              "pfd": 0.1,
+              "category": "Mecánica",
+              "iplType": "mechanical"
+            },
+            {
+              "id": "sg-rd",
+              "text": "Disco de ruptura (Rupture Disk)",
+              "isIpl": true,
+              "pfd": 0.01,
+              "category": "Alivio",
+              "iplType": "relief"
+            },
+            {
+              "id": "sg-design",
+              "text": "Diseño mecánico para presión máxima de cierre de bomba (Shut-off)",
+              "isIpl": true,
+              "pfd": 0.01,
+              "category": "Diseño",
+              "iplType": "passive"
+            },
+            {
+              "id": "sg-fg",
+              "text": "Sistema de detección de fuego y gas (F&G) + ESD",
+              "isIpl": false,
+              "pfd": 0.1,
+              "category": "Mitigación",
+              "iplType": "mitigation"
+            },
+            {
+              "id": "sg-proc",
+              "text": "Procedimiento operativo estándar (SOP) y permiso de trabajo",
+              "isIpl": false,
+              "pfd": 1,
+              "category": "Administrativa",
+              "iplType": "admin"
+            }
+          ]
+        },
+        "modules": {
+          "hazop": {
+            "nodes": [
+              {
+                "id": "node_my7uotek_22duz",
+                "code": "N-TK2",
+                "name": "Tanque Atmosférico TK-402 — Despacho y Venteo de Vacío",
+                "nodeLimits": "Tanque TK-402, válvula de presión/vacío PVV-402, válvula de alivio de vacío VRV-402 y línea de succión de bomba de despacho P-402.",
+                "designIntent": "Despachar producto con bomba P-402 manteniendo presión interna atmosférica dentro de límites mecánicos (−2.5 a +20 mbar g).",
+                "normalParams": "P_dis vacío = -2.5 mbar g | Venteo PVV-402 + VRV-402 (API 2000)",
+                "pids": "Trevor Kletz (HAZOP and HAZAN, 4th Ed.) · Crawley & Tyler · API 2000",
+                "diagramSvg": "<svg viewBox=\"0 0 560 165\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:560px;background:#0f172a;border-radius:6px;border:1px solid #334155;\">\n          <rect x=\"135\" y=\"14\" width=\"315\" height=\"138\" rx=\"8\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"6,4\"/>\n          <text x=\"148\" y=\"30\" fill=\"#fde047\" font-size=\"11\" font-family=\"monospace\" font-weight=\"bold\">NODO N-TK2 (Vacío y Despacho TK-402)</text>\n          <path d=\"M180 58 L245 40 L310 58 V132 H180 Z\" fill=\"#1e293b\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/>\n          <text x=\"223\" y=\"102\" fill=\"#f8fafc\" font-size=\"12\" font-family=\"monospace\" font-weight=\"bold\">TK-402</text>\n          <rect x=\"212\" y=\"32\" width=\"16\" height=\"12\" fill=\"#eab308\"/>\n          <text x=\"165\" y=\"42\" fill=\"#fde047\" font-size=\"9\" font-family=\"monospace\">PVV-402</text>\n          <rect x=\"275\" y=\"32\" width=\"16\" height=\"12\" fill=\"#22c55e\"/>\n          <text x=\"296\" y=\"42\" fill=\"#86efac\" font-size=\"9\" font-family=\"monospace\">VRV-402 (API 2000)</text>\n          <line x1=\"310\" y1=\"118\" x2=\"490\" y2=\"118\" stroke=\"#38bdf8\" stroke-width=\"3\"/>\n          <circle cx=\"395\" cy=\"118\" r=\"14\" fill=\"#1e293b\" stroke=\"#f97316\" stroke-width=\"2.2\"/>\n          <text x=\"378\" y=\"145\" fill=\"#fdba74\" font-size=\"9.5\" font-family=\"monospace\">P-402 →</text>\n        </svg>",
+                "status": "en_taller"
+              }
+            ],
+            "scenarios": [
+              {
+                "id": "sc_my7uotek_f7pal",
+                "nodeId": "node_my7uotek_22duz",
+                "parameter": "Presión",
+                "guideword": "MENOS",
+                "deviation": "MENOS PRESIÓN (Colapso por Vacío — Caso Kletz)",
+                "cause": "Bombeo de vaciado rápido con P-402 (o enfriamiento brusco tras vaporizado) con arrestallamas/venteo PVV-402 obstruido por hielo, corrosión o brida ciega olvidada.",
+                "causeInstrumentTag": "PVV-402",
+                "causeInstrumentDetail": "Obstrucción física de venteo de vacío o condensación súbita de vapor",
+                "consequence": "Vacío interno supera resistencia de diseño (−2.5 mbar g), colapso estructural súbito del techo y envolvente del tanque con pérdida de contención (S4).",
+                "inherentRisk": {
+                  "P": 3,
+                  "A": 4,
+                  "E": 4,
+                  "R": 3,
+                  "F": "C"
+                },
+                "safeguards": [
+                  {
+                    "id": "sg_my7uotek_5rath",
+                    "text": "Válvula de alivio de vacío dedicada VRV-402 dimensionada según API 2000",
+                    "instrumentTag": "VRV-402",
+                    "sharedInstrument": false,
+                    "isIpl": true,
+                    "pfd": 0.01,
+                    "iplType": "relief"
+                  }
+                ],
+                "residualRisk": {
+                  "P": 3,
+                  "A": 4,
+                  "E": 4,
+                  "R": 3,
+                  "F": "A"
+                },
+                "requireLopa": false,
+                "recommendations": "Incorporar inspección semestral de malla/arrestallamas de PVV-402 y exigir apertura de boca de hombre antes de vaporizado/enfriamiento en SOP.",
+                "notes": "Fuente: Trevor Kletz (HAZOP and HAZAN, 4th Ed.) · Crawley & Tyler · API 2000"
+              }
+            ]
+          },
+          "whatif": {
+            "sections": [],
+            "scenarios": []
+          },
+          "lopa": {
+            "studies": []
+          },
+          "bowtie": {
+            "diagrams": [
+              {
+                "id": "bt_my7uotek_ozmqn",
+                "code": "BT-06",
+                "hazard": "N-TK2: Tanque Atmosférico TK-402 — Despacho y Venteo de Vacío",
+                "topEvent": "MENOS PRESIÓN (Colapso por Vacío — Caso Kletz)",
+                "threats": [
+                  {
+                    "id": "th_my7uotek_2bai6",
+                    "text": "Bombeo de vaciado rápido con P-402 (o enfriamiento brusco tras vaporizado) con arrestallamas/venteo PVV-402 obstruido por hielo, corrosión o brida ciega olvidada.",
+                    "barriers": [
+                      {
+                        "id": "br_my7uotek_gk2o9",
+                        "text": "Válvula de alivio de vacío dedicada VRV-402 dimensionada según API 2000",
+                        "type": "IPL",
+                        "pfd": "0.01",
+                        "tag": "VRV-402",
+                        "status": "Efectiva",
+                        "degradation": ""
+                      }
+                    ]
+                  }
+                ],
+                "consequences": [
+                  {
+                    "id": "co_my7uotek_ga28h",
+                    "text": "Vacío interno supera resistencia de diseño (−2.5 mbar g), colapso estructural súbito del techo y envolvente del tanque con pérdida de contención (S4).",
+                    "severity": 5,
+                    "barriers": []
+                  }
+                ]
+              }
+            ]
+          },
+          "moc": {
+            "items": [],
+            "pssr": []
+          },
+          "api754": {
+            "manHours": 200000,
+            "events": []
+          },
+          "causeEffect": {
+            "causes": [],
+            "effects": [],
+            "grid": {}
+          },
+          "sif": {
+            "loops": []
+          },
+          "fmea": {
+            "rows": []
+          }
+        },
+        "actions": [
+          {
+            "id": "act_my7uotek_px27h",
+            "code": "REC-001",
+            "origin": "HAZOP",
+            "originId": "sc_my7uotek_f7pal",
+            "description": "Incorporar inspección semestral de malla/arrestallamas de PVV-402 y exigir apertura de boca de hombre antes de vaporizado/enfriamiento en SOP.",
+            "owner": "Ing. Procesos / I&C",
+            "discipline": "Procesos",
+            "priority": "Alta",
+            "dueDate": "2027-03-01",
+            "status": "Abierta",
+            "closureNotes": ""
+          }
+        ],
+        "snapshots": []
+      }
+    }
+  ]
+}

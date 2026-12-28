@@ -1,0 +1,1019 @@
+{
+  "schemaVersion": "1.2.0",
+  "app": "Pesimist",
+  "meta": {
+    "id": "proj_my7uotek_gnr7c",
+    "name": "Ejemplo 05 (BIB-03) — Tanque Atmosférico de Almacenamiento TK-401 (Recepción y Dique — API 650)",
+    "facility": "Planta de Referencia Bibliográfica",
+    "unit": "N-TK1",
+    "client": "",
+    "revision": "Rev. 0",
+    "standard": "CSB / UK HSE Buncefield Report · CCPS · API RP 2350 (Overfill Protection)",
+    "createdAt": "2026-12-28T22:30:19.100Z",
+    "updatedAt": "2026-12-28T22:30:19.100Z"
+  },
+  "psi": {
+    "pids": [
+      {
+        "id": "pid_my7uotek_x1lxu",
+        "code": "PID-N-TK1-001",
+        "title": "Tanque Atmosférico de Almacenamiento TK-401 (Recepción y Dique — API 650)",
+        "rev": "Rev. 0"
+      }
+    ],
+    "equipment": [
+      {
+        "id": "eq_my7uotek_1ui6x",
+        "tag": "N-TK1",
+        "name": "Tanque Atmosférico de Almacenamiento TK-401 (Recepción y Dique — API 650)",
+        "type": "Equipo Principal",
+        "pDesign": "P = atm (API 650) | Fluido: HC Inflamable Clase I | Capacidad: 5.000 m³",
+        "tDesign": "",
+        "fluid": "Proceso"
+      }
+    ],
+    "notes": ""
+  },
+  "team": [
+    {
+      "id": "tm_1",
+      "name": "Ing. Facilitador PSM",
+      "role": "Facilitador",
+      "discipline": "Seguridad de Procesos",
+      "company": "Ingeniería"
+    },
+    {
+      "id": "tm_2",
+      "name": "Ing. Procesos Sr.",
+      "role": "Especialista",
+      "discipline": "Procesos",
+      "company": "Ingeniería"
+    },
+    {
+      "id": "tm_3",
+      "name": "Ing. Instrumentación y Control",
+      "role": "Especialista I&C",
+      "discipline": "Instrumentación",
+      "company": "Ingeniería"
+    },
+    {
+      "id": "tm_4",
+      "name": "Jefe de Operaciones",
+      "role": "Operaciones",
+      "discipline": "Producción",
+      "company": "Planta"
+    }
+  ],
+  "sessions": [],
+  "previousIncidents": [],
+  "parkingLot": [],
+  "revalidationMocs": [],
+  "riskMatrix": {
+    "name": "Matriz Oil & Gas 5x5 (Estándar Pesimist)",
+    "severities": [
+      {
+        "level": 1,
+        "label": "Insignificante",
+        "targetFreq": 0.1,
+        "P": "Sin lesión o primeros auxilios menores",
+        "A": "Sin impacto ambiental o derrame < 0.1 bbl contenido",
+        "E": "Daño < USD 10k / Sin pérdida de producción",
+        "R": "Sin impacto mediático"
+      },
+      {
+        "level": 2,
+        "label": "Menor",
+        "targetFreq": 0.01,
+        "P": "Lesión con tratamiento médico (MTC)",
+        "A": "Derrame menor (0.1–1 bbl) contenido en planta",
+        "E": "Daño USD 10k–100k / Parada < 1 día",
+        "R": "Queja local puntual"
+      },
+      {
+        "level": 3,
+        "label": "Moderado",
+        "targetFreq": 0.001,
+        "P": "Lesión con tiempo perdido (LTI)",
+        "A": "Derrame moderado (1–10 bbl), remediación localizada",
+        "E": "Daño USD 100k–1M / Parada 1–7 días",
+        "R": "Atención de prensa local / autoridad"
+      },
+      {
+        "level": 4,
+        "label": "Mayor",
+        "targetFreq": 0.0001,
+        "P": "Incapacidad permanente o 1 fatalidad",
+        "A": "Derrame significativo (>10 bbl) fuera de límites",
+        "E": "Daño USD 1M–10M / Parada prolongada",
+        "R": "Cobertura regional / sanción regulatoria"
+      },
+      {
+        "level": 5,
+        "label": "Catastrófico",
+        "targetFreq": 0.00001,
+        "P": "Múltiples fatalidades",
+        "A": "Daño ambiental masivo / irreversible",
+        "E": "Daño > USD 10M / Pérdida total de unidad",
+        "R": "Impacto nacional/internacional severo"
+      }
+    ],
+    "frequencies": [
+      {
+        "code": "A",
+        "label": "Remoto",
+        "desc": "< 10⁻⁵ / año (Casi imposible en la industria)"
+      },
+      {
+        "code": "B",
+        "label": "Improbable",
+        "desc": "10⁻⁵ a 10⁻⁴ / año (Ha ocurrido en la industria)"
+      },
+      {
+        "code": "C",
+        "label": "Posible",
+        "desc": "10⁻⁴ a 10⁻³ / año (Ha ocurrido en la compañía)"
+      },
+      {
+        "code": "D",
+        "label": "Probable",
+        "desc": "10⁻³ a 10⁻² / año (Ocurre 1 vez en vida útil)"
+      },
+      {
+        "code": "E",
+        "label": "Frecuente",
+        "desc": "> 10⁻² / año (Ocurre varias veces en planta)"
+      }
+    ],
+    "grid": [
+      [
+        "low",
+        "low",
+        "low",
+        "medium",
+        "medium"
+      ],
+      [
+        "low",
+        "low",
+        "medium",
+        "medium",
+        "high"
+      ],
+      [
+        "low",
+        "medium",
+        "medium",
+        "high",
+        "high"
+      ],
+      [
+        "medium",
+        "medium",
+        "high",
+        "extreme",
+        "extreme"
+      ],
+      [
+        "medium",
+        "high",
+        "extreme",
+        "extreme",
+        "extreme"
+      ]
+    ],
+    "levels": {
+      "low": {
+        "label": "BAJO",
+        "short": "B",
+        "rank": 1,
+        "action": "Tolerable — Mantener controles rutinarios"
+      },
+      "medium": {
+        "label": "MEDIO",
+        "short": "M",
+        "rank": 2,
+        "action": "ALARP — Evaluar mejoras costo-efectivas"
+      },
+      "high": {
+        "label": "ALTO",
+        "short": "A",
+        "rank": 3,
+        "action": "No deseable — Requiere mitigación / evaluar LOPA"
+      },
+      "extreme": {
+        "label": "EXTREMO",
+        "short": "E",
+        "rank": 4,
+        "action": "Intolerable — Acción inmediata / LOPA obligatorio"
+      }
+    }
+  },
+  "libraries": {
+    "safeguards": [
+      {
+        "id": "sg-psv",
+        "text": "Válvula de Seguridad y Alivio (PSV) calibrada a MAWP",
+        "isIpl": true,
+        "pfd": 0.01,
+        "category": "Alivio",
+        "iplType": "relief"
+      },
+      {
+        "id": "sg-bpcs",
+        "text": "Lazo de control básico de proceso (BPCS independiente)",
+        "isIpl": true,
+        "pfd": 0.1,
+        "category": "Control",
+        "iplType": "bpcs"
+      },
+      {
+        "id": "sg-alarm",
+        "text": "Alarma en sala de control (PAH/LAH/TAH) con respuesta de operador (>10 min)",
+        "isIpl": true,
+        "pfd": 0.1,
+        "category": "Alarma",
+        "iplType": "alarm"
+      },
+      {
+        "id": "sg-sis1",
+        "text": "Función Instrumentada de Seguridad (SIF — SIL 1)",
+        "isIpl": true,
+        "pfd": 0.1,
+        "category": "SIS",
+        "iplType": "sis"
+      },
+      {
+        "id": "sg-sis2",
+        "text": "Función Instrumentada de Seguridad (SIF — SIL 2)",
+        "isIpl": true,
+        "pfd": 0.01,
+        "category": "SIS",
+        "iplType": "sis"
+      },
+      {
+        "id": "sg-sis3",
+        "text": "Función Instrumentada de Seguridad (SIF — SIL 3)",
+        "isIpl": true,
+        "pfd": 0.001,
+        "category": "SIS",
+        "iplType": "sis"
+      },
+      {
+        "id": "sg-dike",
+        "text": "Recinto de contención secundaria / Dique",
+        "isIpl": true,
+        "pfd": 0.01,
+        "category": "Mitigación",
+        "iplType": "passive"
+      },
+      {
+        "id": "sg-check",
+        "text": "Válvula de retención (Check Valve) en descarga",
+        "isIpl": false,
+        "pfd": 0.1,
+        "category": "Mecánica",
+        "iplType": "mechanical"
+      },
+      {
+        "id": "sg-rd",
+        "text": "Disco de ruptura (Rupture Disk)",
+        "isIpl": true,
+        "pfd": 0.01,
+        "category": "Alivio",
+        "iplType": "relief"
+      },
+      {
+        "id": "sg-design",
+        "text": "Diseño mecánico para presión máxima de cierre de bomba (Shut-off)",
+        "isIpl": true,
+        "pfd": 0.01,
+        "category": "Diseño",
+        "iplType": "passive"
+      },
+      {
+        "id": "sg-fg",
+        "text": "Sistema de detección de fuego y gas (F&G) + ESD",
+        "isIpl": false,
+        "pfd": 0.1,
+        "category": "Mitigación",
+        "iplType": "mitigation"
+      },
+      {
+        "id": "sg-proc",
+        "text": "Procedimiento operativo estándar (SOP) y permiso de trabajo",
+        "isIpl": false,
+        "pfd": 1,
+        "category": "Administrativa",
+        "iplType": "admin"
+      }
+    ]
+  },
+  "modules": {
+    "hazop": {
+      "nodes": [
+        {
+          "id": "node_my7uotek_k2nbz",
+          "code": "N-TK1",
+          "name": "Tanque Atmosférico de Almacenamiento TK-401 (Recepción y Dique — API 650)",
+          "nodeLimits": "Desde válvula de corte de entrada XV-401 hasta tanque TK-401, venteos de techo, instrumentación de nivel (LT-401 / LSHH-402) y recinto/dique secundario.",
+          "designIntent": "Recibir nafta/condensado estabilizado desde ducto hasta nivel máximo operativo (85%) a presión atmosférica dentro de dique 110%.",
+          "normalParams": "P = atm (API 650) | Fluido: HC Inflamable Clase I | Capacidad: 5.000 m³",
+          "pids": "CSB / UK HSE Buncefield Report · CCPS · API RP 2350 (Overfill Protection)",
+          "diagramSvg": "<svg viewBox=\"0 0 560 175\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:560px;background:#0f172a;border-radius:6px;border:1px solid #334155;\">\n          <rect x=\"115\" y=\"14\" width=\"335\" height=\"148\" rx=\"8\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"6,4\"/>\n          <text x=\"128\" y=\"30\" fill=\"#fde047\" font-size=\"11\" font-family=\"monospace\" font-weight=\"bold\">NODO N-TK1 (TK-401 · API 650 + Dique)</text>\n          <line x1=\"25\" y1=\"115\" x2=\"225\" y2=\"115\" stroke=\"#38bdf8\" stroke-width=\"3\"/>\n          <text x=\"28\" y=\"106\" fill=\"#94a3b8\" font-size=\"9.5\" font-family=\"monospace\">Ducto HC →</text>\n          <polygon points=\"145,108 161,115 145,122\" fill=\"#ef4444\"/>\n          <polygon points=\"177,108 161,115 177,122\" fill=\"#ef4444\"/>\n          <text x=\"142\" y=\"100\" fill=\"#fca5a5\" font-size=\"9.5\" font-family=\"monospace\">XV-401</text>\n          <path d=\"M225 60 L290 42 L355 60 V138 H225 Z\" fill=\"#1e293b\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/>\n          <rect x=\"228\" y=\"88\" width=\"124\" height=\"48\" fill=\"#0284c7\" opacity=\"0.35\"/>\n          <text x=\"268\" y=\"114\" fill=\"#f8fafc\" font-size=\"12\" font-family=\"monospace\" font-weight=\"bold\">TK-401</text>\n          <path d=\"M195 128 V148 H385 V128\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"3\"/>\n          <text x=\"245\" y=\"158\" fill=\"#94a3b8\" font-size=\"9\" font-family=\"monospace\">Dique 110% (DIQUE-401)</text>\n          <circle cx=\"255\" cy=\"40\" r=\"10\" fill=\"#0f172a\" stroke=\"#38bdf8\" stroke-width=\"1.8\"/>\n          <text x=\"248\" y=\"43\" fill=\"#38bdf8\" font-size=\"8.5\" font-family=\"monospace\">LT</text>\n          <text x=\"210\" y=\"42\" fill=\"#94a3b8\" font-size=\"8.5\" font-family=\"monospace\">LT-401</text>\n          <circle cx=\"330\" cy=\"40\" r=\"11\" fill=\"#0f172a\" stroke=\"#ef4444\" stroke-width=\"2\"/>\n          <text x=\"319\" y=\"43\" fill=\"#fca5a5\" font-size=\"7.5\" font-family=\"monospace\">LSHH</text>\n          <text x=\"345\" y=\"43\" fill=\"#fca5a5\" font-size=\"8.5\" font-family=\"monospace\">LSHH-402 (SIS)</text>\n          <path d=\"M330 29 V20 H161 V105\" fill=\"none\" stroke=\"#ef4444\" stroke-width=\"1.5\" stroke-dasharray=\"3,3\"/>\n        </svg>",
+          "status": "en_taller"
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "sc_my7uotek_62y5r",
+          "nodeId": "node_my7uotek_k2nbz",
+          "parameter": "Nivel",
+          "guideword": "MÁS",
+          "deviation": "MÁS NIVEL (Sobrellenado de Tanque — Caso Buncefield)",
+          "cause": "Transmisor de nivel radar LT-401 queda congelado en lectura fija (stuck) durante recepción continua desde ducto.",
+          "causeInstrumentTag": "LT-401",
+          "causeInstrumentDetail": "Falla congelada de medidor primario de nivel (sin alarma de desviación)",
+          "consequence": "Rebalse de hidrocarburo volátil por venteos de techo, formación de nube de vapor masiva (VCE tipo Buncefield) e incendio generalizado en parque de tanques (S5).",
+          "inherentRisk": {
+            "P": 5,
+            "A": 5,
+            "E": 5,
+            "R": 5,
+            "F": "C"
+          },
+          "safeguards": [
+            {
+              "id": "sg_my7uotek_ta11s",
+              "text": "Recinto / Dique de contención secundaria (110% volumen del tanque)",
+              "instrumentTag": "DIQUE-401",
+              "sharedInstrument": false,
+              "isIpl": true,
+              "pfd": 0.01,
+              "iplType": "passive"
+            },
+            {
+              "id": "sg_my7uotek_cf3yv",
+              "text": "Interruptor independiente de muy alto nivel LAHH-402 cerrando XV-401 (SIS SIL 2)",
+              "instrumentTag": "LSHH-402",
+              "sharedInstrument": false,
+              "isIpl": true,
+              "pfd": 0.01,
+              "iplType": "sis"
+            }
+          ],
+          "residualRisk": {
+            "P": 5,
+            "A": 4,
+            "E": 5,
+            "R": 5,
+            "F": "A"
+          },
+          "requireLopa": true,
+          "recommendations": "Asegurar cumplimiento API 2350 Categoría 3: sensor LAHH-402 totalmente independiente de LT-401 con prueba funcional anual y cierre remoto de XV-401.",
+          "notes": "Fuente: CSB / UK HSE Buncefield Report · CCPS · API RP 2350 (Overfill Protection)"
+        }
+      ]
+    },
+    "whatif": {
+      "sections": [],
+      "scenarios": []
+    },
+    "lopa": {
+      "studies": [
+        {
+          "id": "lopa_my7uotek_prbmb",
+          "code": "LOPA-01",
+          "sourceType": "HAZOP",
+          "sourceId": "sc_my7uotek_62y5r",
+          "title": "N-TK1: MÁS NIVEL (Sobrellenado de Tanque — Caso Buncefield)",
+          "consequence": "Rebalse de hidrocarburo volátil por venteos de techo, formación de nube de vapor masiva (VCE tipo Buncefield) e incendio generalizado en parque de tanques (S5).",
+          "severityLevel": 5,
+          "targetFreq": 0.00001,
+          "initiatingEvent": "Transmisor de nivel radar LT-401 queda congelado en lectura fija (stuck) durante recepción continua desde ducto.",
+          "initiatingFreq": 0.1,
+          "ieInstrumentTag": "LT-401",
+          "ieConflict": "",
+          "modifiers": [
+            {
+              "id": "mod_my7uotek_b0u24",
+              "label": "Probabilidad de ignición / exposición",
+              "prob": 0.3
+            }
+          ],
+          "ipls": [
+            {
+              "id": "lipl_my7uotek_7wkdi",
+              "text": "Recinto / Dique de contención secundaria (110% volumen del tanque)",
+              "instrumentTag": "DIQUE-401",
+              "pfd": 0.01,
+              "iplType": "passive",
+              "enabled": true
+            },
+            {
+              "id": "lipl_my7uotek_siqly",
+              "text": "Interruptor independiente de muy alto nivel LAHH-402 cerrando XV-401 (SIS SIL 2)",
+              "instrumentTag": "LSHH-402",
+              "pfd": 0.01,
+              "iplType": "sis",
+              "enabled": true
+            }
+          ],
+          "notes": "Generado desde BIB-03 (CSB / UK HSE Buncefield Report · CCPS · API RP 2350 (Overfill Protection))."
+        }
+      ]
+    },
+    "bowtie": {
+      "diagrams": [
+        {
+          "id": "bt_my7uotek_prh9k",
+          "code": "BT-05",
+          "hazard": "N-TK1: Tanque Atmosférico de Almacenamiento TK-401 (Recepción y Dique — API 650)",
+          "topEvent": "MÁS NIVEL (Sobrellenado de Tanque — Caso Buncefield)",
+          "threats": [
+            {
+              "id": "th_my7uotek_6gdbi",
+              "text": "Transmisor de nivel radar LT-401 queda congelado en lectura fija (stuck) durante recepción continua desde ducto.",
+              "barriers": [
+                {
+                  "id": "br_my7uotek_84mk2",
+                  "text": "Interruptor independiente de muy alto nivel LAHH-402 cerrando XV-401 (SIS SIL 2)",
+                  "type": "IPL",
+                  "pfd": "0.01",
+                  "tag": "LSHH-402",
+                  "status": "Efectiva",
+                  "degradation": ""
+                }
+              ]
+            }
+          ],
+          "consequences": [
+            {
+              "id": "co_my7uotek_nssry",
+              "text": "Rebalse de hidrocarburo volátil por venteos de techo, formación de nube de vapor masiva (VCE tipo Buncefield) e incendio generalizado en parque de tanques (S5).",
+              "severity": 5,
+              "barriers": [
+                {
+                  "id": "br_my7uotek_o62rg",
+                  "text": "Recinto / Dique de contención secundaria (110% volumen del tanque)",
+                  "type": "Mitigación",
+                  "pfd": "0.01",
+                  "tag": "DIQUE-401",
+                  "status": "Efectiva",
+                  "degradation": ""
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "moc": {
+      "items": [],
+      "pssr": []
+    },
+    "api754": {
+      "manHours": 200000,
+      "events": []
+    },
+    "causeEffect": {
+      "causes": [],
+      "effects": [],
+      "grid": {}
+    },
+    "sif": {
+      "loops": []
+    },
+    "fmea": {
+      "rows": []
+    }
+  },
+  "actions": [
+    {
+      "id": "act_my7uotek_rkmme",
+      "code": "REC-001",
+      "origin": "HAZOP",
+      "originId": "sc_my7uotek_62y5r",
+      "description": "Asegurar cumplimiento API 2350 Categoría 3: sensor LAHH-402 totalmente independiente de LT-401 con prueba funcional anual y cierre remoto de XV-401.",
+      "owner": "Ing. Procesos / I&C",
+      "discipline": "Procesos",
+      "priority": "Alta",
+      "dueDate": "2027-03-01",
+      "status": "Abierta",
+      "closureNotes": ""
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "snap_my7uotek_9upon",
+      "name": "Caso Base — Rev. 0",
+      "notes": "Instantánea inicial del ejemplo.",
+      "createdAt": "2026-12-28T22:30:19.100Z",
+      "data": {
+        "schemaVersion": "1.2.0",
+        "app": "Pesimist",
+        "meta": {
+          "id": "proj_my7uotek_gnr7c",
+          "name": "Ejemplo 05 (BIB-03) — Tanque Atmosférico de Almacenamiento TK-401 (Recepción y Dique — API 650)",
+          "facility": "Planta de Referencia Bibliográfica",
+          "unit": "N-TK1",
+          "client": "",
+          "revision": "Rev. 0",
+          "standard": "CSB / UK HSE Buncefield Report · CCPS · API RP 2350 (Overfill Protection)",
+          "createdAt": "2026-12-28T22:30:19.100Z",
+          "updatedAt": "2026-12-28T22:30:19.100Z"
+        },
+        "psi": {
+          "pids": [
+            {
+              "id": "pid_my7uotek_x1lxu",
+              "code": "PID-N-TK1-001",
+              "title": "Tanque Atmosférico de Almacenamiento TK-401 (Recepción y Dique — API 650)",
+              "rev": "Rev. 0"
+            }
+          ],
+          "equipment": [
+            {
+              "id": "eq_my7uotek_1ui6x",
+              "tag": "N-TK1",
+              "name": "Tanque Atmosférico de Almacenamiento TK-401 (Recepción y Dique — API 650)",
+              "type": "Equipo Principal",
+              "pDesign": "P = atm (API 650) | Fluido: HC Inflamable Clase I | Capacidad: 5.000 m³",
+              "tDesign": "",
+              "fluid": "Proceso"
+            }
+          ],
+          "notes": ""
+        },
+        "team": [
+          {
+            "id": "tm_1",
+            "name": "Ing. Facilitador PSM",
+            "role": "Facilitador",
+            "discipline": "Seguridad de Procesos",
+            "company": "Ingeniería"
+          },
+          {
+            "id": "tm_2",
+            "name": "Ing. Procesos Sr.",
+            "role": "Especialista",
+            "discipline": "Procesos",
+            "company": "Ingeniería"
+          },
+          {
+            "id": "tm_3",
+            "name": "Ing. Instrumentación y Control",
+            "role": "Especialista I&C",
+            "discipline": "Instrumentación",
+            "company": "Ingeniería"
+          },
+          {
+            "id": "tm_4",
+            "name": "Jefe de Operaciones",
+            "role": "Operaciones",
+            "discipline": "Producción",
+            "company": "Planta"
+          }
+        ],
+        "sessions": [],
+        "previousIncidents": [],
+        "parkingLot": [],
+        "revalidationMocs": [],
+        "riskMatrix": {
+          "name": "Matriz Oil & Gas 5x5 (Estándar Pesimist)",
+          "severities": [
+            {
+              "level": 1,
+              "label": "Insignificante",
+              "targetFreq": 0.1,
+              "P": "Sin lesión o primeros auxilios menores",
+              "A": "Sin impacto ambiental o derrame < 0.1 bbl contenido",
+              "E": "Daño < USD 10k / Sin pérdida de producción",
+              "R": "Sin impacto mediático"
+            },
+            {
+              "level": 2,
+              "label": "Menor",
+              "targetFreq": 0.01,
+              "P": "Lesión con tratamiento médico (MTC)",
+              "A": "Derrame menor (0.1–1 bbl) contenido en planta",
+              "E": "Daño USD 10k–100k / Parada < 1 día",
+              "R": "Queja local puntual"
+            },
+            {
+              "level": 3,
+              "label": "Moderado",
+              "targetFreq": 0.001,
+              "P": "Lesión con tiempo perdido (LTI)",
+              "A": "Derrame moderado (1–10 bbl), remediación localizada",
+              "E": "Daño USD 100k–1M / Parada 1–7 días",
+              "R": "Atención de prensa local / autoridad"
+            },
+            {
+              "level": 4,
+              "label": "Mayor",
+              "targetFreq": 0.0001,
+              "P": "Incapacidad permanente o 1 fatalidad",
+              "A": "Derrame significativo (>10 bbl) fuera de límites",
+              "E": "Daño USD 1M–10M / Parada prolongada",
+              "R": "Cobertura regional / sanción regulatoria"
+            },
+            {
+              "level": 5,
+              "label": "Catastrófico",
+              "targetFreq": 0.00001,
+              "P": "Múltiples fatalidades",
+              "A": "Daño ambiental masivo / irreversible",
+              "E": "Daño > USD 10M / Pérdida total de unidad",
+              "R": "Impacto nacional/internacional severo"
+            }
+          ],
+          "frequencies": [
+            {
+              "code": "A",
+              "label": "Remoto",
+              "desc": "< 10⁻⁵ / año (Casi imposible en la industria)"
+            },
+            {
+              "code": "B",
+              "label": "Improbable",
+              "desc": "10⁻⁵ a 10⁻⁴ / año (Ha ocurrido en la industria)"
+            },
+            {
+              "code": "C",
+              "label": "Posible",
+              "desc": "10⁻⁴ a 10⁻³ / año (Ha ocurrido en la compañía)"
+            },
+            {
+              "code": "D",
+              "label": "Probable",
+              "desc": "10⁻³ a 10⁻² / año (Ocurre 1 vez en vida útil)"
+            },
+            {
+              "code": "E",
+              "label": "Frecuente",
+              "desc": "> 10⁻² / año (Ocurre varias veces en planta)"
+            }
+          ],
+          "grid": [
+            [
+              "low",
+              "low",
+              "low",
+              "medium",
+              "medium"
+            ],
+            [
+              "low",
+              "low",
+              "medium",
+              "medium",
+              "high"
+            ],
+            [
+              "low",
+              "medium",
+              "medium",
+              "high",
+              "high"
+            ],
+            [
+              "medium",
+              "medium",
+              "high",
+              "extreme",
+              "extreme"
+            ],
+            [
+              "medium",
+              "high",
+              "extreme",
+              "extreme",
+              "extreme"
+            ]
+          ],
+          "levels": {
+            "low": {
+              "label": "BAJO",
+              "short": "B",
+              "rank": 1,
+              "action": "Tolerable — Mantener controles rutinarios"
+            },
+            "medium": {
+              "label": "MEDIO",
+              "short": "M",
+              "rank": 2,
+              "action": "ALARP — Evaluar mejoras costo-efectivas"
+            },
+            "high": {
+              "label": "ALTO",
+              "short": "A",
+              "rank": 3,
+              "action": "No deseable — Requiere mitigación / evaluar LOPA"
+            },
+            "extreme": {
+              "label": "EXTREMO",
+              "short": "E",
+              "rank": 4,
+              "action": "Intolerable — Acción inmediata / LOPA obligatorio"
+            }
+          }
+        },
+        "libraries": {
+          "safeguards": [
+            {
+              "id": "sg-psv",
+              "text": "Válvula de Seguridad y Alivio (PSV) calibrada a MAWP",
+              "isIpl": true,
+              "pfd": 0.01,
+              "category": "Alivio",
+              "iplType": "relief"
+            },
+            {
+              "id": "sg-bpcs",
+              "text": "Lazo de control básico de proceso (BPCS independiente)",
+              "isIpl": true,
+              "pfd": 0.1,
+              "category": "Control",
+              "iplType": "bpcs"
+            },
+            {
+              "id": "sg-alarm",
+              "text": "Alarma en sala de control (PAH/LAH/TAH) con respuesta de operador (>10 min)",
+              "isIpl": true,
+              "pfd": 0.1,
+              "category": "Alarma",
+              "iplType": "alarm"
+            },
+            {
+              "id": "sg-sis1",
+              "text": "Función Instrumentada de Seguridad (SIF — SIL 1)",
+              "isIpl": true,
+              "pfd": 0.1,
+              "category": "SIS",
+              "iplType": "sis"
+            },
+            {
+              "id": "sg-sis2",
+              "text": "Función Instrumentada de Seguridad (SIF — SIL 2)",
+              "isIpl": true,
+              "pfd": 0.01,
+              "category": "SIS",
+              "iplType": "sis"
+            },
+            {
+              "id": "sg-sis3",
+              "text": "Función Instrumentada de Seguridad (SIF — SIL 3)",
+              "isIpl": true,
+              "pfd": 0.001,
+              "category": "SIS",
+              "iplType": "sis"
+            },
+            {
+              "id": "sg-dike",
+              "text": "Recinto de contención secundaria / Dique",
+              "isIpl": true,
+              "pfd": 0.01,
+              "category": "Mitigación",
+              "iplType": "passive"
+            },
+            {
+              "id": "sg-check",
+              "text": "Válvula de retención (Check Valve) en descarga",
+              "isIpl": false,
+              "pfd": 0.1,
+              "category": "Mecánica",
+              "iplType": "mechanical"
+            },
+            {
+              "id": "sg-rd",
+              "text": "Disco de ruptura (Rupture Disk)",
+              "isIpl": true,
+              "pfd": 0.01,
+              "category": "Alivio",
+              "iplType": "relief"
+            },
+            {
+              "id": "sg-design",
+              "text": "Diseño mecánico para presión máxima de cierre de bomba (Shut-off)",
+              "isIpl": true,
+              "pfd": 0.01,
+              "category": "Diseño",
+              "iplType": "passive"
+            },
+            {
+              "id": "sg-fg",
+              "text": "Sistema de detección de fuego y gas (F&G) + ESD",
+              "isIpl": false,
+              "pfd": 0.1,
+              "category": "Mitigación",
+              "iplType": "mitigation"
+            },
+            {
+              "id": "sg-proc",
+              "text": "Procedimiento operativo estándar (SOP) y permiso de trabajo",
+              "isIpl": false,
+              "pfd": 1,
+              "category": "Administrativa",
+              "iplType": "admin"
+            }
+          ]
+        },
+        "modules": {
+          "hazop": {
+            "nodes": [
+              {
+                "id": "node_my7uotek_k2nbz",
+                "code": "N-TK1",
+                "name": "Tanque Atmosférico de Almacenamiento TK-401 (Recepción y Dique — API 650)",
+                "nodeLimits": "Desde válvula de corte de entrada XV-401 hasta tanque TK-401, venteos de techo, instrumentación de nivel (LT-401 / LSHH-402) y recinto/dique secundario.",
+                "designIntent": "Recibir nafta/condensado estabilizado desde ducto hasta nivel máximo operativo (85%) a presión atmosférica dentro de dique 110%.",
+                "normalParams": "P = atm (API 650) | Fluido: HC Inflamable Clase I | Capacidad: 5.000 m³",
+                "pids": "CSB / UK HSE Buncefield Report · CCPS · API RP 2350 (Overfill Protection)",
+                "diagramSvg": "<svg viewBox=\"0 0 560 175\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:560px;background:#0f172a;border-radius:6px;border:1px solid #334155;\">\n          <rect x=\"115\" y=\"14\" width=\"335\" height=\"148\" rx=\"8\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"6,4\"/>\n          <text x=\"128\" y=\"30\" fill=\"#fde047\" font-size=\"11\" font-family=\"monospace\" font-weight=\"bold\">NODO N-TK1 (TK-401 · API 650 + Dique)</text>\n          <line x1=\"25\" y1=\"115\" x2=\"225\" y2=\"115\" stroke=\"#38bdf8\" stroke-width=\"3\"/>\n          <text x=\"28\" y=\"106\" fill=\"#94a3b8\" font-size=\"9.5\" font-family=\"monospace\">Ducto HC →</text>\n          <polygon points=\"145,108 161,115 145,122\" fill=\"#ef4444\"/>\n          <polygon points=\"177,108 161,115 177,122\" fill=\"#ef4444\"/>\n          <text x=\"142\" y=\"100\" fill=\"#fca5a5\" font-size=\"9.5\" font-family=\"monospace\">XV-401</text>\n          <path d=\"M225 60 L290 42 L355 60 V138 H225 Z\" fill=\"#1e293b\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/>\n          <rect x=\"228\" y=\"88\" width=\"124\" height=\"48\" fill=\"#0284c7\" opacity=\"0.35\"/>\n          <text x=\"268\" y=\"114\" fill=\"#f8fafc\" font-size=\"12\" font-family=\"monospace\" font-weight=\"bold\">TK-401</text>\n          <path d=\"M195 128 V148 H385 V128\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"3\"/>\n          <text x=\"245\" y=\"158\" fill=\"#94a3b8\" font-size=\"9\" font-family=\"monospace\">Dique 110% (DIQUE-401)</text>\n          <circle cx=\"255\" cy=\"40\" r=\"10\" fill=\"#0f172a\" stroke=\"#38bdf8\" stroke-width=\"1.8\"/>\n          <text x=\"248\" y=\"43\" fill=\"#38bdf8\" font-size=\"8.5\" font-family=\"monospace\">LT</text>\n          <text x=\"210\" y=\"42\" fill=\"#94a3b8\" font-size=\"8.5\" font-family=\"monospace\">LT-401</text>\n          <circle cx=\"330\" cy=\"40\" r=\"11\" fill=\"#0f172a\" stroke=\"#ef4444\" stroke-width=\"2\"/>\n          <text x=\"319\" y=\"43\" fill=\"#fca5a5\" font-size=\"7.5\" font-family=\"monospace\">LSHH</text>\n          <text x=\"345\" y=\"43\" fill=\"#fca5a5\" font-size=\"8.5\" font-family=\"monospace\">LSHH-402 (SIS)</text>\n          <path d=\"M330 29 V20 H161 V105\" fill=\"none\" stroke=\"#ef4444\" stroke-width=\"1.5\" stroke-dasharray=\"3,3\"/>\n        </svg>",
+                "status": "en_taller"
+              }
+            ],
+            "scenarios": [
+              {
+                "id": "sc_my7uotek_62y5r",
+                "nodeId": "node_my7uotek_k2nbz",
+                "parameter": "Nivel",
+                "guideword": "MÁS",
+                "deviation": "MÁS NIVEL (Sobrellenado de Tanque — Caso Buncefield)",
+                "cause": "Transmisor de nivel radar LT-401 queda congelado en lectura fija (stuck) durante recepción continua desde ducto.",
+                "causeInstrumentTag": "LT-401",
+                "causeInstrumentDetail": "Falla congelada de medidor primario de nivel (sin alarma de desviación)",
+                "consequence": "Rebalse de hidrocarburo volátil por venteos de techo, formación de nube de vapor masiva (VCE tipo Buncefield) e incendio generalizado en parque de tanques (S5).",
+                "inherentRisk": {
+                  "P": 5,
+                  "A": 5,
+                  "E": 5,
+                  "R": 5,
+                  "F": "C"
+                },
+                "safeguards": [
+                  {
+                    "id": "sg_my7uotek_ta11s",
+                    "text": "Recinto / Dique de contención secundaria (110% volumen del tanque)",
+                    "instrumentTag": "DIQUE-401",
+                    "sharedInstrument": false,
+                    "isIpl": true,
+                    "pfd": 0.01,
+                    "iplType": "passive"
+                  },
+                  {
+                    "id": "sg_my7uotek_cf3yv",
+                    "text": "Interruptor independiente de muy alto nivel LAHH-402 cerrando XV-401 (SIS SIL 2)",
+                    "instrumentTag": "LSHH-402",
+                    "sharedInstrument": false,
+                    "isIpl": true,
+                    "pfd": 0.01,
+                    "iplType": "sis"
+                  }
+                ],
+                "residualRisk": {
+                  "P": 5,
+                  "A": 4,
+                  "E": 5,
+                  "R": 5,
+                  "F": "A"
+                },
+                "requireLopa": true,
+                "recommendations": "Asegurar cumplimiento API 2350 Categoría 3: sensor LAHH-402 totalmente independiente de LT-401 con prueba funcional anual y cierre remoto de XV-401.",
+                "notes": "Fuente: CSB / UK HSE Buncefield Report · CCPS · API RP 2350 (Overfill Protection)"
+              }
+            ]
+          },
+          "whatif": {
+            "sections": [],
+            "scenarios": []
+          },
+          "lopa": {
+            "studies": [
+              {
+                "id": "lopa_my7uotek_prbmb",
+                "code": "LOPA-01",
+                "sourceType": "HAZOP",
+                "sourceId": "sc_my7uotek_62y5r",
+                "title": "N-TK1: MÁS NIVEL (Sobrellenado de Tanque — Caso Buncefield)",
+                "consequence": "Rebalse de hidrocarburo volátil por venteos de techo, formación de nube de vapor masiva (VCE tipo Buncefield) e incendio generalizado en parque de tanques (S5).",
+                "severityLevel": 5,
+                "targetFreq": 0.00001,
+                "initiatingEvent": "Transmisor de nivel radar LT-401 queda congelado en lectura fija (stuck) durante recepción continua desde ducto.",
+                "initiatingFreq": 0.1,
+                "ieInstrumentTag": "LT-401",
+                "ieConflict": "",
+                "modifiers": [
+                  {
+                    "id": "mod_my7uotek_b0u24",
+                    "label": "Probabilidad de ignición / exposición",
+                    "prob": 0.3
+                  }
+                ],
+                "ipls": [
+                  {
+                    "id": "lipl_my7uotek_7wkdi",
+                    "text": "Recinto / Dique de contención secundaria (110% volumen del tanque)",
+                    "instrumentTag": "DIQUE-401",
+                    "pfd": 0.01,
+                    "iplType": "passive",
+                    "enabled": true
+                  },
+                  {
+                    "id": "lipl_my7uotek_siqly",
+                    "text": "Interruptor independiente de muy alto nivel LAHH-402 cerrando XV-401 (SIS SIL 2)",
+                    "instrumentTag": "LSHH-402",
+                    "pfd": 0.01,
+                    "iplType": "sis",
+                    "enabled": true
+                  }
+                ],
+                "notes": "Generado desde BIB-03 (CSB / UK HSE Buncefield Report · CCPS · API RP 2350 (Overfill Protection))."
+              }
+            ]
+          },
+          "bowtie": {
+            "diagrams": [
+              {
+                "id": "bt_my7uotek_prh9k",
+                "code": "BT-05",
+                "hazard": "N-TK1: Tanque Atmosférico de Almacenamiento TK-401 (Recepción y Dique — API 650)",
+                "topEvent": "MÁS NIVEL (Sobrellenado de Tanque — Caso Buncefield)",
+                "threats": [
+                  {
+                    "id": "th_my7uotek_6gdbi",
+                    "text": "Transmisor de nivel radar LT-401 queda congelado en lectura fija (stuck) durante recepción continua desde ducto.",
+                    "barriers": [
+                      {
+                        "id": "br_my7uotek_84mk2",
+                        "text": "Interruptor independiente de muy alto nivel LAHH-402 cerrando XV-401 (SIS SIL 2)",
+                        "type": "IPL",
+                        "pfd": "0.01",
+                        "tag": "LSHH-402",
+                        "status": "Efectiva",
+                        "degradation": ""
+                      }
+                    ]
+                  }
+                ],
+                "consequences": [
+                  {
+                    "id": "co_my7uotek_nssry",
+                    "text": "Rebalse de hidrocarburo volátil por venteos de techo, formación de nube de vapor masiva (VCE tipo Buncefield) e incendio generalizado en parque de tanques (S5).",
+                    "severity": 5,
+                    "barriers": [
+                      {
+                        "id": "br_my7uotek_o62rg",
+                        "text": "Recinto / Dique de contención secundaria (110% volumen del tanque)",
+                        "type": "Mitigación",
+                        "pfd": "0.01",
+                        "tag": "DIQUE-401",
+                        "status": "Efectiva",
+                        "degradation": ""
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "moc": {
+            "items": [],
+            "pssr": []
+          },
+          "api754": {
+            "manHours": 200000,
+            "events": []
+          },
+          "causeEffect": {
+            "causes": [],
+            "effects": [],
+            "grid": {}
+          },
+          "sif": {
+            "loops": []
+          },
+          "fmea": {
+            "rows": []
+          }
+        },
+        "actions": [
+          {
+            "id": "act_my7uotek_rkmme",
+            "code": "REC-001",
+            "origin": "HAZOP",
+            "originId": "sc_my7uotek_62y5r",
+            "description": "Asegurar cumplimiento API 2350 Categoría 3: sensor LAHH-402 totalmente independiente de LT-401 con prueba funcional anual y cierre remoto de XV-401.",
+            "owner": "Ing. Procesos / I&C",
+            "discipline": "Procesos",
+            "priority": "Alta",
+            "dueDate": "2027-03-01",
+            "status": "Abierta",
+            "closureNotes": ""
+          }
+        ],
+        "snapshots": []
+      }
+    }
+  ]
+}

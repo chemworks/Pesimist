@@ -35,6 +35,7 @@
     footer_offline: 'Offline · 100% Local',
     btn_search: '🔍 Search (Ctrl+K)',
     btn_guide: '📘 CCPS Guide',
+    btn_clear: '🧹 Clear (0)',
     btn_open: 'Open JSON',
     btn_save: 'Save JSON',
     btn_theme: '🎨 Themes / CSS'
@@ -68,6 +69,7 @@
     footer_offline: 'Offline · 100% Local',
     btn_search: '🔍 Buscar (Ctrl+K)',
     btn_guide: '📘 Guía CCPS',
+    btn_clear: '🧹 Limpiar (0)',
     btn_open: 'Abrir JSON',
     btn_save: 'Guardar JSON',
     btn_theme: '🎨 Temas / CSS'

@@ -1,0 +1,977 @@
+{
+  "schemaVersion": "1.2.0",
+  "app": "Pesimist",
+  "meta": {
+    "id": "proj_my7uoteg_sr59w",
+    "name": "Ejemplo 02 — Bombas Condensado P-101A/B (Criterio Chevron ≤10% MAWP y Dead-Head)",
+    "facility": "Planta Separación U-100",
+    "unit": "Bombeo de Condensado (P-101A/B → E-101)",
+    "client": "",
+    "revision": "Rev. 0",
+    "standard": "IEC 61882 / CCPS RBPS / IEC 61511 / API 521",
+    "createdAt": "2026-12-28T22:30:19.096Z",
+    "updatedAt": "2026-12-28T22:30:19.096Z"
+  },
+  "psi": {
+    "pids": [
+      {
+        "id": "pid_2",
+        "code": "PID-100-002",
+        "title": "Bombas de Condensado P-101A/B y Enfriamiento",
+        "rev": "Rev. 1"
+      }
+    ],
+    "equipment": [
+      {
+        "id": "eq_3",
+        "tag": "P-101A/B",
+        "name": "Bombas Centrífugas de Condensado",
+        "type": "Bomba API 610",
+        "pDesign": "25 barg (Shut-off 20.5)",
+        "tDesign": "85 °C",
+        "fluid": "Condensado HC"
+      },
+      {
+        "id": "eq_4",
+        "tag": "E-101",
+        "name": "Precalentador de Condensado (MAWP 19.5 barg)",
+        "type": "Intercambiador TEMA",
+        "pDesign": "19.5 barg",
+        "tDesign": "120 °C",
+        "fluid": "Condensado HC"
+      }
+    ],
+    "notes": ""
+  },
+  "team": [
+    {
+      "id": "tm_1",
+      "name": "Ing. Facilitador PSM",
+      "role": "Facilitador",
+      "discipline": "Seguridad de Procesos",
+      "company": "Ingeniería"
+    },
+    {
+      "id": "tm_2",
+      "name": "Ing. Procesos Sr.",
+      "role": "Especialista",
+      "discipline": "Procesos",
+      "company": "Ingeniería"
+    },
+    {
+      "id": "tm_3",
+      "name": "Ing. Instrumentación y Control",
+      "role": "Especialista I&C",
+      "discipline": "Instrumentación",
+      "company": "Ingeniería"
+    },
+    {
+      "id": "tm_4",
+      "name": "Jefe de Operaciones",
+      "role": "Operaciones",
+      "discipline": "Producción",
+      "company": "Planta"
+    }
+  ],
+  "sessions": [],
+  "previousIncidents": [],
+  "parkingLot": [],
+  "revalidationMocs": [],
+  "riskMatrix": {
+    "name": "Matriz Oil & Gas 5x5 (Estándar Pesimist)",
+    "severities": [
+      {
+        "level": 1,
+        "label": "Insignificante",
+        "targetFreq": 0.1,
+        "P": "Sin lesión o primeros auxilios menores",
+        "A": "Sin impacto ambiental o derrame < 0.1 bbl contenido",
+        "E": "Daño < USD 10k / Sin pérdida de producción",
+        "R": "Sin impacto mediático"
+      },
+      {
+        "level": 2,
+        "label": "Menor",
+        "targetFreq": 0.01,
+        "P": "Lesión con tratamiento médico (MTC)",
+        "A": "Derrame menor (0.1–1 bbl) contenido en planta",
+        "E": "Daño USD 10k–100k / Parada < 1 día",
+        "R": "Queja local puntual"
+      },
+      {
+        "level": 3,
+        "label": "Moderado",
+        "targetFreq": 0.001,
+        "P": "Lesión con tiempo perdido (LTI)",
+        "A": "Derrame moderado (1–10 bbl), remediación localizada",
+        "E": "Daño USD 100k–1M / Parada 1–7 días",
+        "R": "Atención de prensa local / autoridad"
+      },
+      {
+        "level": 4,
+        "label": "Mayor",
+        "targetFreq": 0.0001,
+        "P": "Incapacidad permanente o 1 fatalidad",
+        "A": "Derrame significativo (>10 bbl) fuera de límites",
+        "E": "Daño USD 1M–10M / Parada prolongada",
+        "R": "Cobertura regional / sanción regulatoria"
+      },
+      {
+        "level": 5,
+        "label": "Catastrófico",
+        "targetFreq": 0.00001,
+        "P": "Múltiples fatalidades",
+        "A": "Daño ambiental masivo / irreversible",
+        "E": "Daño > USD 10M / Pérdida total de unidad",
+        "R": "Impacto nacional/internacional severo"
+      }
+    ],
+    "frequencies": [
+      {
+        "code": "A",
+        "label": "Remoto",
+        "desc": "< 10⁻⁵ / año (Casi imposible en la industria)"
+      },
+      {
+        "code": "B",
+        "label": "Improbable",
+        "desc": "10⁻⁵ a 10⁻⁴ / año (Ha ocurrido en la industria)"
+      },
+      {
+        "code": "C",
+        "label": "Posible",
+        "desc": "10⁻⁴ a 10⁻³ / año (Ha ocurrido en la compañía)"
+      },
+      {
+        "code": "D",
+        "label": "Probable",
+        "desc": "10⁻³ a 10⁻² / año (Ocurre 1 vez en vida útil)"
+      },
+      {
+        "code": "E",
+        "label": "Frecuente",
+        "desc": "> 10⁻² / año (Ocurre varias veces en planta)"
+      }
+    ],
+    "grid": [
+      [
+        "low",
+        "low",
+        "low",
+        "medium",
+        "medium"
+      ],
+      [
+        "low",
+        "low",
+        "medium",
+        "medium",
+        "high"
+      ],
+      [
+        "low",
+        "medium",
+        "medium",
+        "high",
+        "high"
+      ],
+      [
+        "medium",
+        "medium",
+        "high",
+        "extreme",
+        "extreme"
+      ],
+      [
+        "medium",
+        "high",
+        "extreme",
+        "extreme",
+        "extreme"
+      ]
+    ],
+    "levels": {
+      "low": {
+        "label": "BAJO",
+        "short": "B",
+        "rank": 1,
+        "action": "Tolerable — Mantener controles rutinarios"
+      },
+      "medium": {
+        "label": "MEDIO",
+        "short": "M",
+        "rank": 2,
+        "action": "ALARP — Evaluar mejoras costo-efectivas"
+      },
+      "high": {
+        "label": "ALTO",
+        "short": "A",
+        "rank": 3,
+        "action": "No deseable — Requiere mitigación / evaluar LOPA"
+      },
+      "extreme": {
+        "label": "EXTREMO",
+        "short": "E",
+        "rank": 4,
+        "action": "Intolerable — Acción inmediata / LOPA obligatorio"
+      }
+    }
+  },
+  "libraries": {
+    "safeguards": [
+      {
+        "id": "sg-psv",
+        "text": "Válvula de Seguridad y Alivio (PSV) calibrada a MAWP",
+        "isIpl": true,
+        "pfd": 0.01,
+        "category": "Alivio",
+        "iplType": "relief"
+      },
+      {
+        "id": "sg-bpcs",
+        "text": "Lazo de control básico de proceso (BPCS independiente)",
+        "isIpl": true,
+        "pfd": 0.1,
+        "category": "Control",
+        "iplType": "bpcs"
+      },
+      {
+        "id": "sg-alarm",
+        "text": "Alarma en sala de control (PAH/LAH/TAH) con respuesta de operador (>10 min)",
+        "isIpl": true,
+        "pfd": 0.1,
+        "category": "Alarma",
+        "iplType": "alarm"
+      },
+      {
+        "id": "sg-sis1",
+        "text": "Función Instrumentada de Seguridad (SIF — SIL 1)",
+        "isIpl": true,
+        "pfd": 0.1,
+        "category": "SIS",
+        "iplType": "sis"
+      },
+      {
+        "id": "sg-sis2",
+        "text": "Función Instrumentada de Seguridad (SIF — SIL 2)",
+        "isIpl": true,
+        "pfd": 0.01,
+        "category": "SIS",
+        "iplType": "sis"
+      },
+      {
+        "id": "sg-sis3",
+        "text": "Función Instrumentada de Seguridad (SIF — SIL 3)",
+        "isIpl": true,
+        "pfd": 0.001,
+        "category": "SIS",
+        "iplType": "sis"
+      },
+      {
+        "id": "sg-dike",
+        "text": "Recinto de contención secundaria / Dique",
+        "isIpl": true,
+        "pfd": 0.01,
+        "category": "Mitigación",
+        "iplType": "passive"
+      },
+      {
+        "id": "sg-check",
+        "text": "Válvula de retención (Check Valve) en descarga",
+        "isIpl": false,
+        "pfd": 0.1,
+        "category": "Mecánica",
+        "iplType": "mechanical"
+      },
+      {
+        "id": "sg-rd",
+        "text": "Disco de ruptura (Rupture Disk)",
+        "isIpl": true,
+        "pfd": 0.01,
+        "category": "Alivio",
+        "iplType": "relief"
+      },
+      {
+        "id": "sg-design",
+        "text": "Diseño mecánico para presión máxima de cierre de bomba (Shut-off)",
+        "isIpl": true,
+        "pfd": 0.01,
+        "category": "Diseño",
+        "iplType": "passive"
+      },
+      {
+        "id": "sg-fg",
+        "text": "Sistema de detección de fuego y gas (F&G) + ESD",
+        "isIpl": false,
+        "pfd": 0.1,
+        "category": "Mitigación",
+        "iplType": "mitigation"
+      },
+      {
+        "id": "sg-proc",
+        "text": "Procedimiento operativo estándar (SOP) y permiso de trabajo",
+        "isIpl": false,
+        "pfd": 1,
+        "category": "Administrativa",
+        "iplType": "admin"
+      }
+    ]
+  },
+  "modules": {
+    "hazop": {
+      "nodes": [
+        {
+          "id": "node_2",
+          "code": "N-02",
+          "name": "Sistema de Bombeo de Condensado P-101A/B hacia Estabilizadora",
+          "nodeLimits": "Desde brida de salida de condensado de V-101, bombas P-101A/B, línea de mínimo flujo RO-101 y descarga hasta entrada de E-101 (MAWP 19.5 barg).",
+          "designIntent": "Impulsar condensado desde V-101 a 18 barg hacia precalentador E-101 (MAWP E-101 = 19.5 barg; P_shutoff bomba = 20.5 barg, +5.1% sobre MAWP).",
+          "normalParams": "P_suc = 13.8 barg | P_desc = 18 barg | P_shutoff = 20.5 barg | T = 45 °C",
+          "pids": "PID-100-002",
+          "diagramSvg": "<svg viewBox=\"0 0 560 165\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:560px;background:#0f172a;border-radius:6px;border:1px solid #334155;\">\n          <rect x=\"85\" y=\"14\" width=\"380\" height=\"138\" rx=\"8\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"6,4\"/>\n          <text x=\"98\" y=\"30\" fill=\"#fde047\" font-size=\"11\" font-family=\"monospace\" font-weight=\"bold\">NODO N-02 (Bombas P-101A/B → E-101 · MAWP 19.5b)</text>\n          <line x1=\"25\" y1=\"92\" x2=\"220\" y2=\"92\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/>\n          <text x=\"28\" y=\"83\" fill=\"#94a3b8\" font-size=\"9\" font-family=\"monospace\">Desde V-101</text>\n          <circle cx=\"240\" cy=\"92\" r=\"20\" fill=\"#1e293b\" stroke=\"#f97316\" stroke-width=\"2.5\"/>\n          <text x=\"218\" y=\"126\" fill=\"#fdba74\" font-size=\"9.5\" font-family=\"monospace\">P-101A/B</text>\n          <line x1=\"260\" y1=\"92\" x2=\"495\" y2=\"92\" stroke=\"#38bdf8\" stroke-width=\"3\"/>\n          <path d=\"M300 92 V50 H145 V92\" fill=\"none\" stroke=\"#22c55e\" stroke-width=\"2\" stroke-dasharray=\"4,3\"/>\n          <text x=\"175\" y=\"45\" fill=\"#86efac\" font-size=\"9\" font-family=\"monospace\">← Mínimo flujo RO-101 (LO)</text>\n          <text x=\"330\" y=\"82\" fill=\"#fde047\" font-size=\"9\" font-family=\"monospace\">HV-110 / P_shutoff 20.5b</text>\n          <rect x=\"440\" y=\"72\" width=\"80\" height=\"40\" rx=\"10\" fill=\"#1e293b\" stroke=\"#38bdf8\" stroke-width=\"2\"/>\n          <text x=\"462\" y=\"96\" fill=\"#e2e8f0\" font-size=\"10.5\" font-family=\"monospace\">E-101</text>\n        </svg>",
+          "status": "en_taller"
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "sc_2",
+          "nodeId": "node_2",
+          "parameter": "Presión",
+          "guideword": "MÁS",
+          "deviation": "MÁS PRESIÓN (≤ 10% sobre MAWP — Criterio Chevron)",
+          "cause": "Cierre lento de válvula aguas abajo en descarga de P-101A llevando la línea a presión de cierre de bomba (20.5 barg vs MAWP 19.5 barg en tramo E-101: +5.1% sobre MAWP).",
+          "causeInstrumentTag": "FV-105",
+          "consequence": "Sobrepresión leve dentro del +10% de MAWP (criterio Chevron / acumulación ASME VIII). Pérdida de contención no creíble; solo posible estrés térmico menor en sello mecánico (S1–S2).",
+          "inherentRisk": {
+            "P": 1,
+            "A": 1,
+            "E": 2,
+            "R": 1,
+            "F": "C"
+          },
+          "safeguards": [
+            {
+              "id": "s3",
+              "text": "Verificación de margen de código ASME VIII (P_shutoff 20.5 barg ≤ 110% MAWP 19.5 barg; sin doble crédito IPL)",
+              "instrumentTag": "E-101",
+              "sharedInstrument": false,
+              "isIpl": false,
+              "pfd": 1,
+              "iplType": "admin"
+            }
+          ],
+          "residualRisk": {
+            "P": 1,
+            "A": 1,
+            "E": 2,
+            "R": 1,
+            "F": "C"
+          },
+          "requireLopa": false,
+          "recommendations": "Documentar verificación de curva de shut-off de P-101A/B vs MAWP de E-101 en dossier PSI. No requiere LOPA.",
+          "notes": "Ilustra criterio Chevron: sobrepresión ≤10% MAWP tiene severidad sustancialmente menor que un Spec Break."
+        },
+        {
+          "id": "sc_5",
+          "nodeId": "node_2",
+          "parameter": "Flujo",
+          "guideword": "NO / NINGUNO",
+          "deviation": "NO / NINGUNO FLUJO (Dead-Head Bomba)",
+          "cause": "Válvula manual de descarga de P-101A queda cerrada por error operativo durante cambio de bomba.",
+          "causeInstrumentTag": "HV-110",
+          "consequence": "Operación a caudal cero, vaporización de condensado, falla de sello mecánico y fuga de hidrocarburo inflamable con incendio localizado en sala de bombas (S3).",
+          "inherentRisk": {
+            "P": 3,
+            "A": 3,
+            "E": 3,
+            "R": 2,
+            "F": "D"
+          },
+          "safeguards": [
+            {
+              "id": "s8",
+              "text": "Línea de mínimo flujo continuo con orificio de restricción RO-101 hacia V-101",
+              "instrumentTag": "RO-101",
+              "sharedInstrument": false,
+              "isIpl": true,
+              "pfd": 0.1,
+              "iplType": "passive"
+            }
+          ],
+          "residualRisk": {
+            "P": 3,
+            "A": 3,
+            "E": 3,
+            "R": 2,
+            "F": "C"
+          },
+          "requireLopa": false,
+          "recommendations": "Instalar candado abierto (LO) en válvula de corte de línea de mínimo flujo y agregar verificación en SOP de cambio de bomba.",
+          "notes": ""
+        }
+      ]
+    },
+    "whatif": {
+      "sections": [],
+      "scenarios": []
+    },
+    "lopa": {
+      "studies": []
+    },
+    "bowtie": {
+      "diagrams": []
+    },
+    "moc": {
+      "items": [],
+      "pssr": []
+    },
+    "api754": {
+      "manHours": 200000,
+      "events": []
+    },
+    "causeEffect": {
+      "causes": [],
+      "effects": [],
+      "grid": {}
+    },
+    "sif": {
+      "loops": []
+    },
+    "fmea": {
+      "rows": [
+        {
+          "id": "fm_1",
+          "equipment": "P-101A/B",
+          "component": "Sello Mecánico Plan 53B",
+          "failureMode": "Desgaste / pérdida de fluido barrera",
+          "effect": "Fuga de condensado inflamable en sala de bombas e incendio localizado",
+          "sev": 8,
+          "occ": 4,
+          "det": 4,
+          "controls": "Manómetro y presostato PSL en pote de sello + inspección por turno",
+          "action": "Agregar alarma PSL de pote de sello en DCS."
+        },
+        {
+          "id": "fm_2",
+          "equipment": "P-101A/B",
+          "component": "Rodamientos de Empuje",
+          "failureMode": "Falla por lubricación deficiente / cavitación",
+          "effect": "Vibración severa, agarrotamiento de eje y daño de sello",
+          "sev": 6,
+          "occ": 3,
+          "det": 5,
+          "controls": "Ruta mensual de análisis de vibraciones",
+          "action": "Evaluar transmisor continuo de vibración VSHH en bombas críticas."
+        }
+      ]
+    }
+  },
+  "actions": [
+    {
+      "id": "act_3",
+      "code": "REC-003",
+      "origin": "HAZOP",
+      "originId": "sc_5",
+      "description": "Colocar candado abierto (LO) en válvula de corte de línea de mínimo flujo de P-101A/B.",
+      "owner": "Jefe de Operaciones",
+      "discipline": "Operaciones",
+      "priority": "Media",
+      "dueDate": "2027-02-10",
+      "status": "Abierta",
+      "closureNotes": ""
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "snap_my7uoteg_614xt",
+      "name": "Caso Base — Rev. 0",
+      "notes": "Instantánea inicial del ejemplo.",
+      "createdAt": "2026-12-28T22:30:19.096Z",
+      "data": {
+        "schemaVersion": "1.2.0",
+        "app": "Pesimist",
+        "meta": {
+          "id": "proj_my7uoteg_sr59w",
+          "name": "Ejemplo 02 — Bombas Condensado P-101A/B (Criterio Chevron ≤10% MAWP y Dead-Head)",
+          "facility": "Planta Separación U-100",
+          "unit": "Bombeo de Condensado (P-101A/B → E-101)",
+          "client": "",
+          "revision": "Rev. 0",
+          "standard": "IEC 61882 / CCPS RBPS / IEC 61511 / API 521",
+          "createdAt": "2026-12-28T22:30:19.096Z",
+          "updatedAt": "2026-12-28T22:30:19.096Z"
+        },
+        "psi": {
+          "pids": [
+            {
+              "id": "pid_2",
+              "code": "PID-100-002",
+              "title": "Bombas de Condensado P-101A/B y Enfriamiento",
+              "rev": "Rev. 1"
+            }
+          ],
+          "equipment": [
+            {
+              "id": "eq_3",
+              "tag": "P-101A/B",
+              "name": "Bombas Centrífugas de Condensado",
+              "type": "Bomba API 610",
+              "pDesign": "25 barg (Shut-off 20.5)",
+              "tDesign": "85 °C",
+              "fluid": "Condensado HC"
+            },
+            {
+              "id": "eq_4",
+              "tag": "E-101",
+              "name": "Precalentador de Condensado (MAWP 19.5 barg)",
+              "type": "Intercambiador TEMA",
+              "pDesign": "19.5 barg",
+              "tDesign": "120 °C",
+              "fluid": "Condensado HC"
+            }
+          ],
+          "notes": ""
+        },
+        "team": [
+          {
+            "id": "tm_1",
+            "name": "Ing. Facilitador PSM",
+            "role": "Facilitador",
+            "discipline": "Seguridad de Procesos",
+            "company": "Ingeniería"
+          },
+          {
+            "id": "tm_2",
+            "name": "Ing. Procesos Sr.",
+            "role": "Especialista",
+            "discipline": "Procesos",
+            "company": "Ingeniería"
+          },
+          {
+            "id": "tm_3",
+            "name": "Ing. Instrumentación y Control",
+            "role": "Especialista I&C",
+            "discipline": "Instrumentación",
+            "company": "Ingeniería"
+          },
+          {
+            "id": "tm_4",
+            "name": "Jefe de Operaciones",
+            "role": "Operaciones",
+            "discipline": "Producción",
+            "company": "Planta"
+          }
+        ],
+        "sessions": [],
+        "previousIncidents": [],
+        "parkingLot": [],
+        "revalidationMocs": [],
+        "riskMatrix": {
+          "name": "Matriz Oil & Gas 5x5 (Estándar Pesimist)",
+          "severities": [
+            {
+              "level": 1,
+              "label": "Insignificante",
+              "targetFreq": 0.1,
+              "P": "Sin lesión o primeros auxilios menores",
+              "A": "Sin impacto ambiental o derrame < 0.1 bbl contenido",
+              "E": "Daño < USD 10k / Sin pérdida de producción",
+              "R": "Sin impacto mediático"
+            },
+            {
+              "level": 2,
+              "label": "Menor",
+              "targetFreq": 0.01,
+              "P": "Lesión con tratamiento médico (MTC)",
+              "A": "Derrame menor (0.1–1 bbl) contenido en planta",
+              "E": "Daño USD 10k–100k / Parada < 1 día",
+              "R": "Queja local puntual"
+            },
+            {
+              "level": 3,
+              "label": "Moderado",
+              "targetFreq": 0.001,
+              "P": "Lesión con tiempo perdido (LTI)",
+              "A": "Derrame moderado (1–10 bbl), remediación localizada",
+              "E": "Daño USD 100k–1M / Parada 1–7 días",
+              "R": "Atención de prensa local / autoridad"
+            },
+            {
+              "level": 4,
+              "label": "Mayor",
+              "targetFreq": 0.0001,
+              "P": "Incapacidad permanente o 1 fatalidad",
+              "A": "Derrame significativo (>10 bbl) fuera de límites",
+              "E": "Daño USD 1M–10M / Parada prolongada",
+              "R": "Cobertura regional / sanción regulatoria"
+            },
+            {
+              "level": 5,
+              "label": "Catastrófico",
+              "targetFreq": 0.00001,
+              "P": "Múltiples fatalidades",
+              "A": "Daño ambiental masivo / irreversible",
+              "E": "Daño > USD 10M / Pérdida total de unidad",
+              "R": "Impacto nacional/internacional severo"
+            }
+          ],
+          "frequencies": [
+            {
+              "code": "A",
+              "label": "Remoto",
+              "desc": "< 10⁻⁵ / año (Casi imposible en la industria)"
+            },
+            {
+              "code": "B",
+              "label": "Improbable",
+              "desc": "10⁻⁵ a 10⁻⁴ / año (Ha ocurrido en la industria)"
+            },
+            {
+              "code": "C",
+              "label": "Posible",
+              "desc": "10⁻⁴ a 10⁻³ / año (Ha ocurrido en la compañía)"
+            },
+            {
+              "code": "D",
+              "label": "Probable",
+              "desc": "10⁻³ a 10⁻² / año (Ocurre 1 vez en vida útil)"
+            },
+            {
+              "code": "E",
+              "label": "Frecuente",
+              "desc": "> 10⁻² / año (Ocurre varias veces en planta)"
+            }
+          ],
+          "grid": [
+            [
+              "low",
+              "low",
+              "low",
+              "medium",
+              "medium"
+            ],
+            [
+              "low",
+              "low",
+              "medium",
+              "medium",
+              "high"
+            ],
+            [
+              "low",
+              "medium",
+              "medium",
+              "high",
+              "high"
+            ],
+            [
+              "medium",
+              "medium",
+              "high",
+              "extreme",
+              "extreme"
+            ],
+            [
+              "medium",
+              "high",
+              "extreme",
+              "extreme",
+              "extreme"
+            ]
+          ],
+          "levels": {
+            "low": {
+              "label": "BAJO",
+              "short": "B",
+              "rank": 1,
+              "action": "Tolerable — Mantener controles rutinarios"
+            },
+            "medium": {
+              "label": "MEDIO",
+              "short": "M",
+              "rank": 2,
+              "action": "ALARP — Evaluar mejoras costo-efectivas"
+            },
+            "high": {
+              "label": "ALTO",
+              "short": "A",
+              "rank": 3,
+              "action": "No deseable — Requiere mitigación / evaluar LOPA"
+            },
+            "extreme": {
+              "label": "EXTREMO",
+              "short": "E",
+              "rank": 4,
+              "action": "Intolerable — Acción inmediata / LOPA obligatorio"
+            }
+          }
+        },
+        "libraries": {
+          "safeguards": [
+            {
+              "id": "sg-psv",
+              "text": "Válvula de Seguridad y Alivio (PSV) calibrada a MAWP",
+              "isIpl": true,
+              "pfd": 0.01,
+              "category": "Alivio",
+              "iplType": "relief"
+            },
+            {
+              "id": "sg-bpcs",
+              "text": "Lazo de control básico de proceso (BPCS independiente)",
+              "isIpl": true,
+              "pfd": 0.1,
+              "category": "Control",
+              "iplType": "bpcs"
+            },
+            {
+              "id": "sg-alarm",
+              "text": "Alarma en sala de control (PAH/LAH/TAH) con respuesta de operador (>10 min)",
+              "isIpl": true,
+              "pfd": 0.1,
+              "category": "Alarma",
+              "iplType": "alarm"
+            },
+            {
+              "id": "sg-sis1",
+              "text": "Función Instrumentada de Seguridad (SIF — SIL 1)",
+              "isIpl": true,
+              "pfd": 0.1,
+              "category": "SIS",
+              "iplType": "sis"
+            },
+            {
+              "id": "sg-sis2",
+              "text": "Función Instrumentada de Seguridad (SIF — SIL 2)",
+              "isIpl": true,
+              "pfd": 0.01,
+              "category": "SIS",
+              "iplType": "sis"
+            },
+            {
+              "id": "sg-sis3",
+              "text": "Función Instrumentada de Seguridad (SIF — SIL 3)",
+              "isIpl": true,
+              "pfd": 0.001,
+              "category": "SIS",
+              "iplType": "sis"
+            },
+            {
+              "id": "sg-dike",
+              "text": "Recinto de contención secundaria / Dique",
+              "isIpl": true,
+              "pfd": 0.01,
+              "category": "Mitigación",
+              "iplType": "passive"
+            },
+            {
+              "id": "sg-check",
+              "text": "Válvula de retención (Check Valve) en descarga",
+              "isIpl": false,
+              "pfd": 0.1,
+              "category": "Mecánica",
+              "iplType": "mechanical"
+            },
+            {
+              "id": "sg-rd",
+              "text": "Disco de ruptura (Rupture Disk)",
+              "isIpl": true,
+              "pfd": 0.01,
+              "category": "Alivio",
+              "iplType": "relief"
+            },
+            {
+              "id": "sg-design",
+              "text": "Diseño mecánico para presión máxima de cierre de bomba (Shut-off)",
+              "isIpl": true,
+              "pfd": 0.01,
+              "category": "Diseño",
+              "iplType": "passive"
+            },
+            {
+              "id": "sg-fg",
+              "text": "Sistema de detección de fuego y gas (F&G) + ESD",
+              "isIpl": false,
+              "pfd": 0.1,
+              "category": "Mitigación",
+              "iplType": "mitigation"
+            },
+            {
+              "id": "sg-proc",
+              "text": "Procedimiento operativo estándar (SOP) y permiso de trabajo",
+              "isIpl": false,
+              "pfd": 1,
+              "category": "Administrativa",
+              "iplType": "admin"
+            }
+          ]
+        },
+        "modules": {
+          "hazop": {
+            "nodes": [
+              {
+                "id": "node_2",
+                "code": "N-02",
+                "name": "Sistema de Bombeo de Condensado P-101A/B hacia Estabilizadora",
+                "nodeLimits": "Desde brida de salida de condensado de V-101, bombas P-101A/B, línea de mínimo flujo RO-101 y descarga hasta entrada de E-101 (MAWP 19.5 barg).",
+                "designIntent": "Impulsar condensado desde V-101 a 18 barg hacia precalentador E-101 (MAWP E-101 = 19.5 barg; P_shutoff bomba = 20.5 barg, +5.1% sobre MAWP).",
+                "normalParams": "P_suc = 13.8 barg | P_desc = 18 barg | P_shutoff = 20.5 barg | T = 45 °C",
+                "pids": "PID-100-002",
+                "diagramSvg": "<svg viewBox=\"0 0 560 165\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:560px;background:#0f172a;border-radius:6px;border:1px solid #334155;\">\n          <rect x=\"85\" y=\"14\" width=\"380\" height=\"138\" rx=\"8\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"6,4\"/>\n          <text x=\"98\" y=\"30\" fill=\"#fde047\" font-size=\"11\" font-family=\"monospace\" font-weight=\"bold\">NODO N-02 (Bombas P-101A/B → E-101 · MAWP 19.5b)</text>\n          <line x1=\"25\" y1=\"92\" x2=\"220\" y2=\"92\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/>\n          <text x=\"28\" y=\"83\" fill=\"#94a3b8\" font-size=\"9\" font-family=\"monospace\">Desde V-101</text>\n          <circle cx=\"240\" cy=\"92\" r=\"20\" fill=\"#1e293b\" stroke=\"#f97316\" stroke-width=\"2.5\"/>\n          <text x=\"218\" y=\"126\" fill=\"#fdba74\" font-size=\"9.5\" font-family=\"monospace\">P-101A/B</text>\n          <line x1=\"260\" y1=\"92\" x2=\"495\" y2=\"92\" stroke=\"#38bdf8\" stroke-width=\"3\"/>\n          <path d=\"M300 92 V50 H145 V92\" fill=\"none\" stroke=\"#22c55e\" stroke-width=\"2\" stroke-dasharray=\"4,3\"/>\n          <text x=\"175\" y=\"45\" fill=\"#86efac\" font-size=\"9\" font-family=\"monospace\">← Mínimo flujo RO-101 (LO)</text>\n          <text x=\"330\" y=\"82\" fill=\"#fde047\" font-size=\"9\" font-family=\"monospace\">HV-110 / P_shutoff 20.5b</text>\n          <rect x=\"440\" y=\"72\" width=\"80\" height=\"40\" rx=\"10\" fill=\"#1e293b\" stroke=\"#38bdf8\" stroke-width=\"2\"/>\n          <text x=\"462\" y=\"96\" fill=\"#e2e8f0\" font-size=\"10.5\" font-family=\"monospace\">E-101</text>\n        </svg>",
+                "status": "en_taller"
+              }
+            ],
+            "scenarios": [
+              {
+                "id": "sc_2",
+                "nodeId": "node_2",
+                "parameter": "Presión",
+                "guideword": "MÁS",
+                "deviation": "MÁS PRESIÓN (≤ 10% sobre MAWP — Criterio Chevron)",
+                "cause": "Cierre lento de válvula aguas abajo en descarga de P-101A llevando la línea a presión de cierre de bomba (20.5 barg vs MAWP 19.5 barg en tramo E-101: +5.1% sobre MAWP).",
+                "causeInstrumentTag": "FV-105",
+                "consequence": "Sobrepresión leve dentro del +10% de MAWP (criterio Chevron / acumulación ASME VIII). Pérdida de contención no creíble; solo posible estrés térmico menor en sello mecánico (S1–S2).",
+                "inherentRisk": {
+                  "P": 1,
+                  "A": 1,
+                  "E": 2,
+                  "R": 1,
+                  "F": "C"
+                },
+                "safeguards": [
+                  {
+                    "id": "s3",
+                    "text": "Verificación de margen de código ASME VIII (P_shutoff 20.5 barg ≤ 110% MAWP 19.5 barg; sin doble crédito IPL)",
+                    "instrumentTag": "E-101",
+                    "sharedInstrument": false,
+                    "isIpl": false,
+                    "pfd": 1,
+                    "iplType": "admin"
+                  }
+                ],
+                "residualRisk": {
+                  "P": 1,
+                  "A": 1,
+                  "E": 2,
+                  "R": 1,
+                  "F": "C"
+                },
+                "requireLopa": false,
+                "recommendations": "Documentar verificación de curva de shut-off de P-101A/B vs MAWP de E-101 en dossier PSI. No requiere LOPA.",
+                "notes": "Ilustra criterio Chevron: sobrepresión ≤10% MAWP tiene severidad sustancialmente menor que un Spec Break."
+              },
+              {
+                "id": "sc_5",
+                "nodeId": "node_2",
+                "parameter": "Flujo",
+                "guideword": "NO / NINGUNO",
+                "deviation": "NO / NINGUNO FLUJO (Dead-Head Bomba)",
+                "cause": "Válvula manual de descarga de P-101A queda cerrada por error operativo durante cambio de bomba.",
+                "causeInstrumentTag": "HV-110",
+                "consequence": "Operación a caudal cero, vaporización de condensado, falla de sello mecánico y fuga de hidrocarburo inflamable con incendio localizado en sala de bombas (S3).",
+                "inherentRisk": {
+                  "P": 3,
+                  "A": 3,
+                  "E": 3,
+                  "R": 2,
+                  "F": "D"
+                },
+                "safeguards": [
+                  {
+                    "id": "s8",
+                    "text": "Línea de mínimo flujo continuo con orificio de restricción RO-101 hacia V-101",
+                    "instrumentTag": "RO-101",
+                    "sharedInstrument": false,
+                    "isIpl": true,
+                    "pfd": 0.1,
+                    "iplType": "passive"
+                  }
+                ],
+                "residualRisk": {
+                  "P": 3,
+                  "A": 3,
+                  "E": 3,
+                  "R": 2,
+                  "F": "C"
+                },
+                "requireLopa": false,
+                "recommendations": "Instalar candado abierto (LO) en válvula de corte de línea de mínimo flujo y agregar verificación en SOP de cambio de bomba.",
+                "notes": ""
+              }
+            ]
+          },
+          "whatif": {
+            "sections": [],
+            "scenarios": []
+          },
+          "lopa": {
+            "studies": []
+          },
+          "bowtie": {
+            "diagrams": []
+          },
+          "moc": {
+            "items": [],
+            "pssr": []
+          },
+          "api754": {
+            "manHours": 200000,
+            "events": []
+          },
+          "causeEffect": {
+            "causes": [],
+            "effects": [],
+            "grid": {}
+          },
+          "sif": {
+            "loops": []
+          },
+          "fmea": {
+            "rows": [
+              {
+                "id": "fm_1",
+                "equipment": "P-101A/B",
+                "component": "Sello Mecánico Plan 53B",
+                "failureMode": "Desgaste / pérdida de fluido barrera",
+                "effect": "Fuga de condensado inflamable en sala de bombas e incendio localizado",
+                "sev": 8,
+                "occ": 4,
+                "det": 4,
+                "controls": "Manómetro y presostato PSL en pote de sello + inspección por turno",
+                "action": "Agregar alarma PSL de pote de sello en DCS."
+              },
+              {
+                "id": "fm_2",
+                "equipment": "P-101A/B",
+                "component": "Rodamientos de Empuje",
+                "failureMode": "Falla por lubricación deficiente / cavitación",
+                "effect": "Vibración severa, agarrotamiento de eje y daño de sello",
+                "sev": 6,
+                "occ": 3,
+                "det": 5,
+                "controls": "Ruta mensual de análisis de vibraciones",
+                "action": "Evaluar transmisor continuo de vibración VSHH en bombas críticas."
+              }
+            ]
+          }
+        },
+        "actions": [
+          {
+            "id": "act_3",
+            "code": "REC-003",
+            "origin": "HAZOP",
+            "originId": "sc_5",
+            "description": "Colocar candado abierto (LO) en válvula de corte de línea de mínimo flujo de P-101A/B.",
+            "owner": "Jefe de Operaciones",
+            "discipline": "Operaciones",
+            "priority": "Media",
+            "dueDate": "2027-02-10",
+            "status": "Abierta",
+            "closureNotes": ""
+          }
+        ],
+        "snapshots": []
+      }
+    }
+  ]
+}

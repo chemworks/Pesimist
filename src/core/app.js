@@ -292,6 +292,21 @@
       if (Pesimist.Store.redo()) Pesimist.UI.toast('Cambio rehecho.');
     });
 
+    // Clear / Start from 0 button
+    const clearBtn = document.getElementById('btn-clear-all');
+    if (clearBtn) {
+      clearBtn.addEventListener('click', () => {
+        const isEn = Pesimist.I18n && Pesimist.I18n.getLang() === 'en';
+        const msg = isEn
+          ? 'Clear everything currently loaded and start a blank project from 0? (Save JSON first if you want to keep your work)'
+          : '¿Limpiar todo lo que estás viendo y empezar un proyecto en blanco desde 0? (Guarda tu JSON antes si querés conservar cambios)';
+        if (confirm(msg)) {
+          Pesimist.Store.replaceProject(Pesimist.Schema.createEmptyProject(), 'clear');
+          Pesimist.UI.toast(isEn ? 'Workspace cleared — blank project ready.' : 'Espacio limpio — proyecto en blanco listo desde 0.');
+        }
+      });
+    }
+
     // Export / Import .pesimist.json
     document.getElementById('btn-export-json').addEventListener('click', () => {
       const fname = Pesimist.ExportJson.exportProject(Pesimist.Store.getState());

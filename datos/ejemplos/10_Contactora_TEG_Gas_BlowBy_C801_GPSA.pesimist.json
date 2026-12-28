@@ -1,0 +1,1017 @@
+{
+  "schemaVersion": "1.2.0",
+  "app": "Pesimist",
+  "meta": {
+    "id": "proj_my7uoten_vupf3",
+    "name": "Ejemplo 10 (BIB-08) — Torre Contactora de Deshidratación TEG C-801 (Alta P 65 barg → Regenerador Atmosférico)",
+    "facility": "Planta de Referencia Bibliográfica",
+    "unit": "N-TEG",
+    "client": "",
+    "revision": "Rev. 0",
+    "standard": "GPSA Engineering Data Book (Sec. 20) · Campbell Gas Conditioning · API RP 521",
+    "createdAt": "2026-12-28T22:30:19.103Z",
+    "updatedAt": "2026-12-28T22:30:19.103Z"
+  },
+  "psi": {
+    "pids": [
+      {
+        "id": "pid_my7uoten_gn53l",
+        "code": "PID-N-TEG-001",
+        "title": "Torre Contactora de Deshidratación TEG C-801 (Alta P 65 barg → Regenerador Atmosférico)",
+        "rev": "Rev. 0"
+      }
+    ],
+    "equipment": [
+      {
+        "id": "eq_my7uoten_atmca",
+        "tag": "N-TEG",
+        "name": "Torre Contactora de Deshidratación TEG C-801 (Alta P 65 barg → Regenerador Atmosférico)",
+        "type": "Equipo Principal",
+        "pDesign": "P_op = 65 barg (MAWP 75 barg) | T = 38 °C | Flash Drum V-802 MAWP = 8 barg (Spec Break 600#→150#)",
+        "tDesign": "",
+        "fluid": "Proceso"
+      }
+    ],
+    "notes": ""
+  },
+  "team": [
+    {
+      "id": "tm_1",
+      "name": "Ing. Facilitador PSM",
+      "role": "Facilitador",
+      "discipline": "Seguridad de Procesos",
+      "company": "Ingeniería"
+    },
+    {
+      "id": "tm_2",
+      "name": "Ing. Procesos Sr.",
+      "role": "Especialista",
+      "discipline": "Procesos",
+      "company": "Ingeniería"
+    },
+    {
+      "id": "tm_3",
+      "name": "Ing. Instrumentación y Control",
+      "role": "Especialista I&C",
+      "discipline": "Instrumentación",
+      "company": "Ingeniería"
+    },
+    {
+      "id": "tm_4",
+      "name": "Jefe de Operaciones",
+      "role": "Operaciones",
+      "discipline": "Producción",
+      "company": "Planta"
+    }
+  ],
+  "sessions": [],
+  "previousIncidents": [],
+  "parkingLot": [],
+  "revalidationMocs": [],
+  "riskMatrix": {
+    "name": "Matriz Oil & Gas 5x5 (Estándar Pesimist)",
+    "severities": [
+      {
+        "level": 1,
+        "label": "Insignificante",
+        "targetFreq": 0.1,
+        "P": "Sin lesión o primeros auxilios menores",
+        "A": "Sin impacto ambiental o derrame < 0.1 bbl contenido",
+        "E": "Daño < USD 10k / Sin pérdida de producción",
+        "R": "Sin impacto mediático"
+      },
+      {
+        "level": 2,
+        "label": "Menor",
+        "targetFreq": 0.01,
+        "P": "Lesión con tratamiento médico (MTC)",
+        "A": "Derrame menor (0.1–1 bbl) contenido en planta",
+        "E": "Daño USD 10k–100k / Parada < 1 día",
+        "R": "Queja local puntual"
+      },
+      {
+        "level": 3,
+        "label": "Moderado",
+        "targetFreq": 0.001,
+        "P": "Lesión con tiempo perdido (LTI)",
+        "A": "Derrame moderado (1–10 bbl), remediación localizada",
+        "E": "Daño USD 100k–1M / Parada 1–7 días",
+        "R": "Atención de prensa local / autoridad"
+      },
+      {
+        "level": 4,
+        "label": "Mayor",
+        "targetFreq": 0.0001,
+        "P": "Incapacidad permanente o 1 fatalidad",
+        "A": "Derrame significativo (>10 bbl) fuera de límites",
+        "E": "Daño USD 1M–10M / Parada prolongada",
+        "R": "Cobertura regional / sanción regulatoria"
+      },
+      {
+        "level": 5,
+        "label": "Catastrófico",
+        "targetFreq": 0.00001,
+        "P": "Múltiples fatalidades",
+        "A": "Daño ambiental masivo / irreversible",
+        "E": "Daño > USD 10M / Pérdida total de unidad",
+        "R": "Impacto nacional/internacional severo"
+      }
+    ],
+    "frequencies": [
+      {
+        "code": "A",
+        "label": "Remoto",
+        "desc": "< 10⁻⁵ / año (Casi imposible en la industria)"
+      },
+      {
+        "code": "B",
+        "label": "Improbable",
+        "desc": "10⁻⁵ a 10⁻⁴ / año (Ha ocurrido en la industria)"
+      },
+      {
+        "code": "C",
+        "label": "Posible",
+        "desc": "10⁻⁴ a 10⁻³ / año (Ha ocurrido en la compañía)"
+      },
+      {
+        "code": "D",
+        "label": "Probable",
+        "desc": "10⁻³ a 10⁻² / año (Ocurre 1 vez en vida útil)"
+      },
+      {
+        "code": "E",
+        "label": "Frecuente",
+        "desc": "> 10⁻² / año (Ocurre varias veces en planta)"
+      }
+    ],
+    "grid": [
+      [
+        "low",
+        "low",
+        "low",
+        "medium",
+        "medium"
+      ],
+      [
+        "low",
+        "low",
+        "medium",
+        "medium",
+        "high"
+      ],
+      [
+        "low",
+        "medium",
+        "medium",
+        "high",
+        "high"
+      ],
+      [
+        "medium",
+        "medium",
+        "high",
+        "extreme",
+        "extreme"
+      ],
+      [
+        "medium",
+        "high",
+        "extreme",
+        "extreme",
+        "extreme"
+      ]
+    ],
+    "levels": {
+      "low": {
+        "label": "BAJO",
+        "short": "B",
+        "rank": 1,
+        "action": "Tolerable — Mantener controles rutinarios"
+      },
+      "medium": {
+        "label": "MEDIO",
+        "short": "M",
+        "rank": 2,
+        "action": "ALARP — Evaluar mejoras costo-efectivas"
+      },
+      "high": {
+        "label": "ALTO",
+        "short": "A",
+        "rank": 3,
+        "action": "No deseable — Requiere mitigación / evaluar LOPA"
+      },
+      "extreme": {
+        "label": "EXTREMO",
+        "short": "E",
+        "rank": 4,
+        "action": "Intolerable — Acción inmediata / LOPA obligatorio"
+      }
+    }
+  },
+  "libraries": {
+    "safeguards": [
+      {
+        "id": "sg-psv",
+        "text": "Válvula de Seguridad y Alivio (PSV) calibrada a MAWP",
+        "isIpl": true,
+        "pfd": 0.01,
+        "category": "Alivio",
+        "iplType": "relief"
+      },
+      {
+        "id": "sg-bpcs",
+        "text": "Lazo de control básico de proceso (BPCS independiente)",
+        "isIpl": true,
+        "pfd": 0.1,
+        "category": "Control",
+        "iplType": "bpcs"
+      },
+      {
+        "id": "sg-alarm",
+        "text": "Alarma en sala de control (PAH/LAH/TAH) con respuesta de operador (>10 min)",
+        "isIpl": true,
+        "pfd": 0.1,
+        "category": "Alarma",
+        "iplType": "alarm"
+      },
+      {
+        "id": "sg-sis1",
+        "text": "Función Instrumentada de Seguridad (SIF — SIL 1)",
+        "isIpl": true,
+        "pfd": 0.1,
+        "category": "SIS",
+        "iplType": "sis"
+      },
+      {
+        "id": "sg-sis2",
+        "text": "Función Instrumentada de Seguridad (SIF — SIL 2)",
+        "isIpl": true,
+        "pfd": 0.01,
+        "category": "SIS",
+        "iplType": "sis"
+      },
+      {
+        "id": "sg-sis3",
+        "text": "Función Instrumentada de Seguridad (SIF — SIL 3)",
+        "isIpl": true,
+        "pfd": 0.001,
+        "category": "SIS",
+        "iplType": "sis"
+      },
+      {
+        "id": "sg-dike",
+        "text": "Recinto de contención secundaria / Dique",
+        "isIpl": true,
+        "pfd": 0.01,
+        "category": "Mitigación",
+        "iplType": "passive"
+      },
+      {
+        "id": "sg-check",
+        "text": "Válvula de retención (Check Valve) en descarga",
+        "isIpl": false,
+        "pfd": 0.1,
+        "category": "Mecánica",
+        "iplType": "mechanical"
+      },
+      {
+        "id": "sg-rd",
+        "text": "Disco de ruptura (Rupture Disk)",
+        "isIpl": true,
+        "pfd": 0.01,
+        "category": "Alivio",
+        "iplType": "relief"
+      },
+      {
+        "id": "sg-design",
+        "text": "Diseño mecánico para presión máxima de cierre de bomba (Shut-off)",
+        "isIpl": true,
+        "pfd": 0.01,
+        "category": "Diseño",
+        "iplType": "passive"
+      },
+      {
+        "id": "sg-fg",
+        "text": "Sistema de detección de fuego y gas (F&G) + ESD",
+        "isIpl": false,
+        "pfd": 0.1,
+        "category": "Mitigación",
+        "iplType": "mitigation"
+      },
+      {
+        "id": "sg-proc",
+        "text": "Procedimiento operativo estándar (SOP) y permiso de trabajo",
+        "isIpl": false,
+        "pfd": 1,
+        "category": "Administrativa",
+        "iplType": "admin"
+      }
+    ]
+  },
+  "modules": {
+    "hazop": {
+      "nodes": [
+        {
+          "id": "node_my7uoten_4aalr",
+          "code": "N-TEG",
+          "name": "Torre Contactora de Deshidratación TEG C-801 (Alta P 65 barg → Regenerador Atmosférico)",
+          "nodeLimits": "Desde entrada de gas húmedo a Contactora C-801 (MAWP 75 barg) hasta salida de gas seco, válvula de nivel de glicol rico LV-801 hacia Flash Drum V-802 y PSV-801.",
+          "designIntent": "Deshidratar gas natural a 65 barg con TEG pobre (99.2% p/p) hasta punto de rocío de agua < −10 °C y descargar TEG rico a flash drum de baja presión (4 barg).",
+          "normalParams": "P_op = 65 barg (MAWP 75 barg) | T = 38 °C | Flash Drum V-802 MAWP = 8 barg (Spec Break 600#→150#)",
+          "pids": "GPSA Engineering Data Book (Sec. 20) · Campbell Gas Conditioning · API RP 521",
+          "diagramSvg": "<svg viewBox=\"0 0 560 175\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:560px;background:#0f172a;border-radius:6px;border:1px solid #334155;\">\n          <rect x=\"95\" y=\"14\" width=\"380\" height=\"148\" rx=\"8\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"6,4\"/>\n          <text x=\"108\" y=\"30\" fill=\"#fde047\" font-size=\"11\" font-family=\"monospace\" font-weight=\"bold\">NODO N-TEG (Contactora C-801 · 65 barg → Flash 4 barg)</text>\n          <rect x=\"175\" y=\"42\" width=\"56\" height=\"110\" rx=\"18\" fill=\"#1e293b\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/>\n          <text x=\"184\" y=\"100\" fill=\"#f8fafc\" font-size=\"11\" font-family=\"monospace\" font-weight=\"bold\">C-801</text>\n          <line x1=\"40\" y1=\"128\" x2=\"175\" y2=\"128\" stroke=\"#38bdf8\" stroke-width=\"3\"/>\n          <text x=\"42\" y=\"120\" fill=\"#94a3b8\" font-size=\"9\" font-family=\"monospace\">Gas Húmedo 65b →</text>\n          <line x1=\"203\" y1=\"42\" x2=\"203\" y2=\"24\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/><line x1=\"203\" y1=\"24\" x2=\"365\" y2=\"24\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/>\n          <text x=\"275\" y=\"20\" fill=\"#38bdf8\" font-size=\"9\" font-family=\"monospace\">Gas Seco →</text>\n          <line x1=\"231\" y1=\"138\" x2=\"430\" y2=\"138\" stroke=\"#22c55e\" stroke-width=\"3\"/>\n          <polygon points=\"296,131 312,138 296,145\" fill=\"#eab308\"/><polygon points=\"328,131 312,138 328,145\" fill=\"#eab308\"/>\n          <text x=\"292\" y=\"125\" fill=\"#fde047\" font-size=\"9\" font-family=\"monospace\">LV-801</text>\n          <polygon points=\"366,131 380,138 366,145\" fill=\"#ef4444\"/><polygon points=\"394,131 380,138 394,145\" fill=\"#ef4444\"/>\n          <text x=\"358\" y=\"125\" fill=\"#fca5a5\" font-size=\"9\" font-family=\"monospace\">XV-801</text>\n          <rect x=\"430\" y=\"108\" width=\"76\" height=\"44\" rx=\"14\" fill=\"#1e293b\" stroke=\"#22c55e\" stroke-width=\"2\"/>\n          <text x=\"448\" y=\"134\" fill=\"#86efac\" font-size=\"9.5\" font-family=\"monospace\">V-802</text>\n          <text x=\"434\" y=\"102\" fill=\"#fca5a5\" font-size=\"8.5\" font-family=\"monospace\">MAWP 8b</text>\n        </svg>",
+          "status": "en_taller"
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "sc_my7uoten_pl1mw",
+          "nodeId": "node_my7uoten_4aalr",
+          "parameter": "Nivel",
+          "guideword": "MENOS",
+          "deviation": "MENOS NIVEL EN CONTACTORA (Gas Blow-By 65 barg → Flash Drum 8 barg)",
+          "cause": "Válvula de control de nivel de TEG rico LV-801 falla 100% abierta por falla de LIC-801 (transmisor LT-801A).",
+          "causeInstrumentTag": "LT-801A, LV-801",
+          "causeInstrumentDetail": "Pérdida de sello líquido en fondo de C-801 (Spec Break 600# → 150#)",
+          "consequence": "Paso de gas natural a 65 barg hacia Flash Drum V-802 (MAWP 8 barg) y regenerador atmosférico; ruptura catastrófica e incendio de glicol caliente (S5).",
+          "inherentRisk": {
+            "P": 5,
+            "A": 4,
+            "E": 5,
+            "R": 4,
+            "F": "D"
+          },
+          "safeguards": [
+            {
+              "id": "sg_my7uoten_8uem5",
+              "text": "LALL-801B cierre de XV-801 en salida de TEG rico (SIS SIL 2, transmisor independiente LT-801B)",
+              "instrumentTag": "LT-801B",
+              "sharedInstrument": false,
+              "isIpl": true,
+              "pfd": 0.01,
+              "iplType": "sis"
+            },
+            {
+              "id": "sg_my7uoten_0hybq",
+              "text": "PSV-802 en Flash Drum V-802 dimensionada para gas blow-by por LV-801 abierta (API 521)",
+              "instrumentTag": "PSV-802",
+              "sharedInstrument": false,
+              "isIpl": true,
+              "pfd": 0.01,
+              "iplType": "relief"
+            }
+          ],
+          "residualRisk": {
+            "P": 5,
+            "A": 4,
+            "E": 5,
+            "R": 4,
+            "F": "A"
+          },
+          "requireLopa": true,
+          "recommendations": "Confirmar orificio de PSV-802 para caso de gas blow-by completo de LV-801 y tiempo de cierre de XV-801 (<5 s).",
+          "notes": "Fuente: GPSA Engineering Data Book (Sec. 20) · Campbell Gas Conditioning · API RP 521"
+        }
+      ]
+    },
+    "whatif": {
+      "sections": [],
+      "scenarios": []
+    },
+    "lopa": {
+      "studies": [
+        {
+          "id": "lopa_my7uoten_5guzp",
+          "code": "LOPA-01",
+          "sourceType": "HAZOP",
+          "sourceId": "sc_my7uoten_pl1mw",
+          "title": "N-TEG: MENOS NIVEL EN CONTACTORA (Gas Blow-By 65 barg → Flash Drum 8 barg)",
+          "consequence": "Paso de gas natural a 65 barg hacia Flash Drum V-802 (MAWP 8 barg) y regenerador atmosférico; ruptura catastrófica e incendio de glicol caliente (S5).",
+          "severityLevel": 5,
+          "targetFreq": 0.00001,
+          "initiatingEvent": "Válvula de control de nivel de TEG rico LV-801 falla 100% abierta por falla de LIC-801 (transmisor LT-801A).",
+          "initiatingFreq": 0.1,
+          "ieInstrumentTag": "LT-801A",
+          "ieConflict": "",
+          "modifiers": [
+            {
+              "id": "mod_my7uoten_bv78f",
+              "label": "Probabilidad de ignición / exposición",
+              "prob": 0.3
+            }
+          ],
+          "ipls": [
+            {
+              "id": "lipl_my7uoten_isa8q",
+              "text": "LALL-801B cierre de XV-801 en salida de TEG rico (SIS SIL 2, transmisor independiente LT-801B)",
+              "instrumentTag": "LT-801B",
+              "pfd": 0.01,
+              "iplType": "sis",
+              "enabled": true
+            },
+            {
+              "id": "lipl_my7uoten_h9zib",
+              "text": "PSV-802 en Flash Drum V-802 dimensionada para gas blow-by por LV-801 abierta (API 521)",
+              "instrumentTag": "PSV-802",
+              "pfd": 0.01,
+              "iplType": "relief",
+              "enabled": true
+            }
+          ],
+          "notes": "Generado desde BIB-08 (GPSA Engineering Data Book (Sec. 20) · Campbell Gas Conditioning · API RP 521)."
+        }
+      ]
+    },
+    "bowtie": {
+      "diagrams": [
+        {
+          "id": "bt_my7uoten_fdsj7",
+          "code": "BT-10",
+          "hazard": "N-TEG: Torre Contactora de Deshidratación TEG C-801 (Alta P 65 barg → Regenerador Atmosférico)",
+          "topEvent": "MENOS NIVEL EN CONTACTORA (Gas Blow-By 65 barg → Flash Drum 8 barg)",
+          "threats": [
+            {
+              "id": "th_my7uoten_p2r4i",
+              "text": "Válvula de control de nivel de TEG rico LV-801 falla 100% abierta por falla de LIC-801 (transmisor LT-801A).",
+              "barriers": [
+                {
+                  "id": "br_my7uoten_sei9n",
+                  "text": "LALL-801B cierre de XV-801 en salida de TEG rico (SIS SIL 2, transmisor independiente LT-801B)",
+                  "type": "IPL",
+                  "pfd": "0.01",
+                  "tag": "LT-801B",
+                  "status": "Efectiva",
+                  "degradation": ""
+                },
+                {
+                  "id": "br_my7uoten_cyc4a",
+                  "text": "PSV-802 en Flash Drum V-802 dimensionada para gas blow-by por LV-801 abierta (API 521)",
+                  "type": "IPL",
+                  "pfd": "0.01",
+                  "tag": "PSV-802",
+                  "status": "Efectiva",
+                  "degradation": ""
+                }
+              ]
+            }
+          ],
+          "consequences": [
+            {
+              "id": "co_my7uoten_6mb73",
+              "text": "Paso de gas natural a 65 barg hacia Flash Drum V-802 (MAWP 8 barg) y regenerador atmosférico; ruptura catastrófica e incendio de glicol caliente (S5).",
+              "severity": 5,
+              "barriers": []
+            }
+          ]
+        }
+      ]
+    },
+    "moc": {
+      "items": [],
+      "pssr": []
+    },
+    "api754": {
+      "manHours": 200000,
+      "events": []
+    },
+    "causeEffect": {
+      "causes": [],
+      "effects": [],
+      "grid": {}
+    },
+    "sif": {
+      "loops": []
+    },
+    "fmea": {
+      "rows": []
+    }
+  },
+  "actions": [
+    {
+      "id": "act_my7uoten_m58c2",
+      "code": "REC-001",
+      "origin": "HAZOP",
+      "originId": "sc_my7uoten_pl1mw",
+      "description": "Confirmar orificio de PSV-802 para caso de gas blow-by completo de LV-801 y tiempo de cierre de XV-801 (<5 s).",
+      "owner": "Ing. Procesos / I&C",
+      "discipline": "Procesos",
+      "priority": "Alta",
+      "dueDate": "2027-03-01",
+      "status": "Abierta",
+      "closureNotes": ""
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "snap_my7uoten_dbptn",
+      "name": "Caso Base — Rev. 0",
+      "notes": "Instantánea inicial del ejemplo.",
+      "createdAt": "2026-12-28T22:30:19.103Z",
+      "data": {
+        "schemaVersion": "1.2.0",
+        "app": "Pesimist",
+        "meta": {
+          "id": "proj_my7uoten_vupf3",
+          "name": "Ejemplo 10 (BIB-08) — Torre Contactora de Deshidratación TEG C-801 (Alta P 65 barg → Regenerador Atmosférico)",
+          "facility": "Planta de Referencia Bibliográfica",
+          "unit": "N-TEG",
+          "client": "",
+          "revision": "Rev. 0",
+          "standard": "GPSA Engineering Data Book (Sec. 20) · Campbell Gas Conditioning · API RP 521",
+          "createdAt": "2026-12-28T22:30:19.103Z",
+          "updatedAt": "2026-12-28T22:30:19.103Z"
+        },
+        "psi": {
+          "pids": [
+            {
+              "id": "pid_my7uoten_gn53l",
+              "code": "PID-N-TEG-001",
+              "title": "Torre Contactora de Deshidratación TEG C-801 (Alta P 65 barg → Regenerador Atmosférico)",
+              "rev": "Rev. 0"
+            }
+          ],
+          "equipment": [
+            {
+              "id": "eq_my7uoten_atmca",
+              "tag": "N-TEG",
+              "name": "Torre Contactora de Deshidratación TEG C-801 (Alta P 65 barg → Regenerador Atmosférico)",
+              "type": "Equipo Principal",
+              "pDesign": "P_op = 65 barg (MAWP 75 barg) | T = 38 °C | Flash Drum V-802 MAWP = 8 barg (Spec Break 600#→150#)",
+              "tDesign": "",
+              "fluid": "Proceso"
+            }
+          ],
+          "notes": ""
+        },
+        "team": [
+          {
+            "id": "tm_1",
+            "name": "Ing. Facilitador PSM",
+            "role": "Facilitador",
+            "discipline": "Seguridad de Procesos",
+            "company": "Ingeniería"
+          },
+          {
+            "id": "tm_2",
+            "name": "Ing. Procesos Sr.",
+            "role": "Especialista",
+            "discipline": "Procesos",
+            "company": "Ingeniería"
+          },
+          {
+            "id": "tm_3",
+            "name": "Ing. Instrumentación y Control",
+            "role": "Especialista I&C",
+            "discipline": "Instrumentación",
+            "company": "Ingeniería"
+          },
+          {
+            "id": "tm_4",
+            "name": "Jefe de Operaciones",
+            "role": "Operaciones",
+            "discipline": "Producción",
+            "company": "Planta"
+          }
+        ],
+        "sessions": [],
+        "previousIncidents": [],
+        "parkingLot": [],
+        "revalidationMocs": [],
+        "riskMatrix": {
+          "name": "Matriz Oil & Gas 5x5 (Estándar Pesimist)",
+          "severities": [
+            {
+              "level": 1,
+              "label": "Insignificante",
+              "targetFreq": 0.1,
+              "P": "Sin lesión o primeros auxilios menores",
+              "A": "Sin impacto ambiental o derrame < 0.1 bbl contenido",
+              "E": "Daño < USD 10k / Sin pérdida de producción",
+              "R": "Sin impacto mediático"
+            },
+            {
+              "level": 2,
+              "label": "Menor",
+              "targetFreq": 0.01,
+              "P": "Lesión con tratamiento médico (MTC)",
+              "A": "Derrame menor (0.1–1 bbl) contenido en planta",
+              "E": "Daño USD 10k–100k / Parada < 1 día",
+              "R": "Queja local puntual"
+            },
+            {
+              "level": 3,
+              "label": "Moderado",
+              "targetFreq": 0.001,
+              "P": "Lesión con tiempo perdido (LTI)",
+              "A": "Derrame moderado (1–10 bbl), remediación localizada",
+              "E": "Daño USD 100k–1M / Parada 1–7 días",
+              "R": "Atención de prensa local / autoridad"
+            },
+            {
+              "level": 4,
+              "label": "Mayor",
+              "targetFreq": 0.0001,
+              "P": "Incapacidad permanente o 1 fatalidad",
+              "A": "Derrame significativo (>10 bbl) fuera de límites",
+              "E": "Daño USD 1M–10M / Parada prolongada",
+              "R": "Cobertura regional / sanción regulatoria"
+            },
+            {
+              "level": 5,
+              "label": "Catastrófico",
+              "targetFreq": 0.00001,
+              "P": "Múltiples fatalidades",
+              "A": "Daño ambiental masivo / irreversible",
+              "E": "Daño > USD 10M / Pérdida total de unidad",
+              "R": "Impacto nacional/internacional severo"
+            }
+          ],
+          "frequencies": [
+            {
+              "code": "A",
+              "label": "Remoto",
+              "desc": "< 10⁻⁵ / año (Casi imposible en la industria)"
+            },
+            {
+              "code": "B",
+              "label": "Improbable",
+              "desc": "10⁻⁵ a 10⁻⁴ / año (Ha ocurrido en la industria)"
+            },
+            {
+              "code": "C",
+              "label": "Posible",
+              "desc": "10⁻⁴ a 10⁻³ / año (Ha ocurrido en la compañía)"
+            },
+            {
+              "code": "D",
+              "label": "Probable",
+              "desc": "10⁻³ a 10⁻² / año (Ocurre 1 vez en vida útil)"
+            },
+            {
+              "code": "E",
+              "label": "Frecuente",
+              "desc": "> 10⁻² / año (Ocurre varias veces en planta)"
+            }
+          ],
+          "grid": [
+            [
+              "low",
+              "low",
+              "low",
+              "medium",
+              "medium"
+            ],
+            [
+              "low",
+              "low",
+              "medium",
+              "medium",
+              "high"
+            ],
+            [
+              "low",
+              "medium",
+              "medium",
+              "high",
+              "high"
+            ],
+            [
+              "medium",
+              "medium",
+              "high",
+              "extreme",
+              "extreme"
+            ],
+            [
+              "medium",
+              "high",
+              "extreme",
+              "extreme",
+              "extreme"
+            ]
+          ],
+          "levels": {
+            "low": {
+              "label": "BAJO",
+              "short": "B",
+              "rank": 1,
+              "action": "Tolerable — Mantener controles rutinarios"
+            },
+            "medium": {
+              "label": "MEDIO",
+              "short": "M",
+              "rank": 2,
+              "action": "ALARP — Evaluar mejoras costo-efectivas"
+            },
+            "high": {
+              "label": "ALTO",
+              "short": "A",
+              "rank": 3,
+              "action": "No deseable — Requiere mitigación / evaluar LOPA"
+            },
+            "extreme": {
+              "label": "EXTREMO",
+              "short": "E",
+              "rank": 4,
+              "action": "Intolerable — Acción inmediata / LOPA obligatorio"
+            }
+          }
+        },
+        "libraries": {
+          "safeguards": [
+            {
+              "id": "sg-psv",
+              "text": "Válvula de Seguridad y Alivio (PSV) calibrada a MAWP",
+              "isIpl": true,
+              "pfd": 0.01,
+              "category": "Alivio",
+              "iplType": "relief"
+            },
+            {
+              "id": "sg-bpcs",
+              "text": "Lazo de control básico de proceso (BPCS independiente)",
+              "isIpl": true,
+              "pfd": 0.1,
+              "category": "Control",
+              "iplType": "bpcs"
+            },
+            {
+              "id": "sg-alarm",
+              "text": "Alarma en sala de control (PAH/LAH/TAH) con respuesta de operador (>10 min)",
+              "isIpl": true,
+              "pfd": 0.1,
+              "category": "Alarma",
+              "iplType": "alarm"
+            },
+            {
+              "id": "sg-sis1",
+              "text": "Función Instrumentada de Seguridad (SIF — SIL 1)",
+              "isIpl": true,
+              "pfd": 0.1,
+              "category": "SIS",
+              "iplType": "sis"
+            },
+            {
+              "id": "sg-sis2",
+              "text": "Función Instrumentada de Seguridad (SIF — SIL 2)",
+              "isIpl": true,
+              "pfd": 0.01,
+              "category": "SIS",
+              "iplType": "sis"
+            },
+            {
+              "id": "sg-sis3",
+              "text": "Función Instrumentada de Seguridad (SIF — SIL 3)",
+              "isIpl": true,
+              "pfd": 0.001,
+              "category": "SIS",
+              "iplType": "sis"
+            },
+            {
+              "id": "sg-dike",
+              "text": "Recinto de contención secundaria / Dique",
+              "isIpl": true,
+              "pfd": 0.01,
+              "category": "Mitigación",
+              "iplType": "passive"
+            },
+            {
+              "id": "sg-check",
+              "text": "Válvula de retención (Check Valve) en descarga",
+              "isIpl": false,
+              "pfd": 0.1,
+              "category": "Mecánica",
+              "iplType": "mechanical"
+            },
+            {
+              "id": "sg-rd",
+              "text": "Disco de ruptura (Rupture Disk)",
+              "isIpl": true,
+              "pfd": 0.01,
+              "category": "Alivio",
+              "iplType": "relief"
+            },
+            {
+              "id": "sg-design",
+              "text": "Diseño mecánico para presión máxima de cierre de bomba (Shut-off)",
+              "isIpl": true,
+              "pfd": 0.01,
+              "category": "Diseño",
+              "iplType": "passive"
+            },
+            {
+              "id": "sg-fg",
+              "text": "Sistema de detección de fuego y gas (F&G) + ESD",
+              "isIpl": false,
+              "pfd": 0.1,
+              "category": "Mitigación",
+              "iplType": "mitigation"
+            },
+            {
+              "id": "sg-proc",
+              "text": "Procedimiento operativo estándar (SOP) y permiso de trabajo",
+              "isIpl": false,
+              "pfd": 1,
+              "category": "Administrativa",
+              "iplType": "admin"
+            }
+          ]
+        },
+        "modules": {
+          "hazop": {
+            "nodes": [
+              {
+                "id": "node_my7uoten_4aalr",
+                "code": "N-TEG",
+                "name": "Torre Contactora de Deshidratación TEG C-801 (Alta P 65 barg → Regenerador Atmosférico)",
+                "nodeLimits": "Desde entrada de gas húmedo a Contactora C-801 (MAWP 75 barg) hasta salida de gas seco, válvula de nivel de glicol rico LV-801 hacia Flash Drum V-802 y PSV-801.",
+                "designIntent": "Deshidratar gas natural a 65 barg con TEG pobre (99.2% p/p) hasta punto de rocío de agua < −10 °C y descargar TEG rico a flash drum de baja presión (4 barg).",
+                "normalParams": "P_op = 65 barg (MAWP 75 barg) | T = 38 °C | Flash Drum V-802 MAWP = 8 barg (Spec Break 600#→150#)",
+                "pids": "GPSA Engineering Data Book (Sec. 20) · Campbell Gas Conditioning · API RP 521",
+                "diagramSvg": "<svg viewBox=\"0 0 560 175\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:560px;background:#0f172a;border-radius:6px;border:1px solid #334155;\">\n          <rect x=\"95\" y=\"14\" width=\"380\" height=\"148\" rx=\"8\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"6,4\"/>\n          <text x=\"108\" y=\"30\" fill=\"#fde047\" font-size=\"11\" font-family=\"monospace\" font-weight=\"bold\">NODO N-TEG (Contactora C-801 · 65 barg → Flash 4 barg)</text>\n          <rect x=\"175\" y=\"42\" width=\"56\" height=\"110\" rx=\"18\" fill=\"#1e293b\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/>\n          <text x=\"184\" y=\"100\" fill=\"#f8fafc\" font-size=\"11\" font-family=\"monospace\" font-weight=\"bold\">C-801</text>\n          <line x1=\"40\" y1=\"128\" x2=\"175\" y2=\"128\" stroke=\"#38bdf8\" stroke-width=\"3\"/>\n          <text x=\"42\" y=\"120\" fill=\"#94a3b8\" font-size=\"9\" font-family=\"monospace\">Gas Húmedo 65b →</text>\n          <line x1=\"203\" y1=\"42\" x2=\"203\" y2=\"24\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/><line x1=\"203\" y1=\"24\" x2=\"365\" y2=\"24\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/>\n          <text x=\"275\" y=\"20\" fill=\"#38bdf8\" font-size=\"9\" font-family=\"monospace\">Gas Seco →</text>\n          <line x1=\"231\" y1=\"138\" x2=\"430\" y2=\"138\" stroke=\"#22c55e\" stroke-width=\"3\"/>\n          <polygon points=\"296,131 312,138 296,145\" fill=\"#eab308\"/><polygon points=\"328,131 312,138 328,145\" fill=\"#eab308\"/>\n          <text x=\"292\" y=\"125\" fill=\"#fde047\" font-size=\"9\" font-family=\"monospace\">LV-801</text>\n          <polygon points=\"366,131 380,138 366,145\" fill=\"#ef4444\"/><polygon points=\"394,131 380,138 394,145\" fill=\"#ef4444\"/>\n          <text x=\"358\" y=\"125\" fill=\"#fca5a5\" font-size=\"9\" font-family=\"monospace\">XV-801</text>\n          <rect x=\"430\" y=\"108\" width=\"76\" height=\"44\" rx=\"14\" fill=\"#1e293b\" stroke=\"#22c55e\" stroke-width=\"2\"/>\n          <text x=\"448\" y=\"134\" fill=\"#86efac\" font-size=\"9.5\" font-family=\"monospace\">V-802</text>\n          <text x=\"434\" y=\"102\" fill=\"#fca5a5\" font-size=\"8.5\" font-family=\"monospace\">MAWP 8b</text>\n        </svg>",
+                "status": "en_taller"
+              }
+            ],
+            "scenarios": [
+              {
+                "id": "sc_my7uoten_pl1mw",
+                "nodeId": "node_my7uoten_4aalr",
+                "parameter": "Nivel",
+                "guideword": "MENOS",
+                "deviation": "MENOS NIVEL EN CONTACTORA (Gas Blow-By 65 barg → Flash Drum 8 barg)",
+                "cause": "Válvula de control de nivel de TEG rico LV-801 falla 100% abierta por falla de LIC-801 (transmisor LT-801A).",
+                "causeInstrumentTag": "LT-801A, LV-801",
+                "causeInstrumentDetail": "Pérdida de sello líquido en fondo de C-801 (Spec Break 600# → 150#)",
+                "consequence": "Paso de gas natural a 65 barg hacia Flash Drum V-802 (MAWP 8 barg) y regenerador atmosférico; ruptura catastrófica e incendio de glicol caliente (S5).",
+                "inherentRisk": {
+                  "P": 5,
+                  "A": 4,
+                  "E": 5,
+                  "R": 4,
+                  "F": "D"
+                },
+                "safeguards": [
+                  {
+                    "id": "sg_my7uoten_8uem5",
+                    "text": "LALL-801B cierre de XV-801 en salida de TEG rico (SIS SIL 2, transmisor independiente LT-801B)",
+                    "instrumentTag": "LT-801B",
+                    "sharedInstrument": false,
+                    "isIpl": true,
+                    "pfd": 0.01,
+                    "iplType": "sis"
+                  },
+                  {
+                    "id": "sg_my7uoten_0hybq",
+                    "text": "PSV-802 en Flash Drum V-802 dimensionada para gas blow-by por LV-801 abierta (API 521)",
+                    "instrumentTag": "PSV-802",
+                    "sharedInstrument": false,
+                    "isIpl": true,
+                    "pfd": 0.01,
+                    "iplType": "relief"
+                  }
+                ],
+                "residualRisk": {
+                  "P": 5,
+                  "A": 4,
+                  "E": 5,
+                  "R": 4,
+                  "F": "A"
+                },
+                "requireLopa": true,
+                "recommendations": "Confirmar orificio de PSV-802 para caso de gas blow-by completo de LV-801 y tiempo de cierre de XV-801 (<5 s).",
+                "notes": "Fuente: GPSA Engineering Data Book (Sec. 20) · Campbell Gas Conditioning · API RP 521"
+              }
+            ]
+          },
+          "whatif": {
+            "sections": [],
+            "scenarios": []
+          },
+          "lopa": {
+            "studies": [
+              {
+                "id": "lopa_my7uoten_5guzp",
+                "code": "LOPA-01",
+                "sourceType": "HAZOP",
+                "sourceId": "sc_my7uoten_pl1mw",
+                "title": "N-TEG: MENOS NIVEL EN CONTACTORA (Gas Blow-By 65 barg → Flash Drum 8 barg)",
+                "consequence": "Paso de gas natural a 65 barg hacia Flash Drum V-802 (MAWP 8 barg) y regenerador atmosférico; ruptura catastrófica e incendio de glicol caliente (S5).",
+                "severityLevel": 5,
+                "targetFreq": 0.00001,
+                "initiatingEvent": "Válvula de control de nivel de TEG rico LV-801 falla 100% abierta por falla de LIC-801 (transmisor LT-801A).",
+                "initiatingFreq": 0.1,
+                "ieInstrumentTag": "LT-801A",
+                "ieConflict": "",
+                "modifiers": [
+                  {
+                    "id": "mod_my7uoten_bv78f",
+                    "label": "Probabilidad de ignición / exposición",
+                    "prob": 0.3
+                  }
+                ],
+                "ipls": [
+                  {
+                    "id": "lipl_my7uoten_isa8q",
+                    "text": "LALL-801B cierre de XV-801 en salida de TEG rico (SIS SIL 2, transmisor independiente LT-801B)",
+                    "instrumentTag": "LT-801B",
+                    "pfd": 0.01,
+                    "iplType": "sis",
+                    "enabled": true
+                  },
+                  {
+                    "id": "lipl_my7uoten_h9zib",
+                    "text": "PSV-802 en Flash Drum V-802 dimensionada para gas blow-by por LV-801 abierta (API 521)",
+                    "instrumentTag": "PSV-802",
+                    "pfd": 0.01,
+                    "iplType": "relief",
+                    "enabled": true
+                  }
+                ],
+                "notes": "Generado desde BIB-08 (GPSA Engineering Data Book (Sec. 20) · Campbell Gas Conditioning · API RP 521)."
+              }
+            ]
+          },
+          "bowtie": {
+            "diagrams": [
+              {
+                "id": "bt_my7uoten_fdsj7",
+                "code": "BT-10",
+                "hazard": "N-TEG: Torre Contactora de Deshidratación TEG C-801 (Alta P 65 barg → Regenerador Atmosférico)",
+                "topEvent": "MENOS NIVEL EN CONTACTORA (Gas Blow-By 65 barg → Flash Drum 8 barg)",
+                "threats": [
+                  {
+                    "id": "th_my7uoten_p2r4i",
+                    "text": "Válvula de control de nivel de TEG rico LV-801 falla 100% abierta por falla de LIC-801 (transmisor LT-801A).",
+                    "barriers": [
+                      {
+                        "id": "br_my7uoten_sei9n",
+                        "text": "LALL-801B cierre de XV-801 en salida de TEG rico (SIS SIL 2, transmisor independiente LT-801B)",
+                        "type": "IPL",
+                        "pfd": "0.01",
+                        "tag": "LT-801B",
+                        "status": "Efectiva",
+                        "degradation": ""
+                      },
+                      {
+                        "id": "br_my7uoten_cyc4a",
+                        "text": "PSV-802 en Flash Drum V-802 dimensionada para gas blow-by por LV-801 abierta (API 521)",
+                        "type": "IPL",
+                        "pfd": "0.01",
+                        "tag": "PSV-802",
+                        "status": "Efectiva",
+                        "degradation": ""
+                      }
+                    ]
+                  }
+                ],
+                "consequences": [
+                  {
+                    "id": "co_my7uoten_6mb73",
+                    "text": "Paso de gas natural a 65 barg hacia Flash Drum V-802 (MAWP 8 barg) y regenerador atmosférico; ruptura catastrófica e incendio de glicol caliente (S5).",
+                    "severity": 5,
+                    "barriers": []
+                  }
+                ]
+              }
+            ]
+          },
+          "moc": {
+            "items": [],
+            "pssr": []
+          },
+          "api754": {
+            "manHours": 200000,
+            "events": []
+          },
+          "causeEffect": {
+            "causes": [],
+            "effects": [],
+            "grid": {}
+          },
+          "sif": {
+            "loops": []
+          },
+          "fmea": {
+            "rows": []
+          }
+        },
+        "actions": [
+          {
+            "id": "act_my7uoten_m58c2",
+            "code": "REC-001",
+            "origin": "HAZOP",
+            "originId": "sc_my7uoten_pl1mw",
+            "description": "Confirmar orificio de PSV-802 para caso de gas blow-by completo de LV-801 y tiempo de cierre de XV-801 (<5 s).",
+            "owner": "Ing. Procesos / I&C",
+            "discipline": "Procesos",
+            "priority": "Alta",
+            "dueDate": "2027-03-01",
+            "status": "Abierta",
+            "closureNotes": ""
+          }
+        ],
+        "snapshots": []
+      }
+    }
+  ]
+}

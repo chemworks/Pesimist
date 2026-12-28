@@ -1,0 +1,1017 @@
+{
+  "schemaVersion": "1.2.0",
+  "app": "Pesimist",
+  "meta": {
+    "id": "proj_my7uotel_7czdt",
+    "name": "Ejemplo 08 (BIB-06) — Compresor Centrífugo de Gas K-601 (Succión 25 barg → Descarga 75 barg)",
+    "facility": "Planta de Referencia Bibliográfica",
+    "unit": "N-CMP",
+    "client": "",
+    "revision": "Rev. 0",
+    "standard": "Crawley & Tyler (HAZOP: Guide to Best Practice, 3rd Ed.) · Kletz · API 617",
+    "createdAt": "2026-12-28T22:30:19.101Z",
+    "updatedAt": "2026-12-28T22:30:19.101Z"
+  },
+  "psi": {
+    "pids": [
+      {
+        "id": "pid_my7uotel_1dgnk",
+        "code": "PID-N-CMP-001",
+        "title": "Compresor Centrífugo de Gas K-601 (Succión 25 barg → Descarga 75 barg)",
+        "rev": "Rev. 0"
+      }
+    ],
+    "equipment": [
+      {
+        "id": "eq_my7uotel_9htrk",
+        "tag": "N-CMP",
+        "name": "Compresor Centrífugo de Gas K-601 (Succión 25 barg → Descarga 75 barg)",
+        "type": "Equipo Principal",
+        "pDesign": "P_suc = 15 barg (MAWP V-600 = 25 barg) | P_desc = 75 barg",
+        "tDesign": "",
+        "fluid": "Proceso"
+      }
+    ],
+    "notes": ""
+  },
+  "team": [
+    {
+      "id": "tm_1",
+      "name": "Ing. Facilitador PSM",
+      "role": "Facilitador",
+      "discipline": "Seguridad de Procesos",
+      "company": "Ingeniería"
+    },
+    {
+      "id": "tm_2",
+      "name": "Ing. Procesos Sr.",
+      "role": "Especialista",
+      "discipline": "Procesos",
+      "company": "Ingeniería"
+    },
+    {
+      "id": "tm_3",
+      "name": "Ing. Instrumentación y Control",
+      "role": "Especialista I&C",
+      "discipline": "Instrumentación",
+      "company": "Ingeniería"
+    },
+    {
+      "id": "tm_4",
+      "name": "Jefe de Operaciones",
+      "role": "Operaciones",
+      "discipline": "Producción",
+      "company": "Planta"
+    }
+  ],
+  "sessions": [],
+  "previousIncidents": [],
+  "parkingLot": [],
+  "revalidationMocs": [],
+  "riskMatrix": {
+    "name": "Matriz Oil & Gas 5x5 (Estándar Pesimist)",
+    "severities": [
+      {
+        "level": 1,
+        "label": "Insignificante",
+        "targetFreq": 0.1,
+        "P": "Sin lesión o primeros auxilios menores",
+        "A": "Sin impacto ambiental o derrame < 0.1 bbl contenido",
+        "E": "Daño < USD 10k / Sin pérdida de producción",
+        "R": "Sin impacto mediático"
+      },
+      {
+        "level": 2,
+        "label": "Menor",
+        "targetFreq": 0.01,
+        "P": "Lesión con tratamiento médico (MTC)",
+        "A": "Derrame menor (0.1–1 bbl) contenido en planta",
+        "E": "Daño USD 10k–100k / Parada < 1 día",
+        "R": "Queja local puntual"
+      },
+      {
+        "level": 3,
+        "label": "Moderado",
+        "targetFreq": 0.001,
+        "P": "Lesión con tiempo perdido (LTI)",
+        "A": "Derrame moderado (1–10 bbl), remediación localizada",
+        "E": "Daño USD 100k–1M / Parada 1–7 días",
+        "R": "Atención de prensa local / autoridad"
+      },
+      {
+        "level": 4,
+        "label": "Mayor",
+        "targetFreq": 0.0001,
+        "P": "Incapacidad permanente o 1 fatalidad",
+        "A": "Derrame significativo (>10 bbl) fuera de límites",
+        "E": "Daño USD 1M–10M / Parada prolongada",
+        "R": "Cobertura regional / sanción regulatoria"
+      },
+      {
+        "level": 5,
+        "label": "Catastrófico",
+        "targetFreq": 0.00001,
+        "P": "Múltiples fatalidades",
+        "A": "Daño ambiental masivo / irreversible",
+        "E": "Daño > USD 10M / Pérdida total de unidad",
+        "R": "Impacto nacional/internacional severo"
+      }
+    ],
+    "frequencies": [
+      {
+        "code": "A",
+        "label": "Remoto",
+        "desc": "< 10⁻⁵ / año (Casi imposible en la industria)"
+      },
+      {
+        "code": "B",
+        "label": "Improbable",
+        "desc": "10⁻⁵ a 10⁻⁴ / año (Ha ocurrido en la industria)"
+      },
+      {
+        "code": "C",
+        "label": "Posible",
+        "desc": "10⁻⁴ a 10⁻³ / año (Ha ocurrido en la compañía)"
+      },
+      {
+        "code": "D",
+        "label": "Probable",
+        "desc": "10⁻³ a 10⁻² / año (Ocurre 1 vez en vida útil)"
+      },
+      {
+        "code": "E",
+        "label": "Frecuente",
+        "desc": "> 10⁻² / año (Ocurre varias veces en planta)"
+      }
+    ],
+    "grid": [
+      [
+        "low",
+        "low",
+        "low",
+        "medium",
+        "medium"
+      ],
+      [
+        "low",
+        "low",
+        "medium",
+        "medium",
+        "high"
+      ],
+      [
+        "low",
+        "medium",
+        "medium",
+        "high",
+        "high"
+      ],
+      [
+        "medium",
+        "medium",
+        "high",
+        "extreme",
+        "extreme"
+      ],
+      [
+        "medium",
+        "high",
+        "extreme",
+        "extreme",
+        "extreme"
+      ]
+    ],
+    "levels": {
+      "low": {
+        "label": "BAJO",
+        "short": "B",
+        "rank": 1,
+        "action": "Tolerable — Mantener controles rutinarios"
+      },
+      "medium": {
+        "label": "MEDIO",
+        "short": "M",
+        "rank": 2,
+        "action": "ALARP — Evaluar mejoras costo-efectivas"
+      },
+      "high": {
+        "label": "ALTO",
+        "short": "A",
+        "rank": 3,
+        "action": "No deseable — Requiere mitigación / evaluar LOPA"
+      },
+      "extreme": {
+        "label": "EXTREMO",
+        "short": "E",
+        "rank": 4,
+        "action": "Intolerable — Acción inmediata / LOPA obligatorio"
+      }
+    }
+  },
+  "libraries": {
+    "safeguards": [
+      {
+        "id": "sg-psv",
+        "text": "Válvula de Seguridad y Alivio (PSV) calibrada a MAWP",
+        "isIpl": true,
+        "pfd": 0.01,
+        "category": "Alivio",
+        "iplType": "relief"
+      },
+      {
+        "id": "sg-bpcs",
+        "text": "Lazo de control básico de proceso (BPCS independiente)",
+        "isIpl": true,
+        "pfd": 0.1,
+        "category": "Control",
+        "iplType": "bpcs"
+      },
+      {
+        "id": "sg-alarm",
+        "text": "Alarma en sala de control (PAH/LAH/TAH) con respuesta de operador (>10 min)",
+        "isIpl": true,
+        "pfd": 0.1,
+        "category": "Alarma",
+        "iplType": "alarm"
+      },
+      {
+        "id": "sg-sis1",
+        "text": "Función Instrumentada de Seguridad (SIF — SIL 1)",
+        "isIpl": true,
+        "pfd": 0.1,
+        "category": "SIS",
+        "iplType": "sis"
+      },
+      {
+        "id": "sg-sis2",
+        "text": "Función Instrumentada de Seguridad (SIF — SIL 2)",
+        "isIpl": true,
+        "pfd": 0.01,
+        "category": "SIS",
+        "iplType": "sis"
+      },
+      {
+        "id": "sg-sis3",
+        "text": "Función Instrumentada de Seguridad (SIF — SIL 3)",
+        "isIpl": true,
+        "pfd": 0.001,
+        "category": "SIS",
+        "iplType": "sis"
+      },
+      {
+        "id": "sg-dike",
+        "text": "Recinto de contención secundaria / Dique",
+        "isIpl": true,
+        "pfd": 0.01,
+        "category": "Mitigación",
+        "iplType": "passive"
+      },
+      {
+        "id": "sg-check",
+        "text": "Válvula de retención (Check Valve) en descarga",
+        "isIpl": false,
+        "pfd": 0.1,
+        "category": "Mecánica",
+        "iplType": "mechanical"
+      },
+      {
+        "id": "sg-rd",
+        "text": "Disco de ruptura (Rupture Disk)",
+        "isIpl": true,
+        "pfd": 0.01,
+        "category": "Alivio",
+        "iplType": "relief"
+      },
+      {
+        "id": "sg-design",
+        "text": "Diseño mecánico para presión máxima de cierre de bomba (Shut-off)",
+        "isIpl": true,
+        "pfd": 0.01,
+        "category": "Diseño",
+        "iplType": "passive"
+      },
+      {
+        "id": "sg-fg",
+        "text": "Sistema de detección de fuego y gas (F&G) + ESD",
+        "isIpl": false,
+        "pfd": 0.1,
+        "category": "Mitigación",
+        "iplType": "mitigation"
+      },
+      {
+        "id": "sg-proc",
+        "text": "Procedimiento operativo estándar (SOP) y permiso de trabajo",
+        "isIpl": false,
+        "pfd": 1,
+        "category": "Administrativa",
+        "iplType": "admin"
+      }
+    ]
+  },
+  "modules": {
+    "hazop": {
+      "nodes": [
+        {
+          "id": "node_my7uotem_bvzru",
+          "code": "N-CMP",
+          "name": "Compresor Centrífugo de Gas K-601 (Succión 25 barg → Descarga 75 barg)",
+          "nodeLimits": "Desde scrubber de succión V-600 (MAWP 25 barg), compresor K-601, válvula antirretorno CK-601 y válvula de corte rápido SDV-602 hasta cabezal de descarga (75 barg).",
+          "designIntent": "Comprimir gas de proceso desde 15 barg hasta 75 barg con válvula antirretorno en descarga, SDV enclavada y protección antisurge.",
+          "normalParams": "P_suc = 15 barg (MAWP V-600 = 25 barg) | P_desc = 75 barg",
+          "pids": "Crawley & Tyler (HAZOP: Guide to Best Practice, 3rd Ed.) · Kletz · API 617",
+          "diagramSvg": "<svg viewBox=\"0 0 560 165\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:560px;background:#0f172a;border-radius:6px;border:1px solid #334155;\">\n          <rect x=\"85\" y=\"14\" width=\"380\" height=\"138\" rx=\"8\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"6,4\"/>\n          <text x=\"98\" y=\"30\" fill=\"#fde047\" font-size=\"11\" font-family=\"monospace\" font-weight=\"bold\">NODO N-CMP (Compresor K-601 · 15 → 75 barg)</text>\n          <rect x=\"108\" y=\"54\" width=\"46\" height=\"78\" rx=\"14\" fill=\"#1e293b\" stroke=\"#38bdf8\" stroke-width=\"2.2\"/>\n          <text x=\"113\" y=\"96\" fill=\"#e2e8f0\" font-size=\"9.5\" font-family=\"monospace\">V-600</text>\n          <polygon points=\"125,54 137,54 131,42\" fill=\"#ef4444\"/>\n          <text x=\"140\" y=\"48\" fill=\"#fca5a5\" font-size=\"9\" font-family=\"monospace\">PSV-600</text>\n          <line x1=\"154\" y1=\"90\" x2=\"235\" y2=\"90\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/>\n          <polygon points=\"235,66 305,78 305,102 235,114\" fill=\"#1e293b\" stroke=\"#f97316\" stroke-width=\"2.5\"/>\n          <text x=\"252\" y=\"94\" fill=\"#fdba74\" font-size=\"11\" font-family=\"monospace\" font-weight=\"bold\">K-601</text>\n          <line x1=\"305\" y1=\"90\" x2=\"515\" y2=\"90\" stroke=\"#f97316\" stroke-width=\"3\"/>\n          <polygon points=\"345,83 360,90 345,97\" fill=\"#eab308\"/>\n          <line x1=\"360\" y1=\"83\" x2=\"360\" y2=\"97\" stroke=\"#eab308\" stroke-width=\"2.5\"/>\n          <text x=\"336\" y=\"74\" fill=\"#fde047\" font-size=\"9\" font-family=\"monospace\">CK-601</text>\n          <polygon points=\"402,83 418,90 402,97\" fill=\"#ef4444\"/>\n          <polygon points=\"434,83 418,90 434,97\" fill=\"#ef4444\"/>\n          <text x=\"396\" y=\"74\" fill=\"#fca5a5\" font-size=\"9\" font-family=\"monospace\">SDV-602</text>\n          <text x=\"472\" y=\"80\" fill=\"#fdba74\" font-size=\"9.5\" font-family=\"monospace\">75 barg →</text>\n        </svg>",
+          "status": "en_taller"
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "sc_my7uotem_q6azj",
+          "nodeId": "node_my7uotem_bvzru",
+          "parameter": "Flujo",
+          "guideword": "INVERSO",
+          "deviation": "INVERSO FLUJO (Retroceso de Gas en Compresor K-601)",
+          "cause": "Parada súbita del compresor K-601 por falla eléctrica coincidente con traba abierta de válvula check de descarga CK-601.",
+          "causeInstrumentTag": "K-601, CK-601",
+          "causeInstrumentDetail": "Falla de válvula de retención en descarga permitiendo despresurización inversa a 75 barg",
+          "consequence": "Giro inverso del rotor a sobrevelocidad destructiva, falla de sellos secos, sobrepresión del scrubber de succión (25 barg) y fuga mayor de gas inflamable (S5).",
+          "inherentRisk": {
+            "P": 5,
+            "A": 3,
+            "E": 5,
+            "R": 4,
+            "F": "C"
+          },
+          "safeguards": [
+            {
+              "id": "sg_my7uotem_jf4w0",
+              "text": "Válvula de corte rápido SDV-602 en descarga enclavada al disparo de K-601 (cierre < 2 s)",
+              "instrumentTag": "SDV-602",
+              "sharedInstrument": false,
+              "isIpl": true,
+              "pfd": 0.01,
+              "iplType": "sis"
+            },
+            {
+              "id": "sg_my7uotem_ab7sw",
+              "text": "PSV-600 en scrubber de succión calibrada a 24.5 barg hacia antorcha",
+              "instrumentTag": "PSV-600",
+              "sharedInstrument": false,
+              "isIpl": true,
+              "pfd": 0.01,
+              "iplType": "relief"
+            }
+          ],
+          "residualRisk": {
+            "P": 5,
+            "A": 3,
+            "E": 5,
+            "R": 4,
+            "F": "A"
+          },
+          "requireLopa": true,
+          "recommendations": "No depender únicamente de la check valve CK-601: verificar tiempo de cierre (<2 s) de SDV-602 y programa de inspección de internos de CK-601.",
+          "notes": "Fuente: Crawley & Tyler (HAZOP: Guide to Best Practice, 3rd Ed.) · Kletz · API 617"
+        }
+      ]
+    },
+    "whatif": {
+      "sections": [],
+      "scenarios": []
+    },
+    "lopa": {
+      "studies": [
+        {
+          "id": "lopa_my7uotem_vpiip",
+          "code": "LOPA-01",
+          "sourceType": "HAZOP",
+          "sourceId": "sc_my7uotem_q6azj",
+          "title": "N-CMP: INVERSO FLUJO (Retroceso de Gas en Compresor K-601)",
+          "consequence": "Giro inverso del rotor a sobrevelocidad destructiva, falla de sellos secos, sobrepresión del scrubber de succión (25 barg) y fuga mayor de gas inflamable (S5).",
+          "severityLevel": 5,
+          "targetFreq": 0.00001,
+          "initiatingEvent": "Parada súbita del compresor K-601 por falla eléctrica coincidente con traba abierta de válvula check de descarga CK-601.",
+          "initiatingFreq": 0.1,
+          "ieInstrumentTag": "K-601",
+          "ieConflict": "",
+          "modifiers": [
+            {
+              "id": "mod_my7uotem_yrgvq",
+              "label": "Probabilidad de ignición / exposición",
+              "prob": 0.3
+            }
+          ],
+          "ipls": [
+            {
+              "id": "lipl_my7uotem_6zzgd",
+              "text": "Válvula de corte rápido SDV-602 en descarga enclavada al disparo de K-601 (cierre < 2 s)",
+              "instrumentTag": "SDV-602",
+              "pfd": 0.01,
+              "iplType": "sis",
+              "enabled": true
+            },
+            {
+              "id": "lipl_my7uotem_8kdzd",
+              "text": "PSV-600 en scrubber de succión calibrada a 24.5 barg hacia antorcha",
+              "instrumentTag": "PSV-600",
+              "pfd": 0.01,
+              "iplType": "relief",
+              "enabled": true
+            }
+          ],
+          "notes": "Generado desde BIB-06 (Crawley & Tyler (HAZOP: Guide to Best Practice, 3rd Ed.) · Kletz · API 617)."
+        }
+      ]
+    },
+    "bowtie": {
+      "diagrams": [
+        {
+          "id": "bt_my7uotem_cpnp8",
+          "code": "BT-08",
+          "hazard": "N-CMP: Compresor Centrífugo de Gas K-601 (Succión 25 barg → Descarga 75 barg)",
+          "topEvent": "INVERSO FLUJO (Retroceso de Gas en Compresor K-601)",
+          "threats": [
+            {
+              "id": "th_my7uotem_jx8w0",
+              "text": "Parada súbita del compresor K-601 por falla eléctrica coincidente con traba abierta de válvula check de descarga CK-601.",
+              "barriers": [
+                {
+                  "id": "br_my7uotem_uud4g",
+                  "text": "Válvula de corte rápido SDV-602 en descarga enclavada al disparo de K-601 (cierre < 2 s)",
+                  "type": "IPL",
+                  "pfd": "0.01",
+                  "tag": "SDV-602",
+                  "status": "Efectiva",
+                  "degradation": ""
+                },
+                {
+                  "id": "br_my7uotem_wu6vs",
+                  "text": "PSV-600 en scrubber de succión calibrada a 24.5 barg hacia antorcha",
+                  "type": "IPL",
+                  "pfd": "0.01",
+                  "tag": "PSV-600",
+                  "status": "Efectiva",
+                  "degradation": ""
+                }
+              ]
+            }
+          ],
+          "consequences": [
+            {
+              "id": "co_my7uotem_wf20v",
+              "text": "Giro inverso del rotor a sobrevelocidad destructiva, falla de sellos secos, sobrepresión del scrubber de succión (25 barg) y fuga mayor de gas inflamable (S5).",
+              "severity": 5,
+              "barriers": []
+            }
+          ]
+        }
+      ]
+    },
+    "moc": {
+      "items": [],
+      "pssr": []
+    },
+    "api754": {
+      "manHours": 200000,
+      "events": []
+    },
+    "causeEffect": {
+      "causes": [],
+      "effects": [],
+      "grid": {}
+    },
+    "sif": {
+      "loops": []
+    },
+    "fmea": {
+      "rows": []
+    }
+  },
+  "actions": [
+    {
+      "id": "act_my7uotem_73wb8",
+      "code": "REC-001",
+      "origin": "HAZOP",
+      "originId": "sc_my7uotem_q6azj",
+      "description": "No depender únicamente de la check valve CK-601: verificar tiempo de cierre (<2 s) de SDV-602 y programa de inspección de internos de CK-601.",
+      "owner": "Ing. Procesos / I&C",
+      "discipline": "Procesos",
+      "priority": "Alta",
+      "dueDate": "2027-03-01",
+      "status": "Abierta",
+      "closureNotes": ""
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "snap_my7uotem_3gfsi",
+      "name": "Caso Base — Rev. 0",
+      "notes": "Instantánea inicial del ejemplo.",
+      "createdAt": "2026-12-28T22:30:19.102Z",
+      "data": {
+        "schemaVersion": "1.2.0",
+        "app": "Pesimist",
+        "meta": {
+          "id": "proj_my7uotel_7czdt",
+          "name": "Ejemplo 08 (BIB-06) — Compresor Centrífugo de Gas K-601 (Succión 25 barg → Descarga 75 barg)",
+          "facility": "Planta de Referencia Bibliográfica",
+          "unit": "N-CMP",
+          "client": "",
+          "revision": "Rev. 0",
+          "standard": "Crawley & Tyler (HAZOP: Guide to Best Practice, 3rd Ed.) · Kletz · API 617",
+          "createdAt": "2026-12-28T22:30:19.101Z",
+          "updatedAt": "2026-12-28T22:30:19.101Z"
+        },
+        "psi": {
+          "pids": [
+            {
+              "id": "pid_my7uotel_1dgnk",
+              "code": "PID-N-CMP-001",
+              "title": "Compresor Centrífugo de Gas K-601 (Succión 25 barg → Descarga 75 barg)",
+              "rev": "Rev. 0"
+            }
+          ],
+          "equipment": [
+            {
+              "id": "eq_my7uotel_9htrk",
+              "tag": "N-CMP",
+              "name": "Compresor Centrífugo de Gas K-601 (Succión 25 barg → Descarga 75 barg)",
+              "type": "Equipo Principal",
+              "pDesign": "P_suc = 15 barg (MAWP V-600 = 25 barg) | P_desc = 75 barg",
+              "tDesign": "",
+              "fluid": "Proceso"
+            }
+          ],
+          "notes": ""
+        },
+        "team": [
+          {
+            "id": "tm_1",
+            "name": "Ing. Facilitador PSM",
+            "role": "Facilitador",
+            "discipline": "Seguridad de Procesos",
+            "company": "Ingeniería"
+          },
+          {
+            "id": "tm_2",
+            "name": "Ing. Procesos Sr.",
+            "role": "Especialista",
+            "discipline": "Procesos",
+            "company": "Ingeniería"
+          },
+          {
+            "id": "tm_3",
+            "name": "Ing. Instrumentación y Control",
+            "role": "Especialista I&C",
+            "discipline": "Instrumentación",
+            "company": "Ingeniería"
+          },
+          {
+            "id": "tm_4",
+            "name": "Jefe de Operaciones",
+            "role": "Operaciones",
+            "discipline": "Producción",
+            "company": "Planta"
+          }
+        ],
+        "sessions": [],
+        "previousIncidents": [],
+        "parkingLot": [],
+        "revalidationMocs": [],
+        "riskMatrix": {
+          "name": "Matriz Oil & Gas 5x5 (Estándar Pesimist)",
+          "severities": [
+            {
+              "level": 1,
+              "label": "Insignificante",
+              "targetFreq": 0.1,
+              "P": "Sin lesión o primeros auxilios menores",
+              "A": "Sin impacto ambiental o derrame < 0.1 bbl contenido",
+              "E": "Daño < USD 10k / Sin pérdida de producción",
+              "R": "Sin impacto mediático"
+            },
+            {
+              "level": 2,
+              "label": "Menor",
+              "targetFreq": 0.01,
+              "P": "Lesión con tratamiento médico (MTC)",
+              "A": "Derrame menor (0.1–1 bbl) contenido en planta",
+              "E": "Daño USD 10k–100k / Parada < 1 día",
+              "R": "Queja local puntual"
+            },
+            {
+              "level": 3,
+              "label": "Moderado",
+              "targetFreq": 0.001,
+              "P": "Lesión con tiempo perdido (LTI)",
+              "A": "Derrame moderado (1–10 bbl), remediación localizada",
+              "E": "Daño USD 100k–1M / Parada 1–7 días",
+              "R": "Atención de prensa local / autoridad"
+            },
+            {
+              "level": 4,
+              "label": "Mayor",
+              "targetFreq": 0.0001,
+              "P": "Incapacidad permanente o 1 fatalidad",
+              "A": "Derrame significativo (>10 bbl) fuera de límites",
+              "E": "Daño USD 1M–10M / Parada prolongada",
+              "R": "Cobertura regional / sanción regulatoria"
+            },
+            {
+              "level": 5,
+              "label": "Catastrófico",
+              "targetFreq": 0.00001,
+              "P": "Múltiples fatalidades",
+              "A": "Daño ambiental masivo / irreversible",
+              "E": "Daño > USD 10M / Pérdida total de unidad",
+              "R": "Impacto nacional/internacional severo"
+            }
+          ],
+          "frequencies": [
+            {
+              "code": "A",
+              "label": "Remoto",
+              "desc": "< 10⁻⁵ / año (Casi imposible en la industria)"
+            },
+            {
+              "code": "B",
+              "label": "Improbable",
+              "desc": "10⁻⁵ a 10⁻⁴ / año (Ha ocurrido en la industria)"
+            },
+            {
+              "code": "C",
+              "label": "Posible",
+              "desc": "10⁻⁴ a 10⁻³ / año (Ha ocurrido en la compañía)"
+            },
+            {
+              "code": "D",
+              "label": "Probable",
+              "desc": "10⁻³ a 10⁻² / año (Ocurre 1 vez en vida útil)"
+            },
+            {
+              "code": "E",
+              "label": "Frecuente",
+              "desc": "> 10⁻² / año (Ocurre varias veces en planta)"
+            }
+          ],
+          "grid": [
+            [
+              "low",
+              "low",
+              "low",
+              "medium",
+              "medium"
+            ],
+            [
+              "low",
+              "low",
+              "medium",
+              "medium",
+              "high"
+            ],
+            [
+              "low",
+              "medium",
+              "medium",
+              "high",
+              "high"
+            ],
+            [
+              "medium",
+              "medium",
+              "high",
+              "extreme",
+              "extreme"
+            ],
+            [
+              "medium",
+              "high",
+              "extreme",
+              "extreme",
+              "extreme"
+            ]
+          ],
+          "levels": {
+            "low": {
+              "label": "BAJO",
+              "short": "B",
+              "rank": 1,
+              "action": "Tolerable — Mantener controles rutinarios"
+            },
+            "medium": {
+              "label": "MEDIO",
+              "short": "M",
+              "rank": 2,
+              "action": "ALARP — Evaluar mejoras costo-efectivas"
+            },
+            "high": {
+              "label": "ALTO",
+              "short": "A",
+              "rank": 3,
+              "action": "No deseable — Requiere mitigación / evaluar LOPA"
+            },
+            "extreme": {
+              "label": "EXTREMO",
+              "short": "E",
+              "rank": 4,
+              "action": "Intolerable — Acción inmediata / LOPA obligatorio"
+            }
+          }
+        },
+        "libraries": {
+          "safeguards": [
+            {
+              "id": "sg-psv",
+              "text": "Válvula de Seguridad y Alivio (PSV) calibrada a MAWP",
+              "isIpl": true,
+              "pfd": 0.01,
+              "category": "Alivio",
+              "iplType": "relief"
+            },
+            {
+              "id": "sg-bpcs",
+              "text": "Lazo de control básico de proceso (BPCS independiente)",
+              "isIpl": true,
+              "pfd": 0.1,
+              "category": "Control",
+              "iplType": "bpcs"
+            },
+            {
+              "id": "sg-alarm",
+              "text": "Alarma en sala de control (PAH/LAH/TAH) con respuesta de operador (>10 min)",
+              "isIpl": true,
+              "pfd": 0.1,
+              "category": "Alarma",
+              "iplType": "alarm"
+            },
+            {
+              "id": "sg-sis1",
+              "text": "Función Instrumentada de Seguridad (SIF — SIL 1)",
+              "isIpl": true,
+              "pfd": 0.1,
+              "category": "SIS",
+              "iplType": "sis"
+            },
+            {
+              "id": "sg-sis2",
+              "text": "Función Instrumentada de Seguridad (SIF — SIL 2)",
+              "isIpl": true,
+              "pfd": 0.01,
+              "category": "SIS",
+              "iplType": "sis"
+            },
+            {
+              "id": "sg-sis3",
+              "text": "Función Instrumentada de Seguridad (SIF — SIL 3)",
+              "isIpl": true,
+              "pfd": 0.001,
+              "category": "SIS",
+              "iplType": "sis"
+            },
+            {
+              "id": "sg-dike",
+              "text": "Recinto de contención secundaria / Dique",
+              "isIpl": true,
+              "pfd": 0.01,
+              "category": "Mitigación",
+              "iplType": "passive"
+            },
+            {
+              "id": "sg-check",
+              "text": "Válvula de retención (Check Valve) en descarga",
+              "isIpl": false,
+              "pfd": 0.1,
+              "category": "Mecánica",
+              "iplType": "mechanical"
+            },
+            {
+              "id": "sg-rd",
+              "text": "Disco de ruptura (Rupture Disk)",
+              "isIpl": true,
+              "pfd": 0.01,
+              "category": "Alivio",
+              "iplType": "relief"
+            },
+            {
+              "id": "sg-design",
+              "text": "Diseño mecánico para presión máxima de cierre de bomba (Shut-off)",
+              "isIpl": true,
+              "pfd": 0.01,
+              "category": "Diseño",
+              "iplType": "passive"
+            },
+            {
+              "id": "sg-fg",
+              "text": "Sistema de detección de fuego y gas (F&G) + ESD",
+              "isIpl": false,
+              "pfd": 0.1,
+              "category": "Mitigación",
+              "iplType": "mitigation"
+            },
+            {
+              "id": "sg-proc",
+              "text": "Procedimiento operativo estándar (SOP) y permiso de trabajo",
+              "isIpl": false,
+              "pfd": 1,
+              "category": "Administrativa",
+              "iplType": "admin"
+            }
+          ]
+        },
+        "modules": {
+          "hazop": {
+            "nodes": [
+              {
+                "id": "node_my7uotem_bvzru",
+                "code": "N-CMP",
+                "name": "Compresor Centrífugo de Gas K-601 (Succión 25 barg → Descarga 75 barg)",
+                "nodeLimits": "Desde scrubber de succión V-600 (MAWP 25 barg), compresor K-601, válvula antirretorno CK-601 y válvula de corte rápido SDV-602 hasta cabezal de descarga (75 barg).",
+                "designIntent": "Comprimir gas de proceso desde 15 barg hasta 75 barg con válvula antirretorno en descarga, SDV enclavada y protección antisurge.",
+                "normalParams": "P_suc = 15 barg (MAWP V-600 = 25 barg) | P_desc = 75 barg",
+                "pids": "Crawley & Tyler (HAZOP: Guide to Best Practice, 3rd Ed.) · Kletz · API 617",
+                "diagramSvg": "<svg viewBox=\"0 0 560 165\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:560px;background:#0f172a;border-radius:6px;border:1px solid #334155;\">\n          <rect x=\"85\" y=\"14\" width=\"380\" height=\"138\" rx=\"8\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"6,4\"/>\n          <text x=\"98\" y=\"30\" fill=\"#fde047\" font-size=\"11\" font-family=\"monospace\" font-weight=\"bold\">NODO N-CMP (Compresor K-601 · 15 → 75 barg)</text>\n          <rect x=\"108\" y=\"54\" width=\"46\" height=\"78\" rx=\"14\" fill=\"#1e293b\" stroke=\"#38bdf8\" stroke-width=\"2.2\"/>\n          <text x=\"113\" y=\"96\" fill=\"#e2e8f0\" font-size=\"9.5\" font-family=\"monospace\">V-600</text>\n          <polygon points=\"125,54 137,54 131,42\" fill=\"#ef4444\"/>\n          <text x=\"140\" y=\"48\" fill=\"#fca5a5\" font-size=\"9\" font-family=\"monospace\">PSV-600</text>\n          <line x1=\"154\" y1=\"90\" x2=\"235\" y2=\"90\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/>\n          <polygon points=\"235,66 305,78 305,102 235,114\" fill=\"#1e293b\" stroke=\"#f97316\" stroke-width=\"2.5\"/>\n          <text x=\"252\" y=\"94\" fill=\"#fdba74\" font-size=\"11\" font-family=\"monospace\" font-weight=\"bold\">K-601</text>\n          <line x1=\"305\" y1=\"90\" x2=\"515\" y2=\"90\" stroke=\"#f97316\" stroke-width=\"3\"/>\n          <polygon points=\"345,83 360,90 345,97\" fill=\"#eab308\"/>\n          <line x1=\"360\" y1=\"83\" x2=\"360\" y2=\"97\" stroke=\"#eab308\" stroke-width=\"2.5\"/>\n          <text x=\"336\" y=\"74\" fill=\"#fde047\" font-size=\"9\" font-family=\"monospace\">CK-601</text>\n          <polygon points=\"402,83 418,90 402,97\" fill=\"#ef4444\"/>\n          <polygon points=\"434,83 418,90 434,97\" fill=\"#ef4444\"/>\n          <text x=\"396\" y=\"74\" fill=\"#fca5a5\" font-size=\"9\" font-family=\"monospace\">SDV-602</text>\n          <text x=\"472\" y=\"80\" fill=\"#fdba74\" font-size=\"9.5\" font-family=\"monospace\">75 barg →</text>\n        </svg>",
+                "status": "en_taller"
+              }
+            ],
+            "scenarios": [
+              {
+                "id": "sc_my7uotem_q6azj",
+                "nodeId": "node_my7uotem_bvzru",
+                "parameter": "Flujo",
+                "guideword": "INVERSO",
+                "deviation": "INVERSO FLUJO (Retroceso de Gas en Compresor K-601)",
+                "cause": "Parada súbita del compresor K-601 por falla eléctrica coincidente con traba abierta de válvula check de descarga CK-601.",
+                "causeInstrumentTag": "K-601, CK-601",
+                "causeInstrumentDetail": "Falla de válvula de retención en descarga permitiendo despresurización inversa a 75 barg",
+                "consequence": "Giro inverso del rotor a sobrevelocidad destructiva, falla de sellos secos, sobrepresión del scrubber de succión (25 barg) y fuga mayor de gas inflamable (S5).",
+                "inherentRisk": {
+                  "P": 5,
+                  "A": 3,
+                  "E": 5,
+                  "R": 4,
+                  "F": "C"
+                },
+                "safeguards": [
+                  {
+                    "id": "sg_my7uotem_jf4w0",
+                    "text": "Válvula de corte rápido SDV-602 en descarga enclavada al disparo de K-601 (cierre < 2 s)",
+                    "instrumentTag": "SDV-602",
+                    "sharedInstrument": false,
+                    "isIpl": true,
+                    "pfd": 0.01,
+                    "iplType": "sis"
+                  },
+                  {
+                    "id": "sg_my7uotem_ab7sw",
+                    "text": "PSV-600 en scrubber de succión calibrada a 24.5 barg hacia antorcha",
+                    "instrumentTag": "PSV-600",
+                    "sharedInstrument": false,
+                    "isIpl": true,
+                    "pfd": 0.01,
+                    "iplType": "relief"
+                  }
+                ],
+                "residualRisk": {
+                  "P": 5,
+                  "A": 3,
+                  "E": 5,
+                  "R": 4,
+                  "F": "A"
+                },
+                "requireLopa": true,
+                "recommendations": "No depender únicamente de la check valve CK-601: verificar tiempo de cierre (<2 s) de SDV-602 y programa de inspección de internos de CK-601.",
+                "notes": "Fuente: Crawley & Tyler (HAZOP: Guide to Best Practice, 3rd Ed.) · Kletz · API 617"
+              }
+            ]
+          },
+          "whatif": {
+            "sections": [],
+            "scenarios": []
+          },
+          "lopa": {
+            "studies": [
+              {
+                "id": "lopa_my7uotem_vpiip",
+                "code": "LOPA-01",
+                "sourceType": "HAZOP",
+                "sourceId": "sc_my7uotem_q6azj",
+                "title": "N-CMP: INVERSO FLUJO (Retroceso de Gas en Compresor K-601)",
+                "consequence": "Giro inverso del rotor a sobrevelocidad destructiva, falla de sellos secos, sobrepresión del scrubber de succión (25 barg) y fuga mayor de gas inflamable (S5).",
+                "severityLevel": 5,
+                "targetFreq": 0.00001,
+                "initiatingEvent": "Parada súbita del compresor K-601 por falla eléctrica coincidente con traba abierta de válvula check de descarga CK-601.",
+                "initiatingFreq": 0.1,
+                "ieInstrumentTag": "K-601",
+                "ieConflict": "",
+                "modifiers": [
+                  {
+                    "id": "mod_my7uotem_yrgvq",
+                    "label": "Probabilidad de ignición / exposición",
+                    "prob": 0.3
+                  }
+                ],
+                "ipls": [
+                  {
+                    "id": "lipl_my7uotem_6zzgd",
+                    "text": "Válvula de corte rápido SDV-602 en descarga enclavada al disparo de K-601 (cierre < 2 s)",
+                    "instrumentTag": "SDV-602",
+                    "pfd": 0.01,
+                    "iplType": "sis",
+                    "enabled": true
+                  },
+                  {
+                    "id": "lipl_my7uotem_8kdzd",
+                    "text": "PSV-600 en scrubber de succión calibrada a 24.5 barg hacia antorcha",
+                    "instrumentTag": "PSV-600",
+                    "pfd": 0.01,
+                    "iplType": "relief",
+                    "enabled": true
+                  }
+                ],
+                "notes": "Generado desde BIB-06 (Crawley & Tyler (HAZOP: Guide to Best Practice, 3rd Ed.) · Kletz · API 617)."
+              }
+            ]
+          },
+          "bowtie": {
+            "diagrams": [
+              {
+                "id": "bt_my7uotem_cpnp8",
+                "code": "BT-08",
+                "hazard": "N-CMP: Compresor Centrífugo de Gas K-601 (Succión 25 barg → Descarga 75 barg)",
+                "topEvent": "INVERSO FLUJO (Retroceso de Gas en Compresor K-601)",
+                "threats": [
+                  {
+                    "id": "th_my7uotem_jx8w0",
+                    "text": "Parada súbita del compresor K-601 por falla eléctrica coincidente con traba abierta de válvula check de descarga CK-601.",
+                    "barriers": [
+                      {
+                        "id": "br_my7uotem_uud4g",
+                        "text": "Válvula de corte rápido SDV-602 en descarga enclavada al disparo de K-601 (cierre < 2 s)",
+                        "type": "IPL",
+                        "pfd": "0.01",
+                        "tag": "SDV-602",
+                        "status": "Efectiva",
+                        "degradation": ""
+                      },
+                      {
+                        "id": "br_my7uotem_wu6vs",
+                        "text": "PSV-600 en scrubber de succión calibrada a 24.5 barg hacia antorcha",
+                        "type": "IPL",
+                        "pfd": "0.01",
+                        "tag": "PSV-600",
+                        "status": "Efectiva",
+                        "degradation": ""
+                      }
+                    ]
+                  }
+                ],
+                "consequences": [
+                  {
+                    "id": "co_my7uotem_wf20v",
+                    "text": "Giro inverso del rotor a sobrevelocidad destructiva, falla de sellos secos, sobrepresión del scrubber de succión (25 barg) y fuga mayor de gas inflamable (S5).",
+                    "severity": 5,
+                    "barriers": []
+                  }
+                ]
+              }
+            ]
+          },
+          "moc": {
+            "items": [],
+            "pssr": []
+          },
+          "api754": {
+            "manHours": 200000,
+            "events": []
+          },
+          "causeEffect": {
+            "causes": [],
+            "effects": [],
+            "grid": {}
+          },
+          "sif": {
+            "loops": []
+          },
+          "fmea": {
+            "rows": []
+          }
+        },
+        "actions": [
+          {
+            "id": "act_my7uotem_73wb8",
+            "code": "REC-001",
+            "origin": "HAZOP",
+            "originId": "sc_my7uotem_q6azj",
+            "description": "No depender únicamente de la check valve CK-601: verificar tiempo de cierre (<2 s) de SDV-602 y programa de inspección de internos de CK-601.",
+            "owner": "Ing. Procesos / I&C",
+            "discipline": "Procesos",
+            "priority": "Alta",
+            "dueDate": "2027-03-01",
+            "status": "Abierta",
+            "closureNotes": ""
+          }
+        ],
+        "snapshots": []
+      }
+    }
+  ]
+}

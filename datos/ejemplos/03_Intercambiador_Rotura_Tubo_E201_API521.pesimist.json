@@ -1,0 +1,1121 @@
+{
+  "schemaVersion": "1.2.0",
+  "app": "Pesimist",
+  "meta": {
+    "id": "proj_my7uoteh_q1n01",
+    "name": "Ejemplo 03 (BIB-01) — Intercambiador Casco y Tubos E-201 — Lado Agua de Enfriamiento (Casco 150#)",
+    "facility": "Planta de Referencia Bibliográfica",
+    "unit": "N-HX",
+    "client": "",
+    "revision": "Rev. 0",
+    "standard": "CCPS Guidelines for Hazard Evaluation Procedures (3rd Ed., Cap. 5) · API RP 521 (Sec. 4.4.14)",
+    "createdAt": "2026-12-28T22:30:19.097Z",
+    "updatedAt": "2026-12-28T22:30:19.097Z"
+  },
+  "psi": {
+    "pids": [
+      {
+        "id": "pid_my7uoteh_ikw9d",
+        "code": "PID-N-HX-001",
+        "title": "Intercambiador Casco y Tubos E-201 — Lado Agua de Enfriamiento (Casco 150#)",
+        "rev": "Rev. 0"
+      }
+    ],
+    "equipment": [
+      {
+        "id": "eq_my7uoteh_33zkb",
+        "tag": "N-HX",
+        "name": "Intercambiador Casco y Tubos E-201 — Lado Agua de Enfriamiento (Casco 150#)",
+        "type": "Equipo Principal",
+        "pDesign": "P_tubos = 60 barg (600#) | P_casco = 6 barg (MAWP 12 barg, 150#) | Regla 2/3 API 521 aplica (60 > 1.5×12)",
+        "tDesign": "",
+        "fluid": "Proceso"
+      }
+    ],
+    "notes": ""
+  },
+  "team": [
+    {
+      "id": "tm_1",
+      "name": "Ing. Facilitador PSM",
+      "role": "Facilitador",
+      "discipline": "Seguridad de Procesos",
+      "company": "Ingeniería"
+    },
+    {
+      "id": "tm_2",
+      "name": "Ing. Procesos Sr.",
+      "role": "Especialista",
+      "discipline": "Procesos",
+      "company": "Ingeniería"
+    },
+    {
+      "id": "tm_3",
+      "name": "Ing. Instrumentación y Control",
+      "role": "Especialista I&C",
+      "discipline": "Instrumentación",
+      "company": "Ingeniería"
+    },
+    {
+      "id": "tm_4",
+      "name": "Jefe de Operaciones",
+      "role": "Operaciones",
+      "discipline": "Producción",
+      "company": "Planta"
+    }
+  ],
+  "sessions": [],
+  "previousIncidents": [],
+  "parkingLot": [],
+  "revalidationMocs": [],
+  "riskMatrix": {
+    "name": "Matriz Oil & Gas 5x5 (Estándar Pesimist)",
+    "severities": [
+      {
+        "level": 1,
+        "label": "Insignificante",
+        "targetFreq": 0.1,
+        "P": "Sin lesión o primeros auxilios menores",
+        "A": "Sin impacto ambiental o derrame < 0.1 bbl contenido",
+        "E": "Daño < USD 10k / Sin pérdida de producción",
+        "R": "Sin impacto mediático"
+      },
+      {
+        "level": 2,
+        "label": "Menor",
+        "targetFreq": 0.01,
+        "P": "Lesión con tratamiento médico (MTC)",
+        "A": "Derrame menor (0.1–1 bbl) contenido en planta",
+        "E": "Daño USD 10k–100k / Parada < 1 día",
+        "R": "Queja local puntual"
+      },
+      {
+        "level": 3,
+        "label": "Moderado",
+        "targetFreq": 0.001,
+        "P": "Lesión con tiempo perdido (LTI)",
+        "A": "Derrame moderado (1–10 bbl), remediación localizada",
+        "E": "Daño USD 100k–1M / Parada 1–7 días",
+        "R": "Atención de prensa local / autoridad"
+      },
+      {
+        "level": 4,
+        "label": "Mayor",
+        "targetFreq": 0.0001,
+        "P": "Incapacidad permanente o 1 fatalidad",
+        "A": "Derrame significativo (>10 bbl) fuera de límites",
+        "E": "Daño USD 1M–10M / Parada prolongada",
+        "R": "Cobertura regional / sanción regulatoria"
+      },
+      {
+        "level": 5,
+        "label": "Catastrófico",
+        "targetFreq": 0.00001,
+        "P": "Múltiples fatalidades",
+        "A": "Daño ambiental masivo / irreversible",
+        "E": "Daño > USD 10M / Pérdida total de unidad",
+        "R": "Impacto nacional/internacional severo"
+      }
+    ],
+    "frequencies": [
+      {
+        "code": "A",
+        "label": "Remoto",
+        "desc": "< 10⁻⁵ / año (Casi imposible en la industria)"
+      },
+      {
+        "code": "B",
+        "label": "Improbable",
+        "desc": "10⁻⁵ a 10⁻⁴ / año (Ha ocurrido en la industria)"
+      },
+      {
+        "code": "C",
+        "label": "Posible",
+        "desc": "10⁻⁴ a 10⁻³ / año (Ha ocurrido en la compañía)"
+      },
+      {
+        "code": "D",
+        "label": "Probable",
+        "desc": "10⁻³ a 10⁻² / año (Ocurre 1 vez en vida útil)"
+      },
+      {
+        "code": "E",
+        "label": "Frecuente",
+        "desc": "> 10⁻² / año (Ocurre varias veces en planta)"
+      }
+    ],
+    "grid": [
+      [
+        "low",
+        "low",
+        "low",
+        "medium",
+        "medium"
+      ],
+      [
+        "low",
+        "low",
+        "medium",
+        "medium",
+        "high"
+      ],
+      [
+        "low",
+        "medium",
+        "medium",
+        "high",
+        "high"
+      ],
+      [
+        "medium",
+        "medium",
+        "high",
+        "extreme",
+        "extreme"
+      ],
+      [
+        "medium",
+        "high",
+        "extreme",
+        "extreme",
+        "extreme"
+      ]
+    ],
+    "levels": {
+      "low": {
+        "label": "BAJO",
+        "short": "B",
+        "rank": 1,
+        "action": "Tolerable — Mantener controles rutinarios"
+      },
+      "medium": {
+        "label": "MEDIO",
+        "short": "M",
+        "rank": 2,
+        "action": "ALARP — Evaluar mejoras costo-efectivas"
+      },
+      "high": {
+        "label": "ALTO",
+        "short": "A",
+        "rank": 3,
+        "action": "No deseable — Requiere mitigación / evaluar LOPA"
+      },
+      "extreme": {
+        "label": "EXTREMO",
+        "short": "E",
+        "rank": 4,
+        "action": "Intolerable — Acción inmediata / LOPA obligatorio"
+      }
+    }
+  },
+  "libraries": {
+    "safeguards": [
+      {
+        "id": "sg-psv",
+        "text": "Válvula de Seguridad y Alivio (PSV) calibrada a MAWP",
+        "isIpl": true,
+        "pfd": 0.01,
+        "category": "Alivio",
+        "iplType": "relief"
+      },
+      {
+        "id": "sg-bpcs",
+        "text": "Lazo de control básico de proceso (BPCS independiente)",
+        "isIpl": true,
+        "pfd": 0.1,
+        "category": "Control",
+        "iplType": "bpcs"
+      },
+      {
+        "id": "sg-alarm",
+        "text": "Alarma en sala de control (PAH/LAH/TAH) con respuesta de operador (>10 min)",
+        "isIpl": true,
+        "pfd": 0.1,
+        "category": "Alarma",
+        "iplType": "alarm"
+      },
+      {
+        "id": "sg-sis1",
+        "text": "Función Instrumentada de Seguridad (SIF — SIL 1)",
+        "isIpl": true,
+        "pfd": 0.1,
+        "category": "SIS",
+        "iplType": "sis"
+      },
+      {
+        "id": "sg-sis2",
+        "text": "Función Instrumentada de Seguridad (SIF — SIL 2)",
+        "isIpl": true,
+        "pfd": 0.01,
+        "category": "SIS",
+        "iplType": "sis"
+      },
+      {
+        "id": "sg-sis3",
+        "text": "Función Instrumentada de Seguridad (SIF — SIL 3)",
+        "isIpl": true,
+        "pfd": 0.001,
+        "category": "SIS",
+        "iplType": "sis"
+      },
+      {
+        "id": "sg-dike",
+        "text": "Recinto de contención secundaria / Dique",
+        "isIpl": true,
+        "pfd": 0.01,
+        "category": "Mitigación",
+        "iplType": "passive"
+      },
+      {
+        "id": "sg-check",
+        "text": "Válvula de retención (Check Valve) en descarga",
+        "isIpl": false,
+        "pfd": 0.1,
+        "category": "Mecánica",
+        "iplType": "mechanical"
+      },
+      {
+        "id": "sg-rd",
+        "text": "Disco de ruptura (Rupture Disk)",
+        "isIpl": true,
+        "pfd": 0.01,
+        "category": "Alivio",
+        "iplType": "relief"
+      },
+      {
+        "id": "sg-design",
+        "text": "Diseño mecánico para presión máxima de cierre de bomba (Shut-off)",
+        "isIpl": true,
+        "pfd": 0.01,
+        "category": "Diseño",
+        "iplType": "passive"
+      },
+      {
+        "id": "sg-fg",
+        "text": "Sistema de detección de fuego y gas (F&G) + ESD",
+        "isIpl": false,
+        "pfd": 0.1,
+        "category": "Mitigación",
+        "iplType": "mitigation"
+      },
+      {
+        "id": "sg-proc",
+        "text": "Procedimiento operativo estándar (SOP) y permiso de trabajo",
+        "isIpl": false,
+        "pfd": 1,
+        "category": "Administrativa",
+        "iplType": "admin"
+      }
+    ]
+  },
+  "modules": {
+    "hazop": {
+      "nodes": [
+        {
+          "id": "node_my7uoteh_2my5a",
+          "code": "N-HX",
+          "name": "Intercambiador Casco y Tubos E-201 — Lado Agua de Enfriamiento (Casco 150#)",
+          "nodeLimits": "Desde brida de entrada de agua de enfriamiento (CWS) a casco E-201 hasta válvula de bloqueo en retorno (CWR) hacia torre de enfriamiento (incluye PSV-201 y PT-201).",
+          "designIntent": "Enfriar gas de proceso de 120 °C a 40 °C a 60 barg (lado tubos) usando agua de enfriamiento a 6 barg (lado casco, MAWP 12 barg).",
+          "normalParams": "P_tubos = 60 barg (600#) | P_casco = 6 barg (MAWP 12 barg, 150#) | Regla 2/3 API 521 aplica (60 > 1.5×12)",
+          "pids": "CCPS Guidelines for Hazard Evaluation Procedures (3rd Ed., Cap. 5) · API RP 521 (Sec. 4.4.14)",
+          "diagramSvg": "<svg viewBox=\"0 0 560 170\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:560px;background:#0f172a;border-radius:6px;border:1px solid #334155;\">\n          <rect x=\"135\" y=\"18\" width=\"290\" height=\"134\" rx=\"8\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"6,4\"/>\n          <text x=\"145\" y=\"34\" fill=\"#fde047\" font-size=\"11\" font-family=\"monospace\" font-weight=\"bold\">NODO N-HX (Lado Casco · MAWP 12 barg)</text>\n          <rect x=\"200\" y=\"64\" width=\"160\" height=\"48\" rx=\"16\" fill=\"#1e293b\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/>\n          <line x1=\"60\" y1=\"88\" x2=\"200\" y2=\"88\" stroke=\"#f97316\" stroke-width=\"3\"/>\n          <line x1=\"200\" y1=\"88\" x2=\"360\" y2=\"88\" stroke=\"#f97316\" stroke-width=\"2\" stroke-dasharray=\"4,3\"/>\n          <line x1=\"360\" y1=\"88\" x2=\"500\" y2=\"88\" stroke=\"#f97316\" stroke-width=\"3\"/>\n          <text x=\"65\" y=\"80\" fill=\"#fdba74\" font-size=\"10\" font-family=\"monospace\">Gas 60 barg (Tubos)</text>\n          <text x=\"415\" y=\"80\" fill=\"#fdba74\" font-size=\"10\" font-family=\"monospace\">Gas 40°C</text>\n          <text x=\"262\" y=\"92\" fill=\"#e2e8f0\" font-size=\"11\" font-family=\"monospace\" font-weight=\"bold\">E-201</text>\n          <line x1=\"230\" y1=\"150\" x2=\"230\" y2=\"112\" stroke=\"#22c55e\" stroke-width=\"2.5\"/>\n          <text x=\"150\" y=\"146\" fill=\"#86efac\" font-size=\"10\" font-family=\"monospace\">CWS 6 barg ↑</text>\n          <line x1=\"330\" y1=\"64\" x2=\"330\" y2=\"42\" stroke=\"#22c55e\" stroke-width=\"2.5\"/>\n          <line x1=\"330\" y1=\"42\" x2=\"495\" y2=\"42\" stroke=\"#22c55e\" stroke-width=\"2.5\"/>\n          <text x=\"430\" y=\"36\" fill=\"#86efac\" font-size=\"10\" font-family=\"monospace\">CWR → Torre</text>\n          <line x1=\"280\" y1=\"64\" x2=\"280\" y2=\"42\" stroke=\"#ef4444\" stroke-width=\"2\"/>\n          <polygon points=\"274,42 286,42 280,32\" fill=\"#ef4444\"/>\n          <text x=\"235\" y=\"55\" fill=\"#fca5a5\" font-size=\"10\" font-family=\"monospace\">PSV-201</text>\n          <circle cx=\"388\" cy=\"42\" r=\"10\" fill=\"#0f172a\" stroke=\"#38bdf8\" stroke-width=\"1.8\"/>\n          <text x=\"380\" y=\"45\" fill=\"#38bdf8\" font-size=\"8.5\" font-family=\"monospace\">PT</text>\n          <text x=\"372\" y=\"64\" fill=\"#94a3b8\" font-size=\"9\" font-family=\"monospace\">PT-201</text>\n        </svg>",
+          "status": "en_taller"
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "sc_my7uoteh_lyhfl",
+          "nodeId": "node_my7uoteh_2my5a",
+          "parameter": "Presión",
+          "guideword": "MÁS",
+          "deviation": "MÁS PRESIÓN / CONTAMINACIÓN (Rotura de Tubo E-201)",
+          "cause": "Rotura completa (guillotina) de tubo por corrosión/fatiga térmica, comunicando gas a 60 barg hacia lado agua de enfriamiento (MAWP 12 barg).",
+          "causeInstrumentTag": "E-201-TUBOS",
+          "causeInstrumentDetail": "Falla mecánica de tubo (regla de los 2/3 de API 521: P_alta > 1.5 × P_baja)",
+          "consequence": "Sobrepresión del casco y cabezal de retorno de agua de enfriamiento; fuga de gas inflamable en torre de enfriamiento con ignición/explosión (S5).",
+          "inherentRisk": {
+            "P": 5,
+            "A": 4,
+            "E": 4,
+            "R": 4,
+            "F": "C"
+          },
+          "safeguards": [
+            {
+              "id": "sg_my7uoteh_qbgpd",
+              "text": "PSV-201 en lado casco dimensionada para rotura total de tubo (API 521)",
+              "instrumentTag": "PSV-201",
+              "sharedInstrument": false,
+              "isIpl": true,
+              "pfd": 0.01,
+              "iplType": "relief"
+            },
+            {
+              "id": "sg_my7uoteh_5ztdh",
+              "text": "Alarma de alta presión PAH-201 en retorno de agua de enfriamiento",
+              "instrumentTag": "PT-201",
+              "sharedInstrument": false,
+              "isIpl": true,
+              "pfd": 0.1,
+              "iplType": "alarm"
+            }
+          ],
+          "residualRisk": {
+            "P": 5,
+            "A": 4,
+            "E": 4,
+            "R": 4,
+            "F": "A"
+          },
+          "requireLopa": true,
+          "recommendations": "Verificar capacidad de PSV-201 para rotura total de tubo (flujo bifásico/gas) e instalar detector de gas/hidrocarburo en cabezal de retorno a torre.",
+          "notes": "Fuente: CCPS Guidelines for Hazard Evaluation Procedures (3rd Ed., Cap. 5) · API RP 521 (Sec. 4.4.14)"
+        },
+        {
+          "id": "sc_my7uoteh_7l55d",
+          "nodeId": "node_my7uoteh_2my5a",
+          "parameter": "Flujo",
+          "guideword": "NO / NINGUNO",
+          "deviation": "NO / NINGUNO FLUJO (Bloqueo de Agua de Enfriamiento)",
+          "cause": "Válvula manual en CWS o CWR cerrada accidentalmente o falla de bombas de agua de enfriamiento.",
+          "causeInstrumentTag": "HV-201",
+          "causeInstrumentDetail": "Aislamiento del lado agua con gas caliente circulando por tubos (120 °C)",
+          "consequence": "Expansión térmica del agua atrapada en el casco por encima de MAWP (12 barg) y salida de gas caliente (120 °C) hacia equipo aguas abajo.",
+          "inherentRisk": {
+            "P": 3,
+            "A": 2,
+            "E": 3,
+            "R": 2,
+            "F": "D"
+          },
+          "safeguards": [
+            {
+              "id": "sg_my7uoteh_0iprq",
+              "text": "PSV-201 de alivio térmico/rotura instalada en lado casco E-201",
+              "instrumentTag": "PSV-201",
+              "sharedInstrument": false,
+              "isIpl": true,
+              "pfd": 0.01,
+              "iplType": "relief"
+            }
+          ],
+          "residualRisk": {
+            "P": 3,
+            "A": 2,
+            "E": 3,
+            "R": 2,
+            "F": "B"
+          },
+          "requireLopa": false,
+          "recommendations": "Verificar alarma de alta temperatura TAH-202 a la salida de gas de E-201.",
+          "notes": "Fuente: CCPS Guidelines for Hazard Evaluation Procedures (3rd Ed., Cap. 5) · API RP 521 (Sec. 4.4.14)"
+        }
+      ]
+    },
+    "whatif": {
+      "sections": [],
+      "scenarios": []
+    },
+    "lopa": {
+      "studies": [
+        {
+          "id": "lopa_my7uoteh_1r7i6",
+          "code": "LOPA-01",
+          "sourceType": "HAZOP",
+          "sourceId": "sc_my7uoteh_lyhfl",
+          "title": "N-HX: MÁS PRESIÓN / CONTAMINACIÓN (Rotura de Tubo E-201)",
+          "consequence": "Sobrepresión del casco y cabezal de retorno de agua de enfriamiento; fuga de gas inflamable en torre de enfriamiento con ignición/explosión (S5).",
+          "severityLevel": 5,
+          "targetFreq": 0.00001,
+          "initiatingEvent": "Rotura completa (guillotina) de tubo por corrosión/fatiga térmica, comunicando gas a 60 barg hacia lado agua de enfriamiento (MAWP 12 barg).",
+          "initiatingFreq": 0.1,
+          "ieInstrumentTag": "E-201-TUBOS",
+          "ieConflict": "",
+          "modifiers": [
+            {
+              "id": "mod_my7uoteh_lf3j6",
+              "label": "Probabilidad de ignición / exposición",
+              "prob": 0.3
+            }
+          ],
+          "ipls": [
+            {
+              "id": "lipl_my7uoteh_ebn24",
+              "text": "PSV-201 en lado casco dimensionada para rotura total de tubo (API 521)",
+              "instrumentTag": "PSV-201",
+              "pfd": 0.01,
+              "iplType": "relief",
+              "enabled": true
+            },
+            {
+              "id": "lipl_my7uoteh_thlaz",
+              "text": "Alarma de alta presión PAH-201 en retorno de agua de enfriamiento",
+              "instrumentTag": "PT-201",
+              "pfd": 0.1,
+              "iplType": "alarm",
+              "enabled": true
+            }
+          ],
+          "notes": "Generado desde BIB-01 (CCPS Guidelines for Hazard Evaluation Procedures (3rd Ed., Cap. 5) · API RP 521 (Sec. 4.4.14))."
+        }
+      ]
+    },
+    "bowtie": {
+      "diagrams": [
+        {
+          "id": "bt_my7uoteh_eoiai",
+          "code": "BT-03",
+          "hazard": "N-HX: Intercambiador Casco y Tubos E-201 — Lado Agua de Enfriamiento (Casco 150#)",
+          "topEvent": "MÁS PRESIÓN / CONTAMINACIÓN (Rotura de Tubo E-201)",
+          "threats": [
+            {
+              "id": "th_my7uoteh_47xso",
+              "text": "Rotura completa (guillotina) de tubo por corrosión/fatiga térmica, comunicando gas a 60 barg hacia lado agua de enfriamiento (MAWP 12 barg).",
+              "barriers": [
+                {
+                  "id": "br_my7uoteh_h6cva",
+                  "text": "PSV-201 en lado casco dimensionada para rotura total de tubo (API 521)",
+                  "type": "IPL",
+                  "pfd": "0.01",
+                  "tag": "PSV-201",
+                  "status": "Efectiva",
+                  "degradation": ""
+                },
+                {
+                  "id": "br_my7uoteh_7hjqv",
+                  "text": "Alarma de alta presión PAH-201 en retorno de agua de enfriamiento",
+                  "type": "IPL",
+                  "pfd": "0.1",
+                  "tag": "PT-201",
+                  "status": "Efectiva",
+                  "degradation": ""
+                }
+              ]
+            }
+          ],
+          "consequences": [
+            {
+              "id": "co_my7uoteh_mykq0",
+              "text": "Sobrepresión del casco y cabezal de retorno de agua de enfriamiento; fuga de gas inflamable en torre de enfriamiento con ignición/explosión (S5).",
+              "severity": 5,
+              "barriers": []
+            }
+          ]
+        }
+      ]
+    },
+    "moc": {
+      "items": [],
+      "pssr": []
+    },
+    "api754": {
+      "manHours": 200000,
+      "events": []
+    },
+    "causeEffect": {
+      "causes": [],
+      "effects": [],
+      "grid": {}
+    },
+    "sif": {
+      "loops": []
+    },
+    "fmea": {
+      "rows": []
+    }
+  },
+  "actions": [
+    {
+      "id": "act_my7uoteh_twlbq",
+      "code": "REC-001",
+      "origin": "HAZOP",
+      "originId": "sc_my7uoteh_lyhfl",
+      "description": "Verificar capacidad de PSV-201 para rotura total de tubo (flujo bifásico/gas) e instalar detector de gas/hidrocarburo en cabezal de retorno a torre.",
+      "owner": "Ing. Procesos / I&C",
+      "discipline": "Procesos",
+      "priority": "Alta",
+      "dueDate": "2027-03-01",
+      "status": "Abierta",
+      "closureNotes": ""
+    },
+    {
+      "id": "act_my7uoteh_li328",
+      "code": "REC-002",
+      "origin": "HAZOP",
+      "originId": "sc_my7uoteh_7l55d",
+      "description": "Verificar alarma de alta temperatura TAH-202 a la salida de gas de E-201.",
+      "owner": "Ing. Procesos / I&C",
+      "discipline": "Procesos",
+      "priority": "Alta",
+      "dueDate": "2027-03-01",
+      "status": "Abierta",
+      "closureNotes": ""
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "snap_my7uoteh_qhqvy",
+      "name": "Caso Base — Rev. 0",
+      "notes": "Instantánea inicial del ejemplo.",
+      "createdAt": "2026-12-28T22:30:19.097Z",
+      "data": {
+        "schemaVersion": "1.2.0",
+        "app": "Pesimist",
+        "meta": {
+          "id": "proj_my7uoteh_q1n01",
+          "name": "Ejemplo 03 (BIB-01) — Intercambiador Casco y Tubos E-201 — Lado Agua de Enfriamiento (Casco 150#)",
+          "facility": "Planta de Referencia Bibliográfica",
+          "unit": "N-HX",
+          "client": "",
+          "revision": "Rev. 0",
+          "standard": "CCPS Guidelines for Hazard Evaluation Procedures (3rd Ed., Cap. 5) · API RP 521 (Sec. 4.4.14)",
+          "createdAt": "2026-12-28T22:30:19.097Z",
+          "updatedAt": "2026-12-28T22:30:19.097Z"
+        },
+        "psi": {
+          "pids": [
+            {
+              "id": "pid_my7uoteh_ikw9d",
+              "code": "PID-N-HX-001",
+              "title": "Intercambiador Casco y Tubos E-201 — Lado Agua de Enfriamiento (Casco 150#)",
+              "rev": "Rev. 0"
+            }
+          ],
+          "equipment": [
+            {
+              "id": "eq_my7uoteh_33zkb",
+              "tag": "N-HX",
+              "name": "Intercambiador Casco y Tubos E-201 — Lado Agua de Enfriamiento (Casco 150#)",
+              "type": "Equipo Principal",
+              "pDesign": "P_tubos = 60 barg (600#) | P_casco = 6 barg (MAWP 12 barg, 150#) | Regla 2/3 API 521 aplica (60 > 1.5×12)",
+              "tDesign": "",
+              "fluid": "Proceso"
+            }
+          ],
+          "notes": ""
+        },
+        "team": [
+          {
+            "id": "tm_1",
+            "name": "Ing. Facilitador PSM",
+            "role": "Facilitador",
+            "discipline": "Seguridad de Procesos",
+            "company": "Ingeniería"
+          },
+          {
+            "id": "tm_2",
+            "name": "Ing. Procesos Sr.",
+            "role": "Especialista",
+            "discipline": "Procesos",
+            "company": "Ingeniería"
+          },
+          {
+            "id": "tm_3",
+            "name": "Ing. Instrumentación y Control",
+            "role": "Especialista I&C",
+            "discipline": "Instrumentación",
+            "company": "Ingeniería"
+          },
+          {
+            "id": "tm_4",
+            "name": "Jefe de Operaciones",
+            "role": "Operaciones",
+            "discipline": "Producción",
+            "company": "Planta"
+          }
+        ],
+        "sessions": [],
+        "previousIncidents": [],
+        "parkingLot": [],
+        "revalidationMocs": [],
+        "riskMatrix": {
+          "name": "Matriz Oil & Gas 5x5 (Estándar Pesimist)",
+          "severities": [
+            {
+              "level": 1,
+              "label": "Insignificante",
+              "targetFreq": 0.1,
+              "P": "Sin lesión o primeros auxilios menores",
+              "A": "Sin impacto ambiental o derrame < 0.1 bbl contenido",
+              "E": "Daño < USD 10k / Sin pérdida de producción",
+              "R": "Sin impacto mediático"
+            },
+            {
+              "level": 2,
+              "label": "Menor",
+              "targetFreq": 0.01,
+              "P": "Lesión con tratamiento médico (MTC)",
+              "A": "Derrame menor (0.1–1 bbl) contenido en planta",
+              "E": "Daño USD 10k–100k / Parada < 1 día",
+              "R": "Queja local puntual"
+            },
+            {
+              "level": 3,
+              "label": "Moderado",
+              "targetFreq": 0.001,
+              "P": "Lesión con tiempo perdido (LTI)",
+              "A": "Derrame moderado (1–10 bbl), remediación localizada",
+              "E": "Daño USD 100k–1M / Parada 1–7 días",
+              "R": "Atención de prensa local / autoridad"
+            },
+            {
+              "level": 4,
+              "label": "Mayor",
+              "targetFreq": 0.0001,
+              "P": "Incapacidad permanente o 1 fatalidad",
+              "A": "Derrame significativo (>10 bbl) fuera de límites",
+              "E": "Daño USD 1M–10M / Parada prolongada",
+              "R": "Cobertura regional / sanción regulatoria"
+            },
+            {
+              "level": 5,
+              "label": "Catastrófico",
+              "targetFreq": 0.00001,
+              "P": "Múltiples fatalidades",
+              "A": "Daño ambiental masivo / irreversible",
+              "E": "Daño > USD 10M / Pérdida total de unidad",
+              "R": "Impacto nacional/internacional severo"
+            }
+          ],
+          "frequencies": [
+            {
+              "code": "A",
+              "label": "Remoto",
+              "desc": "< 10⁻⁵ / año (Casi imposible en la industria)"
+            },
+            {
+              "code": "B",
+              "label": "Improbable",
+              "desc": "10⁻⁵ a 10⁻⁴ / año (Ha ocurrido en la industria)"
+            },
+            {
+              "code": "C",
+              "label": "Posible",
+              "desc": "10⁻⁴ a 10⁻³ / año (Ha ocurrido en la compañía)"
+            },
+            {
+              "code": "D",
+              "label": "Probable",
+              "desc": "10⁻³ a 10⁻² / año (Ocurre 1 vez en vida útil)"
+            },
+            {
+              "code": "E",
+              "label": "Frecuente",
+              "desc": "> 10⁻² / año (Ocurre varias veces en planta)"
+            }
+          ],
+          "grid": [
+            [
+              "low",
+              "low",
+              "low",
+              "medium",
+              "medium"
+            ],
+            [
+              "low",
+              "low",
+              "medium",
+              "medium",
+              "high"
+            ],
+            [
+              "low",
+              "medium",
+              "medium",
+              "high",
+              "high"
+            ],
+            [
+              "medium",
+              "medium",
+              "high",
+              "extreme",
+              "extreme"
+            ],
+            [
+              "medium",
+              "high",
+              "extreme",
+              "extreme",
+              "extreme"
+            ]
+          ],
+          "levels": {
+            "low": {
+              "label": "BAJO",
+              "short": "B",
+              "rank": 1,
+              "action": "Tolerable — Mantener controles rutinarios"
+            },
+            "medium": {
+              "label": "MEDIO",
+              "short": "M",
+              "rank": 2,
+              "action": "ALARP — Evaluar mejoras costo-efectivas"
+            },
+            "high": {
+              "label": "ALTO",
+              "short": "A",
+              "rank": 3,
+              "action": "No deseable — Requiere mitigación / evaluar LOPA"
+            },
+            "extreme": {
+              "label": "EXTREMO",
+              "short": "E",
+              "rank": 4,
+              "action": "Intolerable — Acción inmediata / LOPA obligatorio"
+            }
+          }
+        },
+        "libraries": {
+          "safeguards": [
+            {
+              "id": "sg-psv",
+              "text": "Válvula de Seguridad y Alivio (PSV) calibrada a MAWP",
+              "isIpl": true,
+              "pfd": 0.01,
+              "category": "Alivio",
+              "iplType": "relief"
+            },
+            {
+              "id": "sg-bpcs",
+              "text": "Lazo de control básico de proceso (BPCS independiente)",
+              "isIpl": true,
+              "pfd": 0.1,
+              "category": "Control",
+              "iplType": "bpcs"
+            },
+            {
+              "id": "sg-alarm",
+              "text": "Alarma en sala de control (PAH/LAH/TAH) con respuesta de operador (>10 min)",
+              "isIpl": true,
+              "pfd": 0.1,
+              "category": "Alarma",
+              "iplType": "alarm"
+            },
+            {
+              "id": "sg-sis1",
+              "text": "Función Instrumentada de Seguridad (SIF — SIL 1)",
+              "isIpl": true,
+              "pfd": 0.1,
+              "category": "SIS",
+              "iplType": "sis"
+            },
+            {
+              "id": "sg-sis2",
+              "text": "Función Instrumentada de Seguridad (SIF — SIL 2)",
+              "isIpl": true,
+              "pfd": 0.01,
+              "category": "SIS",
+              "iplType": "sis"
+            },
+            {
+              "id": "sg-sis3",
+              "text": "Función Instrumentada de Seguridad (SIF — SIL 3)",
+              "isIpl": true,
+              "pfd": 0.001,
+              "category": "SIS",
+              "iplType": "sis"
+            },
+            {
+              "id": "sg-dike",
+              "text": "Recinto de contención secundaria / Dique",
+              "isIpl": true,
+              "pfd": 0.01,
+              "category": "Mitigación",
+              "iplType": "passive"
+            },
+            {
+              "id": "sg-check",
+              "text": "Válvula de retención (Check Valve) en descarga",
+              "isIpl": false,
+              "pfd": 0.1,
+              "category": "Mecánica",
+              "iplType": "mechanical"
+            },
+            {
+              "id": "sg-rd",
+              "text": "Disco de ruptura (Rupture Disk)",
+              "isIpl": true,
+              "pfd": 0.01,
+              "category": "Alivio",
+              "iplType": "relief"
+            },
+            {
+              "id": "sg-design",
+              "text": "Diseño mecánico para presión máxima de cierre de bomba (Shut-off)",
+              "isIpl": true,
+              "pfd": 0.01,
+              "category": "Diseño",
+              "iplType": "passive"
+            },
+            {
+              "id": "sg-fg",
+              "text": "Sistema de detección de fuego y gas (F&G) + ESD",
+              "isIpl": false,
+              "pfd": 0.1,
+              "category": "Mitigación",
+              "iplType": "mitigation"
+            },
+            {
+              "id": "sg-proc",
+              "text": "Procedimiento operativo estándar (SOP) y permiso de trabajo",
+              "isIpl": false,
+              "pfd": 1,
+              "category": "Administrativa",
+              "iplType": "admin"
+            }
+          ]
+        },
+        "modules": {
+          "hazop": {
+            "nodes": [
+              {
+                "id": "node_my7uoteh_2my5a",
+                "code": "N-HX",
+                "name": "Intercambiador Casco y Tubos E-201 — Lado Agua de Enfriamiento (Casco 150#)",
+                "nodeLimits": "Desde brida de entrada de agua de enfriamiento (CWS) a casco E-201 hasta válvula de bloqueo en retorno (CWR) hacia torre de enfriamiento (incluye PSV-201 y PT-201).",
+                "designIntent": "Enfriar gas de proceso de 120 °C a 40 °C a 60 barg (lado tubos) usando agua de enfriamiento a 6 barg (lado casco, MAWP 12 barg).",
+                "normalParams": "P_tubos = 60 barg (600#) | P_casco = 6 barg (MAWP 12 barg, 150#) | Regla 2/3 API 521 aplica (60 > 1.5×12)",
+                "pids": "CCPS Guidelines for Hazard Evaluation Procedures (3rd Ed., Cap. 5) · API RP 521 (Sec. 4.4.14)",
+                "diagramSvg": "<svg viewBox=\"0 0 560 170\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:560px;background:#0f172a;border-radius:6px;border:1px solid #334155;\">\n          <rect x=\"135\" y=\"18\" width=\"290\" height=\"134\" rx=\"8\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"6,4\"/>\n          <text x=\"145\" y=\"34\" fill=\"#fde047\" font-size=\"11\" font-family=\"monospace\" font-weight=\"bold\">NODO N-HX (Lado Casco · MAWP 12 barg)</text>\n          <rect x=\"200\" y=\"64\" width=\"160\" height=\"48\" rx=\"16\" fill=\"#1e293b\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/>\n          <line x1=\"60\" y1=\"88\" x2=\"200\" y2=\"88\" stroke=\"#f97316\" stroke-width=\"3\"/>\n          <line x1=\"200\" y1=\"88\" x2=\"360\" y2=\"88\" stroke=\"#f97316\" stroke-width=\"2\" stroke-dasharray=\"4,3\"/>\n          <line x1=\"360\" y1=\"88\" x2=\"500\" y2=\"88\" stroke=\"#f97316\" stroke-width=\"3\"/>\n          <text x=\"65\" y=\"80\" fill=\"#fdba74\" font-size=\"10\" font-family=\"monospace\">Gas 60 barg (Tubos)</text>\n          <text x=\"415\" y=\"80\" fill=\"#fdba74\" font-size=\"10\" font-family=\"monospace\">Gas 40°C</text>\n          <text x=\"262\" y=\"92\" fill=\"#e2e8f0\" font-size=\"11\" font-family=\"monospace\" font-weight=\"bold\">E-201</text>\n          <line x1=\"230\" y1=\"150\" x2=\"230\" y2=\"112\" stroke=\"#22c55e\" stroke-width=\"2.5\"/>\n          <text x=\"150\" y=\"146\" fill=\"#86efac\" font-size=\"10\" font-family=\"monospace\">CWS 6 barg ↑</text>\n          <line x1=\"330\" y1=\"64\" x2=\"330\" y2=\"42\" stroke=\"#22c55e\" stroke-width=\"2.5\"/>\n          <line x1=\"330\" y1=\"42\" x2=\"495\" y2=\"42\" stroke=\"#22c55e\" stroke-width=\"2.5\"/>\n          <text x=\"430\" y=\"36\" fill=\"#86efac\" font-size=\"10\" font-family=\"monospace\">CWR → Torre</text>\n          <line x1=\"280\" y1=\"64\" x2=\"280\" y2=\"42\" stroke=\"#ef4444\" stroke-width=\"2\"/>\n          <polygon points=\"274,42 286,42 280,32\" fill=\"#ef4444\"/>\n          <text x=\"235\" y=\"55\" fill=\"#fca5a5\" font-size=\"10\" font-family=\"monospace\">PSV-201</text>\n          <circle cx=\"388\" cy=\"42\" r=\"10\" fill=\"#0f172a\" stroke=\"#38bdf8\" stroke-width=\"1.8\"/>\n          <text x=\"380\" y=\"45\" fill=\"#38bdf8\" font-size=\"8.5\" font-family=\"monospace\">PT</text>\n          <text x=\"372\" y=\"64\" fill=\"#94a3b8\" font-size=\"9\" font-family=\"monospace\">PT-201</text>\n        </svg>",
+                "status": "en_taller"
+              }
+            ],
+            "scenarios": [
+              {
+                "id": "sc_my7uoteh_lyhfl",
+                "nodeId": "node_my7uoteh_2my5a",
+                "parameter": "Presión",
+                "guideword": "MÁS",
+                "deviation": "MÁS PRESIÓN / CONTAMINACIÓN (Rotura de Tubo E-201)",
+                "cause": "Rotura completa (guillotina) de tubo por corrosión/fatiga térmica, comunicando gas a 60 barg hacia lado agua de enfriamiento (MAWP 12 barg).",
+                "causeInstrumentTag": "E-201-TUBOS",
+                "causeInstrumentDetail": "Falla mecánica de tubo (regla de los 2/3 de API 521: P_alta > 1.5 × P_baja)",
+                "consequence": "Sobrepresión del casco y cabezal de retorno de agua de enfriamiento; fuga de gas inflamable en torre de enfriamiento con ignición/explosión (S5).",
+                "inherentRisk": {
+                  "P": 5,
+                  "A": 4,
+                  "E": 4,
+                  "R": 4,
+                  "F": "C"
+                },
+                "safeguards": [
+                  {
+                    "id": "sg_my7uoteh_qbgpd",
+                    "text": "PSV-201 en lado casco dimensionada para rotura total de tubo (API 521)",
+                    "instrumentTag": "PSV-201",
+                    "sharedInstrument": false,
+                    "isIpl": true,
+                    "pfd": 0.01,
+                    "iplType": "relief"
+                  },
+                  {
+                    "id": "sg_my7uoteh_5ztdh",
+                    "text": "Alarma de alta presión PAH-201 en retorno de agua de enfriamiento",
+                    "instrumentTag": "PT-201",
+                    "sharedInstrument": false,
+                    "isIpl": true,
+                    "pfd": 0.1,
+                    "iplType": "alarm"
+                  }
+                ],
+                "residualRisk": {
+                  "P": 5,
+                  "A": 4,
+                  "E": 4,
+                  "R": 4,
+                  "F": "A"
+                },
+                "requireLopa": true,
+                "recommendations": "Verificar capacidad de PSV-201 para rotura total de tubo (flujo bifásico/gas) e instalar detector de gas/hidrocarburo en cabezal de retorno a torre.",
+                "notes": "Fuente: CCPS Guidelines for Hazard Evaluation Procedures (3rd Ed., Cap. 5) · API RP 521 (Sec. 4.4.14)"
+              },
+              {
+                "id": "sc_my7uoteh_7l55d",
+                "nodeId": "node_my7uoteh_2my5a",
+                "parameter": "Flujo",
+                "guideword": "NO / NINGUNO",
+                "deviation": "NO / NINGUNO FLUJO (Bloqueo de Agua de Enfriamiento)",
+                "cause": "Válvula manual en CWS o CWR cerrada accidentalmente o falla de bombas de agua de enfriamiento.",
+                "causeInstrumentTag": "HV-201",
+                "causeInstrumentDetail": "Aislamiento del lado agua con gas caliente circulando por tubos (120 °C)",
+                "consequence": "Expansión térmica del agua atrapada en el casco por encima de MAWP (12 barg) y salida de gas caliente (120 °C) hacia equipo aguas abajo.",
+                "inherentRisk": {
+                  "P": 3,
+                  "A": 2,
+                  "E": 3,
+                  "R": 2,
+                  "F": "D"
+                },
+                "safeguards": [
+                  {
+                    "id": "sg_my7uoteh_0iprq",
+                    "text": "PSV-201 de alivio térmico/rotura instalada en lado casco E-201",
+                    "instrumentTag": "PSV-201",
+                    "sharedInstrument": false,
+                    "isIpl": true,
+                    "pfd": 0.01,
+                    "iplType": "relief"
+                  }
+                ],
+                "residualRisk": {
+                  "P": 3,
+                  "A": 2,
+                  "E": 3,
+                  "R": 2,
+                  "F": "B"
+                },
+                "requireLopa": false,
+                "recommendations": "Verificar alarma de alta temperatura TAH-202 a la salida de gas de E-201.",
+                "notes": "Fuente: CCPS Guidelines for Hazard Evaluation Procedures (3rd Ed., Cap. 5) · API RP 521 (Sec. 4.4.14)"
+              }
+            ]
+          },
+          "whatif": {
+            "sections": [],
+            "scenarios": []
+          },
+          "lopa": {
+            "studies": [
+              {
+                "id": "lopa_my7uoteh_1r7i6",
+                "code": "LOPA-01",
+                "sourceType": "HAZOP",
+                "sourceId": "sc_my7uoteh_lyhfl",
+                "title": "N-HX: MÁS PRESIÓN / CONTAMINACIÓN (Rotura de Tubo E-201)",
+                "consequence": "Sobrepresión del casco y cabezal de retorno de agua de enfriamiento; fuga de gas inflamable en torre de enfriamiento con ignición/explosión (S5).",
+                "severityLevel": 5,
+                "targetFreq": 0.00001,
+                "initiatingEvent": "Rotura completa (guillotina) de tubo por corrosión/fatiga térmica, comunicando gas a 60 barg hacia lado agua de enfriamiento (MAWP 12 barg).",
+                "initiatingFreq": 0.1,
+                "ieInstrumentTag": "E-201-TUBOS",
+                "ieConflict": "",
+                "modifiers": [
+                  {
+                    "id": "mod_my7uoteh_lf3j6",
+                    "label": "Probabilidad de ignición / exposición",
+                    "prob": 0.3
+                  }
+                ],
+                "ipls": [
+                  {
+                    "id": "lipl_my7uoteh_ebn24",
+                    "text": "PSV-201 en lado casco dimensionada para rotura total de tubo (API 521)",
+                    "instrumentTag": "PSV-201",
+                    "pfd": 0.01,
+                    "iplType": "relief",
+                    "enabled": true
+                  },
+                  {
+                    "id": "lipl_my7uoteh_thlaz",
+                    "text": "Alarma de alta presión PAH-201 en retorno de agua de enfriamiento",
+                    "instrumentTag": "PT-201",
+                    "pfd": 0.1,
+                    "iplType": "alarm",
+                    "enabled": true
+                  }
+                ],
+                "notes": "Generado desde BIB-01 (CCPS Guidelines for Hazard Evaluation Procedures (3rd Ed., Cap. 5) · API RP 521 (Sec. 4.4.14))."
+              }
+            ]
+          },
+          "bowtie": {
+            "diagrams": [
+              {
+                "id": "bt_my7uoteh_eoiai",
+                "code": "BT-03",
+                "hazard": "N-HX: Intercambiador Casco y Tubos E-201 — Lado Agua de Enfriamiento (Casco 150#)",
+                "topEvent": "MÁS PRESIÓN / CONTAMINACIÓN (Rotura de Tubo E-201)",
+                "threats": [
+                  {
+                    "id": "th_my7uoteh_47xso",
+                    "text": "Rotura completa (guillotina) de tubo por corrosión/fatiga térmica, comunicando gas a 60 barg hacia lado agua de enfriamiento (MAWP 12 barg).",
+                    "barriers": [
+                      {
+                        "id": "br_my7uoteh_h6cva",
+                        "text": "PSV-201 en lado casco dimensionada para rotura total de tubo (API 521)",
+                        "type": "IPL",
+                        "pfd": "0.01",
+                        "tag": "PSV-201",
+                        "status": "Efectiva",
+                        "degradation": ""
+                      },
+                      {
+                        "id": "br_my7uoteh_7hjqv",
+                        "text": "Alarma de alta presión PAH-201 en retorno de agua de enfriamiento",
+                        "type": "IPL",
+                        "pfd": "0.1",
+                        "tag": "PT-201",
+                        "status": "Efectiva",
+                        "degradation": ""
+                      }
+                    ]
+                  }
+                ],
+                "consequences": [
+                  {
+                    "id": "co_my7uoteh_mykq0",
+                    "text": "Sobrepresión del casco y cabezal de retorno de agua de enfriamiento; fuga de gas inflamable en torre de enfriamiento con ignición/explosión (S5).",
+                    "severity": 5,
+                    "barriers": []
+                  }
+                ]
+              }
+            ]
+          },
+          "moc": {
+            "items": [],
+            "pssr": []
+          },
+          "api754": {
+            "manHours": 200000,
+            "events": []
+          },
+          "causeEffect": {
+            "causes": [],
+            "effects": [],
+            "grid": {}
+          },
+          "sif": {
+            "loops": []
+          },
+          "fmea": {
+            "rows": []
+          }
+        },
+        "actions": [
+          {
+            "id": "act_my7uoteh_twlbq",
+            "code": "REC-001",
+            "origin": "HAZOP",
+            "originId": "sc_my7uoteh_lyhfl",
+            "description": "Verificar capacidad de PSV-201 para rotura total de tubo (flujo bifásico/gas) e instalar detector de gas/hidrocarburo en cabezal de retorno a torre.",
+            "owner": "Ing. Procesos / I&C",
+            "discipline": "Procesos",
+            "priority": "Alta",
+            "dueDate": "2027-03-01",
+            "status": "Abierta",
+            "closureNotes": ""
+          },
+          {
+            "id": "act_my7uoteh_li328",
+            "code": "REC-002",
+            "origin": "HAZOP",
+            "originId": "sc_my7uoteh_7l55d",
+            "description": "Verificar alarma de alta temperatura TAH-202 a la salida de gas de E-201.",
+            "owner": "Ing. Procesos / I&C",
+            "discipline": "Procesos",
+            "priority": "Alta",
+            "dueDate": "2027-03-01",
+            "status": "Abierta",
+            "closureNotes": ""
+          }
+        ],
+        "snapshots": []
+      }
+    }
+  ]
+}
