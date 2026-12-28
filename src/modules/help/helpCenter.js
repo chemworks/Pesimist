@@ -66,6 +66,78 @@
       `
     },
     {
+      id: 'checkvalves',
+      title: '🔁 Retenciones (API 598 / 521)',
+      badge: 'API 598',
+      html: `
+        <div class="card">
+          <div class="card-header"><h3>Criterio de Fugas en Válvulas de Retención (Check Valves) — API 598 &amp; API RP 521</h3></div>
+          <div class="card-body" style="display:flex;flex-direction:column;gap:14px;">
+            <div style="background:var(--risk-high-bg);color:var(--risk-high-fg);padding:10px 14px;border-radius:var(--radius-md);border:1px solid var(--risk-high-solid);font-size:12.5px;">
+              <strong>⚠ Criterio Clave en HAZOP / LOPA (API 598 &amp; API RP 521):</strong> Una válvula de retención (<em>check valve</em>) con asiento metálico <strong>NO es hermética ni siquiera siendo nueva de fábrica</strong>. Depende de la contrapresión para sellar y puede quedar trabada por sólidos, corrosión o golpe de ariete (<em>slam</em>). Por ello, <strong>una sola check valve no debe acreditarse como única protección</strong> ante sobrepresión severa o contaminación crítica.
+            </div>
+
+            <div>
+              <strong>1. Tasas de Fuga Admisibles de Fábrica en Prueba de Asiento (API 598):</strong>
+              <table class="data-table" style="margin-top:6px;">
+                <thead>
+                  <tr>
+                    <th>Tipo de Asiento</th>
+                    <th>Prueba con Líquido (Agua, 1.1× Rating)</th>
+                    <th>Prueba con Gas (Aire / N₂ a ~80 psig)</th>
+                    <th>Ejemplo 4" (DN 100)</th>
+                    <th>Ejemplo 8" (DN 200)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Asiento Metálico</strong><br><span class="muted">(Metal-Seated Check)</span></td>
+                    <td class="mono"><strong>3 × NPS</strong> cc/min<br><span class="muted">(mL/min)</span></td>
+                    <td class="mono"><strong>0.042 × NPS</strong> m³/h<br><span class="muted">(1.5 × NPS SCFH)</span></td>
+                    <td class="mono">12 cc/min (líq)<br>0.168 m³/h / 6 SCFH (gas)</td>
+                    <td class="mono">24 cc/min (líq)<br>0.336 m³/h / 12 SCFH (gas)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Asiento Resiliente</strong><br><span class="muted">(Soft-Seated: PTFE/Elastómero)</span></td>
+                    <td class="mono"><strong>0 gotas</strong><br><span class="muted">(hermética nueva)</span></td>
+                    <td class="mono"><strong>0 burbujas</strong><br><span class="muted">(bubble-tight nueva)</span></td>
+                    <td class="mono">0 (en banco)</td>
+                    <td class="mono">0 (en banco; vigilar degradación por T / H₂S / sólidos)</td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="muted" style="margin-top:6px;font-size:12px;">
+                <strong>Atención en sistemas bloqueados:</strong> Aunque pase la prueba API 598, una fuga de gas de <code>6–12 SCFH</code> o líquido de <code>12–24 cc/min</code> acumulada durante horas puede presurizar un sistema cerrado aguas arriba o contaminar un cabezal de servicios (N₂ / aire / agua).
+              </div>
+            </div>
+
+            <div>
+              <strong>2. Modos de Falla Reales en Servicio (API RP 521 — Flujo Inverso):</strong>
+              <ul style="margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:12.5px;">
+                <li><strong>Slam / Golpe de ariete:</strong> Al detenerse una bomba o compresor, el retroceso rápido golpea el disco y daña el eje/asiento (muy frecuente en <em>swing checks</em>).</li>
+                <li><strong>Baja presión diferencial:</strong> Al inicio del flujo inverso no hay suficiente ΔP para apretar el disco metálico contra el asiento.</li>
+                <li><strong>Sólidos, sarro, hidratos o corrosión:</strong> Trabamiento del disco en posición parcialmente abierta (fuga total, muy por encima de API 598).</li>
+              </ul>
+            </div>
+
+            <div>
+              <strong>3. Recomendaciones de Mitigación para HAZOP / LOPA / Diseño:</strong>
+              <table class="data-table" style="margin-top:6px;">
+                <thead><tr><th style="width:210px;">Medida de Mitigación</th><th>Aplicación Recomendada</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>1. Check Valve + SDV / XV automática</strong></td><td><strong>Estándar en compresores (API 617/618) y bombas críticas:</strong> válvula de corte rápido (&lt;2–5 s) enclavada al paro del equipo o a bajo/inverso flujo.</td></tr>
+                  <tr><td><strong>2. Doble Check Valve de diseño diverso</strong></td><td>Dos retenciones en serie de distinto principio (ej. <em>Nozzle/Axial Check</em> + <em>Dual-Plate</em>) para evitar causa común, con plan de inspección periódica (Integridad Mecánica).</td></tr>
+                  <tr><td><strong>3. Selección dinámica (API 594)</strong></td><td>Usar <em>Nozzle / Axial-Flow Check</em> (cierre rápido asistido por resorte) en lugar de <em>Swing Check</em> en descargas de alta energía para evitar <em>slam</em> y <em>chattering</em>.</td></tr>
+                  <tr><td><strong>4. PSV en lado baja presión (API 521)</strong></td><td>Dimensionar la PSV aguas arriba / succión para falla de retención cuando la presión aguas abajo supera la MAWP (Spec Break).</td></tr>
+                  <tr><td><strong>5. Aislamiento de mantenimiento</strong></td><td><strong>Nunca confiar en una check valve</strong> para mantenimiento seguro; exigir Doble Bloqueo y Purga (DBB / API 6D) o brida ciega.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `
+    },
+    {
       id: 'safeguards',
       title: 'Cómo Bajan el Riesgo las Salvaguardas',
       badge: 'Punto a Punto',
