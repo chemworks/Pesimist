@@ -35,7 +35,8 @@
         saveEl.style.fontWeight = '700';
       } else {
         const dt = state.meta.updatedAt ? new Date(state.meta.updatedAt) : new Date();
-        saveEl.textContent = `Guardado ${dt.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}`;
+        const prefix = (Pesimist.I18n && Pesimist.I18n.getLang() === 'en') ? 'Saved' : 'Guardado';
+        saveEl.textContent = `${prefix} ${dt.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}`;
         saveEl.style.color = '';
         saveEl.style.fontWeight = '';
       }
